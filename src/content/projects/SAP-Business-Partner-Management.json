@@ -1,0 +1,47 @@
+
+{
+  "title": "SAP Business Partner Management & Migration Portal",
+  "category": "enterprise-application",
+  "status": "in-progress",
+  "deploymentStatus": "non-production",
+  "developmentContext": "Designed and developed for a multi-company SAP support environment in the petroleum sector, combining SAP business-process knowledge with web application development, workflow automation, and AI-assisted data processing.",
+  "featured": true,
+  "order": 2,
+  "shortDescription": "An internal SAP Business Partner (BP) request and migration portal that streamlines Create, Extend, and Change workflows through structured data entry, document-assisted extraction, existing-BP checks, SAP-specific validation, review controls, and SAP-compatible XML generation.",
+  "businessContext": "Managing Business Partner requests across multiple company codes requires consistent master-data entry, accurate tax information, SAP-specific business rules, duplicate checks, and reliable migration outputs. The portal was developed to standardize these activities, improve data quality, and provide a controlled workflow for SAP BP requests.",
+  "solution": "Built a web-based portal supporting guided BP Create, Extend, and Change requests, manual data entry, tax-document uploads, OCR-assisted field extraction, user verification of extracted values, permission-aware existing-BP checks, request review, attachment handling, and SAP-compatible XML export. Implemented SAP FI/SD-specific mapping and validation logic, including customer and vendor account-group rules, Head Office references for applicable customer scenarios, output-tax classifications, account-assignment-group derivation, and approved Sales Area combinations. Added Arabic and English interfaces with RTL support, role-based authorization, company-level access restrictions, sensitive-data masking, audit logging, and automated regression tests. The AI-assisted entry combines browser-side OCR with deterministic matching and advisory recommendations; it does not claim a live LLM chatbot or direct production SAP integration.",
+  "myRole": "Solution design and hands-on development, translating SAP business requirements into application workflows and technical rules. Developed and refined the request experience, backend API behavior, SAP-specific validation and mapping, XML generation workflow, OCR-assisted data capture, existing-BP checks, bilingual interface, access-control safeguards, and automated tests.",
+  "teamContext": "Developed for an enterprise, multi-company SAP support context. The implementation is being validated in a local non-production environment; production deployment and quantified business outcomes have not yet been established.",
+  "technologies": [
+    "SAP Business Partner (BP)",
+    "SAP FI",
+    "SAP SD",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "Cloudflare Pages",
+    "Cloudflare Pages Functions",
+    "Cloudflare D1",
+    "Cloudflare R2",
+    "Tesseract.js",
+    "PDF.js",
+    "XML",
+    "Node.js",
+    "Wrangler",
+    "Playwright",
+    "Git",
+    "GitHub"
+  ],
+  "impact": "Established a structured digital workflow for SAP BP requests and migration preparation, combining business-rule enforcement, document-assisted data capture, existing-record checks, controlled request handling, and standardized XML output. The design emphasizes data quality, traceability, company-level access control, and human verification before critical actions. Quantified time savings, error reduction, and production adoption have not yet been measured.",
+  "metrics": [],
+  "gallery": [],
+  "lessonsLearned": [
+    "Translating SAP FI/SD business rules into deterministic, testable application logic.",
+    "Designing controlled Create, Extend, and Change workflows around Business Partner master data.",
+    "Combining OCR with explicit user verification rather than treating extracted values as automatically correct.",
+    "Building permission-aware existing-record checks while protecting restricted business-partner information.",
+    "Supporting multilingual interfaces and Arabic RTL layouts without disrupting SAP identifiers, codes, or XML output.",
+    "Using automated unit, API, browser, and regression tests to validate business rules and protect existing workflows.",
+    "Separating development and testing from production systems and preserving controlled release practices."
+  ]
+}

@@ -4,7 +4,7 @@
   "status": "completed",
   "developmentContext": "Developed through DEPI.",
   "featured": true,
-  "order": 2,
+  "order": 4,
   "shortDescription": "Power BI analytics across 11 companies, covering SAP support ticket, workload, problem, recurrence, resolution, and process data.",
   "businessContext": "The analysis covers data from 11 companies.",
   "challenge": "Provide visibility across ticket volumes, workload, recurring problems, critical issues, and process improvement or automation opportunities.",
