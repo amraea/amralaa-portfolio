@@ -88,6 +88,14 @@ const impactMetrics = [
   { value: '11', label: 'Companies covered by SAP Support Analytics' },
 ];
 const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
+const sapCertification = certifications.find(({ data }) => data.issuer === 'SAP');
+const cardTones = ['accent', 'teal', 'navy'] as const;
+const skillIcons: Record<string, string> = {
+  'SAP Finance': 'M3 3v18h18M7 15l4-4 3 3 5-6',
+  'Business Process & Implementation': 'M4 6h16M4 12h10M4 18h6M17 15l2 2 4-4',
+  'Data & Analytics': 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  'BTP & Applied AI': 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+};
 ---
 
 <BaseLayout title={`${profile.name} | SAP Finance & Business Transformation`} description={profile.shortBio}>
@@ -97,42 +105,48 @@ const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
+        <svg class="hero__waves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,50 Q25,30 50,50 T100,50" />
+          <path d="M0,60 Q25,40 50,60 T100,60" />
+          <path d="M0,40 Q25,20 50,40 T100,40" />
+        </svg>
         <div class="hero__inner page-width">
           <div class="hero__copy">
-            <p class="eyebrow eyebrow--light">SAP Finance <span aria-hidden="true">×</span> Business Transformation</p>
+            <p class="hero__badge"><span class="hero__badge-dot" aria-hidden="true"></span>SAP Finance <span aria-hidden="true">×</span> Business Transformation</p>
             <h1 id="hero-title">AMR ALAAELDIN <span>AHMED</span></h1>
             <p class="hero__lead">Turning finance experience into better SAP processes, analytics, automation and applied AI.</p>
             <p class="hero__expertise">SAP FI/CO <span>·</span> S/4HANA Finance <span>·</span> Process Improvement <span>·</span> Power BI <span>·</span> BTP <span>·</span> Applied AI</p>
             <div class="hero__actions">
-              <a class="button button--blue" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-              {profile.resume && <a class="button button--outline-light" href={profile.resume} download>Download CV <span aria-hidden="true">↓</span></a>}
+              <a class="button button--accent" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+              {profile.resume && <a class="button button--glass" href={profile.resume} download>Download CV <span aria-hidden="true">↓</span></a>}
+              <a class="button button--teal" href="#contact">Get in touch</a>
             </div>
           </div>
 
           <figure class="hero-portrait">
+            <div class="hero-portrait__glow" aria-hidden="true"></div>
             <div class="hero-portrait__frame">
               <img src={portrait} width="1024" height="1024" alt="Illustrated portrait representing Amr Alaa" fetchpriority="high" />
             </div>
+            {sapCertification && (
+              <figcaption class="hero-portrait__badge">
+                <span class="hero-portrait__badge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
+                </span>
+                <span><small>SAP Certified</small><strong>S/4HANA Financial Accounting</strong></span>
+              </figcaption>
+            )}
           </figure>
 
-          <div class="hero-path" aria-label="Professional progression">
-            <span>Finance</span><b aria-hidden="true">→</b>
-            <span>SAP Finance &amp; Process</span><b aria-hidden="true">→</b>
-            <span>Data &amp; Automation</span><b aria-hidden="true">→</b>
-            <span>BTP &amp; Applied AI</span>
+          <div class="hero-metrics" aria-label="Verified experience and project scope">
+            {impactMetrics.map((metric, index) => (
+              <div class="hero-metrics__item">
+                <p class:list={["hero-metrics__value", `hero-metrics__value--${['accent', 'white', 'teal', 'accent'][index % 4]}`]}>{metric.value}</p>
+                <p class="hero-metrics__label">{metric.label}</p>
+                {metric.detail && <p class="hero-metrics__detail">{metric.detail}</p>}
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
-
-      <section class="evidence" aria-label="Verified experience and project scope">
-        <div class="evidence__grid page-width">
-          {impactMetrics.map((metric, index) => (
-            <div class:list={["evidence__item", { 'evidence__item--first': index === 0 }]}>
-              <p class="evidence__value">{metric.value}</p>
-              <p class="evidence__label">{metric.label}</p>
-              {metric.detail && <p class="evidence__detail">{metric.detail}</p>}
-            </div>
-          ))}
         </div>
       </section>
 
@@ -163,9 +177,12 @@ const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
                 <h3 id="core-title">Core experience</h3>
                 <p>Capabilities grounded in professional roles.</p>
               </div>
-              <ul class="expertise-list">
-                {coreSkills.map(({ data }) => (
-                  <li><span>{data.name}</span><small>{data.category}</small></li>
+              <ul class="skill-cards">
+                {coreSkills.map(({ data }, index) => (
+                  <li class={`skill-card skill-card--${cardTones[index % 3]}`}>
+                    <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={skillIcons[data.category] ?? skillIcons['SAP Finance']} /></svg></span>
+                    <span class="skill-card__name">{data.name}</span><small>{data.category}</small>
+                  </li>
                 ))}
               </ul>
             </section>
@@ -175,9 +192,12 @@ const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
                 <h3 id="expanding-title">Expanding the core</h3>
                 <p>Project work, hands-on exploration and developing focus.</p>
               </div>
-              <ul class="expertise-list">
-                {expandingSkills.map(({ data }) => (
-                  <li><span>{data.name}</span><small>{exposureLabel(data.exposure)}</small></li>
+              <ul class="skill-cards">
+                {expandingSkills.map(({ data }, index) => (
+                  <li class={`skill-card skill-card--${cardTones[(index + 1) % 3]}`}>
+                    <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={skillIcons[data.category] ?? skillIcons['BTP & Applied AI']} /></svg></span>
+                    <span class="skill-card__name">{data.name}</span><small>{exposureLabel(data.exposure)}</small>
+                  </li>
                 ))}
               </ul>
             </section>
@@ -195,7 +215,7 @@ const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
                 categoryLabel={projectLabels[project.data.category]}
                 number={String(index + 1).padStart(2, '0')}
                 sequence={['SEE', 'IMPROVE', 'EXPLORE'][index]}
-                featured={project.id === 'sap-support-analytics-power-bi'}
+                tone={cardTones[index % 3]}
               />
             ))}
           </div>
@@ -245,15 +265,15 @@ const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
           <SectionHeading eyebrow="Credentials and programs" title="Learning in practice" description="Programs and team recognition are shown separately from formal education and certifications." />
           <div class="credentials-grid">
             <section class="credentials-panel credentials-panel--formal" aria-label="Formal certifications and education">
-              {orderedCertifications.length > 0 && <section aria-labelledby="certifications-title"><span class="section-index">FORMAL CERTIFICATIONS</span><h3 id="certifications-title">Certifications</h3><ul class="credential-list">{orderedCertifications.map(({ data }) => <li><strong>{data.name}</strong><span>{data.issuer}</span>{data.issueDate && <time class="credential-list__date" datetime={data.issueDate}>{`Passed ${monthYearLabel(data.issueDate)}`}</time>}</li>)}</ul></section>}
+              {orderedCertifications.length > 0 && <section aria-labelledby="certifications-title"><span class="section-index">FORMAL CERTIFICATIONS</span><h3 id="certifications-title">Certifications</h3><ul class="credential-list">{orderedCertifications.map(({ data }, index) => <li class={`cert-card cert-card--${cardTones[index % 3]}`}><span class="cert-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg></span><strong>{data.name}</strong><span>{data.issuer}</span>{data.issueDate && <time class="credential-list__date" datetime={data.issueDate}>{`Passed ${monthYearLabel(data.issueDate)}`}</time>}</li>)}</ul></section>}
               {orderedEducation.length > 0 && <section class="education-list" aria-labelledby="education-title"><span class="section-index">EDUCATION</span><h3 id="education-title">Education</h3><ol>{orderedEducation.map(({ data }) => <li><div><strong>{data.qualification}</strong>{data.fieldOfStudy && <span>{data.fieldOfStudy}</span>}</div><p>{data.institution}{data.endDate && <> · <time datetime={data.endDate}>{data.endDate}</time></>}</p></li>)}</ol></section>}
               </section>
             <section class="credentials-panel credentials-panel--programs" aria-labelledby="programs-title">
               <span class="section-index">PROGRAMS &amp; ACHIEVEMENTS</span>
               <h3 id="programs-title">Selected programs and recognition</h3>
               <ul class="program-list">
-                {orderedPrograms.map(({ data }) => (
-                  <li><span class="program-list__type">{data.type === 'award' ? 'Team achievement' : 'Program'}</span><div><h4>{data.title}</h4>{((data.organization && data.organization !== data.title) || data.location || data.date) && <p class="program-list__meta">{[data.organization !== data.title ? data.organization : null, data.location, data.date].filter(Boolean).join(' · ')}</p>}<p class="program-list__summary">{data.summary}</p></div></li>
+                {orderedPrograms.map(({ data }, index) => (
+                  <li class={`program-card program-card--${cardTones[(index + 1) % 3]}`}><span class="program-list__type">{data.type === 'award' ? 'Team achievement' : 'Program'}</span><div><h4>{data.title}</h4>{((data.organization && data.organization !== data.title) || data.location || data.date) && <p class="program-list__meta">{[data.organization !== data.title ? data.organization : null, data.location, data.date].filter(Boolean).join(' · ')}</p>}<p class="program-list__summary">{data.summary}</p></div></li>
                 ))}
               </ul>
             </section>
@@ -298,8 +318,8 @@ const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
             <p>For conversations about SAP Finance, implementation and transformation, process improvement, analytics and automation, or BTP and applied-AI exploration.</p>
           </div>
           <div class="contact-section__actions">
-            {profile.email && <a class="button button--blue" href={`mailto:${profile.email}`}>Email Amr</a>}
-            {profile.linkedin && <a class="button button--outline-light" href={profile.linkedin}>Connect on LinkedIn <span aria-hidden="true">↗</span></a>}
+            {profile.email && <a class="button button--accent" href={`mailto:${profile.email}`}>Email Amr</a>}
+            {profile.linkedin && <a class="button button--teal" href={profile.linkedin}>Connect on LinkedIn <span aria-hidden="true">↗</span></a>}
             {profile.resume && <a class="button button--outline-light" href={profile.resume} download>Download CV <span aria-hidden="true">↓</span></a>}
             {profile.phone && <a class="contact-phone" href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}>Phone: {profile.phone}</a>}
           </div>
