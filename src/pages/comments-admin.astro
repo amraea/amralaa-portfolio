@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/content.css';
+const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+---
+
+<BaseLayout title="Comments admin | Amr Alaa" description="Moderate comments on amralaa.site." canonicalURL={null} noindex>
+  <div class="site-shell">
+    <SiteHeader lang="en" />
+    <main class="content-page page-width comments-admin" data-admin>
+      <h1>Comments admin</h1>
+      {enabled ? (
+        <>
+          <p class="comments-admin__note" data-note>Checking your sign-in…</p>
+          <p data-signin hidden>Sign in from the comments box on any article with your admin email or Google account, then come back to this page.</p>
+          <table class="comments-admin__table" data-table hidden>
+            <thead><tr><th>When</th><th>Who</th><th>Page</th><th>Comment</th><th>Status</th><th></th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+        </>
+      ) : (
+        <p>Comments are not switched on yet. Add the Supabase URL and anon key to the GitHub repository variables, then deploy again.</p>
+      )}
+    </main>
+    <SiteFooter lang="en" />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase, isAdmin, commentSelect, el, formatWhen, type CommentRow } from '../lib/comments-client';
+
+  async function start() {
+    const root = document.querySelector<HTMLElement>('[data-admin]');
+    const sb = supabase();
+    if (!root || !sb) return;
+    const note = root.querySelector<HTMLElement>('[data-note]')!;
+    const table = root.querySelector<HTMLTableElement>('[data-table]')!;
+    const rows = root.querySelector<HTMLTableSectionElement>('[data-rows]')!;
+    const { data: session } = await sb.auth.getSession();
+    if (!session.session) { note.hidden = true; root.querySelector<HTMLElement>('[data-signin]')!.hidden = false; return; }
+    if (!(await isAdmin(sb))) { note.textContent = `Signed in as ${session.session.user.email ?? 'a visitor'}, which is not an admin account.`; return; }
+
+    async function load() {
+      const { data, error } = await sb!.from('comments').select(commentSelect).order('created_at', { ascending: false }).limit(200);
+      if (error) { note.textContent = 'Could not load comments.'; return; }
+      const list = (data ?? []) as unknown as CommentRow[];
+      note.textContent = `${list.length} most recent comments.`;
+      table.hidden = false;
+      rows.replaceChildren(...list.map((row) => {
+        const tr = el('tr', { class: row.status === 'hidden' ? 'is-hidden' : '' });
+        const link = el('a', { href: `${row.page}#comments` }, row.page);
+        const pageCell = el('td'); pageCell.append(link);
+        const toggle = el('button', { type: 'button', class: 'comments__link' }, row.status === 'hidden' ? 'Show' : 'Hide');
+        toggle.addEventListener('click', async () => {
+          await sb!.from('comments').update({ status: row.status === 'hidden' ? 'published' : 'hidden' }).eq('id', row.id);
+          load();
+        });
+        const del = el('button', { type: 'button', class: 'comments__link comments__link--danger' }, 'Delete');
+        del.addEventListener('click', async () => {
+          if (!window.confirm('Delete this comment for good?')) return;
+          await sb!.from('comments').delete().eq('id', row.id);
+          load();
+        });
+        const tools = el('td'); tools.append(toggle, ' ', del);
+        tr.append(
+          el('td', {}, formatWhen(row.created_at, 'en')),
+          el('td', {}, row.profiles?.display_name ?? 'Reader'),
+          pageCell,
+          el('td', { dir: 'auto' }, row.body),
+          el('td', {}, row.status),
+          tools,
+        );
+        return tr;
+      }));
+    }
+    load();
+  }
+  start();
+</script>

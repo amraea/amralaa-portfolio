@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
+import Comments from '../Comments.astro';
 import { courseHref, groupModules, lessonNumbers, lessonHref, slugOf, type Course, type Lesson } from '../../lib/courses';
 import { localePath, t, type Lang } from '../../i18n';
 import '../../styles/content.css';
@@ -77,6 +78,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
             {previous && <a href={previous.href}><small>{c.previous}</small>{previous.title}</a>}
             {next && <a class="lesson-pager__next" href={next.href}><small>{next.label}</small>{next.title}</a>}
           </nav>
+          <Comments page={isAr ? arPath : enPath} lang={lang} />
         </article>
 
         <aside class="lesson-toc" aria-label={c.contents}>

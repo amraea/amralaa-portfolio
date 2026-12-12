@@ -1,0 +1,32 @@
+name: Keep comments database awake
+
+# Supabase pauses free projects after a week without activity.
+# This reads one row every day so the comments database stays on.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one comment row
+        env:
+          SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
+        shell: bash
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "Supabase variables are not set yet, nothing to do."
+            exit 0
+          fi
+          status=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            "$SUPABASE_URL/rest/v1/comments?select=id&limit=1")
+          echo "Supabase answered $status"
+          [ "$status" = "200" ]
