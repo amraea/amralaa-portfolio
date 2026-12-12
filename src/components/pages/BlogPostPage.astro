@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import ShareButtons from '../ShareButtons.astro';
+import Comments from '../Comments.astro';
 import { formatDate, isoDate } from '../../lib/publishing';
 import { readingMinutes } from '../../lib/reading';
 import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/posts';
@@ -91,6 +92,8 @@ const structuredData = {
             <p class="author-box__links"><a href={`${localePath(lang, '/')}#about`}>{c.about}</a><a href={localePath(lang, '/learn/')}>{c.learn}</a></p>
           </div>
         </aside>
+
+        <Comments page={path} lang={lang} />
       </article>
 
       {related.length > 0 && (

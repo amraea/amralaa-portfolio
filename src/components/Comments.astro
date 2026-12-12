@@ -1,0 +1,161 @@
+---
+import type { Lang } from '../i18n';
+
+interface Props { page: string; lang?: Lang }
+const { page, lang = 'en' } = Astro.props;
+const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+const isAr = lang === 'ar';
+const c = isAr ? {
+  title: 'التعليقات', intro: 'سجّل الدخول لتشارك سؤالك أو تجربتك.', google: 'الدخول بحساب Google', emailLabel: 'بريدك الإلكتروني',
+  emailBtn: 'أرسل رابط الدخول', placeholder: 'اكتب تعليقك هنا', post: 'نشر التعليق', signout: 'تسجيل الخروج', or: 'أو',
+} : {
+  title: 'Comments', intro: 'Sign in to share a question or your experience.', google: 'Continue with Google', emailLabel: 'Your email',
+  emailBtn: 'Email me a sign-in link', placeholder: 'Write your comment', post: 'Post comment', signout: 'Sign out', or: 'or',
+};
+---
+
+{enabled && (
+  <section class="comments" id="comments" data-comments data-page={page} data-lang={lang} aria-labelledby="comments-title">
+    <h2 id="comments-title">{c.title} <span class="comments__count" data-count></span></h2>
+    <ol class="comments__list" data-list></ol>
+    <p class="comments__empty" data-empty hidden></p>
+
+    <div class="comments__auth" data-signed-out hidden>
+      <p>{c.intro}</p>
+      <button type="button" class="comments__btn comments__btn--google" data-google>{c.google}</button>
+      <p class="comments__or">{c.or}</p>
+      <form class="comments__email" data-email-form>
+        <label class="sr-only" for="comments-email">{c.emailLabel}</label>
+        <input id="comments-email" type="email" required autocomplete="email" placeholder={c.emailLabel} />
+        <button type="submit" class="comments__btn">{c.emailBtn}</button>
+      </form>
+    </div>
+
+    <form class="comments__form" data-signed-in hidden>
+      <p class="comments__who"><span data-who></span> <button type="button" class="comments__link" data-signout>{c.signout}</button></p>
+      <label class="sr-only" for="comments-body">{c.placeholder}</label>
+      <textarea id="comments-body" rows="4" maxlength="2000" required placeholder={c.placeholder}></textarea>
+      <button type="submit" class="comments__btn">{c.post}</button>
+    </form>
+    <p class="comments__status" data-status role="status" aria-live="polite"></p>
+  </section>
+)}
+
+<script>
+  import { supabase, isAdmin, commentSelect, el, formatWhen, type CommentRow } from '../lib/comments-client';
+
+  const strings = {
+    en: {
+      empty: 'No comments yet. Be the first.', sent: 'Check your inbox for the sign-in link.', error: 'Something went wrong. Please try again.',
+      posted: 'Your comment is up.', hide: 'Hide', show: 'Show', del: 'Delete', hidden: 'Hidden', confirm: 'Delete this comment?', signedIn: 'Signed in as',
+    },
+    ar: {
+      empty: 'لا توجد تعليقات بعد. كن أول من يعلّق.', sent: 'افتح بريدك، أرسلنا لك رابط الدخول.', error: 'حدث خطأ. حاول مرة أخرى.',
+      posted: 'تم نشر تعليقك.', hide: 'إخفاء', show: 'إظهار', del: 'حذف', hidden: 'مخفي', confirm: 'حذف هذا التعليق؟', signedIn: 'مسجّل باسم',
+    },
+  };
+
+  async function start(root: HTMLElement) {
+    const sb = supabase();
+    if (!sb) return;
+    const page = root.dataset.page!;
+    const lang = root.dataset.lang === 'ar' ? 'ar' : 'en';
+    const s = strings[lang];
+    const q = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+    const list = q<HTMLOListElement>('[data-list]');
+    const status = q<HTMLParagraphElement>('[data-status]');
+    const say = (msg: string) => { status.textContent = msg; };
+    let admin = false;
+    let userId: string | null = null;
+
+    async function load() {
+      const { data, error } = await sb!.from('comments').select(commentSelect).eq('page', page).order('created_at', { ascending: true });
+      if (error) { say(s.error); return; }
+      const rows = (data ?? []) as unknown as CommentRow[];
+      list.replaceChildren(...rows.map(render));
+      const visible = rows.filter((r) => r.status === 'published').length;
+      q('[data-count]').textContent = visible ? `(${new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en').format(visible)})` : '';
+      const empty = q<HTMLParagraphElement>('[data-empty]');
+      empty.textContent = s.empty;
+      empty.hidden = rows.length > 0;
+    }
+
+    function render(row: CommentRow) {
+      const item = el('li', { class: `comment${row.status === 'hidden' ? ' comment--hidden' : ''}` });
+      const head = el('p', { class: 'comment__head' });
+      const name = row.profiles?.display_name ?? 'Reader';
+      if (row.profiles?.avatar_url) head.append(el('img', { class: 'comment__avatar', src: row.profiles.avatar_url, alt: '', width: '28', height: '28', loading: 'lazy', referrerpolicy: 'no-referrer' }));
+      head.append(el('strong', {}, name), el('time', { datetime: row.created_at }, formatWhen(row.created_at, lang)));
+      if (row.status === 'hidden') head.append(el('span', { class: 'comment__flag' }, s.hidden));
+      const body = el('p', { class: 'comment__body', dir: 'auto' }, row.body);
+      item.append(head, body);
+      if (admin || row.user_id === userId) {
+        const tools = el('p', { class: 'comment__tools' });
+        if (admin) {
+          const toggle = el('button', { type: 'button', class: 'comments__link' }, row.status === 'hidden' ? s.show : s.hide);
+          toggle.addEventListener('click', async () => {
+            const { error } = await sb!.from('comments').update({ status: row.status === 'hidden' ? 'published' : 'hidden' }).eq('id', row.id);
+            if (error) say(s.error); else load();
+          });
+          tools.append(toggle);
+        }
+        const del = el('button', { type: 'button', class: 'comments__link comments__link--danger' }, s.del);
+        del.addEventListener('click', async () => {
+          if (!window.confirm(s.confirm)) return;
+          const { error } = await sb!.from('comments').delete().eq('id', row.id);
+          if (error) say(s.error); else load();
+        });
+        tools.append(del);
+        item.append(tools);
+      }
+      return item;
+    }
+
+    async function refreshUser() {
+      const { data } = await sb!.auth.getSession();
+      const user = data.session?.user ?? null;
+      userId = user?.id ?? null;
+      admin = user ? await isAdmin(sb!) : false;
+      q<HTMLElement>('[data-signed-in]').hidden = !user;
+      q<HTMLElement>('[data-signed-out]').hidden = Boolean(user);
+      if (user) {
+        const meta = user.user_metadata ?? {};
+        q('[data-who]').textContent = `${s.signedIn} ${meta.full_name || meta.name || user.email || ''}`;
+      }
+      await load();
+    }
+
+    const here = () => `${window.location.origin}${window.location.pathname}#comments`;
+
+    q('[data-google]').addEventListener('click', async () => {
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } });
+      if (error) say(s.error);
+    });
+
+    q<HTMLFormElement>('[data-email-form]').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = root.querySelector<HTMLInputElement>('#comments-email')!;
+      const { error } = await sb.auth.signInWithOtp({ email: input.value.trim(), options: { emailRedirectTo: here() } });
+      say(error ? s.error : s.sent);
+    });
+
+    q('[data-signout]').addEventListener('click', async () => { await sb.auth.signOut(); await refreshUser(); });
+
+    q<HTMLFormElement>('[data-signed-in]').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const box = root.querySelector<HTMLTextAreaElement>('#comments-body')!;
+      const text = box.value.trim();
+      if (!text) return;
+      const { error } = await sb.from('comments').insert({ page, body: text });
+      if (error) { say(error.message.includes('Too many') ? error.message : s.error); return; }
+      box.value = '';
+      say(s.posted);
+      await load();
+    });
+
+    sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') refreshUser(); });
+    await refreshUser();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-comments]').forEach((root) => { start(root); });
+</script>
