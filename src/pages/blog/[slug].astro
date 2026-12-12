@@ -4,16 +4,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { formatDate, isoDate, isVisible } from '../../lib/publishing';
+import { readingMinutes } from '../../lib/reading';
 import '../../styles/content.css';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', isVisible);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = (await getCollection('blog', isVisible)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title));
+  return posts.map((post) => {
+    const sameCategory = posts.filter((other) => other.id !== post.id && other.data.category === post.data.category);
+    const others = posts.filter((other) => other.id !== post.id && other.data.category !== post.data.category);
+    return { params: { slug: post.id }, props: { post, related: [...sameCategory, ...others].slice(0, 3) } };
+  });
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { data } = post;
 const { Content } = await render(post);
+const minutes = readingMinutes(post.body);
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -37,9 +43,9 @@ const structuredData = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <div id="top" class="site-shell">
-    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" current="blog" />
     <main class="content-page page-width">
-      <article class="article">
+      <article class="article article--centered">
         <header class="article__header">
           <ol class="breadcrumb" dir="ltr">
             <li><a href="/">Home</a></li>
@@ -49,15 +55,41 @@ const structuredData = {
           <h1>{data.title}</h1>
           <p class="article__lead">{data.description}</p>
           <p class="post-meta">
+            <strong>{data.category}</strong>
             <time datetime={isoDate(data.date)}>{formatDate(data.date, data.lang)}</time>
             {data.updated && <span>Updated <time datetime={isoDate(data.updated)}>{formatDate(data.updated, data.lang)}</time></span>}
+            <span>{minutes} min read</span>
             {data.draft && <span class="draft-badge">Draft, visible on preview only</span>}
           </p>
         </header>
         {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} loading="eager" />}
         <div class="prose"><Content /></div>
         {data.tags.length > 0 && <ul class="tag-list" aria-label="Tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+
+        <aside class="author-box" dir="ltr">
+          <span class="site-brand__monogram" aria-hidden="true">AA</span>
+          <div>
+            <p class="author-box__name">Amr AlaaEldin Ahmed</p>
+            <p>Finance professional working in SAP FI/CO support at EGPC, with a background in budgeting and financial analysis. I also teach SAP FI.</p>
+            <p class="author-box__links"><a href="/#about">About me</a><a href="/learn/">Learn SAP FI</a></p>
+          </div>
+        </aside>
       </article>
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title">Keep reading</h2>
+          <ul class="post-grid post-grid--three">
+            {related.map((item) => (
+              <li class="post-card">
+                <p class="post-meta"><strong>{item.data.category}</strong><span>{readingMinutes(item.body)} min read</span></p>
+                <h3><a href={`/blog/${item.id}/`}>{item.data.title}</a></h3>
+                <p>{item.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
     <SiteFooter />
   </div>

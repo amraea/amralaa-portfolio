@@ -5,6 +5,10 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { caseStudies } from '../content/caseStudies';
+import { isVisible } from '../lib/publishing';
+import { loadCourses, totalMinutes, formatMinutes } from '../lib/courses';
+import { readingMinutes } from '../lib/reading';
+import '../styles/content.css';
 
 const [profileEntry, experiences, projects, skills, programs, education, certifications] = await Promise.all([
   getEntry('profile', 'profile'),
@@ -15,6 +19,10 @@ const [profileEntry, experiences, projects, skills, programs, education, certifi
   getCollection('education'),
   getCollection('certifications'),
 ]);
+
+const latestPosts = (await getCollection('blog', isVisible)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title)).slice(0, 3);
+const learnCourses = await loadCourses();
+const learnLessons = learnCourses.flatMap(({ lessons }) => lessons);
 
 const profile = profileEntry?.data;
 if (!profile) throw new Error('Add a profile entry to src/content/profile/profile.json.');
@@ -252,6 +260,35 @@ const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
           </div>
         </div>
       </section>
+
+      {(latestPosts.length > 0 || learnLessons.length > 0) && (
+        <section id="writing" class="section section--white">
+          <div class="page-width">
+            <SectionHeading eyebrow="Writing & teaching" title="Sharing what I learn about SAP finance" description="A free SAP FI course in plain language, and practical articles on the topics people ask about most." />
+            <div class="home-writing">
+              {learnLessons.length > 0 && (
+                <a class="home-course" href="/learn/">
+                  <span class="eyebrow eyebrow--light">Learn SAP FI</span>
+                  <strong>SAP FI on S/4HANA, step by step</strong>
+                  <span>{learnCourses.length} parts · {learnLessons.length} lessons · {formatMinutes(totalMinutes(learnLessons))}</span>
+                  <span class="home-course__cta">Open the course index <span aria-hidden="true">→</span></span>
+                </a>
+              )}
+              {latestPosts.length > 0 && (
+                <ul class="home-posts">
+                  {latestPosts.map((post) => (
+                    <li>
+                      <p class="post-meta"><strong>{post.data.category}</strong><span>{readingMinutes(post.body)} min read</span></p>
+                      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                    </li>
+                  ))}
+                  <li class="home-posts__all"><a href="/blog/">All articles <span aria-hidden="true">→</span></a></li>
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="contact" class="contact-section">
         <div class="contact-section__inner page-width">

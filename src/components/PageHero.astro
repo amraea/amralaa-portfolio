@@ -1,0 +1,32 @@
+---
+interface Stat { value: string; label: string }
+interface Crumb { href?: string; label: string }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  stats?: Stat[];
+  crumbs?: Crumb[];
+}
+
+const { eyebrow, title, lead, stats = [], crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="page-hero__inner page-width">
+    {crumbs.length > 0 && (
+      <ol class="breadcrumb breadcrumb--light" dir="ltr">
+        {crumbs.map((crumb) => <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</li>)}
+      </ol>
+    )}
+    {eyebrow && <p class="eyebrow eyebrow--light">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="page-hero__lead">{lead}</p>}
+    <slot />
+    {stats.length > 0 && (
+      <dl class="page-hero__stats">
+        {stats.map((stat) => <div><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
+      </dl>
+    )}
+  </div>
+</section>

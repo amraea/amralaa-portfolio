@@ -2,21 +2,21 @@
 interface Props {
   name: string;
   base?: string;
+  current?: 'blog' | 'learn';
 }
 
-const { name, base = '' } = Astro.props;
+const { name, base = '', current } = Astro.props;
 const links = [
   { href: '#about', label: 'About' },
   { href: '#expertise', label: 'Expertise' },
   { href: '#work', label: 'Work' },
   { href: '#experience', label: 'Experience' },
-  { href: '#credentials', label: 'Credentials' },
   { href: '#contact', label: 'Contact' },
 ];
 const home = base || '/';
 const sectionLinks = [
-  { href: '/blog/', label: 'Blog' },
-  { href: '/learn/', label: 'Learn SAP FI' },
+  { href: '/blog/', label: 'Blog', key: 'blog' },
+  { href: '/learn/', label: 'Learn SAP FI', key: 'learn' },
 ];
 ---
 
@@ -28,14 +28,14 @@ const sectionLinks = [
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {links.map((link) => <a href={`${home}${link.href}`}>{link.label}</a>)}
-      {sectionLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      {sectionLinks.map((link) => <a class="nav-section" href={link.href} aria-current={current === link.key ? 'page' : undefined}>{link.label}</a>)}
       <a class="nav-cv" href="/assets/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav>
     <details class="mobile-nav">
       <summary aria-label="Open navigation menu"><span>Menu</span><span class="mobile-nav__icon" aria-hidden="true"><i></i><i></i></span></summary>
       <nav aria-label="Mobile navigation">
         {links.map((link) => <a href={`${home}${link.href}`}>{link.label}</a>)}
-        {sectionLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+        {sectionLinks.map((link) => <a class="nav-section" href={link.href} aria-current={current === link.key ? 'page' : undefined}>{link.label}</a>)}
         <a class="mobile-nav__cv" href="/assets/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
       </nav>
     </details>

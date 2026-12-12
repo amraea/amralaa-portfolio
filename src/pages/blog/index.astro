@@ -3,47 +3,80 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import PageHero from '../../components/PageHero.astro';
 import { formatDate, isoDate, isVisible } from '../../lib/publishing';
+import { categorySlug, readingMinutes } from '../../lib/reading';
 import '../../styles/content.css';
 
-const posts = (await getCollection('blog', isVisible)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const categories = [...new Set(posts.map(({ data }) => data.category))];
+const posts = (await getCollection('blog', isVisible)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title));
+const categories = [...new Set(posts.map(({ data }) => data.category))].sort();
+const [featured, ...rest] = posts;
 ---
 
-<BaseLayout title="Blog | Amr AlaaEldin Ahmed" description="Practical notes on SAP FI/CO, S/4HANA Finance, finance processes and analytics.">
+<BaseLayout title="Blog | Amr AlaaEldin Ahmed" description="Practical articles on SAP FI, S/4HANA Finance, month-end close, master data and building a career in SAP finance.">
   <div id="top" class="site-shell">
-    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
-    <main class="content-page page-width">
-      <header class="content-intro">
-        <p class="eyebrow">Blog</p>
-        <h1>Notes from finance and SAP work</h1>
-        <p>Practical articles on SAP FI/CO, S/4HANA Finance, finance processes, master data and analytics.</p>
-      </header>
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" current="blog" />
+    <main>
+      <PageHero
+        eyebrow="Blog"
+        title="Practical notes on SAP finance"
+        lead="Plain-language articles on the SAP FI and S/4HANA Finance topics people ask about most, written for accountants, key users and new consultants."
+        stats={[{ value: String(posts.length), label: 'Articles' }, { value: String(categories.length), label: 'Topics' }]}
+      />
 
-      {categories.length > 1 && (
-        <ul class="content-filter" aria-label="Categories">
-          {categories.map((category) => <li><a href={`#${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{category}</a></li>)}
-        </ul>
-      )}
+      <div class="content-page page-width">
+        {posts.length === 0 ? (
+          <p class="content-empty">The first articles are on their way.</p>
+        ) : (
+          <>
+            {categories.length > 1 && (
+              <div class="content-filter" role="group" aria-label="Filter articles by topic">
+                <button type="button" data-filter="all" aria-pressed="true">All topics</button>
+                {categories.map((category) => <button type="button" data-filter={categorySlug(category)} aria-pressed="false">{category}</button>)}
+              </div>
+            )}
 
-      {posts.length === 0 ? (
-        <p class="content-empty">The first articles are on their way.</p>
-      ) : (
-        <ul class="post-list">
-          {posts.map((post) => (
-            <li id={post.data.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="post-card" lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
-              <p class="post-meta">
-                <strong>{post.data.category}</strong>
-                <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date, post.data.lang)}</time>
-                {post.data.draft && <span class="draft-badge">Draft</span>}
-              </p>
-              <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
-              <p>{post.data.description}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+            <ul class="post-grid" data-posts>
+              {[featured, ...rest].map((post, index) => (
+                <li class:list={['post-card', { 'post-card--featured': index === 0 }]} data-category={categorySlug(post.data.category)} lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+                  {index === 0 && <p class="post-card__flag">Latest</p>}
+                  <p class="post-meta">
+                    <strong>{post.data.category}</strong>
+                    <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date, post.data.lang)}</time>
+                    <span>{readingMinutes(post.body)} min read</span>
+                    {post.data.draft && <span class="draft-badge">Draft</span>}
+                  </p>
+                  <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+                  <p>{post.data.description}</p>
+                  <a class="post-card__more" href={`/blog/${post.id}/`} aria-hidden="true" tabindex="-1">Read article <span>→</span></a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <aside class="learn-cta">
+          <div>
+            <p class="eyebrow">Learn SAP FI</p>
+            <h2>Want the full picture, in order?</h2>
+            <p>The free SAP FI course walks from company code to year-end close, one short lesson at a time.</p>
+          </div>
+          <a class="button button--blue" href="/learn/">Open the course index <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
     </main>
     <SiteFooter />
   </div>
 </BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.content-filter button');
+  const cards = document.querySelectorAll<HTMLElement>('[data-posts] > li');
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+    });
+  });
+</script>

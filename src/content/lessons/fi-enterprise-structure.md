@@ -1,41 +1,47 @@
 ---
-title: The SAP FI enterprise structure
-description: Company, company code, chart of accounts and fiscal year variant, and the order you set them up in.
+title: Company and company code
+description: The two organizational units every FI posting belongs to, how to create them and which global settings to check before anything else.
 course: sap-fi-foundations
 module: Enterprise structure
-moduleOrder: 1
+moduleOrder: 2
 order: 1
 duration: 20 min
 tcodes:
   - OX15
   - OX02
-  - OB13
-  - OB62
-  - OB29
-  - OB37
+  - OX16
   - OBY6
 lang: en
-draft: true
+draft: false
 ---
 
-> Sample lesson to show the layout. Replace it with your own lecture notes before publishing.
+## Why it matters
 
-## Why it comes first
+Every FI document is posted in a **company code**. Before a single G/L account, vendor or posting exists, the system needs to know which legal entity owns the books.
 
-Every FI document is posted in a **company code**. Before any G/L account, vendor or posting exists, the system needs to know which legal entity owns the books, which chart of accounts it uses and how its fiscal year is split into periods.
+## Key ideas
 
-## The objects and their transaction codes
+- **Company code** is the legal entity that produces its own balance sheet and income statement. It has a four-character key, a currency, a country and a language.
+- **Company** is the group-level unit used for consolidation. Several company codes can belong to one company.
+- **Global parameters** (OBY6) are company-code settings that control postings: chart of accounts, fiscal year variant, field status variant, posting period variant, and whether the company code is productive.
+- **Order matters.** Create the company code first, then the chart of accounts and fiscal year variant, then assign them. The assignments only appear in OBY6 once they exist.
 
-| Object | What it represents | T-code |
+## In the system
+
+| Step | T-code | What you do |
 | --- | --- | --- |
-| Company | The group-level entity used for consolidation | OX15 |
-| Company code | The legal entity that produces its own financial statements | OX02 |
-| Chart of accounts | The list of G/L accounts a company code uses | OB13 |
-| Assign company code to chart of accounts | Links the two | OB62 |
-| Fiscal year variant | Number of posting and special periods | OB29 |
-| Assign company code to fiscal year variant | Links the two | OB37 |
-| Global parameters | Company code settings that control postings | OBY6 |
+| Define the company | OX15 | Key, name, country, currency |
+| Define the company code | OX02 | Copy from a reference company code or create new, then enter address |
+| Assign company code to company | OX16 | Link the two |
+| Review global parameters | OBY6 | Check each field after the later lessons are done |
 
-## Exercise
+Copying from a reference company code (in the IMG under Enterprise Structure) brings G/L account settings and many assignments with it. It saves time but also copies settings you may not want, so review OBY6 afterwards.
 
-Create a training company code, assign it a chart of accounts and a fiscal year variant, then review its global parameters in OBY6.
+## Common mistakes
+
+- Picking a key that already exists in a shared training client.
+- Leaving the company code marked as productive in a test client, which blocks some deletions and resets.
+
+## Practice
+
+Create a training company code with your own key, assign it to a company, and open OBY6. Note which fields are still empty; you will fill them over the next three lessons.

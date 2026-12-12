@@ -707,6 +707,8 @@ content:
               values:
                 - name: sap-fi-foundations
                   label: SAP FI Foundations
+                - name: sap-fi-subledgers-and-closing
+                  label: SAP FI Subledgers and Closing
             description: Stores the course file name. Add a new course in Courses first, then add it here.
           - name: module
             label: Module name

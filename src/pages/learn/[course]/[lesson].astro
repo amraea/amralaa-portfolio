@@ -3,61 +3,85 @@ import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
-import { groupModules, loadCourses } from '../../../lib/courses';
+import { groupModules, lessonNumbers, loadCourses } from '../../../lib/courses';
 import '../../../styles/content.css';
 
 export async function getStaticPaths() {
   const courses = await loadCourses();
-  return courses.flatMap(({ course, lessons }) => lessons.map((lesson, index) => ({
-    params: { course: course.id, lesson: lesson.id },
-    props: { course, lesson, lessons, previous: lessons[index - 1], next: lessons[index + 1] },
-  })));
+  return courses.flatMap(({ course, lessons }, courseIndex) => lessons.map((lesson, index) => {
+    const following = courses[courseIndex + 1];
+    const nextLesson = lessons[index + 1];
+    const next = nextLesson
+      ? { href: `/learn/${course.id}/${nextLesson.id}/`, title: nextLesson.data.title, label: 'Next lesson' }
+      : following
+        ? { href: `/learn/${following.course.id}/${following.lessons[0].id}/`, title: following.course.data.title, label: 'Next part' }
+        : undefined;
+    const previousLesson = lessons[index - 1];
+    const previous = previousLesson ? { href: `/learn/${course.id}/${previousLesson.id}/`, title: previousLesson.data.title } : undefined;
+    return {
+      params: { course: course.id, lesson: lesson.id },
+      props: { course, lesson, lessons, part: courseIndex + 1, position: index + 1, previous, next },
+    };
+  }));
 }
 
-const { course, lesson, lessons, previous, next } = Astro.props;
+const { course, lesson, lessons, part, position, previous, next } = Astro.props;
 const { data } = lesson;
 const { Content } = await render(lesson);
 const modules = groupModules(lessons);
+const numbers = lessonNumbers(modules);
 const moduleNumber = modules.findIndex((module) => module.lessons.some((item) => item.id === lesson.id)) + 1;
+const progress = Math.round((position / lessons.length) * 100);
 ---
 
-<BaseLayout title={`${data.title} | ${course.data.title}`} description={data.description} ogType="article" noindex={data.draft || course.data.draft} lang={data.lang}>
+<BaseLayout title={`${numbers.get(lesson.id)} ${data.title} | ${course.data.title}`} description={data.description} ogType="article" noindex={data.draft || course.data.draft} lang={data.lang}>
   <div id="top" class="site-shell">
-    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" current="learn" />
     <main class="content-page page-width">
       <div class="lesson-layout">
         <article class="article">
           <header class="article__header">
             <ol class="breadcrumb" dir="ltr">
               <li><a href="/learn/">Learn SAP FI</a></li>
-              <li><a href={`/learn/${course.id}/`}>{course.data.title}</a></li>
+              <li><a href={`/learn/${course.id}/`}>Part {part}: {course.data.title}</a></li>
               <li>Module {moduleNumber}: {data.module}</li>
             </ol>
+            <p class="lesson-kicker">Lesson {numbers.get(lesson.id)}</p>
             <h1>{data.title}</h1>
             <p class="article__lead">{data.description}</p>
             <p class="post-meta">
-              {data.duration && <span>{data.duration}</span>}
+              <span>Lesson {position} of {lessons.length}</span>
+              {data.duration && <span>{data.duration} read</span>}
               {data.draft && <span class="draft-badge">Draft, visible on preview only</span>}
             </p>
+            <div class="lesson-progress" role="progressbar" aria-label="Position in this part" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={`width: ${progress}%`}></span></div>
           </header>
-          {data.tcodes.length > 0 && <ul class="tcode-list" aria-label="Transaction codes in this lesson" dir="ltr">{data.tcodes.map((code) => <li>{code}</li>)}</ul>}
+          {data.tcodes.length > 0 && (
+            <div class="tcode-box" dir="ltr">
+              <p>Transaction codes in this lesson</p>
+              <ul class="tcode-list">{data.tcodes.map((code) => <li>{code}</li>)}</ul>
+            </div>
+          )}
           <div class="prose"><Content /></div>
           <nav class="lesson-pager" aria-label="Lesson navigation">
-            {previous && <a href={`/learn/${course.id}/${previous.id}/`}><small>Previous</small>{previous.data.title}</a>}
-            {next && <a class="lesson-pager__next" href={`/learn/${course.id}/${next.id}/`}><small>Next</small>{next.data.title}</a>}
+            {previous && <a href={previous.href}><small>Previous lesson</small>{previous.title}</a>}
+            {next && <a class="lesson-pager__next" href={next.href}><small>{next.label}</small>{next.title}</a>}
           </nav>
         </article>
 
         <aside class="lesson-toc" aria-label="Course contents" dir="ltr">
-          <h2>{course.data.title}</h2>
+          <p class="lesson-toc__title"><a href={`/learn/${course.id}/`}>Part {part}: {course.data.title}</a></p>
           {modules.map((module, index) => (
-            <section>
-              <h3>Module {index + 1}: {module.title}</h3>
+            <details open={index + 1 === moduleNumber}>
+              <summary>Module {index + 1}: {module.title}</summary>
               <ol>
-                {module.lessons.map((item) => <li><a href={`/learn/${course.id}/${item.id}/`} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.data.title}</a></li>)}
+                {module.lessons.map((item) => (
+                  <li><a href={`/learn/${course.id}/${item.id}/`} aria-current={item.id === lesson.id ? 'page' : undefined}><span>{numbers.get(item.id)}</span>{item.data.title}</a></li>
+                ))}
               </ol>
-            </section>
+            </details>
           ))}
+          <p class="lesson-toc__all"><a href="/learn/#curriculum">Full course index</a></p>
         </aside>
       </div>
     </main>

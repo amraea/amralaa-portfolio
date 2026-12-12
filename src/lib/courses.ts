@@ -29,3 +29,23 @@ export const loadCourses = async () => {
 };
 
 export const levelLabel = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' } as const;
+
+/** Minutes from a duration like "20 min"; 0 when missing or unreadable. */
+export const durationMinutes = (lesson: Lesson) => Number.parseInt(lesson.data.duration ?? '', 10) || 0;
+
+export const totalMinutes = (lessons: Lesson[]) => lessons.reduce((sum, lesson) => sum + durationMinutes(lesson), 0);
+
+/** "3 h 20 min" style label for a number of minutes. */
+export const formatMinutes = (minutes: number) => {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest ? `${hours} h ${rest} min` : `${hours} h`;
+};
+
+/** Lesson number inside its course, such as "3.2" for the second lesson of module 3. */
+export const lessonNumbers = (modules: Module[]) => {
+  const numbers = new Map<string, string>();
+  modules.forEach((module, moduleIndex) => module.lessons.forEach((lesson, lessonIndex) => numbers.set(lesson.id, `${moduleIndex + 1}.${lessonIndex + 1}`)));
+  return numbers;
+};
