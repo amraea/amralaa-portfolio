@@ -207,3 +207,12 @@
 .home-posts li > a:hover { color: var(--blue-deep); }
 .home-posts__all a { color: var(--blue-deep) !important; font-size: 14px !important; }
 @media (max-width: 800px) { .home-writing { grid-template-columns: 1fr; } .home-course { min-height: 0; } }
+
+/* Share buttons on articles */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 20px; }
+.article .prose + .tag-list + .share, .article .prose + .share { margin-top: 36px; padding: 18px 20px; border: 1px solid var(--line); background: var(--white); }
+.share__label { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.share__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.share__button { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line); color: var(--ink-soft); background: var(--white); cursor: pointer; transition: border-color .18s ease, color .18s ease, background-color .18s ease; }
+.share__button:hover, .share__button:focus-visible { border-color: var(--blue); color: var(--white); background: var(--blue); }
+.share__status { color: var(--blue-deep); font-size: 13px; font-weight: 650; }

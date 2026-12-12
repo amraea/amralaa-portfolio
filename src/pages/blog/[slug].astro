@@ -5,6 +5,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { formatDate, isoDate, isVisible } from '../../lib/publishing';
 import { readingMinutes } from '../../lib/reading';
+import ShareButtons from '../../components/ShareButtons.astro';
 import '../../styles/content.css';
 
 export async function getStaticPaths() {
@@ -20,6 +21,7 @@ const { post, related } = Astro.props;
 const { data } = post;
 const { Content } = await render(post);
 const minutes = readingMinutes(post.body);
+const shareUrl = new URL(`/blog/${post.id}/`, Astro.site ?? 'https://amralaa.site').href;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -61,10 +63,13 @@ const structuredData = {
             <span>{minutes} min read</span>
             {data.draft && <span class="draft-badge">Draft, visible on preview only</span>}
           </p>
+          <ShareButtons url={shareUrl} title={data.title} label="Share" />
         </header>
         {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} loading="eager" />}
         <div class="prose"><Content /></div>
         {data.tags.length > 0 && <ul class="tag-list" aria-label="Tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+
+        <ShareButtons url={shareUrl} title={data.title} label="Found this useful? Share it" />
 
         <aside class="author-box" dir="ltr">
           <span class="site-brand__monogram" aria-hidden="true">AA</span>
