@@ -42,3 +42,11 @@ const ar: typeof en = {
 
 export const ui = { en, ar };
 export const t = (lang: Lang) => ui[lang];
+
+/** Arabic count phrase: 1 درس واحد, 2 درسان, 3-10 دروس, 11+ درسًا. */
+export function arCount(n: number, one: string, two: string, few: string, many: string): string {
+  if (n === 1) return `${one} واحد${one.endsWith('ة') ? 'ة' : ''}`;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return `${n} ${few}`;
+  return `${n} ${many}`;
+}

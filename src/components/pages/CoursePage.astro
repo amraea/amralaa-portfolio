@@ -4,7 +4,7 @@ import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import PageHero from '../PageHero.astro';
 import { courseHref, groupModules, lessonHref, lessonNumbers, levelLabel, levelLabelAr, totalMinutes, type Course, type Lesson } from '../../lib/courses';
-import { localePath, t, type Lang } from '../../i18n';
+import { arCount, localePath, t, type Lang } from '../../i18n';
 import '../../styles/content.css';
 
 interface Props { course: Course; lessons: Lesson[]; part: number; nextCourse?: Course; lang?: Lang }
@@ -17,7 +17,7 @@ const { data } = course;
 const levels = isAr ? levelLabelAr : levelLabel;
 const c = isAr ? {
   home: 'الرئيسية', learn: 'تعلّم SAP FI', part: 'الجزء', modules: 'وحدات', lessons: 'دروس', reading: 'وقت القراءة', start: 'ابدأ الدرس 1.1', arrow: '←',
-  draft: 'مسودة، تظهر على preview فقط', module: 'الوحدة', lessonsWord: 'دروس', draftShort: 'مسودة', english: 'بالإنجليزية', next: 'خلصت هذا الجزء؟ كمّل مع',
+  draft: 'مسودة، تظهر على preview فقط', module: 'الوحدة', lessonsWord: 'دروس', draftShort: 'مسودة', english: 'بالإنجليزية', next: 'أنهيت هذا الجزء؟ تابع مع',
 } : {
   home: 'Home', learn: 'Learn SAP FI', part: 'Part', modules: 'Modules', lessons: 'Lessons', reading: 'Reading time', start: 'Start lesson 1.1', arrow: '→',
   draft: 'Draft, visible on preview only', module: 'Module', lessonsWord: 'lessons', draftShort: 'Draft', english: 'In English', next: 'Finished this part? Continue with',
@@ -53,7 +53,7 @@ const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseI
               <div class="module__head">
                 <span class="module__index">{c.module} {index + 1}</span>
                 <h2>{module.title}</h2>
-                <small>{module.lessons.length} {c.lessonsWord} · {text.minutes(totalMinutes(module.lessons))}</small>
+                <small>{lang === 'ar' ? arCount(module.lessons.length, 'درس', 'درسان', 'دروس', 'درسًا') : `${module.lessons.length} ${c.lessonsWord}`} · {text.minutes(totalMinutes(module.lessons))}</small>
               </div>
               <ol class="lesson-rows">
                 {module.lessons.map((lesson) => (

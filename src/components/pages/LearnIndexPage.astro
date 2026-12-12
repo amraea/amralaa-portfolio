@@ -4,7 +4,7 @@ import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import PageHero from '../PageHero.astro';
 import { courseHref, groupModules, lessonHref, lessonNumbers, levelLabel, levelLabelAr, loadCourses, totalMinutes } from '../../lib/courses';
-import { t, type Lang } from '../../i18n';
+import { arCount, t, type Lang } from '../../i18n';
 import '../../styles/content.css';
 
 interface Props { lang?: Lang }
@@ -81,8 +81,8 @@ const stats = courses.length > 0 ? [
                     <h2 id={`part-${course.id}`}><a href={courseHref(lang, course.id)}>{course.data.title}</a></h2>
                     <p>{course.data.description}</p>
                     <p class="post-meta">
-                      <span>{modules.length} {c.modulesWord}</span>
-                      <span>{lessons.length} {c.lessonsWord}</span>
+                      <span>{lang === 'ar' ? arCount(modules.length, 'وحدة', 'وحدتان', 'وحدات', 'وحدة') : `${modules.length} ${c.modulesWord}`}</span>
+                      <span>{lang === 'ar' ? arCount(lessons.length, 'درس', 'درسان', 'دروس', 'درسًا') : `${lessons.length} ${c.lessonsWord}`}</span>
                       <span>{text.minutes(totalMinutes(lessons))}</span>
                       {course.data.draft && <span class="draft-badge">{c.draft}</span>}
                     </p>
