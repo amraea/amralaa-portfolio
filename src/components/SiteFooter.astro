@@ -1,3 +1,11 @@
+---
+import { localePath, t, type Lang } from '../i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const text = t(lang);
+---
+
 <footer class="site-footer">
-  <div class="page-width"><a href="/#top">AMR ALAAELDIN AHMED</a><span>Finance × SAP × Business Transformation</span><a href="#top" class="back-to-top">Back to top ↑</a></div>
+  <div class="page-width"><a href={`${localePath(lang, '/')}#top`}>{text.brandName}</a><span>{text.footer.tagline}</span><a href="#top" class="back-to-top">{text.footer.backToTop}</a></div>
 </footer>

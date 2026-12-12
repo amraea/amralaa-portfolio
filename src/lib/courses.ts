@@ -1,5 +1,17 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { isVisible } from './publishing';
+import { courseAr } from '../i18n/content-ar';
+
+type Lang = 'en' | 'ar';
+
+/** URL slug of a lesson or post: the file name, without the ar/ folder. */
+export const slugOf = (id: string) => id.replace(/^ar\//, '');
+
+/** Address of a lesson. A lesson with no Arabic version yet links to its English page. */
+export const lessonHref = (courseId: string, lesson: Lesson) =>
+  lesson.data.lang === 'ar' ? `/ar/learn/${courseId}/${slugOf(lesson.id)}/` : `/learn/${courseId}/${lesson.id}/`;
+
+export const courseHref = (lang: Lang, courseId: string) => (lang === 'ar' ? `/ar/learn/${courseId}/` : `/learn/${courseId}/`);
 
 export type Lesson = CollectionEntry<'lessons'>;
 export type Course = CollectionEntry<'courses'>;
@@ -19,16 +31,28 @@ export const groupModules = (lessons: Lesson[]): Module[] => {
   return [...modules.values()];
 };
 
-/** Visible courses that have at least one visible lesson, with their lessons in order. */
-export const loadCourses = async () => {
+/**
+ * Visible courses that have at least one visible lesson, with their lessons in order.
+ * In Arabic, each lesson uses its Arabic version (src/content/lessons/ar/<same-file>.md) when there is one,
+ * and falls back to the English lesson otherwise.
+ */
+export const loadCourses = async (lang: Lang = 'en') => {
   const [courses, lessons] = await Promise.all([getCollection('courses', isVisible), getCollection('lessons', isVisible)]);
+  const english = lessons.filter((lesson) => lesson.data.lang === 'en');
+  const arabic = new Map(lessons.filter((lesson) => lesson.data.lang === 'ar').map((lesson) => [slugOf(lesson.id), lesson]));
+  const pick = (lesson: Lesson) => (lang === 'ar' ? arabic.get(lesson.id) ?? lesson : lesson);
   return courses
-    .map((course) => ({ course, lessons: sortLessons(lessons.filter((lesson) => lesson.data.course.id === course.id)) }))
+    .filter((course) => course.data.lang === 'en')
+    .map((course) => ({
+      course: lang === 'ar' ? { ...course, data: { ...course.data, ...(courseAr[course.id] ?? {}) } } : course,
+      lessons: sortLessons(english.filter((lesson) => lesson.data.course.id === course.id)).map(pick),
+    }))
     .filter(({ lessons: courseLessons }) => courseLessons.length > 0)
     .sort((a, b) => a.course.data.order - b.course.data.order);
 };
 
 export const levelLabel = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' } as const;
+export const levelLabelAr = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' } as const;
 
 /** Minutes from a duration like "20 min"; 0 when missing or unreadable. */
 export const durationMinutes = (lesson: Lesson) => Number.parseInt(lesson.data.duration ?? '', 10) || 0;

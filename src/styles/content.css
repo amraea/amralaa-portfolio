@@ -291,3 +291,12 @@
 .share__button:hover, .share__button:focus-visible { border-color: var(--teal); background: var(--teal); }
 .article .prose + .tag-list + .share, .article .prose + .share { border-radius: var(--radius); }
 .tag-list li { border-radius: 999px; }
+
+/* ===== Right-to-left ===== */
+[dir="rtl"] .page-hero::after { right: auto; left: -120px; }
+[dir="rtl"] .curriculum-module { border-left: 0; border-right: 4px solid var(--teal); }
+[dir="rtl"] .curriculum-module:nth-child(even) { border-right-color: var(--accent); }
+[dir="rtl"] .prose blockquote { border-radius: var(--radius) 0 0 var(--radius); }
+[dir="rtl"] .lesson-pager__next { text-align: left; }
+[dir="rtl"] .prose pre, [dir="rtl"] .prose code { direction: ltr; text-align: left; }
+[dir="rtl"] .prose table { direction: rtl; }

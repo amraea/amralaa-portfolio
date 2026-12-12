@@ -14,6 +14,8 @@ interface Props {
   twitterCard?: 'summary' | 'summary_large_image';
   noindex?: boolean;
   lang?: 'en' | 'ar';
+  /** Paths of this page in each language, for hreflang links. */
+  alternates?: { en?: string; ar?: string };
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   twitterCard,
   noindex = false,
   lang = 'en',
+  alternates,
 } = Astro.props;
 const siteURL = Astro.site ?? new URL('https://amralaa.site');
 const canonicalURL = canonicalOverride === undefined
@@ -49,15 +52,19 @@ const emitNoindex = noindex || env.SITE_ENV === 'preview';
     <meta name="theme-color" content="#0f172a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {alternates?.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, siteURL).href} />}
+    {alternates?.ar && <link rel="alternate" hreflang="ar" href={new URL(alternates.ar, siteURL).href} />}
+    {alternates?.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, siteURL).href} />}
     {emitNoindex && <meta name="robots" content="noindex,nofollow" />}
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={socialDescription} />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
     {socialImage && <meta property="og:image" content={socialImage} />}
     {socialImage && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content={socialCard} />

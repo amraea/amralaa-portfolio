@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import { formatDate, isoDate } from '../../lib/publishing';
+import { categorySlug, readingMinutes } from '../../lib/reading';
+import { categoryAr, loadPosts, postHref } from '../../lib/posts';
+import { localePath, t, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const text = t(lang);
+const posts = await loadPosts(lang);
+const categories = [...new Set(posts.map(({ data }) => data.category))].sort();
+const categoryName = (category: string) => (isAr ? categoryAr[category] ?? category : category);
+const c = isAr ? {
+  title: 'المدونة | عمرو علاء الدين أحمد',
+  description: 'مقالات عملية عن SAP FI وS/4HANA المالية والإقفال الشهري والبيانات الرئيسية وبناء مسار مهني في مالية SAP.',
+  eyebrow: 'المدونة', heading: 'ملاحظات عملية عن مالية SAP',
+  lead: 'مقالات بلغة بسيطة عن أكثر مواضيع SAP FI وS/4HANA المالية التي يسأل عنها الناس، مكتوبة للمحاسبين والمستخدمين الرئيسيين والاستشاريين الجدد.',
+  articles: 'مقال', topics: 'موضوعات', empty: 'أول المقالات في الطريق.', filter: 'تصفية المقالات حسب الموضوع', all: 'كل الموضوعات',
+  latest: 'الأحدث', draft: 'مسودة', read: 'اقرأ المقال', arrow: '←', english: 'بالإنجليزية',
+  ctaEyebrow: 'تعلّم SAP FI', ctaTitle: 'تريد الصورة كاملة وبالترتيب؟', ctaBody: 'كورس SAP FI المجاني يأخذك من الكود الخاص بالشركة حتى الإقفال السنوي، درسًا قصيرًا بعد الآخر.', ctaButton: 'افتح فهرس الكورس',
+} : {
+  title: 'Blog | Amr AlaaEldin Ahmed',
+  description: 'Practical articles on SAP FI, S/4HANA Finance, month-end close, master data and building a career in SAP finance.',
+  eyebrow: 'Blog', heading: 'Practical notes on SAP finance',
+  lead: 'Plain-language articles on the SAP FI and S/4HANA Finance topics people ask about most, written for accountants, key users and new consultants.',
+  articles: 'Articles', topics: 'Topics', empty: 'The first articles are on their way.', filter: 'Filter articles by topic', all: 'All topics',
+  latest: 'Latest', draft: 'Draft', read: 'Read article', arrow: '→', english: 'In English',
+  ctaEyebrow: 'Learn SAP FI', ctaTitle: 'Want the full picture, in order?', ctaBody: 'The free SAP FI course walks from company code to year-end close, one short lesson at a time.', ctaButton: 'Open the course index',
+};
+---
+
+<BaseLayout title={c.title} description={c.description} lang={lang} alternates={{ en: '/blog/', ar: '/ar/blog/' }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="blog" altHref={isAr ? '/blog/' : '/ar/blog/'} />
+    <main>
+      <PageHero
+        eyebrow={c.eyebrow}
+        title={c.heading}
+        lead={c.lead}
+        stats={[{ value: String(posts.length), label: c.articles }, { value: String(categories.length), label: c.topics }]}
+      />
+
+      <div class="content-page page-width">
+        {posts.length === 0 ? (
+          <p class="content-empty">{c.empty}</p>
+        ) : (
+          <>
+            {categories.length > 1 && (
+              <div class="content-filter" role="group" aria-label={c.filter}>
+                <button type="button" data-filter="all" aria-pressed="true">{c.all}</button>
+                {categories.map((category) => <button type="button" data-filter={categorySlug(category)} aria-pressed="false">{categoryName(category)}</button>)}
+              </div>
+            )}
+
+            <ul class="post-grid" data-posts>
+              {posts.map((post, index) => (
+                <li class:list={['post-card', { 'post-card--featured': index === 0 }]} data-category={categorySlug(post.data.category)} lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+                  {index === 0 && <p class="post-card__flag">{c.latest}</p>}
+                  <p class="post-meta">
+                    <strong>{categoryName(post.data.category)}</strong>
+                    <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date, lang)}</time>
+                    <span>{text.minRead(readingMinutes(post.body))}</span>
+                    {isAr && post.data.lang === 'en' && <span class="lang-badge">{c.english}</span>}
+                    {post.data.draft && <span class="draft-badge">{c.draft}</span>}
+                  </p>
+                  <h2><a href={postHref(post)}>{post.data.title}</a></h2>
+                  <p>{post.data.description}</p>
+                  <a class="post-card__more" href={postHref(post)} aria-hidden="true" tabindex="-1">{c.read} <span>{post.data.lang === 'ar' ? '←' : '→'}</span></a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <aside class="learn-cta">
+          <div>
+            <p class="eyebrow">{c.ctaEyebrow}</p>
+            <h2>{c.ctaTitle}</h2>
+            <p>{c.ctaBody}</p>
+          </div>
+          <a class="button button--blue" href={localePath(lang, '/learn/')}>{c.ctaButton} <span aria-hidden="true">{c.arrow}</span></a>
+        </aside>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.content-filter button');
+  const cards = document.querySelectorAll<HTMLElement>('[data-posts] > li');
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
+    });
+  });
+</script>

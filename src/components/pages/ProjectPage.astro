@@ -1,0 +1,206 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import CaseStudyProgression from '../case-studies/CaseStudyProgression.astro';
+import CaseStudyVisual from '../case-studies/CaseStudyVisual.astro';
+import { caseStudies } from '../../content/caseStudies';
+import { caseStudiesAr } from '../../i18n/case-studies-ar';
+import { projectsAr } from '../../i18n/content-ar';
+import { localePath, t, type Lang } from '../../i18n';
+import '../../styles/case-studies.css';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang?: Lang;
+}
+
+const { project, lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const { data } = project;
+const story = (isAr ? caseStudiesAr : caseStudies)[project.id];
+if (!story) throw new Error(`Add the case-study narrative for "${project.id}".`);
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) throw new Error('Add the profile entry to src/content/profile/profile.json.');
+const profile = profileEntry.data;
+const text = t(lang);
+const local = isAr ? projectsAr[project.id] ?? {} : {};
+const isPlannerPoC = project.id === 'ai-maintenance-planner';
+const displayTitle = local.title ?? (isPlannerPoC ? 'AI Maintenance Planner' : data.title);
+const pageTitle = local.title ?? data.title;
+const description = local.shortDescription ?? data.shortDescription;
+const projectSequence = ['sap-support-analytics-power-bi', 'master-data-automation-initiative', 'ai-maintenance-planner'];
+const currentIndex = projectSequence.indexOf(project.id);
+const previousId = projectSequence[currentIndex - 1];
+const nextId = projectSequence[currentIndex + 1];
+const linkTitles: Record<string, { en: string; ar: string }> = {
+  'sap-support-analytics-power-bi': { en: 'SAP Support Analytics', ar: 'تحليلات دعم SAP' },
+  'master-data-automation-initiative': { en: 'Master Data Automation Initiative', ar: 'مبادرة أتمتة البيانات الرئيسية' },
+  'ai-maintenance-planner': { en: 'AI Maintenance Planner', ar: 'مخطط الصيانة بالذكاء الاصطناعي' },
+};
+const linkFor = (id?: string) => (id ? { href: localePath(lang, `/projects/${id}/`), title: linkTitles[id][lang] } : null);
+const previous = linkFor(previousId);
+const next = linkFor(nextId);
+const home = localePath(lang, '/');
+const altHref = isAr ? `/projects/${project.id}/` : `/ar/projects/${project.id}/`;
+const c = isAr ? {
+  home: 'الرئيسية', work: 'أعمال مختارة', breadcrumb: 'مسار التنقل', teamProject: 'مشروع جماعي', notProduction: 'ليس في بيئة التشغيل', snapshot: 'ملخص المشروع', scope: 'نطاق المشروع ومحوره',
+  context: 'السياق', challenge: 'التحدي', contribution: 'المساهمة', fromData: 'من البيانات إلى التحسين', demonstrates: 'ما يوضحه المشروع', whyMatters: 'لماذا يهم',
+  tools: 'الأدوات والسياق', teamContribution: 'مساهمة في فريق', amrRole: 'دور عمرو',
+  openingSee: 'تحويل نشاط الدعم إلى رؤية للإدارة', openingImprove: 'من طلبات متكررة إلى إجراء موحد', openingExplore: 'استكشاف تجربة تخطيط أقرب لاتخاذ القرار',
+  meaningTitle: 'حافة تتسع، وأساسها SAP', meaningBody: 'يظل أساس عمرو هو المالية وإجراءات أعمال SAP. يمثل هذا النموذج التجريبي قدرة قيد التطوير تمد هذا الأساس إلى مفاهيم تطبيقات SAP BTP وسياق الأعمال ووكلاء الذكاء الاصطناعي ودعم القرار.',
+  demonstratesTitle: 'ما يوضحه هذا المشروع', foundationLabel: 'القدرات تُبنى على الأساس', foundation: ['المالية', 'SAP', 'إجراءات الأعمال', 'البيانات والأتمتة', 'BTP والذكاء الاصطناعي التطبيقي'],
+  toolsSee: 'الأدوات والسياق', toolsExplore: 'التقنيات التي تم استكشافها', toolsImprove: 'سياق المشروع',
+  closingSee: 'ما يربطه هذا المشروع', closingImprove: 'جسر تحسين الإجراءات', closingExplore: 'توسيع الأساس',
+  previous: '→ السابق', back: '→ رجوع', nextProject: 'المشروع التالي ←', continue: 'متابعة', allWork: 'كل الأعمال المختارة ↑', prevNext: 'المشروع السابق والتالي',
+  seqAria: 'تسلسل من البيانات إلى التحسين', processAria: 'مقارنة الإجراء قبل وبعد', agentAria: 'مسار تصوري للتقنية ودعم القرار', transformAria: 'من التكرار إلى التوحيد',
+} : {
+  home: 'Home', work: 'Selected work', breadcrumb: 'Breadcrumb', teamProject: 'Team project', notProduction: 'Not production', snapshot: 'Project snapshot', scope: 'Project scope and focus',
+  context: 'Context', challenge: 'The challenge', contribution: 'Contribution', fromData: 'From data to improvement', demonstrates: 'What this demonstrates', whyMatters: 'Why it matters',
+  tools: 'Tools and context', teamContribution: 'TEAM CONTRIBUTION', amrRole: 'AMR’S ROLE',
+  openingSee: 'Turn support activity into management insight', openingImprove: 'From repeated requests to a consolidated process', openingExplore: 'Explore a more decision-oriented planning experience',
+  meaningTitle: 'An expanding edge, grounded in SAP', meaningBody: 'Amr’s core remains Finance and SAP business processes. This PoC represents a developing capability that extends that foundation into SAP BTP application concepts, business context, AI agents, and decision support.',
+  demonstratesTitle: 'What this project demonstrates', foundationLabel: 'Capabilities build on the foundation', foundation: ['Finance', 'SAP', 'Business Process', 'Data & Automation', 'BTP & Applied AI'],
+  toolsSee: 'Tools / context', toolsExplore: 'Technologies explored', toolsImprove: 'Project context',
+  closingSee: 'WHAT THIS PROJECT CONNECTS', closingImprove: 'THE PROCESS IMPROVEMENT BRIDGE', closingExplore: 'EXTENDING THE FOUNDATION',
+  previous: '← Previous', back: '← Back', nextProject: 'Next project →', continue: 'Continue', allWork: 'All selected work ↑', prevNext: 'Previous and next case studies',
+  seqAria: 'Data to improvement sequence', processAria: 'Before and after process comparison', agentAria: 'Conceptual technology and decision-support flow', transformAria: 'From repetition to standardization',
+};
+const name = isAr ? text.brandName : profile.name;
+---
+
+<BaseLayout title={`${pageTitle} | ${name}`} description={description} lang={lang} alternates={{ en: `/projects/${project.id}/`, ar: `/ar/projects/${project.id}/` }}>
+  <div id="top" class="case-study-shell">
+    <SiteHeader lang={lang} altHref={altHref} />
+    <main class="case-study page-width" aria-labelledby="case-study-title">
+      <nav class="case-breadcrumb" aria-label={c.breadcrumb}>
+        <ol>
+          <li><a href={`${home}#top`}>{c.home}</a></li>
+          <li><span aria-hidden="true">/</span><a href={`${home}#work`}>{c.work}</a></li>
+          <li aria-current="page"><span aria-hidden="true">/</span>{story.category}</li>
+        </ol>
+      </nav>
+
+      <header class="case-hero">
+        <div class="case-hero__copy">
+          <p class="case-eyebrow"><span>{String(currentIndex + 1).padStart(2, '0')}</span>{lang === 'ar' ? ({ SEE: 'الرؤية', IMPROVE: 'التحسين', EXPLORE: 'الاستكشاف' } as const)[story.sequence] : story.sequence}</p>
+          <div class="case-tags">
+            <span>{story.category}</span>
+            {isPlannerPoC && <><span>{c.teamProject}</span><span>{c.notProduction}</span></>}
+          </div>
+          <h1 id="case-study-title">{displayTitle}</h1>
+          {isPlannerPoC && <p class="case-hero__subtitle">SAP MDEP-CE Cohort 7 · BRICKS</p>}
+          <p class="case-hero__statement">{story.heroStatement}</p>
+        </div>
+        <aside class="case-snapshot" aria-label={c.snapshot}>
+          <p>{c.snapshot}</p>
+          <dl>{story.snapshot.map((item) => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+        </aside>
+      </header>
+
+      {story.facts.length > 0 && <dl class:list={["case-facts", `case-facts--${story.sequence.toLowerCase()}`]} aria-label={c.scope}>
+        {story.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+      </dl>}
+
+      <section class="case-section case-opening" aria-labelledby="opening-title">
+        <div class="case-section__label"><span>01</span><span>{c.context}</span></div>
+        <div class="case-section__body case-reading">
+          <h2 id="opening-title">{story.sequence === 'SEE' ? c.openingSee : story.sequence === 'IMPROVE' ? c.openingImprove : c.openingExplore}</h2>
+          {story.opening.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </section>
+
+      <section class="case-section case-challenge" aria-labelledby="challenge-title">
+        <div class="case-section__label"><span>02</span><span>{c.challenge}</span></div>
+        <div class="case-section__body case-reading">
+          <h2 id="challenge-title">{story.challenge.heading}</h2>
+          <p>{story.challenge.body}</p>
+          {story.sequence === 'EXPLORE' && story.question && <blockquote class="case-question"><span>{story.question.setup}</span><strong>{story.question.prompt}</strong></blockquote>}
+          {story.challenge.questions && <ul class="case-question-list">{story.challenge.questions.map((question) => <li>{question}</li>)}</ul>}
+        </div>
+      </section>
+
+      <section class:list={["case-visual-section", { 'case-visual-section--process': story.sequence === 'IMPROVE' }]} aria-label={story.sequence === 'SEE' ? c.seqAria : story.sequence === 'IMPROVE' ? c.processAria : c.agentAria}>
+        <CaseStudyVisual kind={story.visual} before={story.before} after={story.after} dimensions={story.dimensions} areas={story.areas} lang={lang} />
+      </section>
+
+      <section class="case-section case-role" aria-labelledby="role-title">
+        <div class="case-section__label"><span>03</span><span>{c.contribution}</span></div>
+        <div class="case-section__body case-reading">
+          <p class="case-section__kicker">{story.sequence === 'EXPLORE' ? c.teamContribution : c.amrRole}</p>
+          <h2 id="role-title">{story.role.heading}</h2>
+          <p>{story.role.body}</p>
+          {story.role.points && <ol class:list={["contribution-list", { 'contribution-list--sequence': story.sequence === 'IMPROVE' }]}>{story.role.points.map((point, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{point}</li>)}</ol>}
+          {story.teamAchievement && <p class="team-award">{story.teamAchievement}</p>}
+        </div>
+      </section>
+
+      {story.sequence === 'SEE' && story.interpretation && (
+        <section class="case-section case-interpretation" aria-labelledby="interpretation-title">
+          <div class="case-section__label"><span>04</span><span>{c.fromData}</span></div>
+          <div class="case-section__body case-reading">
+            <h2 id="interpretation-title">{story.interpretation.heading}</h2>
+            <p>{story.interpretation.body}</p>
+            {story.contribution && <ol class="transformation-sequence" aria-label={c.transformAria}>{story.contribution.map((item) => <li>{item}</li>)}</ol>}
+          </div>
+        </section>
+      )}
+
+      {story.sequence === 'IMPROVE' && story.interpretation && (
+        <section class="case-section case-interpretation" aria-labelledby="interpretation-title">
+          <div class="case-section__label"><span>04</span><span>{c.demonstrates}</span></div>
+          <div class="case-section__body case-reading">
+            <h2 id="interpretation-title">{story.interpretation.heading}</h2>
+            <p>{story.interpretation.body}</p>
+            {story.contribution && <ol class="transformation-sequence" aria-label={c.transformAria}>{story.contribution.map((item) => <li>{item}</li>)}</ol>}
+            <ul class="demonstrates-list">{story.demonstrates?.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </section>
+      )}
+
+      {story.sequence === 'EXPLORE' && (
+        <>
+          <section class="case-section case-meaning" aria-labelledby="meaning-title">
+            <div class="case-section__label"><span>04</span><span>{c.whyMatters}</span></div>
+            <div class="case-section__body case-reading">
+              <h2 id="meaning-title">{c.meaningTitle}</h2>
+              <p>{c.meaningBody}</p>
+              <h3 class="case-subheading">{c.demonstratesTitle}</h3>
+              <ul class="demonstrates-list">{story.demonstrates?.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          </section>
+          <section class="foundation-path" aria-label={c.foundationLabel}>
+            <p>{c.foundationLabel}</p>
+            <ol>{c.foundation.map((item) => <li>{item}</li>)}</ol>
+          </section>
+        </>
+      )}
+
+      {story.technologies && (
+        <section class="case-section case-context" aria-labelledby="context-title">
+          <div class="case-section__label"><span>05</span><span>{c.tools}</span></div>
+          <div class="case-section__body">
+            <h2 id="context-title">{story.sequence === 'SEE' ? c.toolsSee : story.sequence === 'EXPLORE' ? c.toolsExplore : c.toolsImprove}</h2>
+            <ul class="tool-list">{story.technologies.map((item) => <li>{item}</li>)}</ul>
+            {story.contextNote && <p class="context-note">{story.contextNote}</p>}
+          </div>
+        </section>
+      )}
+
+      <section class="case-closing" aria-labelledby="closing-title">
+        <p class="case-section__kicker">{story.sequence === 'SEE' ? c.closingSee : story.sequence === 'IMPROVE' ? c.closingImprove : c.closingExplore}</p>
+        <h2 id="closing-title">{story.closing}</h2>
+      </section>
+
+      <CaseStudyProgression current={project.id} lang={lang} />
+
+      <nav class="case-next" aria-label={c.prevNext}>
+        {previous ? <a href={previous.href}><span>{c.previous}</span><strong>{previous.title}</strong></a> : <a href={`${home}#work`}><span>{c.back}</span><strong>{c.work}</strong></a>}
+        {next ? <a class="case-next__forward" href={next.href}><span>{c.nextProject}</span><strong>{next.title}</strong></a> : <a class="case-next__forward" href={`${home}#work`}><span>{c.continue}</span><strong>{c.allWork}</strong></a>}
+      </nav>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

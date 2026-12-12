@@ -235,3 +235,25 @@
 .case-section h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
 .case-question { border-left-color: var(--accent); }
 .case-breadcrumb a:hover { color: var(--accent-deep); }
+
+/* ===== Right-to-left ===== */
+[dir="rtl"] .case-snapshot { padding-left: 0; padding-right: clamp(19px, 3vw, 34px); border-left: 0; border-right: 1px solid var(--line-dark); }
+[dir="rtl"] .case-facts > div { border-right: 0; border-left: 1px solid var(--line); }
+[dir="rtl"] .case-facts > div:last-child { border-left: 0; }
+[dir="rtl"] .case-question-list li { padding: 14px 20px 14px 0; }
+[dir="rtl"] .case-question-list li::before, [dir="rtl"] .lens-list li::before, [dir="rtl"] .case-progression li::before { left: auto; right: 0; }
+[dir="rtl"] .case-question { padding: 24px 25px 24px 0; border-left: 0; border-right: 3px solid var(--accent); }
+[dir="rtl"] .lens-list li { padding: 14px 17px 14px 0; }
+[dir="rtl"] .contribution-list--sequence li:not(:last-child)::after, [dir="rtl"] .analytics-flow li:not(:last-child)::after, [dir="rtl"] .transformation-sequence li:not(:last-child)::after, [dir="rtl"] .case-decision-path li:not(:last-child)::after { right: auto; left: 6px; transform: rotate(-135deg); }
+[dir="rtl"] .agent-flow li:not(:last-child)::after { left: auto; right: 7px; }
+[dir="rtl"] .agent-flow li:last-child, [dir="rtl"] .team-award, [dir="rtl"] .human-governance { border-left: 0; border-right: 2px solid var(--blue); }
+[dir="rtl"] .team-award { padding-left: 0; padding-right: 17px; }
+[dir="rtl"] .team-facts div { padding: 17px 0 17px 10px; border-right: 0; border-left: 1px solid var(--line); }
+[dir="rtl"] .team-facts div + div { padding-left: 10px; padding-right: 16px; }
+[dir="rtl"] .foundation-path li + li::before { margin-right: 0; margin-left: 2px; content: "←"; }
+[dir="rtl"] .case-progression li { padding: 20px 0 16px 22px; }
+[dir="rtl"] .case-next__forward { justify-self: start; text-align: left; }
+@media (max-width: 760px) {
+  [dir="rtl"] .case-snapshot { padding-right: 0; border-right: 0; }
+  [dir="rtl"] .contribution-list--sequence li:not(:last-child)::after, [dir="rtl"] .analytics-flow li:not(:last-child)::after, [dir="rtl"] .transformation-sequence li:not(:last-child)::after, [dir="rtl"] .case-decision-path li:not(:last-child)::after { left: auto; right: 3px; transform: rotate(135deg); }
+}

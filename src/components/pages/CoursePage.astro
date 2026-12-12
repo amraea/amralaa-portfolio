@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import { courseHref, groupModules, lessonHref, lessonNumbers, levelLabel, levelLabelAr, totalMinutes, type Course, type Lesson } from '../../lib/courses';
+import { localePath, t, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Props { course: Course; lessons: Lesson[]; part: number; nextCourse?: Course; lang?: Lang }
+const { course, lessons, part, nextCourse, lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const text = t(lang);
+const modules = groupModules(lessons);
+const numbers = lessonNumbers(modules);
+const { data } = course;
+const levels = isAr ? levelLabelAr : levelLabel;
+const c = isAr ? {
+  home: 'الرئيسية', learn: 'تعلّم SAP FI', part: 'الجزء', modules: 'وحدات', lessons: 'دروس', reading: 'وقت القراءة', start: 'ابدأ الدرس 1.1', arrow: '←',
+  draft: 'مسودة، تظهر على preview فقط', module: 'الوحدة', lessonsWord: 'دروس', draftShort: 'مسودة', english: 'بالإنجليزية', next: 'خلصت هذا الجزء؟ كمّل مع',
+} : {
+  home: 'Home', learn: 'Learn SAP FI', part: 'Part', modules: 'Modules', lessons: 'Lessons', reading: 'Reading time', start: 'Start lesson 1.1', arrow: '→',
+  draft: 'Draft, visible on preview only', module: 'Module', lessonsWord: 'lessons', draftShort: 'Draft', english: 'In English', next: 'Finished this part? Continue with',
+};
+const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseInt(value, 10) || 0) : value);
+---
+
+<BaseLayout title={`${data.title} | ${c.learn}`} description={data.description} noindex={data.draft} lang={lang} alternates={{ en: courseHref('en', course.id), ar: courseHref('ar', course.id) }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="learn" altHref={courseHref(isAr ? 'en' : 'ar', course.id)} />
+    <main>
+      <PageHero
+        crumbs={[{ href: localePath(lang, '/'), label: c.home }, { href: localePath(lang, '/learn/'), label: c.learn }, { label: `${c.part} ${part}` }]}
+        eyebrow={`${c.part} ${part} · ${levels[data.level]}`}
+        title={data.title}
+        lead={data.description}
+        stats={[
+          { value: String(modules.length), label: c.modules },
+          { value: String(lessons.length), label: c.lessons },
+          { value: text.minutes(totalMinutes(lessons)), label: c.reading },
+        ]}
+      >
+        <div class="page-hero__actions">
+          <a class="button button--blue" href={lessonHref(course.id, lessons[0])}>{c.start} <span aria-hidden="true">{c.arrow}</span></a>
+          {data.draft && <span class="draft-badge">{c.draft}</span>}
+        </div>
+      </PageHero>
+
+      <div class="content-page page-width">
+        <ol class="module-list">
+          {modules.map((module, index) => (
+            <li class="module">
+              <div class="module__head">
+                <span class="module__index">{c.module} {index + 1}</span>
+                <h2>{module.title}</h2>
+                <small>{module.lessons.length} {c.lessonsWord} · {text.minutes(totalMinutes(module.lessons))}</small>
+              </div>
+              <ol class="lesson-rows">
+                {module.lessons.map((lesson) => (
+                  <li>
+                    <a href={lessonHref(course.id, lesson)} lang={lesson.data.lang}>
+                      <span class="lesson-rows__number">{numbers.get(lesson.id)}</span>
+                      <span class="lesson-rows__title">{lesson.data.title}{isAr && lesson.data.lang === 'en' && <> <span class="lang-badge">{c.english}</span></>}{lesson.data.draft && <> <span class="draft-badge">{c.draftShort}</span></>}<em>{lesson.data.description}</em></span>
+                      {lesson.data.duration && <small>{duration(lesson.data.duration)}</small>}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+        {nextCourse && (
+          <p class="course-next">{c.next} <a href={courseHref(lang, nextCourse.id)}>{nextCourse.data.title}</a>.</p>
+        )}
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

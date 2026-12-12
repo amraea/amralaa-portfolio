@@ -1,25 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-
-const brandName = 'AMR ALAAELDIN AHMED';
+import SiteFooter from '../components/SiteFooter.astro';
 ---
 
 <BaseLayout title="Page not found | Amr Alaa" description="The page you requested could not be found." canonicalURL={null} noindex>
   <div class="site-shell">
-    <SiteHeader name={brandName} />
+    <SiteHeader lang="en" />
     <main class="page-width not-found" aria-labelledby="not-found-title">
       <p class="eyebrow">404 · Page not found</p>
       <h1 id="not-found-title">This page isn’t here.</h1>
       <p class="not-found__copy">The address may have changed, or the page may no longer be available.</p>
+      <p class="not-found__copy" lang="ar" dir="rtl">الصفحة غير موجودة. <a href="/ar/">العودة إلى الصفحة الرئيسية بالعربية</a></p>
       <nav aria-label="404 navigation">
         <a class="button button--blue" href="/">Back to homepage</a>
         <a class="not-found__work" href="/#work">View selected work <span aria-hidden="true">↗</span></a>
       </nav>
     </main>
-    <footer class="site-footer">
-      <div class="page-width"><a href="/">{brandName}</a><span>Finance × SAP × Business Transformation</span><a href="#not-found-title" class="back-to-top">Back to top ↑</a></div>
-    </footer>
+    <SiteFooter lang="en" />
   </div>
 </BaseLayout>
 

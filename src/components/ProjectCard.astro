@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { localePath, type Lang } from '../i18n';
+import { projectsAr } from '../i18n/content-ar';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -7,12 +9,16 @@ interface Props {
   number: string;
   sequence: string;
   tone?: 'accent' | 'teal' | 'navy';
+  lang?: Lang;
 }
 
-const { project, categoryLabel, number, sequence, tone = 'navy' } = Astro.props;
-const { data } = project;
+const { project, categoryLabel, number, sequence, tone = 'navy', lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const ar = isAr ? projectsAr[project.id] : undefined;
+const data = { ...project.data, ...(ar ?? {}) };
+const href = localePath(lang, `/projects/${project.id}/`);
 const metric = data.metrics[0];
-const displayTitle = project.id === 'ai-maintenance-planner' ? 'AI Maintenance Planner' : data.title;
+const displayTitle = ar?.title ?? (project.id === 'ai-maintenance-planner' ? 'AI Maintenance Planner' : data.title);
 ---
 
 <article class={`work-card work-card--${tone}`}>
@@ -27,16 +33,16 @@ const displayTitle = project.id === 'ai-maintenance-planner' ? 'AI Maintenance P
     {(data.developmentContext || data.organization) && (
       <p class="work-card__meta">{[data.developmentContext, data.organization].filter(Boolean).join(' · ')}</p>
     )}
-    <h3><a href={`/projects/${project.id}/`}>{displayTitle}</a></h3>
+    <h3><a href={href}>{displayTitle}</a></h3>
     <p class="work-card__description">{data.shortDescription}</p>
-    {data.myRole && <p class="work-card__role"><span>Contribution</span>{data.myRole}</p>}
+    {data.myRole && <p class="work-card__role"><span>{isAr ? 'دوري' : 'Contribution'}</span>{data.myRole}</p>}
     {data.impact && <p class="work-card__impact">{data.impact}</p>}
-    {metric && <p class="work-card__metric"><strong>{metric.value}</strong> {metric.unit ?? metric.label}</p>}
+    {metric && <p class="work-card__metric"><strong>{metric.value}</strong> {ar?.metricUnit ?? metric.unit ?? metric.label}</p>}
     {data.technologies.length > 0 && (
-      <ul class="work-card__tags" aria-label="Technologies">
+      <ul class="work-card__tags" aria-label={isAr ? 'التقنيات' : 'Technologies'}>
         {data.technologies.map((tech) => <li>{tech}</li>)}
       </ul>
     )}
-    <a class="work-card__link" href={`/projects/${project.id}/`}>Explore project <span aria-hidden="true">→</span></a>
+    <a class="work-card__link" href={href}>{isAr ? 'استكشف المشروع' : 'Explore project'} <span aria-hidden="true">{isAr ? '←' : '→'}</span></a>
   </div>
 </article>

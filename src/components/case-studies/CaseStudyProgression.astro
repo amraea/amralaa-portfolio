@@ -1,18 +1,38 @@
 ---
+import { localePath, type Lang } from '../../i18n';
+
 interface Props {
   current: string;
+  lang?: Lang;
 }
 
-const { current } = Astro.props;
-const steps = [
-  { id: 'sap-support-analytics-power-bi', number: '01', verb: 'SEE', title: 'SAP Support Analytics', note: 'Use operational data to understand what is happening.', href: '/projects/sap-support-analytics-power-bi/' },
-  { id: 'master-data-automation-initiative', number: '02', verb: 'IMPROVE', title: 'Master Data Automation', note: 'Redesign a repetitive cross-company process.', href: '/projects/master-data-automation-initiative/' },
-  { id: 'ai-maintenance-planner', number: '03', verb: 'EXPLORE', title: 'AI Maintenance Planner', note: 'Explore AI-assisted decision support on SAP BTP.', href: '/projects/ai-maintenance-planner/' },
-];
+const { current, lang = 'en' } = Astro.props;
+const copy = {
+  en: {
+    label: 'One professional story',
+    aria: 'Project story: see, improve, explore',
+    steps: [
+      { verb: 'SEE', title: 'SAP Support Analytics', note: 'Use operational data to understand what is happening.' },
+      { verb: 'IMPROVE', title: 'Master Data Automation', note: 'Redesign a repetitive cross-company process.' },
+      { verb: 'EXPLORE', title: 'AI Maintenance Planner', note: 'Explore AI-assisted decision support on SAP BTP.' },
+    ],
+  },
+  ar: {
+    label: 'قصة مهنية واحدة',
+    aria: 'قصة المشروعات: الرؤية والتحسين والاستكشاف',
+    steps: [
+      { verb: 'الرؤية', title: 'تحليلات دعم SAP', note: 'استخدام البيانات التشغيلية لفهم ما يحدث.' },
+      { verb: 'التحسين', title: 'أتمتة البيانات الرئيسية', note: 'إعادة تصميم إجراء متكرر عبر عدة شركات.' },
+      { verb: 'الاستكشاف', title: 'مخطط الصيانة بالذكاء الاصطناعي', note: 'استكشاف دعم القرار بالذكاء الاصطناعي على SAP BTP.' },
+    ],
+  },
+}[lang];
+const ids = ['sap-support-analytics-power-bi', 'master-data-automation-initiative', 'ai-maintenance-planner'];
+const steps = ids.map((id, index) => ({ id, number: String(index + 1).padStart(2, '0'), href: localePath(lang, `/projects/${id}/`), ...copy.steps[index] }));
 ---
 
-<nav class="case-progression" aria-label="Project story: see, improve, explore">
-  <p class="case-progression__label">One professional story</p>
+<nav class="case-progression" aria-label={copy.aria}>
+  <p class="case-progression__label">{copy.label}</p>
   <ol>
     {steps.map((step) => (
       <li class:list={{ 'is-current': current === step.id }}>
