@@ -1,0 +1,25 @@
+---
+import { ui } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const c = ui(lang);
+const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+---
+<div class="build-account" data-build-account>
+  <p class="build-account__note" data-account-local>{enabled ? c.saveLocal : c.saveBrowser}</p>
+  {enabled && (
+    <>
+      <div class="build-account__signin" data-account-signin>
+        <button type="button" class="comments__btn comments__btn--google" data-account-google>{c.google}</button>
+        <form class="comments__email" data-account-email>
+          <label class="sr-only" for="build-email">{c.emailLabel}</label>
+          <input id="build-email" type="email" required autocomplete="email" placeholder={c.emailLabel} />
+          <button type="submit" class="comments__btn">{c.emailBtn}</button>
+        </form>
+      </div>
+      <p class="build-account__note" data-account-cloud hidden><span data-account-who></span> · {c.saveCloud} <button type="button" class="comments__link" data-account-signout>{c.signout}</button></p>
+    </>
+  )}
+  <p class="build-account__status" data-account-status role="status" aria-live="polite"></p>
+</div>

@@ -347,3 +347,7 @@
 .comments-admin__table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .comments-admin__table th, .comments-admin__table td { padding: 8px 10px; border: 1px solid var(--line); text-align: start; vertical-align: top; }
 .comments-admin__table tr.is-hidden { opacity: .6; }
+
+.build-callout { display: grid; gap: 10px; justify-items: start; margin-top: clamp(28px, 4vw, 44px); padding: 22px 24px; border: 1px solid var(--line); border-inline-start: 4px solid var(--teal); border-radius: var(--radius); background: var(--white); }
+.build-callout .eyebrow { margin: 0; }
+.build-callout__title { margin: 0; font-size: 19px; font-weight: 650; }

@@ -1,0 +1,74 @@
+---
+import BuildShell from './BuildShell.astro';
+import PageHero from '../PageHero.astro';
+import BuildProgress from './BuildProgress.astro';
+import BuildSubnav from './BuildSubnav.astro';
+import BuildAccount from './BuildAccount.astro';
+import { coreMinutes, coreSteps, phaseHref, project, projectHref, stepsOf, ui, base } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const c = ui(lang);
+const isAr = lang === 'ar';
+const fmt = (n: number) => new Intl.NumberFormat(isAr ? 'ar-EG' : 'en').format(n);
+const stats = [
+  { value: fmt(project.phases.length), label: c.phases },
+  { value: fmt(coreSteps.length), label: `${c.steps} · ${c.coreOnly}` },
+  { value: fmt(project.tests.length), label: c.tests },
+  { value: fmt(Math.round(coreMinutes / 60)), label: c.hours },
+];
+const first = phaseHref(lang, project.phases[0]);
+const title = isAr ? `${c.projectName} | ${c.section}` : `${c.projectName} | ${c.section}`;
+const crumbs = [{ href: base(lang), label: c.section }, { label: project.company }];
+---
+<BuildShell lang={lang} title={title} description={c.projectLead} path="/build/fi/">
+  <PageHero eyebrow={c.section} title={c.projectName} lead={c.projectLead} stats={stats} crumbs={crumbs}>
+    <div class="page-hero__actions">
+      <a class="button button--blue" href={first}>{c.start}</a>
+      <a class="button button--outline-light" href={first} data-continue hidden>{c.continue}</a>
+    </div>
+  </PageHero>
+  <BuildSubnav lang={lang} current="overview" />
+  <section class="content-page page-width build-overview">
+    <div class="build-overview__main">
+      <BuildProgress phase="all" label={c.progress} />
+      <BuildAccount lang={lang} />
+      <h2 class="build-h2">{c.phases}</h2>
+      <ol class="build-phases">
+        {project.phases.map((phase) => {
+          const steps = stepsOf(phase.id);
+          const core = steps.filter((s) => s.profile === 'core');
+          const mins = core.reduce((sum, s) => sum + s.minutes, 0);
+          return (
+            <li class="build-phase-card">
+              <a href={phaseHref(lang, phase)}>
+                <span class="build-phase-card__id" dir="ltr">{phase.id}</span>
+                <span class="build-phase-card__title">{isAr ? phase.titleAr : phase.title}</span>
+                <span class="build-phase-card__intro">{isAr ? phase.introAr : phase.intro}</span>
+                <span class="build-phase-card__meta">{fmt(core.length)} {c.steps} · ~{fmt(mins)} {c.minutes}</span>
+              </a>
+              <BuildProgress phase={phase.id} compact />
+            </li>
+          );
+        })}
+      </ol>
+      <p><button type="button" class="comments__link" data-reset-progress>{c.reset}</button></p>
+    </div>
+    <aside class="build-overview__side">
+      <section class="build-box">
+        <h2>{c.companyTitle}</h2>
+        <dl class="build-facts">{c.companyFacts.map(([k, v]) => <div><dt>{k}</dt><dd dir="ltr" data-keyable>{v}</dd></div>)}</dl>
+        <p class="build-note">{c.fictional}</p>
+      </section>
+      <section class="build-box">
+        <h2>{c.howTitle}</h2>
+        <ol class="build-how">{c.how.map(([h, p]) => <li><b>{h}</b> {p}</li>)}</ol>
+      </section>
+      <section class="build-box">
+        <h2>{c.rulesTitle}</h2>
+        <ul class="build-rules">{c.rules.map((r) => <li>{r}</li>)}</ul>
+        <p><a href={`${projectHref(lang)}help/`}>{c.liveRulesTitle} {isAr ? '←' : '→'}</a></p>
+      </section>
+    </aside>
+  </section>
+</BuildShell>

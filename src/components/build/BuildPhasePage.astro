@@ -1,0 +1,41 @@
+---
+import BuildShell from './BuildShell.astro';
+import BuildProgress from './BuildProgress.astro';
+import BuildSubnav from './BuildSubnav.astro';
+import BuildStepItem from './BuildStepItem.astro';
+import { base, phaseHref, project, projectHref, stepsOf, ui, type BuildPhase } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { lang?: Lang; phase: BuildPhase }
+const { lang = 'en', phase } = Astro.props;
+const c = ui(lang);
+const isAr = lang === 'ar';
+const i = project.phases.findIndex((p) => p.id === phase.id);
+const prev = project.phases[i - 1];
+const next = project.phases[i + 1];
+const steps = stepsOf(phase.id);
+const name = isAr ? phase.titleAr : phase.title;
+const title = `${phase.id} ${name} | ${c.section}`;
+const arrowPrev = isAr ? '→' : '←';
+const arrowNext = isAr ? '←' : '→';
+---
+<BuildShell lang={lang} title={title} description={isAr ? phase.introAr : phase.intro} path={`/build/fi/${phase.slug}/`}>
+  <header class="build-phase-head page-width">
+    <ol class="breadcrumb">
+      <li><a href={base(lang)}>{c.section}</a></li>
+      <li><a href={projectHref(lang)}>{project.company}</a></li>
+      <li dir="ltr">{phase.id}</li>
+    </ol>
+    <p class="eyebrow">{c.phase} {i + 1} {c.of} {project.phases.length}</p>
+    <h1><span dir="ltr">{phase.id}</span> · {name}</h1>
+    <p class="build-phase-head__lead">{isAr ? phase.introAr : phase.intro}</p>
+    <BuildProgress phase={phase.id} label={c.progress} />
+  </header>
+  <BuildSubnav lang={lang} />
+  <section class="content-page page-width build-phase-layout">
+    <ol class="build-steps">{steps.map((step) => <BuildStepItem step={step} lang={lang} />)}</ol>
+    <nav class="build-pager" aria-label={c.phases}>
+      {prev ? <a href={phaseHref(lang, prev)}><small>{arrowPrev} {c.prev}</small><span><span dir="ltr">{prev.id}</span> · {isAr ? prev.titleAr : prev.title}</span></a> : <span></span>}
+      {next ? <a class="build-pager__next" href={phaseHref(lang, next)}><small>{c.next} {arrowNext}</small><span><span dir="ltr">{next.id}</span> · {isAr ? next.titleAr : next.title}</span></a> : <a class="build-pager__next" href={projectHref(lang)}><small>{c.overview} {arrowNext}</small><span>{project.company}</span></a>}
+    </nav>
+  </section>
+</BuildShell>

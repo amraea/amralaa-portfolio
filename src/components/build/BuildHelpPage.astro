@@ -1,0 +1,45 @@
+---
+import BuildShell from './BuildShell.astro';
+import BuildSubnav from './BuildSubnav.astro';
+import { base, project, projectHref, ui } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const c = ui(lang);
+const t = project.troubleshooting;
+---
+<BuildShell lang={lang} title={`${c.help} | ${c.section}`} description={c.helpLead} path="/build/fi/help/">
+  <header class="build-phase-head page-width">
+    <ol class="breadcrumb"><li><a href={base(lang)}>{c.section}</a></li><li><a href={projectHref(lang)}>{project.company}</a></li><li>{c.help}</li></ol>
+    <h1>{c.help}</h1>
+    <p class="build-phase-head__lead">{c.helpLead}</p>
+  </header>
+  <BuildSubnav lang={lang} current="help" />
+  <section class="content-page page-width build-help">
+    <section class="build-box build-box--accent">
+      <h2>{c.liveRulesTitle}</h2>
+      <ol class="build-rules">{c.liveRules.map((r) => <li>{r}</li>)}</ol>
+    </section>
+    <h2 class="build-h2">{c.commonTitle}</h2>
+    <div class="build-table" dir="ltr" lang="en" data-keyable>
+      <table>
+        <thead><tr><th>{c.symptom}</th><th>{c.cause}</th><th>{c.fix}</th><th>{c.escalate}</th></tr></thead>
+        <tbody>{t.errors.map((r) => <tr>{r.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <h2 class="build-h2">{c.recovery}</h2>
+    <div class="build-table" dir="ltr" lang="en">
+      <table>
+        <thead><tr><th>{c.situation}</th><th>{c.doIt}</th><th>{c.never}</th></tr></thead>
+        <tbody>{t.recovery.map((r) => <tr>{r.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <h2 class="build-h2">{c.envCodes}</h2>
+    <div class="build-table" dir="ltr" lang="en">
+      <table>
+        <thead><tr><th>{c.code}</th><th>{c.meaning}</th></tr></thead>
+        <tbody>{t.env.map((r) => <tr><td><code>{r[0]}</code></td><td>{r[1]}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+</BuildShell>

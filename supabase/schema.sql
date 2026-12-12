@@ -129,3 +129,33 @@ grant select on public.admins to authenticated;
 --    then put your email below and run only these two lines.
 -- insert into public.admins (user_id)
 -- select id from auth.users where email = 'YOUR-EMAIL@example.com' on conflict do nothing;
+
+
+-- ---------------------------------------------------------------
+-- Practice section: per-user progress on guided SAP builds
+-- ---------------------------------------------------------------
+create table if not exists public.build_progress (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  project text not null check (char_length(project) between 1 and 40),
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, project),
+  constraint build_progress_size check (pg_column_size(data) < 200000)
+);
+
+alter table public.build_progress enable row level security;
+
+drop policy if exists "build_progress own select" on public.build_progress;
+create policy "build_progress own select" on public.build_progress
+  for select to authenticated using (user_id = auth.uid());
+drop policy if exists "build_progress own insert" on public.build_progress;
+create policy "build_progress own insert" on public.build_progress
+  for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "build_progress own update" on public.build_progress;
+create policy "build_progress own update" on public.build_progress
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists "build_progress own delete" on public.build_progress;
+create policy "build_progress own delete" on public.build_progress
+  for delete to authenticated using (user_id = auth.uid());
+
+grant select, insert, update, delete on public.build_progress to authenticated;

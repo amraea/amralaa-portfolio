@@ -1,0 +1,35 @@
+---
+import BuildShell from './BuildShell.astro';
+import PageHero from '../PageHero.astro';
+import BuildProgress from './BuildProgress.astro';
+import { coreMinutes, coreSteps, project, projectHref, ui } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const c = ui(lang);
+const isAr = lang === 'ar';
+const fmt = (n: number) => new Intl.NumberFormat(isAr ? 'ar-EG' : 'en').format(n);
+const hours = Math.round(coreMinutes / 60);
+const title = isAr ? `${c.section} | عمرو علاء الدين أحمد` : `${c.section} | Amr AlaaEldin Ahmed`;
+---
+<BuildShell lang={lang} title={title} description={c.hubLead} path="/build/">
+  <PageHero eyebrow={c.section} title={c.hubTitle} lead={c.hubLead} />
+  <section class="content-page page-width">
+    <article class="build-card">
+      <p class="eyebrow">SAP FI · S/4HANA</p>
+      <h2><a href={projectHref(lang)}>{c.projectName}</a></h2>
+      <p>{c.projectLead}</p>
+      <ul class="build-card__facts">
+        <li><b>{fmt(project.phases.length)}</b> {c.phases}</li>
+        <li><b>{fmt(coreSteps.length)}</b> {c.steps} ({c.coreOnly})</li>
+        <li><b>{fmt(project.tests.length)}</b> {c.tests}</li>
+        <li><b>{fmt(hours)}</b> {c.hours}</li>
+      </ul>
+      <BuildProgress phase="all" label={c.progress} compact />
+      <p class="build-card__actions">
+        <a class="button button--blue" href={projectHref(lang)}>{c.start}</a>
+        <a class="button button--teal" href={projectHref(lang)} data-continue hidden>{c.continue}</a>
+      </p>
+    </article>
+  </section>
+</BuildShell>

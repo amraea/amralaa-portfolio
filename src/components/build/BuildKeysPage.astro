@@ -1,0 +1,36 @@
+---
+import BuildShell from './BuildShell.astro';
+import BuildSubnav from './BuildSubnav.astro';
+import { base, project, projectHref, ui } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const c = ui(lang);
+const isAr = lang === 'ar';
+const keyable = (k: string) => /^[A-Za-z0-9_-]{2,}$/.test(k) && !/^(EG|EGP|USD)$/.test(k);
+---
+<BuildShell lang={lang} title={`${c.keys} | ${c.section}`} description={c.keysLead} path="/build/fi/keys/">
+  <header class="build-phase-head page-width">
+    <ol class="breadcrumb"><li><a href={base(lang)}>{c.section}</a></li><li><a href={projectHref(lang)}>{project.company}</a></li><li>{c.keys}</li></ol>
+    <h1>{c.keys}</h1>
+    <p class="build-phase-head__lead">{c.keysLead}</p>
+  </header>
+  <BuildSubnav lang={lang} current="keys" />
+  <section class="content-page page-width">
+    <div class="build-table">
+      <table>
+        <thead><tr><th>{c.area}</th><th>{c.object}</th><th>T-code</th><th>{c.keyDefault}</th><th>{c.keyYours}</th></tr></thead>
+        <tbody>
+          {project.keys.map((k) => (
+            <tr>
+              <td dir="ltr">{k.area}</td><td dir="ltr">{k.object}</td><td dir="ltr"><code>{k.tcode}</code></td><td dir="ltr"><code>{k.key}</code></td>
+              <td>{keyable(k.key) ? <input type="text" dir="ltr" data-key-input={k.key} placeholder={k.key} maxlength="40" aria-label={`${c.keyYours}: ${k.object}`} /> : <span class="build-note">—</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p><button type="button" class="comments__btn" data-reset-keys>{c.resetKeys}</button></p>
+    <p class="build-note">{c.fictional}</p>
+  </section>
+</BuildShell>

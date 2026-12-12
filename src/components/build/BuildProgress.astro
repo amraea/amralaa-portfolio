@@ -1,0 +1,9 @@
+---
+interface Props { phase: string; label?: string; compact?: boolean }
+const { phase, label, compact = false } = Astro.props;
+---
+<div class:list={['build-progress', { 'build-progress--compact': compact }]} data-progress={phase}>
+  {label && <p class="build-progress__title">{label}</p>}
+  <div class="build-progress__track"><span data-bar style="width:0%"></span></div>
+  <p class="build-progress__label" data-label>0</p>
+</div>
