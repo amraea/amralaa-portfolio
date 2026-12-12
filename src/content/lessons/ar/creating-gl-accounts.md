@@ -11,6 +11,8 @@ tcodes:
   - FSS0
   - FSP0
 lang: ar
+cover: "/images/blog/ar-lesson-creating-gl-accounts-cover.jpg"
+coverAlt: "غلاف درس: إنشاء حسابات الأستاذ العام"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: إنشاء حسابات الأستاذ العام](/images/blog/ar-lesson-creating-gl-accounts-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | إنشاء مركزي | FS00 | بيانات الدليل والـ Company code في شاشة واحدة |

@@ -10,6 +10,8 @@ tcodes:
   - FB50
   - FB03
 lang: en
+cover: "/images/blog/lesson-first-journal-entry-cover.jpg"
+coverAlt: "Cover image for the lesson: Your first journal entry"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ Once settings and accounts are in place, a simple journal entry tests all of the
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Your first journal entry](/images/blog/lesson-first-journal-entry-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Enter the entry | FB50 | Header, then the debit and credit lines |

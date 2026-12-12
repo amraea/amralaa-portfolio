@@ -11,6 +11,8 @@ tcodes:
   - FSS0
   - FSP0
 lang: en
+cover: "/images/blog/lesson-creating-gl-accounts-cover.jpg"
+coverAlt: "Cover image for the lesson: Creating G/L accounts"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ G/L accounts are the backbone of every report. A wrong setting on an account sho
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Creating G/L accounts](/images/blog/lesson-creating-gl-accounts-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Create centrally | FS00 | Chart and company code data in one screen |

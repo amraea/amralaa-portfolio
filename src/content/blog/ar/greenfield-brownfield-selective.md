@@ -9,6 +9,8 @@ tags:
   - Brownfield
   - Selective data transition
 lang: ar
+cover: "/images/blog/ar-greenfield-brownfield-selective-cover.jpg"
+coverAlt: "غلاف مقال: Greenfield أم Brownfield أم Selective: اختيار طريق الانتقال إلى S/4HANA"
 draft: false
 ---
 
@@ -20,6 +22,8 @@ draft: false
 
 - مناسب لـ: الشركات التي لم يعد نظامها القديم يناسب أعمالها.
 - الأثر على المالية: فرصة لإعادة تصميم دليل الحسابات والـ Company codes وإجراءات الإقفال. والتقارير القديمة تحتاج إلى إعادة بناء.
+
+![خريطة موضوعات المقال: Greenfield أم Brownfield أم Selective: اختيار طريق الانتقال إلى S/4HANA](/images/blog/ar-greenfield-brownfield-selective-figure.webp)
 
 ## Brownfield: تحويل النظام
 

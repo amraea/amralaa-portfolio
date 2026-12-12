@@ -11,6 +11,8 @@ tcodes:
   - F-02
   - FAGLB03
 lang: en
+cover: "/images/blog/lesson-opening-balances-cover.jpg"
+coverAlt: "Cover image for the lesson: Opening balances and data migration"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ A new system starts with the balances of the old one. If opening balances are wr
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Opening balances and data migration](/images/blog/lesson-opening-balances-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Post a G/L balance | F-02 | Balance sheet account against the migration clearing account |

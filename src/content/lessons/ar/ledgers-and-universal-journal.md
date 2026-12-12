@@ -9,6 +9,8 @@ duration: 20 min
 tcodes:
   - FINSC_LEDGER
 lang: ar
+cover: "/images/blog/ar-lesson-ledgers-and-universal-journal-cover.jpg"
+coverAlt: "غلاف درس: الـ Ledgers والـ Universal Journal"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: الـ Ledgers والـ Universal Journal](/images/blog/ar-lesson-ledgers-and-universal-journal-figure.webp)
 | الخطوة | المكان | ماذا تفعل |
 | --- | --- | --- |
 | راجع الـ Ledgers | FINSC_LEDGER | تأكد أن 0L هو الرئيسي وأضف غيره عند الحاجة |

@@ -10,6 +10,8 @@ tcodes:
   - OBD4
   - OB53
 lang: en
+cover: "/images/blog/lesson-gl-account-groups-cover.jpg"
+coverAlt: "Cover image for the lesson: Account groups and retained earnings"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ Before you create G/L accounts you need account groups. They decide the number r
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Account groups and retained earnings](/images/blog/lesson-gl-account-groups-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Define account groups | OBD4 | Groups and number intervals per chart of accounts |

@@ -12,6 +12,8 @@ tcodes:
   - OX16
   - OBY6
 lang: ar
+cover: "/images/blog/ar-lesson-fi-enterprise-structure-cover.jpg"
+coverAlt: "غلاف درس: الشركة والـ Company code"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: الشركة والـ Company code](/images/blog/ar-lesson-fi-enterprise-structure-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف الشركة | OX15 | المفتاح والاسم والدولة والعملة |

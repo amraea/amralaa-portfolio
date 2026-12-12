@@ -9,6 +9,8 @@ tags:
   - Brownfield
   - Selective data transition
 lang: en
+cover: "/images/blog/greenfield-brownfield-selective-cover.jpg"
+coverAlt: "Cover image for the article: Greenfield, brownfield or selective: choosing an S/4HANA path"
 draft: false
 ---
 
@@ -20,6 +22,8 @@ A fresh system designed around today's processes. Master data and open items are
 
 - Good for: companies whose old system no longer fits the business.
 - Finance impact: a chance to redesign the chart of accounts, company codes and close process. Old reports need to be rebuilt.
+
+![Map of the topics covered in this article: Greenfield, brownfield or selective: choosing an S/4HANA path](/images/blog/greenfield-brownfield-selective-figure.webp)
 
 ## Brownfield: system conversion
 

@@ -12,6 +12,8 @@ tcodes:
   - ABZON
   - AW01N
 lang: en
+cover: "/images/blog/lesson-asset-acquisition-cover.jpg"
+coverAlt: "Cover image for the lesson: Creating and acquiring assets"
 draft: false
 ---
 
@@ -29,6 +31,8 @@ An asset only starts depreciating once it is capitalized. The acquisition postin
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Creating and acquiring assets](/images/blog/lesson-asset-acquisition-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Create asset | AS01 | Class, cost center, useful life |

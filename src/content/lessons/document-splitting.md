@@ -10,6 +10,8 @@ tcodes:
   - FB03
   - FAGLL03H
 lang: en
+cover: "/images/blog/lesson-document-splitting-cover.jpg"
+coverAlt: "Cover image for the lesson: Document splitting"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ Companies that report by segment or profit center need a full balance sheet for 
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Document splitting](/images/blog/lesson-document-splitting-figure.webp)
 | Step | Where | What you do |
 | --- | --- | --- |
 | Activate and set characteristics | SPRO > Financial Accounting > General Ledger Accounting > Business Transactions > Document Splitting | Splitting method, characteristics, zero balance |

@@ -11,6 +11,8 @@ tcodes:
   - SE10
   - FB03
 lang: ar
+cover: "/images/blog/ar-lesson-navigating-s4hana-cover.jpg"
+coverAlt: "غلاف درس: التنقل داخل S/4HANA"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: التنقل داخل S/4HANA](/images/blog/ar-lesson-navigating-s4hana-figure.webp)
 | الخطوة | المكان | ماذا تفعل |
 | --- | --- | --- |
 | افتح الـ IMG | SPRO | اضغط SAP Reference IMG ووسّع Financial Accounting |

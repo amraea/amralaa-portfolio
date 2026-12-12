@@ -11,6 +11,8 @@ tcodes:
   - MIRO
   - FBL1N
 lang: ar
+cover: "/images/blog/ar-lesson-vendor-invoices-cover.jpg"
+coverAlt: "غلاف درس: فواتير الموردين"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: فواتير الموردين](/images/blog/ar-lesson-vendor-invoices-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | أدخل فاتورة بلا أمر شراء | FB60 | المورد وتاريخ الفاتورة والمبلغ والضريبة وسطر المصروف |

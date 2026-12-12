@@ -8,6 +8,8 @@ tags:
   - Checklist
   - SAP FI
 lang: en
+cover: "/images/blog/month-end-close-checklist-cover.jpg"
+coverAlt: "Cover image for the article: A month-end close checklist for SAP FI"
 draft: false
 ---
 
@@ -17,6 +19,8 @@ A good close is boring: the same steps, in the same order, with the same owners.
 
 - Remind teams of the cut-off date for invoices and goods movements.
 - Check parked documents (FBV3) and decide whether they post this month.
+
+![Map of the topics covered in this article: A month-end close checklist for SAP FI](/images/blog/month-end-close-checklist-figure.webp)
 
 ## Close steps
 

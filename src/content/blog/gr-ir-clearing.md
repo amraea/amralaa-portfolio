@@ -9,6 +9,8 @@ tags:
   - Month-end close
   - Procure to pay
 lang: en
+cover: "/images/blog/gr-ir-clearing-cover.jpg"
+coverAlt: "Cover image for the article: GR/IR clearing: why it never seems to be zero"
 draft: false
 ---
 
@@ -19,6 +21,8 @@ Ask any SAP finance team about their least favorite account and many will say GR
 When goods are received against a purchase order, SAP debits inventory or expense and credits GR/IR. When the vendor invoice is posted in MIRO, SAP debits GR/IR and credits the vendor. If the quantity and price match, GR/IR nets to zero for that order item.
 
 So GR/IR is a bridge between logistics and finance. An open balance means one side of the bridge is missing.
+
+![Map of the topics covered in this article: GR/IR clearing: why it never seems to be zero](/images/blog/gr-ir-clearing-figure.webp)
 
 ## Why it stays open
 

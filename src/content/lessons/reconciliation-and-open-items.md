@@ -12,6 +12,8 @@ tcodes:
   - FAGLB03
   - F-03
 lang: en
+cover: "/images/blog/lesson-reconciliation-and-open-items-cover.jpg"
+coverAlt: "Cover image for the lesson: Reconciliation accounts and open items"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ The trial balance must always equal the subledgers. SAP guarantees this with rec
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Reconciliation accounts and open items](/images/blog/lesson-reconciliation-and-open-items-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Set the account up | FS00 | Reconciliation account type or open item management |

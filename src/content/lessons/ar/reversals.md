@@ -10,6 +10,8 @@ tcodes:
   - FB08
   - F.80
 lang: ar
+cover: "/images/blog/ar-lesson-reversals-cover.jpg"
+coverAlt: "غلاف درس: عكس مستند"
 draft: false
 ---
 
@@ -25,6 +27,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: عكس مستند](/images/blog/ar-lesson-reversals-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | اعكس مستندًا واحدًا | FB08 | رقم المستند والسنة والسبب |

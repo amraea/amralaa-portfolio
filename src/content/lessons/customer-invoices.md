@@ -10,6 +10,8 @@ tcodes:
   - FB70
   - FBL5N
 lang: en
+cover: "/images/blog/lesson-customer-invoices-cover.jpg"
+coverAlt: "Cover image for the lesson: Customer invoices"
 draft: false
 ---
 
@@ -25,6 +27,8 @@ Customer invoices create receivables and revenue. Most come from SD billing, but
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Customer invoices](/images/blog/lesson-customer-invoices-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Enter an invoice | FB70 | Customer, invoice date, amount, tax, revenue line |

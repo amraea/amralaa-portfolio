@@ -11,6 +11,8 @@ tcodes:
   - OB07
   - OB08
 lang: en
+cover: "/images/blog/lesson-currencies-and-exchange-rates-cover.jpg"
+coverAlt: "Cover image for the lesson: Currencies and exchange rates"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ A company in Egypt may buy in US dollars and sell in euros, but its books are ke
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Currencies and exchange rates](/images/blog/lesson-currencies-and-exchange-rates-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Check currency codes | OY03 | Currencies are delivered; rarely changed |

@@ -9,6 +9,8 @@ duration: 20 min
 tcodes:
   - BP
 lang: ar
+cover: "/images/blog/ar-lesson-business-partner-cover.jpg"
+coverAlt: "غلاف درس: شركاء الأعمال: العملاء والموردون في S/4HANA"
 draft: false
 ---
 
@@ -25,6 +27,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: شركاء الأعمال: العملاء والموردون في S/4HANA](/images/blog/ar-lesson-business-partner-figure.webp)
 | الخطوة | المكان | ماذا تفعل |
 | --- | --- | --- |
 | أنشئ الشريك | BP | اختر منظمة أو شخصًا، والتجميع |

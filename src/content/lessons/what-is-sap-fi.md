@@ -8,6 +8,8 @@ order: 1
 duration: 10 min
 tcodes: []
 lang: en
+cover: "/images/blog/lesson-what-is-sap-fi-cover.jpg"
+coverAlt: "Cover image for the lesson: What SAP FI is and where it fits"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ draft: false
 SAP FI (Financial Accounting) is where a company's legal books live. Every invoice, payment, goods receipt and depreciation run ends up as a journal entry in FI. If you understand FI, you understand where the numbers on the balance sheet and the income statement come from.
 
 ## Key ideas
+
+![Key ideas in this lesson: What SAP FI is and where it fits](/images/blog/lesson-what-is-sap-fi-figure.webp)
 
 - **FI is external reporting.** It produces the books a company shows to auditors, tax authorities and shareholders: the general ledger, the trial balance and the financial statements.
 - **CO is internal reporting.** Controlling looks at costs and profit by cost center, profit center or product. In S/4HANA, FI and CO write to the same table, so they always agree.

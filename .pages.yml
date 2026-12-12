@@ -768,6 +768,16 @@ content:
                   label: English
                 - name: ar
                   label: Arabic
+          - name: cover
+            label: Cover image
+            type: image
+            required: false
+            options:
+              media: blog_images
+          - name: coverAlt
+            label: Cover image description
+            type: string
+            required: false
           - name: draft
             label: Draft (visible on preview only)
             type: boolean

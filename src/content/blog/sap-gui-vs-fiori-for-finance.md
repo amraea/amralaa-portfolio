@@ -8,6 +8,8 @@ tags:
   - SAP GUI
   - User experience
 lang: en
+cover: "/images/blog/sap-gui-vs-fiori-for-finance-cover.jpg"
+coverAlt: "Cover image for the article: SAP GUI or Fiori: what finance users should use"
 draft: false
 ---
 
@@ -18,6 +20,8 @@ In S/4HANA most finance work can be done in either SAP GUI or Fiori. Teams often
 - **Analytical apps** such as journal entry analysis and trial balance, with filters and drill-down on ACDOCA.
 - **Apps that only exist in Fiori**, such as Manage Bank Accounts and several close and reporting apps.
 - **Approvals and simple tasks** for occasional users and managers, including on mobile.
+
+![Map of the topics covered in this article: SAP GUI or Fiori: what finance users should use](/images/blog/sap-gui-vs-fiori-for-finance-figure.webp)
 
 ## Where SAP GUI is still common
 

@@ -12,6 +12,8 @@ tcodes:
   - OAOA
   - AO90
 lang: ar
+cover: "/images/blog/ar-lesson-asset-accounting-setup-cover.jpg"
+coverAlt: "غلاف درس: إعداد محاسبة الأصول"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: إعداد محاسبة الأصول](/images/blog/ar-lesson-asset-accounting-setup-figure.webp)
 | الخطوة | المكان | ماذا تفعل |
 | --- | --- | --- |
 | انسخ دليل الإهلاك | EC08 | من الدليل المرجعي للدولة |

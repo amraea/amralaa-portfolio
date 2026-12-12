@@ -11,6 +11,8 @@ tcodes:
   - FBV0
   - FBV3
 lang: ar
+cover: "/images/blog/ar-lesson-park-and-post-cover.jpg"
+coverAlt: "غلاف درس: حفظ المستندات مؤقتًا ثم ترحيلها"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: حفظ المستندات مؤقتًا ثم ترحيلها](/images/blog/ar-lesson-park-and-post-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | احفظ مستند أستاذ عام مؤقتًا | FV50 | الشاشة نفسها التي في FB50 مع زر Park |

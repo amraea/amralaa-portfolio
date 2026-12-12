@@ -11,6 +11,8 @@ tcodes:
   - F110
   - FBZP
 lang: ar
+cover: "/images/blog/ar-lesson-outgoing-payments-cover.jpg"
+coverAlt: "غلاف درس: المدفوعات الصادرة وتشغيل السداد"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: المدفوعات الصادرة وتشغيل السداد](/images/blog/ar-lesson-outgoing-payments-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | اضبط الإعدادات | FBZP | طرق السداد وتحديد البنك |

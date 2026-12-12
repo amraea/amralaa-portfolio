@@ -11,6 +11,8 @@ tcodes:
   - OB58
   - F.07
 lang: ar
+cover: "/images/blog/ar-lesson-year-end-close-cover.jpg"
+coverAlt: "غلاف درس: إقفال نهاية السنة والقوائم المالية"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: إقفال نهاية السنة والقوائم المالية](/images/blog/ar-lesson-year-end-close-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | رحّل الأستاذ العام | FAGLGVTR | الدفتر والـ Company code والسنة الجديدة |

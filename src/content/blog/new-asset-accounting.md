@@ -8,6 +8,8 @@ tags:
   - S/4HANA
   - Depreciation areas
 lang: en
+cover: "/images/blog/new-asset-accounting-cover.jpg"
+coverAlt: "Cover image for the article: New Asset Accounting in S/4HANA: what changed"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ Asset accounting in S/4HANA is called new asset accounting, and it is mandatory.
 ## Real-time posting for every area
 
 In classic asset accounting, only the book area posted in real time and other areas were posted periodically. Now every depreciation area that represents a ledger posts in real time to the right ledger.
+
+![Map of the topics covered in this article: New Asset Accounting in S/4HANA: what changed](/images/blog/new-asset-accounting-figure.webp)
 
 ## Areas linked to accounting principles
 

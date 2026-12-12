@@ -8,6 +8,8 @@ tags:
   - Checklist
   - SAP FI
 lang: ar
+cover: "/images/blog/ar-month-end-close-checklist-cover.jpg"
+coverAlt: "غلاف مقال: قائمة مراجعة للإقفال الشهري في SAP FI"
 draft: false
 ---
 
@@ -17,6 +19,8 @@ draft: false
 
 - ذكّر الفرق بموعد إقفال استلام الفواتير وحركات المخزون (Cut-off).
 - راجع المستندات المحفوظة مؤقتًا (FBV3) وقرر هل تُرحَّل هذا الشهر.
+
+![خريطة موضوعات المقال: قائمة مراجعة للإقفال الشهري في SAP FI](/images/blog/ar-month-end-close-checklist-figure.webp)
 
 ## خطوات الإقفال
 

@@ -11,6 +11,8 @@ tcodes:
   - F-02
   - FAGLB03
 lang: ar
+cover: "/images/blog/ar-lesson-opening-balances-cover.jpg"
+coverAlt: "غلاف درس: الأرصدة الافتتاحية ونقل البيانات"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: الأرصدة الافتتاحية ونقل البيانات](/images/blog/ar-lesson-opening-balances-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | رحّل رصيد أستاذ عام | F-02 | حساب الميزانية مقابل حساب مقاصة النقل |

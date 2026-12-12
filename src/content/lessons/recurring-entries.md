@@ -11,6 +11,8 @@ tcodes:
   - F.14
   - FBD3
 lang: en
+cover: "/images/blog/lesson-recurring-entries-cover.jpg"
+coverAlt: "Cover image for the lesson: Recurring entries and accruals"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ Fixed monthly postings such as rent or insurance should not be typed by hand eve
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Recurring entries and accruals](/images/blog/lesson-recurring-entries-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Create the template | FBD1 | Run schedule, header and lines |

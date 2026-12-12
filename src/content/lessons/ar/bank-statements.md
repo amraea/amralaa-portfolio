@@ -11,6 +11,8 @@ tcodes:
   - FF_5
   - FEBAN
 lang: ar
+cover: "/images/blog/ar-lesson-bank-statements-cover.jpg"
+coverAlt: "غلاف درس: كشوف الحساب البنكية والتسوية"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: كشوف الحساب البنكية والتسوية](/images/blog/ar-lesson-bank-statements-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | إدخال يدوي | FF67 | رأس الكشف والأسطر |

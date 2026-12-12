@@ -11,6 +11,8 @@ tcodes:
   - SE10
   - FB03
 lang: en
+cover: "/images/blog/lesson-navigating-s4hana-cover.jpg"
+coverAlt: "Cover image for the lesson: Finding your way around S/4HANA"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ You can know accounting well and still feel lost in SAP for the first week. A fe
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Finding your way around S/4HANA](/images/blog/lesson-navigating-s4hana-figure.webp)
 | Step | Where | What you do |
 | --- | --- | --- |
 | Open the IMG | SPRO | Click SAP Reference IMG and expand Financial Accounting |

@@ -10,6 +10,8 @@ tcodes:
   - OBD4
   - OB53
 lang: ar
+cover: "/images/blog/ar-lesson-gl-account-groups-cover.jpg"
+coverAlt: "غلاف درس: مجموعات الحسابات والأرباح المحتجزة"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: مجموعات الحسابات والأرباح المحتجزة](/images/blog/ar-lesson-gl-account-groups-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف مجموعات الحسابات | OBD4 | المجموعات ونطاقات الأرقام لكل دليل حسابات |

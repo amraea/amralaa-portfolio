@@ -11,6 +11,8 @@ tcodes:
   - F110
   - FBZP
 lang: en
+cover: "/images/blog/lesson-outgoing-payments-cover.jpg"
+coverAlt: "Cover image for the lesson: Outgoing payments and the payment run"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ Paying the right vendor the right amount on the right day is one of the most vis
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Outgoing payments and the payment run](/images/blog/lesson-outgoing-payments-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Configure | FBZP | Payment methods, bank determination |

@@ -9,6 +9,8 @@ tags:
   - Master data
   - S/4HANA
 lang: ar
+cover: "/images/blog/ar-customers-and-vendors-became-business-partners-cover.jpg"
+coverAlt: "غلاف مقال: لماذا أصبح العملاء والموردون Business Partners"
 draft: false
 ---
 
@@ -19,6 +21,8 @@ draft: false
 في ECC، الشركة التي تبيع لمورد وتشتري منه في الوقت نفسه كانت تحتفظ له بسجلين، بعنوانين وبيانات بنكية مزدوجة. وعندما يتغير أحدهما، غالبًا لا يتغير الآخر.
 
 نموذج Business Partner يحتفظ بسجل مركزي واحد للجهة أو الشخص، ويضيف أدوارًا (Roles) بحسب طبيعة التعامل معه. دور المورد في FI ودور العميل في FI يحملان البيانات المالية، ويمكن للشريك نفسه أن يحمل الدورين معًا.
+
+![خريطة موضوعات المقال: لماذا أصبح العملاء والموردون Business Partners](/images/blog/ar-customers-and-vendors-became-business-partners-figure.webp)
 
 ## ما الذي لم يتغير
 

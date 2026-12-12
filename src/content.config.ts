@@ -211,6 +211,8 @@ const lessons = defineCollection({
     duration: z.string().optional(),
     tcodes: z.array(z.string()).default([]),
     lang: z.enum(['en', 'ar']).default('en'),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
