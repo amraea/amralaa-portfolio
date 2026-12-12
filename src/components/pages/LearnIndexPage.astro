@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import { courseHref, groupModules, lessonHref, lessonNumbers, levelLabel, levelLabelAr, loadCourses, totalMinutes } from '../../lib/courses';
+import { arCount, t, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const text = t(lang);
+const levels = isAr ? levelLabelAr : levelLabel;
+const courses = await loadCourses(lang);
+const allLessons = courses.flatMap(({ lessons }) => lessons);
+const moduleCount = courses.reduce((sum, { lessons }) => sum + groupModules(lessons).length, 0);
+const first = courses[0];
+const firstLesson = first?.lessons[0];
+const c = isAr ? {
+  title: 'تعلّم SAP FI | عمرو علاء الدين أحمد',
+  description: 'كورس مجاني خطوة بخطوة لـ SAP FI على S/4HANA: الهيكل التنظيمي، ودفتر الأستاذ العام، والدائنون، والمدينون، والبنوك، والأصول، والإقفال.',
+  eyebrow: 'تعلّم SAP FI', heading: 'SAP FI على S/4HANA خطوة بخطوة',
+  lead: 'كورس مجاني بلغة بسيطة. كل درس يشرح لماذا يهم الإعداد، وماذا تفعل في النظام، والأخطاء التي تتجنبها، وتمرينًا قصيرًا.',
+  courses: (n: number) => (n === 1 ? 'كورس' : 'كورسات'), modules: 'وحدات', lessons: 'دروس', reading: 'وقت القراءة',
+  start: 'ابدأ بالدرس 1.1', seeIndex: 'شاهد الفهرس كاملًا', arrow: '←',
+  howTitle: 'كيف تستخدم هذا الكورس',
+  steps: [['التزم بالترتيب.', 'كل درس يبني على الذي قبله، من الكود الخاص بالشركة حتى الإقفال السنوي.'], ['تدرّب على نظام تجريبي.', 'كل درس ينتهي بتمرين قصير تقدر تعمله على نظام تدريب.'], ['احتفظ بالـ T-codes.', 'أكواد المعاملات الخاصة بكل درس مكتوبة في أوله للرجوع السريع.']],
+  empty: 'أول الدروس في الطريق.', part: 'الجزء', module: 'الوحدة', modulesWord: 'وحدات', lessonsWord: 'دروس', draft: 'مسودة', english: 'بالإنجليزية',
+} : {
+  title: 'Learn SAP FI | Amr AlaaEldin Ahmed',
+  description: 'A free, step-by-step SAP FI course on S/4HANA: enterprise structure, general ledger, payables, receivables, bank, assets and closing.',
+  eyebrow: 'Learn SAP FI', heading: 'SAP FI on S/4HANA, step by step',
+  lead: 'A free course in plain language. Each lesson explains why a setting matters, what to do in the system, the mistakes to avoid and a short exercise.',
+  courses: (n: number) => (n === 1 ? 'Course' : 'Courses'), modules: 'Modules', lessons: 'Lessons', reading: 'Reading time',
+  start: 'Start with lesson 1.1', seeIndex: 'See the full index', arrow: '→',
+  howTitle: 'How to use this course',
+  steps: [['Follow the order.', 'Each lesson builds on the one before it, from company code to year-end close.'], ['Practice in a sandbox.', 'Every lesson ends with a short exercise you can do in a training client.'], ['Keep the T-codes.', 'The transaction codes for each lesson are listed at the top for quick reference.']],
+  empty: 'The first lessons are on their way.', part: 'Part', module: 'Module', modulesWord: 'modules', lessonsWord: 'lessons', draft: 'Draft', english: 'In English',
+};
+const stats = courses.length > 0 ? [
+  { value: String(courses.length), label: c.courses(courses.length) },
+  { value: String(moduleCount), label: c.modules },
+  { value: String(allLessons.length), label: c.lessons },
+  { value: text.minutes(totalMinutes(allLessons)), label: c.reading },
+] : [];
+---
+
+<BaseLayout title={c.title} description={c.description} lang={lang} alternates={{ en: '/learn/', ar: '/ar/learn/' }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="learn" altHref={isAr ? '/learn/' : '/ar/learn/'} />
+    <main>
+      <PageHero eyebrow={c.eyebrow} title={c.heading} lead={c.lead} stats={stats}>
+        {firstLesson && (
+          <div class="page-hero__actions">
+            <a class="button button--blue" href={lessonHref(first.course.id, firstLesson)}>{c.start} <span aria-hidden="true">{c.arrow}</span></a>
+            <a class="button button--outline-light" href="#curriculum">{c.seeIndex}</a>
+          </div>
+        )}
+      </PageHero>
+
+      <div class="content-page page-width">
+        <section class="learn-steps" aria-labelledby="how-title">
+          <h2 id="how-title" class="visually-hidden">{c.howTitle}</h2>
+          <ol>
+            {c.steps.map(([lead, body]) => <li><strong>{lead}</strong> {body}</li>)}
+          </ol>
+        </section>
+
+        {courses.length === 0 ? (
+          <p class="content-empty">{c.empty}</p>
+        ) : (
+          <div id="curriculum" class="curriculum">
+            {courses.map(({ course, lessons }, courseIndex) => {
+              const modules = groupModules(lessons);
+              const numbers = lessonNumbers(modules);
+              return (
+                <section class="curriculum-part" aria-labelledby={`part-${course.id}`}>
+                  <header class="curriculum-part__header">
+                    <p class="curriculum-part__label">{c.part} {courseIndex + 1} · {levels[course.data.level]}</p>
+                    <h2 id={`part-${course.id}`}><a href={courseHref(lang, course.id)}>{course.data.title}</a></h2>
+                    <p>{course.data.description}</p>
+                    <p class="post-meta">
+                      <span>{lang === 'ar' ? arCount(modules.length, 'وحدة', 'وحدتان', 'وحدات', 'وحدة') : `${modules.length} ${c.modulesWord}`}</span>
+                      <span>{lang === 'ar' ? arCount(lessons.length, 'درس', 'درسان', 'دروس', 'درسًا') : `${lessons.length} ${c.lessonsWord}`}</span>
+                      <span>{text.minutes(totalMinutes(lessons))}</span>
+                      {course.data.draft && <span class="draft-badge">{c.draft}</span>}
+                    </p>
+                  </header>
+                  <div class="curriculum-modules">
+                    {modules.map((module, moduleIndex) => (
+                      <div class="curriculum-module">
+                        <h3><span>{c.module} {moduleIndex + 1}</span>{module.title}</h3>
+                        <ol class="lesson-rows">
+                          {module.lessons.map((lesson) => (
+                            <li>
+                              <a href={lessonHref(course.id, lesson)} lang={lesson.data.lang}>
+                                <span class="lesson-rows__number">{numbers.get(lesson.id)}</span>
+                                <span class="lesson-rows__title">{lesson.data.title}{isAr && lesson.data.lang === 'en' && <> <span class="lang-badge">{c.english}</span></>}{lesson.data.draft && <> <span class="draft-badge">{c.draft}</span></>}</span>
+                                {lesson.data.duration && <small>{isAr ? text.minutes(Number.parseInt(lesson.data.duration, 10) || 0) : lesson.data.duration}</small>}
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

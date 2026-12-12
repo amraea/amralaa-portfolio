@@ -1,0 +1,97 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import { courseHref, groupModules, lessonNumbers, lessonHref, slugOf, type Course, type Lesson } from '../../lib/courses';
+import { localePath, t, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Link { href: string; title: string; label: string }
+interface Props {
+  course: Course; lesson: Lesson; lessons: Lesson[]; part: number; position: number;
+  previous?: Link; next?: Link; lang?: Lang; hasOther?: boolean;
+}
+const { course, lesson, lessons, part, position, previous, next, lang = 'en', hasOther = false } = Astro.props;
+const isAr = lang === 'ar';
+const text = t(lang);
+const { data } = lesson;
+const { Content } = await render(lesson);
+const modules = groupModules(lessons);
+const numbers = lessonNumbers(modules);
+const moduleNumber = modules.findIndex((module) => module.lessons.some((item) => item.id === lesson.id)) + 1;
+const progress = Math.round((position / lessons.length) * 100);
+const slug = slugOf(lesson.id);
+const enPath = `/learn/${course.id}/${slug}/`;
+const arPath = `/ar/learn/${course.id}/${slug}/`;
+const c = isAr ? {
+  learn: 'تعلّم SAP FI', part: 'الجزء', module: 'الوحدة', lesson: 'الدرس', of: 'من', read: 'قراءة', draft: 'مسودة، تظهر على preview فقط',
+  progress: 'موقعك في هذا الجزء', tcodes: 'أكواد المعاملات في هذا الدرس', nav: 'التنقل بين الدروس', previous: 'الدرس السابق', contents: 'محتوى الكورس', all: 'فهرس الكورس كاملًا',
+} : {
+  learn: 'Learn SAP FI', part: 'Part', module: 'Module', lesson: 'Lesson', of: 'of', read: 'read', draft: 'Draft, visible on preview only',
+  progress: 'Position in this part', tcodes: 'Transaction codes in this lesson', nav: 'Lesson navigation', previous: 'Previous lesson', contents: 'Course contents', all: 'Full course index',
+};
+const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseInt(data.duration, 10) || 0)}` : `${data.duration} ${c.read}`) : undefined;
+---
+
+<BaseLayout
+  title={`${numbers.get(lesson.id)} ${data.title} | ${course.data.title}`}
+  description={data.description}
+  ogType="article"
+  noindex={data.draft || course.data.draft}
+  lang={lang}
+  alternates={hasOther ? { en: enPath, ar: arPath } : isAr ? { ar: arPath } : { en: enPath }}
+>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="learn" altHref={isAr ? enPath : hasOther ? arPath : '/ar/learn/'} />
+    <main class="content-page page-width">
+      <div class="lesson-layout">
+        <article class="article">
+          <header class="article__header">
+            <ol class="breadcrumb">
+              <li><a href={localePath(lang, '/learn/')}>{c.learn}</a></li>
+              <li><a href={courseHref(lang, course.id)}>{c.part} {part}: {course.data.title}</a></li>
+              <li>{c.module} {moduleNumber}: {data.module}</li>
+            </ol>
+            <p class="lesson-kicker">{c.lesson} {numbers.get(lesson.id)}</p>
+            <h1>{data.title}</h1>
+            <p class="article__lead">{data.description}</p>
+            <p class="post-meta">
+              <span>{c.lesson} {position} {c.of} {lessons.length}</span>
+              {duration && <span>{duration}</span>}
+              {data.draft && <span class="draft-badge">{c.draft}</span>}
+            </p>
+            <div class="lesson-progress" role="progressbar" aria-label={c.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={`width: ${progress}%`}></span></div>
+          </header>
+          {data.tcodes.length > 0 && (
+            <div class="tcode-box">
+              <p>{c.tcodes}</p>
+              <ul class="tcode-list" dir="ltr">{data.tcodes.map((code) => <li>{code}</li>)}</ul>
+            </div>
+          )}
+          <div class="prose"><Content /></div>
+          <nav class="lesson-pager" aria-label={c.nav}>
+            {previous && <a href={previous.href}><small>{c.previous}</small>{previous.title}</a>}
+            {next && <a class="lesson-pager__next" href={next.href}><small>{next.label}</small>{next.title}</a>}
+          </nav>
+        </article>
+
+        <aside class="lesson-toc" aria-label={c.contents}>
+          <p class="lesson-toc__title"><a href={courseHref(lang, course.id)}>{c.part} {part}: {course.data.title}</a></p>
+          {modules.map((module, index) => (
+            <details open={index + 1 === moduleNumber}>
+              <summary>{c.module} {index + 1}: {module.title}</summary>
+              <ol>
+                {module.lessons.map((item) => (
+                  <li><a href={lessonHref(course.id, item)} aria-current={item.id === lesson.id ? 'page' : undefined}><span>{numbers.get(item.id)}</span>{item.data.title}</a></li>
+                ))}
+              </ol>
+            </details>
+          ))}
+          <p class="lesson-toc__all"><a href={`${localePath(lang, '/learn/')}#curriculum`}>{c.all}</a></p>
+        </aside>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

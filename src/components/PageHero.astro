@@ -15,7 +15,7 @@ const { eyebrow, title, lead, stats = [], crumbs = [] } = Astro.props;
 <section class="page-hero">
   <div class="page-hero__inner page-width">
     {crumbs.length > 0 && (
-      <ol class="breadcrumb breadcrumb--light" dir="ltr">
+      <ol class="breadcrumb breadcrumb--light">
         {crumbs.map((crumb) => <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</li>)}
       </ol>
     )}

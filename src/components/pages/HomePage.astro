@@ -1,0 +1,414 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../ProjectCard.astro';
+import SectionHeading from '../SectionHeading.astro';
+import SiteHeader from '../SiteHeader.astro';
+import { caseStudies } from '../../content/caseStudies';
+import { isVisible } from '../../lib/publishing';
+import { loadCourses, totalMinutes, formatMinutes } from '../../lib/courses';
+import { readingMinutes } from '../../lib/reading';
+import SiteFooter from '../SiteFooter.astro';
+import { localePath, t, type Lang } from '../../i18n';
+import { profileAr, experienceAr, projectsAr, skillsAr, skillCategoryAr, exposureAr, programsAr, certificationsAr, educationAr, courseAr } from '../../i18n/content-ar';
+import '../../styles/content.css';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const text = t(lang);
+
+const [profileEntry, experiences, projects, skills, programs, education, certifications] = await Promise.all([
+  getEntry('profile', 'profile'),
+  getCollection('experience'),
+  getCollection('projects'),
+  getCollection('skills'),
+  getCollection('programs'),
+  getCollection('education'),
+  getCollection('certifications'),
+]);
+
+const latestPosts = (await getCollection('blog', (entry) => isVisible(entry) && entry.data.lang === lang)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title)).slice(0, 3);
+const learnCourses = await loadCourses(lang);
+const learnLessons = learnCourses.flatMap(({ lessons }) => lessons);
+
+const profileData = profileEntry?.data;
+if (!profileData) throw new Error('Add a profile entry to src/content/profile/profile.json.');
+const profile = isAr ? { ...profileData, ...profileAr } : profileData;
+const personStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profileData.name,
+  url: isAr ? 'https://amralaa.site/ar/' : 'https://amralaa.site/',
+  description: profileData.shortBio,
+  email: profile.email ?? undefined,
+  sameAs: profile.linkedin ? [profile.linkedin] : undefined,
+};
+
+const egpc = experiences.find(({ data }) => data.company.includes('EGPC'));
+const corcRoles = experiences
+  .filter(({ data }) => data.company.includes('CORC'))
+  .sort((a, b) => a.data.startDate.localeCompare(b.data.startDate));
+const orderedCertifications = certifications.sort((a, b) => (b.data.issueDate ?? '').localeCompare(a.data.issueDate ?? ''));
+const orderedEducation = education.sort((a, b) => (a.data.endDate ?? '').localeCompare(b.data.endDate ?? ''));
+const programOrder: Record<string, number> = { 'mdep-ce-cohort-7': 0, 'mdep-hackathon-win': 1, depi: 2 };
+const orderedPrograms = programs.sort((a, b) => (programOrder[a.id] ?? 99) - (programOrder[b.id] ?? 99));
+const workSequence: Record<string, number> = {
+  'sap-support-analytics-power-bi': 1,
+  'master-data-automation-initiative': 2,
+  'ai-maintenance-planner': 3,
+};
+// A project appears once its case-study narrative exists in src/content/caseStudies.ts.
+const orderedProjects = projects.filter((project) => project.id in caseStudies).sort((a, b) => (workSequence[a.id] ?? 99) - (workSequence[b.id] ?? 99));
+const coreSkills = skills
+  .filter(({ data }) => data.exposure === 'professional-experience')
+  .sort((a, b) => a.data.category.localeCompare(b.data.category) || a.data.order - b.data.order);
+const expandingSkills = skills
+  .filter(({ data }) => data.exposure !== 'professional-experience')
+  .sort((a, b) => a.data.category.localeCompare(b.data.category) || a.data.order - b.data.order);
+const dateLabel = (date: string | undefined, long = false) => {
+  if (!date) return isAr ? 'حتى الآن' : 'Present';
+  const [year, month] = date.split('-').map(Number);
+  return new Intl.DateTimeFormat(isAr ? 'ar-EG' : 'en', { month: long ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)));
+};
+const monthYearLabel = (date: string) => {
+  const [year, month] = date.split('-').map(Number);
+  return new Intl.DateTimeFormat(isAr ? 'ar-EG' : 'en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)));
+};
+const exposureLabel = (exposure: string) => (isAr ? exposureAr[exposure] : undefined) ?? ({
+  'professional-experience': 'Professional experience',
+  'project-experience': 'Project experience',
+  'hands-on-exposure': 'Hands-on exposure',
+  positioning: 'Developing focus',
+}[exposure] ?? exposure);
+const projectLabels: Record<string, string> = {
+  production: 'Production project',
+  analytics: 'Analytics Project',
+  initiative: 'Business Process Initiative',
+  poc: 'PoC',
+  hackathon: 'Hackathon PoC',
+  experimental: 'Learning / Experimental',
+  'enterprise-application': 'Enterprise Application',
+};
+const projectLabelsAr: Record<string, string> = {
+  production: 'مشروع في بيئة التشغيل',
+  analytics: 'مشروع تحليلات',
+  initiative: 'مبادرة لتحسين الإجراءات',
+  poc: 'نموذج تجريبي',
+  hackathon: 'نموذج تجريبي من هاكاثون',
+  experimental: 'تعلم وتجربة',
+  'enterprise-application': 'تطبيق مؤسسي',
+};
+const projectLabel = (category: string) => (isAr ? projectLabelsAr[category] : projectLabels[category]);
+const skillName = (id: string, name: string) => (isAr ? skillsAr[id] ?? name : name);
+const categoryName = (category: string) => (isAr ? skillCategoryAr[category] ?? category : category);
+const egpcText = egpc ? { ...egpc.data, ...(isAr ? experienceAr[egpc.id] : {}) } : null;
+const roleName = (id: string, role: string) => (isAr ? experienceAr[id]?.role ?? role : role);
+const programText = (id: string, data: { title: string; organization?: string; location?: string; date?: string; summary: string }) => ({ ...data, ...(isAr ? programsAr[id] : {}) });
+const certText = (id: string, data: { name: string; issuer: string }) => ({ ...data, ...(isAr ? certificationsAr[id] : {}) });
+const eduText = (id: string, data: { institution: string; qualification: string; fieldOfStudy?: string }) => ({ ...data, ...(isAr ? educationAr[id] : {}) });
+const h = isAr ? {
+  pageTitle: 'عمرو علاء الدين أحمد | SAP المالية والتحول المؤسسي',
+  badge: 'SAP المالية × التحول المؤسسي',
+  first: 'عمرو علاء الدين', last: 'أحمد',
+  lead: 'أحوّل خبرتي المالية إلى إجراءات SAP أفضل، وتحليلات، وأتمتة، وذكاء اصطناعي تطبيقي.',
+  expertise: ['SAP FI/CO', 'S/4HANA Finance', 'تحسين الإجراءات', 'Power BI', 'BTP', 'الذكاء الاصطناعي التطبيقي'],
+  explore: 'استعرض أعمالي', contact: 'تواصل معي', portraitAlt: 'صورة توضيحية تمثل عمرو علاء', certSmall: 'معتمد من SAP', certStrong: 'S/4HANA Financial Accounting', metricsAria: 'خبرة ونطاق مشروعات موثّق',
+  aboutEyebrow: 'أساس مالي', aboutTitle: 'من العمليات المالية إلى التحول المؤسسي', aboutDesc: 'الخيط الواصل هو فهم عميق للمالية، امتد عبر SAP والتطبيق والتحليلات والتقنيات الناشئة.',
+  story1: 'أسست سنوات المالية والموازنة في شركة القاهرة لتكرير البترول القاعدة. وفي الهيئة المصرية العامة للبترول، يربط دعم SAP FI/CO والخزينة وإدارة العقارات هذه القاعدة بتوضيح المتطلبات واختبارات SIT وUAT والتحقق من الأعمال وتطبيق الأنظمة في الشركات.',
+  story2: 'يمد العمل على Power BI وتحسين الإجراءات هذه الخبرة إلى التحليلات والأتمتة. ويضيف برنامج MDEP-CE خبرة عملية في BTP ومفاهيم وكلاء الذكاء الاصطناعي، وهي قدرات تُبنى على أساس عمرو في المالية وSAP.',
+  progressionAria: 'تطور المسار المهني والقدرات', progression: ['المالية', 'SAP المالية', 'إجراءات الأعمال', 'البيانات والأتمتة', 'BTP والذكاء الاصطناعي التطبيقي'],
+  expertiseEyebrow: 'الخبرات', expertiseTitle: 'أساس قوي. وحافة تتسع.', expertiseDesc: 'الخبرة قائمة على المالية وإجراءات أعمال SAP، والتحليلات والتقنيات الناشئة تبني على هذا الأساس.',
+  coreIndex: '01 / الأساس', coreTitle: 'الخبرة الأساسية', coreDesc: 'قدرات قائمة على أدوار مهنية فعلية.',
+  expandIndex: '02 / التوسع', expandTitle: 'توسيع الأساس', expandDesc: 'عمل مشروعات واستكشاف عملي ومجالات قيد التطوير.',
+  workEyebrow: 'أعمال مختارة', workTitle: 'خبرة تطبيقية واضحة', workDesc: 'تحليلات تشغيلية، وتحسين إجراءات عبر عدة شركات، واستكشاف جماعي للذكاء الاصطناعي التطبيقي.',
+  sequence: ['الرؤية', 'التحسين', 'الاستكشاف'],
+  expEyebrow: 'الخبرة العملية', expTitle: 'مسار مهني متدرج', expDesc: 'رحلة متصلة من المالية والموازنة إلى دعم SAP المالية وتطبيقه.',
+  current: 'الوظيفة الحالية', present: 'حتى الآن', egpcName: 'الهيئة المصرية العامة للبترول', foundation: 'الأساس المالي', corcPeriod: 'أكتوبر 2010 حتى مايو 2024', corcName: 'شركة القاهرة لتكرير البترول',
+  credEyebrow: 'الشهادات والبرامج', credTitle: 'التعلم من خلال الممارسة', credDesc: 'البرامج والإنجازات الجماعية معروضة منفصلة عن التعليم الرسمي والشهادات.',
+  formalAria: 'الشهادات الرسمية والتعليم', formalIndex: 'الشهادات الرسمية', certsTitle: 'الشهادات', passed: (d: string) => `اجتاز الاختبار في ${d}`, eduIndex: 'التعليم', eduTitle: 'المؤهلات الدراسية',
+  programsIndex: 'البرامج والإنجازات', programsTitle: 'برامج وإنجازات مختارة', teamAchievement: 'إنجاز جماعي', program: 'برنامج',
+  writingEyebrow: 'الكتابة والتعليم', writingTitle: 'أشارك ما أتعلمه عن SAP المالية', writingDesc: 'كورس مجاني لـ SAP FI بلغة بسيطة، ومقالات عملية عن أكثر المواضيع التي يسأل عنها الناس.',
+  courseEyebrow: 'تعلّم SAP FI', courseTitle: 'SAP FI على S/4HANA خطوة بخطوة', parts: 'أجزاء', lessonsWord: 'درس', courseCta: 'افتح فهرس الكورس', allArticles: 'كل المقالات', arrow: '←',
+  nextStep: 'الخطوة التالية', contactTitle1: 'تعرّف على الخبرة', contactTitle2: 'وراء هذه الأعمال.', contactBody: 'للتواصل حول SAP المالية، والتطبيق والتحول، وتحسين الإجراءات، والتحليلات والأتمتة، أو استكشاف BTP والذكاء الاصطناعي التطبيقي.',
+  email: 'راسل عمرو', linkedin: 'تواصل على LinkedIn', phone: 'الهاتف',
+} : {
+  pageTitle: `${profileData.name} | SAP Finance & Business Transformation`,
+  badge: 'SAP Finance × Business Transformation',
+  first: 'AMR ALAAELDIN', last: 'AHMED',
+  lead: 'Turning finance experience into better SAP processes, analytics, automation and applied AI.',
+  expertise: ['SAP FI/CO', 'S/4HANA Finance', 'Process Improvement', 'Power BI', 'BTP', 'Applied AI'],
+  explore: 'Explore my work', contact: 'Get in touch', portraitAlt: 'Illustrated portrait representing Amr Alaa', certSmall: 'SAP Certified', certStrong: 'S/4HANA Financial Accounting', metricsAria: 'Verified experience and project scope',
+  aboutEyebrow: 'A finance-led foundation', aboutTitle: 'From financial operations to business transformation', aboutDesc: 'The through-line is a deep understanding of finance, extended through SAP, implementation, analytics and emerging technology.',
+  story1: 'Finance and budgeting at CORC established the foundation. At EGPC, SAP FI/CO, Treasury and Real Estate Management support connect it to requirements clarification, SIT, UAT, business validation and company implementations.',
+  story2: 'Power BI and process-improvement work extend that experience into analytics and automation. MDEP-CE adds hands-on exposure to BTP and AI-agent concepts, developing capabilities built on Amr’s finance and SAP core.',
+  progressionAria: 'Career and capability progression', progression: ['Finance', 'SAP Finance', 'Business Process', 'Data & Automation', 'BTP & Applied AI'],
+  expertiseEyebrow: 'Expertise', expertiseTitle: 'A strong core. A growing edge.', expertiseDesc: 'Experience is grounded in finance and SAP business processes, with analytics and emerging technologies extending that foundation.',
+  coreIndex: '01 / CORE', coreTitle: 'Core experience', coreDesc: 'Capabilities grounded in professional roles.',
+  expandIndex: '02 / EXPANDING', expandTitle: 'Expanding the core', expandDesc: 'Project work, hands-on exploration and developing focus.',
+  workEyebrow: 'Selected work', workTitle: 'Applied experience, made visible', workDesc: 'Operational analytics, cross-company process improvement, and collaborative applied-AI exploration.',
+  sequence: ['SEE', 'IMPROVE', 'EXPLORE'],
+  expEyebrow: 'Experience', expTitle: 'A career in progression', expDesc: 'One continuous journey from finance and budgeting into SAP Finance support and implementation.',
+  current: 'CURRENT ROLE', present: 'Present', egpcName: 'Egyptian General Petroleum Corporation', foundation: 'FINANCE FOUNDATION', corcPeriod: 'October 2010 – May 2024', corcName: 'Cairo Oil Refining Company',
+  credEyebrow: 'Credentials and programs', credTitle: 'Learning in practice', credDesc: 'Programs and team recognition are shown separately from formal education and certifications.',
+  formalAria: 'Formal certifications and education', formalIndex: 'FORMAL CERTIFICATIONS', certsTitle: 'Certifications', passed: (d: string) => `Passed ${d}`, eduIndex: 'EDUCATION', eduTitle: 'Education',
+  programsIndex: 'PROGRAMS & ACHIEVEMENTS', programsTitle: 'Selected programs and recognition', teamAchievement: 'Team achievement', program: 'Program',
+  writingEyebrow: 'Writing & teaching', writingTitle: 'Sharing what I learn about SAP finance', writingDesc: 'A free SAP FI course in plain language, and practical articles on the topics people ask about most.',
+  courseEyebrow: 'Learn SAP FI', courseTitle: 'SAP FI on S/4HANA, step by step', parts: 'parts', lessonsWord: 'lessons', courseCta: 'Open the course index', allArticles: 'All articles', arrow: '→',
+  nextStep: 'Next step', contactTitle1: 'See the experience', contactTitle2: 'behind the work.', contactBody: 'For conversations about SAP Finance, implementation and transformation, process improvement, analytics and automation, or BTP and applied-AI exploration.',
+  email: 'Email Amr', linkedin: 'Connect on LinkedIn', phone: 'Phone',
+};
+const blogBase = localePath(lang, '/blog/');
+const learnBase = localePath(lang, '/learn/');
+void courseAr;
+const impactMetrics = isAr ? [
+  { value: '+14', label: 'سنة في المالية وSAP' },
+  { value: '~980', label: 'نشاط دعم على SAP', detail: 'خلال ستة أشهر' },
+  { value: '3', label: 'تطبيقات وتشغيل فعلي لشركات', detail: 'شارك فيها' },
+  { value: '11', label: 'شركة تغطيها تحليلات دعم SAP' },
+] : [
+  { value: '14+', label: 'Years in Finance & SAP' },
+  { value: '~980', label: 'SAP Support Activities', detail: 'Within a six-month period' },
+  { value: '3', label: 'Company Implementations / Go-Lives', detail: 'Participated in' },
+  { value: '11', label: 'Companies covered by SAP Support Analytics' },
+];
+const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
+const sapCertification = certifications.find(({ data }) => data.issuer === 'SAP');
+const cardTones = ['accent', 'teal', 'navy'] as const;
+const skillIcons: Record<string, string> = {
+  'SAP Finance': 'M3 3v18h18M7 15l4-4 3 3 5-6',
+  'Business Process & Implementation': 'M4 6h16M4 12h10M4 18h6M17 15l2 2 4-4',
+  'Data & Analytics': 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  'BTP & Applied AI': 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8',
+};
+---
+
+<BaseLayout title={h.pageTitle} description={profile.shortBio} lang={lang} alternates={{ en: '/', ar: '/ar/' }}>
+  <script type="application/ld+json" set:html={JSON.stringify(personStructuredData)} />
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="home" altHref={isAr ? '/' : '/ar/'} />
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <svg class="hero__waves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,50 Q25,30 50,50 T100,50" />
+          <path d="M0,60 Q25,40 50,60 T100,60" />
+          <path d="M0,40 Q25,20 50,40 T100,40" />
+        </svg>
+        <div class="hero__inner page-width">
+          <div class="hero__copy">
+            <p class="hero__badge"><span class="hero__badge-dot" aria-hidden="true"></span>{h.badge}</p>
+            <h1 id="hero-title">{h.first} <span>{h.last}</span></h1>
+            <p class="hero__lead">{h.lead}</p>
+            <p class="hero__expertise">{h.expertise.map((item, index) => <>{index > 0 && <span>·</span>}{item}</>)}</p>
+            <div class="hero__actions">
+              <a class="button button--accent" href="#work">{h.explore} <span aria-hidden="true">{isAr ? '↙' : '↘'}</span></a>
+              {profile.resume && <a class="button button--glass" href={profile.resume} download>{text.nav.cv} <span aria-hidden="true">↓</span></a>}
+              <a class="button button--teal" href="#contact">{h.contact}</a>
+            </div>
+          </div>
+
+          <figure class="hero-portrait">
+            <div class="hero-portrait__glow" aria-hidden="true"></div>
+            <div class="hero-portrait__frame">
+              <img src={portrait} width="1024" height="1024" alt={h.portraitAlt} fetchpriority="high" />
+            </div>
+            {sapCertification && (
+              <figcaption class="hero-portrait__badge">
+                <span class="hero-portrait__badge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
+                </span>
+                <span><small>{h.certSmall}</small><strong>{h.certStrong}</strong></span>
+              </figcaption>
+            )}
+          </figure>
+
+          <div class="hero-metrics" aria-label={h.metricsAria}>
+            {impactMetrics.map((metric, index) => (
+              <div class="hero-metrics__item">
+                <p class:list={["hero-metrics__value", `hero-metrics__value--${['accent', 'white', 'teal', 'accent'][index % 4]}`]}>{metric.value}</p>
+                <p class="hero-metrics__label">{metric.label}</p>
+                {metric.detail && <p class="hero-metrics__detail">{metric.detail}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section section--paper">
+        <div class="page-width">
+          <SectionHeading eyebrow={h.aboutEyebrow} title={h.aboutTitle} description={h.aboutDesc} />
+          <div class="story-grid">
+            <p class="story-copy">{h.story1}</p>
+            <p class="story-copy story-copy--secondary">{h.story2}</p>
+          </div>
+          <ol class="progression" aria-label={h.progressionAria}>
+            {h.progression.map((item, index) => <li><span class="progression__step">{String(index + 1).padStart(2, '0')}</span><span>{item}</span></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section id="expertise" class="section section--white">
+        <div class="page-width">
+          <SectionHeading eyebrow={h.expertiseEyebrow} title={h.expertiseTitle} description={h.expertiseDesc} />
+          <div class="expertise-grid">
+            <section class="expertise-panel expertise-panel--core" aria-labelledby="core-title">
+              <div class="expertise-panel__heading">
+                <span class="section-index">{h.coreIndex}</span>
+                <h3 id="core-title">{h.coreTitle}</h3>
+                <p>{h.coreDesc}</p>
+              </div>
+              <ul class="skill-cards">
+                {coreSkills.map(({ id, data }, index) => (
+                  <li class={`skill-card skill-card--${cardTones[index % 3]}`}>
+                    <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={skillIcons[data.category] ?? skillIcons['SAP Finance']} /></svg></span>
+                    <span class="skill-card__name">{skillName(id, data.name)}</span><small>{categoryName(data.category)}</small>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section class="expertise-panel expertise-panel--expanding" aria-labelledby="expanding-title">
+              <div class="expertise-panel__heading">
+                <span class="section-index">{h.expandIndex}</span>
+                <h3 id="expanding-title">{h.expandTitle}</h3>
+                <p>{h.expandDesc}</p>
+              </div>
+              <ul class="skill-cards">
+                {expandingSkills.map(({ id, data }, index) => (
+                  <li class={`skill-card skill-card--${cardTones[(index + 1) % 3]}`}>
+                    <span class="skill-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={skillIcons[data.category] ?? skillIcons['BTP & Applied AI']} /></svg></span>
+                    <span class="skill-card__name">{skillName(id, data.name)}</span><small>{exposureLabel(data.exposure)}</small>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="section section--paper">
+        <div class="page-width">
+          <SectionHeading eyebrow={h.workEyebrow} title={h.workTitle} description={h.workDesc} />
+          <div class="work-list">
+            {orderedProjects.map((project, index) => (
+              <ProjectCard
+                project={project}
+                categoryLabel={projectLabel(project.data.category)}
+                lang={lang}
+                number={String(index + 1).padStart(2, '0')}
+                sequence={h.sequence[index]}
+                tone={cardTones[index % 3]}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section section--white">
+        <div class="page-width">
+          <SectionHeading eyebrow={h.expEyebrow} title={h.expTitle} description={h.expDesc} />
+          <div class="career-layout">
+            {egpc && egpcText && (
+              <article class="career-current">
+                <div class="career-current__top">
+                  <span class="section-index">{h.current}</span>
+                  <p>{dateLabel(egpc.data.startDate, true)} {isAr ? 'حتى الآن' : '– Present'}</p>
+                </div>
+                <p class="career-current__company">{h.egpcName}</p>
+                <h3>{egpcText.role}</h3>
+                <p class="career-current__summary">{egpcText.summary}</p>
+                <ul class="fact-list">
+                  {egpcText.responsibilities.map((item) => <li>{item}</li>)}
+                </ul>
+              </article>
+            )}
+
+            <section class="career-journey" aria-labelledby="corc-title">
+              <div class="career-journey__heading">
+                <span class="section-index">{h.foundation}</span>
+                <p>{h.corcPeriod}</p>
+              </div>
+              <h3 id="corc-title">{h.corcName} <span>CORC</span></h3>
+              <ol class="role-timeline">
+                {corcRoles.map(({ id, data }) => (
+                  <li>
+                    <span class="role-timeline__marker" aria-hidden="true"></span>
+                    <div><h4>{roleName(id, data.role)}</h4><p>{dateLabel(data.startDate, true)} {isAr ? 'إلى' : '–'} {dateLabel(data.endDate, true)}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="credentials" class="section section--paper">
+        <div class="page-width">
+          <SectionHeading eyebrow={h.credEyebrow} title={h.credTitle} description={h.credDesc} />
+          <div class="credentials-grid">
+            <section class="credentials-panel credentials-panel--formal" aria-label={h.formalAria}>
+              {orderedCertifications.length > 0 && <section aria-labelledby="certifications-title"><span class="section-index">{h.formalIndex}</span><h3 id="certifications-title">{h.certsTitle}</h3><ul class="credential-list">{orderedCertifications.map(({ id, data: raw }, index) => { const data = certText(id, raw); return <li class={`cert-card cert-card--${cardTones[index % 3]}`}><span class="cert-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg></span><strong>{data.name}</strong><span>{data.issuer}</span>{raw.issueDate && <time class="credential-list__date" datetime={data.issueDate}>{h.passed(monthYearLabel(data.issueDate))}</time>}</li>; })}</ul></section>}
+              {orderedEducation.length > 0 && <section class="education-list" aria-labelledby="education-title"><span class="section-index">{h.eduIndex}</span><h3 id="education-title">{h.eduTitle}</h3><ol>{orderedEducation.map(({ id, data: raw }) => { const data = { ...raw, ...eduText(id, raw) }; return <li><div><strong>{data.qualification}</strong>{data.fieldOfStudy && <span>{data.fieldOfStudy}</span>}</div><p>{data.institution}{data.endDate && <> · <time datetime={data.endDate}>{data.endDate}</time></>}</p></li>; })}</ol></section>}
+              </section>
+            <section class="credentials-panel credentials-panel--programs" aria-labelledby="programs-title">
+              <span class="section-index">{h.programsIndex}</span>
+              <h3 id="programs-title">{h.programsTitle}</h3>
+              <ul class="program-list">
+                {orderedPrograms.map(({ id, data: raw }, index) => { const data = programText(id, raw); return (
+                  <li class={`program-card program-card--${cardTones[(index + 1) % 3]}`}><span class="program-list__type">{data.type === 'award' ? h.teamAchievement : h.program}</span><div><h4>{data.title}</h4>{((data.organization && data.organization !== data.title) || data.location || data.date) && <p class="program-list__meta">{[data.organization !== data.title ? data.organization : null, data.location, data.date].filter(Boolean).join(' · ')}</p>}<p class="program-list__summary">{data.summary}</p></div></li>
+                ); })}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      {(latestPosts.length > 0 || learnLessons.length > 0) && (
+        <section id="writing" class="section section--white">
+          <div class="page-width">
+            <SectionHeading eyebrow={h.writingEyebrow} title={h.writingTitle} description={h.writingDesc} />
+            <div class="home-writing">
+              {learnLessons.length > 0 && (
+                <a class="home-course" href={learnBase}>
+                  <span class="eyebrow eyebrow--light">{h.courseEyebrow}</span>
+                  <strong>{h.courseTitle}</strong>
+                  <span>{learnCourses.length} {h.parts} · {learnLessons.length} {h.lessonsWord} · {text.minutes(totalMinutes(learnLessons))}</span>
+                  <span class="home-course__cta">{h.courseCta} <span aria-hidden="true">{h.arrow}</span></span>
+                </a>
+              )}
+              {latestPosts.length > 0 && (
+                <ul class="home-posts">
+                  {latestPosts.map((post) => (
+                    <li>
+                      <p class="post-meta"><strong>{post.data.category}</strong><span>{text.minRead(readingMinutes(post.body))}</span></p>
+                      <a href={`${blogBase}${post.id.replace(/^ar\//, '')}/`}>{post.data.title}</a>
+                    </li>
+                  ))}
+                  <li class="home-posts__all"><a href={blogBase}>{h.allArticles} <span aria-hidden="true">{h.arrow}</span></a></li>
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section id="contact" class="contact-section">
+        <div class="contact-section__inner page-width">
+          <div>
+            <p class="eyebrow eyebrow--light">{h.nextStep}</p>
+            <h2>{h.contactTitle1}<br />{h.contactTitle2}</h2>
+            <p>{h.contactBody}</p>
+          </div>
+          <div class="contact-section__actions">
+            {profile.email && <a class="button button--accent" href={`mailto:${profile.email}`}>{h.email}</a>}
+            {profile.linkedin && <a class="button button--teal" href={profile.linkedin}>{h.linkedin} <span aria-hidden="true">↗</span></a>}
+            {profile.resume && <a class="button button--outline-light" href={profile.resume} download>{text.nav.cv} <span aria-hidden="true">↓</span></a>}
+            {profile.phone && <a class="contact-phone" href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}>{h.phone}: <span dir="ltr">{profile.phone}</span></a>}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import CoursePage from '../../../../components/pages/CoursePage.astro';
+import { loadCourses } from '../../../../lib/courses';
+
+export async function getStaticPaths() {
+  const courses = await loadCourses('ar');
+  return courses.map(({ course, lessons }, index) => ({
+    params: { course: course.id },
+    props: { course, lessons, part: index + 1, nextCourse: courses[index + 1]?.course },
+  }));
+}
+
+const { course, lessons, part, nextCourse } = Astro.props;
+---
+
+<CoursePage course={course} lessons={lessons} part={part} nextCourse={nextCourse} lang="ar" />

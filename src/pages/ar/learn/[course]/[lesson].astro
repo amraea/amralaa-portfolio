@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import LessonPage from '../../../../components/pages/LessonPage.astro';
+import { courseHref, lessonHref, loadCourses, slugOf } from '../../../../lib/courses';
+import { isVisible } from '../../../../lib/publishing';
+
+export async function getStaticPaths() {
+  const courses = await loadCourses('ar');
+  const other = new Set((await getCollection('lessons', isVisible)).filter((item) => item.data.lang !== 'ar').map((item) => slugOf(item.id)));
+  const labels = { next: 'الدرس التالي', part: 'الجزء التالي' };
+  return courses.flatMap(({ course, lessons }, courseIndex) => lessons.map((lesson, index) => {
+    const following = courses[courseIndex + 1];
+    const nextLesson = lessons[index + 1];
+    const next = nextLesson
+      ? { href: lessonHref(course.id, nextLesson), title: nextLesson.data.title, label: labels.next }
+      : following
+        ? { href: courseHref('ar', following.course.id), title: following.course.data.title, label: labels.part }
+        : undefined;
+    const previousLesson = lessons[index - 1];
+    const previous = previousLesson ? { href: lessonHref(course.id, previousLesson), title: previousLesson.data.title, label: '' } : undefined;
+    return {
+      params: { course: course.id, lesson: slugOf(lesson.id) },
+      props: { course, lesson, lessons, part: courseIndex + 1, position: index + 1, previous, next, hasOther: other.has(slugOf(lesson.id)) },
+    };
+  }).filter(({ props }) => props.lesson.data.lang === 'ar'));
+}
+
+const props = Astro.props;
+---
+
+<LessonPage {...props} lang="ar" />

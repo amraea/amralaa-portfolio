@@ -1,0 +1,113 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import ShareButtons from '../ShareButtons.astro';
+import { formatDate, isoDate } from '../../lib/publishing';
+import { readingMinutes } from '../../lib/reading';
+import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/posts';
+import { localePath, t, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Props { post: Post; related: Post[]; lang?: Lang }
+const { post, related, lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const text = t(lang);
+const { data } = post;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body);
+const path = postHref(post);
+const shareUrl = new URL(path, Astro.site ?? 'https://amralaa.site').href;
+const alternates = await alternatePostPath(post);
+const altHref = isAr ? alternates.en ?? '/blog/' : alternates.ar ?? '/ar/blog/';
+const category = isAr ? categoryAr[data.category] ?? data.category : data.category;
+const c = isAr ? {
+  author: 'عمرو علاء الدين أحمد', home: 'الرئيسية', blog: 'المدونة', updated: 'آخر تحديث', draft: 'مسودة، تظهر على preview فقط',
+  share: 'شارك المقال', shareEnd: 'وجدته مفيدًا؟ شاركه', tags: 'الوسوم',
+  bio: 'أعمل في دعم SAP FI/CO في الهيئة المصرية العامة للبترول، بخلفية في الموازنة والتحليل المالي. وأدرّس SAP FI أيضًا.',
+  about: 'عنّي', learn: 'تعلّم SAP FI', keep: 'اقرأ أيضًا',
+} : {
+  author: 'Amr AlaaEldin Ahmed', home: 'Home', blog: 'Blog', updated: 'Updated', draft: 'Draft, visible on preview only',
+  share: 'Share', shareEnd: 'Found this useful? Share it', tags: 'Tags',
+  bio: 'Finance professional working in SAP FI/CO support at EGPC, with a background in budgeting and financial analysis. I also teach SAP FI.',
+  about: 'About me', learn: 'Learn SAP FI', keep: 'Keep reading',
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: isoDate(data.date),
+  dateModified: isoDate(data.updated ?? data.date),
+  inLanguage: data.lang,
+  author: { '@type': 'Person', name: 'Amr AlaaEldin Ahmed', url: 'https://amralaa.site/' },
+};
+---
+
+<BaseLayout
+  title={`${data.title} | ${c.author}`}
+  description={data.description}
+  ogType="article"
+  ogImage={data.cover}
+  ogImageAlt={data.coverAlt}
+  noindex={data.draft}
+  lang={data.lang}
+  alternates={alternates}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="blog" altHref={altHref} />
+    <main class="content-page page-width">
+      <article class="article article--centered">
+        <header class="article__header">
+          <ol class="breadcrumb">
+            <li><a href={localePath(lang, '/')}>{c.home}</a></li>
+            <li><a href={localePath(lang, '/blog/')}>{c.blog}</a></li>
+            <li>{category}</li>
+          </ol>
+          <h1>{data.title}</h1>
+          <p class="article__lead">{data.description}</p>
+          <p class="post-meta">
+            <strong>{category}</strong>
+            <time datetime={isoDate(data.date)}>{formatDate(data.date, lang)}</time>
+            {data.updated && <span>{c.updated} <time datetime={isoDate(data.updated)}>{formatDate(data.updated, lang)}</time></span>}
+            <span>{text.minRead(minutes)}</span>
+            {data.draft && <span class="draft-badge">{c.draft}</span>}
+          </p>
+          <ShareButtons url={shareUrl} title={data.title} label={c.share} />
+        </header>
+        {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} loading="eager" />}
+        <div class="prose"><Content /></div>
+        {data.tags.length > 0 && <ul class="tag-list" aria-label={c.tags}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+
+        <ShareButtons url={shareUrl} title={data.title} label={c.shareEnd} />
+
+        <aside class="author-box">
+          <span class="site-brand__monogram" aria-hidden="true">AA</span>
+          <div>
+            <p class="author-box__name">{c.author}</p>
+            <p>{c.bio}</p>
+            <p class="author-box__links"><a href={`${localePath(lang, '/')}#about`}>{c.about}</a><a href={localePath(lang, '/learn/')}>{c.learn}</a></p>
+          </div>
+        </aside>
+      </article>
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title">{c.keep}</h2>
+          <ul class="post-grid post-grid--three">
+            {related.map((item) => (
+              <li class="post-card" lang={item.data.lang} dir={item.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+                <p class="post-meta"><strong>{isAr ? categoryAr[item.data.category] ?? item.data.category : item.data.category}</strong><span>{text.minRead(readingMinutes(item.body))}</span></p>
+                <h3><a href={postHref(item)}>{item.data.title}</a></h3>
+                <p>{item.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>

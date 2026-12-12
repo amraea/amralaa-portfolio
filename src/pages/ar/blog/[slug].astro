@@ -1,0 +1,20 @@
+---
+import BlogPostPage from '../../../components/pages/BlogPostPage.astro';
+import { loadPosts, ownPosts } from '../../../lib/posts';
+import { slugOf } from '../../../lib/courses';
+
+export async function getStaticPaths() {
+  const list = await loadPosts('ar');
+  const posts = await ownPosts('ar');
+  return posts.map((post) => {
+    const others = list.filter((other) => slugOf(other.id) !== slugOf(post.id));
+    const sameCategory = others.filter((other) => other.data.category === post.data.category);
+    const rest = others.filter((other) => other.data.category !== post.data.category);
+    return { params: { slug: slugOf(post.id) }, props: { post, related: [...sameCategory, ...rest].slice(0, 3) } };
+  });
+}
+
+const { post, related } = Astro.props;
+---
+
+<BlogPostPage post={post} related={related} lang="ar" />

@@ -1,66 +1,116 @@
 ---
+import type { Lang } from '../../i18n';
+
 interface Props {
   kind: 'analytics' | 'process' | 'agent';
   before?: string[];
   after?: string[];
   dimensions?: string[];
   areas?: string[];
+  lang?: Lang;
 }
 
-const { kind, before = [], after = [], dimensions = [], areas = [] } = Astro.props;
-const analyticsSteps = [
-  { title: 'SAP support', note: 'Operational activity across companies' },
-  { title: 'Data', note: 'Ticket, workload, problem and resolution information' },
-  { title: 'Patterns', note: 'Recurrence, workload and critical issues' },
-  { title: 'Root-cause opportunities', note: 'Signals for further investigation' },
-  { title: 'Process improvement', note: 'Standardization or potential automation to explore' },
-];
-const agentSteps = [
-  { title: 'Maintenance context', note: 'Order and operation data' },
-  { title: 'Readiness and constraints', note: 'Planning context to consider alongside the order' },
-  { title: 'Structured SAP context', note: 'SAP CAP · HANA Cloud · APIs' },
-  { title: 'AI-assisted reasoning', note: 'Joule / AI-agent concepts' },
-  { title: 'Blockers, risks and next actions', note: 'Information surfaced for planner review' },
-  { title: 'Planner decision', note: 'Human judgment remains the final step' },
-];
+const { kind, before = [], after = [], dimensions = [], areas = [], lang = 'en' } = Astro.props;
+const copy = {
+  en: {
+    analyticsSteps: [
+      { title: 'SAP support', note: 'Operational activity across companies' },
+      { title: 'Data', note: 'Ticket, workload, problem and resolution information' },
+      { title: 'Patterns', note: 'Recurrence, workload and critical issues' },
+      { title: 'Root-cause opportunities', note: 'Signals for further investigation' },
+      { title: 'Process improvement', note: 'Standardization or potential automation to explore' },
+    ],
+    agentSteps: [
+      { title: 'Maintenance context', note: 'Order and operation data' },
+      { title: 'Readiness and constraints', note: 'Planning context to consider alongside the order' },
+      { title: 'Structured SAP context', note: 'SAP CAP · HANA Cloud · APIs' },
+      { title: 'AI-assisted reasoning', note: 'Joule / AI-agent concepts' },
+      { title: 'Blockers, risks and next actions', note: 'Information surfaced for planner review' },
+      { title: 'Planner decision', note: 'Human judgment remains the final step' },
+    ],
+    analyticsKicker: 'FROM DATA TO IMPROVEMENT',
+    analyticsTitle: 'Make operational patterns visible for investigation.',
+    dimensions: 'SUPPORT ANALYSIS DIMENSIONS',
+    analyticsNote: 'Patterns prompt further investigation; they do not establish root causes.',
+    processKicker: 'FROM REPETITION TO STANDARDIZATION',
+    processTitle: 'Rethink how a cross-company need enters the process.',
+    before: 'BEFORE', beforeTitle: 'Separate company requests',
+    after: 'AFTER', afterTitle: 'Consolidated request flow',
+    areas: 'SEVEN MASTER-DATA REQUEST AREAS',
+    processNote: 'A process concept illustrating consolidated requests; it does not specify unverified workflow or system steps.',
+    agentKicker: 'HOW THE CONCEPT FIT TOGETHER',
+    agentTitle: 'An exploratory path from maintenance context to decision support.',
+    agentNote: 'Conceptual flow; recommended actions support planner judgment.',
+  },
+  ar: {
+    analyticsSteps: [
+      { title: 'دعم SAP', note: 'النشاط التشغيلي عبر الشركات' },
+      { title: 'البيانات', note: 'معلومات التذاكر وحجم العمل والمشكلات والحلول' },
+      { title: 'الأنماط', note: 'التكرار وحجم العمل والحالات الحرجة' },
+      { title: 'فرص لفحص الأسباب الجذرية', note: 'مؤشرات تستحق مزيدًا من الفحص' },
+      { title: 'تحسين الإجراءات', note: 'توحيد أو أتمتة محتملة تستحق الاستكشاف' },
+    ],
+    agentSteps: [
+      { title: 'سياق الصيانة', note: 'بيانات الأوامر والعمليات' },
+      { title: 'الجاهزية والقيود', note: 'سياق التخطيط الذي يُراعى مع الأمر' },
+      { title: 'سياق SAP منظم', note: 'SAP CAP · HANA Cloud · APIs' },
+      { title: 'تحليل بمساعدة الذكاء الاصطناعي', note: 'مفاهيم Joule ووكلاء الذكاء الاصطناعي' },
+      { title: 'العوائق والمخاطر والخطوات التالية', note: 'معلومات تُعرض على المخطط للمراجعة' },
+      { title: 'قرار المخطط', note: 'الحكم البشري يظل الخطوة الأخيرة' },
+    ],
+    analyticsKicker: 'من البيانات إلى التحسين',
+    analyticsTitle: 'إظهار الأنماط التشغيلية لفحصها.',
+    dimensions: 'أبعاد تحليل الدعم',
+    analyticsNote: 'الأنماط تدفع لمزيد من الفحص، لكنها لا تثبت الأسباب الجذرية.',
+    processKicker: 'من التكرار إلى التوحيد',
+    processTitle: 'إعادة التفكير في طريقة دخول احتياج مشترك إلى الإجراء.',
+    before: 'قبل', beforeTitle: 'طلب منفصل لكل شركة',
+    after: 'بعد', afterTitle: 'مسار طلب موحد',
+    areas: 'سبعة مجالات لطلبات البيانات الرئيسية',
+    processNote: 'تصور للإجراء يوضح فكرة الطلب الموحد، ولا يحدد خطوات نظام أو مسار عمل غير مؤكدة.',
+    agentKicker: 'كيف تترابط الفكرة',
+    agentTitle: 'مسار استكشافي من سياق الصيانة إلى دعم القرار.',
+    agentNote: 'مسار تصوري، والخطوات المقترحة تدعم حكم المخطط ولا تحل محله.',
+  },
+}[lang];
 ---
 
 {kind === 'analytics' && (
   <figure class="study-visual study-visual--analytics" aria-labelledby="analytics-flow-title">
-    <figcaption id="analytics-flow-title"><span class="study-kicker">FROM DATA TO IMPROVEMENT</span><h2>Make operational patterns visible for investigation.</h2></figcaption>
+    <figcaption id="analytics-flow-title"><span class="study-kicker">{copy.analyticsKicker}</span><h2>{copy.analyticsTitle}</h2></figcaption>
     <ol class="analytics-flow">
-      {analyticsSteps.map((step) => <li><strong>{step.title}</strong><span>{step.note}</span></li>)}
+      {copy.analyticsSteps.map((step) => <li><strong>{step.title}</strong><span>{step.note}</span></li>)}
     </ol>
-    {dimensions.length > 0 && <div class="visual-evidence"><p>SUPPORT ANALYSIS DIMENSIONS</p><ul>{dimensions.map((dimension) => <li>{dimension}</li>)}</ul></div>}
-    <p class="study-visual__note">Patterns prompt further investigation; they do not establish root causes.</p>
+    {dimensions.length > 0 && <div class="visual-evidence"><p>{copy.dimensions}</p><ul>{dimensions.map((dimension) => <li>{dimension}</li>)}</ul></div>}
+    <p class="study-visual__note">{copy.analyticsNote}</p>
   </figure>
 )}
 
 {kind === 'process' && (
   <figure class="study-visual study-visual--process" aria-labelledby="process-flow-title">
-    <figcaption id="process-flow-title"><span class="study-kicker">FROM REPETITION TO STANDARDIZATION</span><h2>Rethink how a cross-company need enters the process.</h2></figcaption>
+    <figcaption id="process-flow-title"><span class="study-kicker">{copy.processKicker}</span><h2>{copy.processTitle}</h2></figcaption>
     <div class="before-after">
       <section aria-labelledby="before-title">
-        <h3 id="before-title"><span>BEFORE</span> Separate company requests</h3>
+        <h3 id="before-title"><span>{copy.before}</span> {copy.beforeTitle}</h3>
         <ol>{before.map((step, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{step}</li>)}</ol>
       </section>
-      <div class="before-after__divider" aria-hidden="true">→</div>
+      <div class="before-after__divider" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</div>
       <section aria-labelledby="after-title">
-        <h3 id="after-title"><span>AFTER</span> Consolidated request flow</h3>
+        <h3 id="after-title"><span>{copy.after}</span> {copy.afterTitle}</h3>
         <ol>{after.map((step, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{step}</li>)}</ol>
       </section>
     </div>
-    {areas.length > 0 && <div class="visual-evidence"><p>SEVEN MASTER-DATA REQUEST AREAS</p><ul>{areas.map((area) => <li>{area}</li>)}</ul></div>}
-    <p class="study-visual__note">A process concept illustrating consolidated requests; it does not specify unverified workflow or system steps.</p>
+    {areas.length > 0 && <div class="visual-evidence"><p>{copy.areas}</p><ul>{areas.map((area) => <li>{area}</li>)}</ul></div>}
+    <p class="study-visual__note">{copy.processNote}</p>
   </figure>
 )}
 
 {kind === 'agent' && (
   <figure class="study-visual study-visual--agent" aria-labelledby="agent-flow-title">
-    <figcaption id="agent-flow-title"><span class="study-kicker">HOW THE CONCEPT FIT TOGETHER</span><h2>An exploratory path from maintenance context to decision support.</h2></figcaption>
+    <figcaption id="agent-flow-title"><span class="study-kicker">{copy.agentKicker}</span><h2>{copy.agentTitle}</h2></figcaption>
     <ol class="agent-flow">
-      {agentSteps.map((step) => <li><span class="agent-flow__node" aria-hidden="true"></span><div><strong>{step.title}</strong><span>{step.note}</span></div></li>)}
+      {copy.agentSteps.map((step) => <li><span class="agent-flow__node" aria-hidden="true"></span><div><strong>{step.title}</strong><span>{step.note}</span></div></li>)}
     </ol>
-    <p class="study-visual__note">Conceptual flow; recommended actions support planner judgment.</p>
+    <p class="study-visual__note">{copy.agentNote}</p>
   </figure>
 )}
