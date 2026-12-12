@@ -11,6 +11,8 @@ tcodes:
   - F.14
   - FBD3
 lang: ar
+cover: "/images/blog/ar-lesson-recurring-entries-cover.jpg"
+coverAlt: "غلاف درس: القيود المتكررة والاستحقاقات"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: القيود المتكررة والاستحقاقات](/images/blog/ar-lesson-recurring-entries-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | أنشئ النموذج | FBD1 | جدول التشغيل ورأس المستند والسطور |

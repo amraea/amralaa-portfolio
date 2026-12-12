@@ -11,6 +11,8 @@ tcodes:
   - F-48
   - F-54
 lang: en
+cover: "/images/blog/lesson-vendor-down-payments-cover.jpg"
+coverAlt: "Cover image for the lesson: Down payments to vendors"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ When a company pays before receiving the invoice, the payment is an asset (an ad
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Down payments to vendors](/images/blog/lesson-vendor-down-payments-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Request | F-47 | Optional, for approval and payment run |

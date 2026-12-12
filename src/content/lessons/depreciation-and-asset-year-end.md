@@ -11,6 +11,8 @@ tcodes:
   - AJRW
   - AJAB
 lang: en
+cover: "/images/blog/lesson-depreciation-and-asset-year-end-cover.jpg"
+coverAlt: "Cover image for the lesson: Depreciation runs and asset year end"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ Depreciation is a month-end step finance cannot skip, and the asset year must be
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Depreciation runs and asset year end](/images/blog/lesson-depreciation-and-asset-year-end-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Post depreciation | AFAB | Company code, year, period, test run first |

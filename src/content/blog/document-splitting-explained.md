@@ -9,6 +9,8 @@ tags:
   - Profit center
   - Segment
 lang: en
+cover: "/images/blog/document-splitting-explained-cover.jpg"
+coverAlt: "Cover image for the article: Document splitting explained without the jargon"
 draft: false
 ---
 
@@ -21,6 +23,8 @@ A company that reports by segment or profit center wants more than revenue and e
 Take a vendor invoice of 1,000 with two expense lines, 600 on profit center A and 400 on profit center B. Without splitting, the 1,000 payable has no profit center. With splitting, SAP writes the payable as 600 for A and 400 for B, so each profit center balances on its own.
 
 That is all document splitting is: SAP copying the account assignment from the lines that have one to the lines that don't, so every document balances per characteristic.
+
+![Map of the topics covered in this article: Document splitting explained without the jargon](/images/blog/document-splitting-explained-figure.webp)
 
 ## The three pieces of setup
 

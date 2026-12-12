@@ -10,6 +10,8 @@ tcodes:
   - FBMP
   - F150
 lang: ar
+cover: "/images/blog/ar-lesson-dunning-cover.jpg"
+coverAlt: "غلاف درس: المطالبات: تذكير العملاء"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: المطالبات: تذكير العملاء](/images/blog/ar-lesson-dunning-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف الإجراء | FBMP | المستويات والأيام والرسوم والنماذج |

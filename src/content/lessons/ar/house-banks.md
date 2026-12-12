@@ -11,6 +11,8 @@ tcodes:
   - FI01
   - FS00
 lang: ar
+cover: "/images/blog/ar-lesson-house-banks-cover.jpg"
+coverAlt: "غلاف درس: البنوك الداخلية والحسابات البنكية"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: البنوك الداخلية والحسابات البنكية](/images/blog/ar-lesson-house-banks-figure.webp)
 | الخطوة | المكان | ماذا تفعل |
 | --- | --- | --- |
 | دليل البنوك | FI01 | أنشئ مفتاح البنك |

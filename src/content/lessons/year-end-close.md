@@ -11,6 +11,8 @@ tcodes:
   - OB58
   - F.07
 lang: en
+cover: "/images/blog/lesson-year-end-close-cover.jpg"
+coverAlt: "Cover image for the lesson: Year-end close and financial statements"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ Year end turns twelve months of postings into a balance sheet and an income stat
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Year-end close and financial statements](/images/blog/lesson-year-end-close-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Carry forward G/L | FAGLGVTR | Ledger, company code, new year |

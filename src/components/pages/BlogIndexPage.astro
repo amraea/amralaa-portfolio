@@ -61,6 +61,7 @@ const c = isAr ? {
             <ul class="post-grid" data-posts>
               {posts.map((post, index) => (
                 <li class:list={['post-card', { 'post-card--featured': index === 0 }]} data-category={categorySlug(post.data.category)} lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+                  {post.data.cover && <a class="post-card__media" href={postHref(post)} aria-hidden="true" tabindex="-1"><img src={post.data.cover} alt="" width="1200" height="630" loading={index < 3 ? 'eager' : 'lazy'} /></a>}
                   {index === 0 && <p class="post-card__flag">{c.latest}</p>}
                   <p class="post-meta">
                     <strong>{categoryName(post.data.category)}</strong>

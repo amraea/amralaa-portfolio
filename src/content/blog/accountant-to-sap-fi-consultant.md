@@ -8,6 +8,8 @@ tags:
   - SAP FI
   - Learning path
 lang: en
+cover: "/images/blog/accountant-to-sap-fi-consultant-cover.jpg"
+coverAlt: "Cover image for the article: From accountant to SAP FI consultant: a practical roadmap"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ Many SAP FI consultants started as accountants. Accounting is the hardest part t
 ## Stage 1: understand the structure
 
 Company code, chart of accounts, fiscal year variant, posting periods, currencies. If you can explain why a posting needs each of these, you are ready for the next stage.
+
+![Map of the topics covered in this article: From accountant to SAP FI consultant: a practical roadmap](/images/blog/accountant-to-sap-fi-consultant-figure.webp)
 
 ## Stage 2: the general ledger
 

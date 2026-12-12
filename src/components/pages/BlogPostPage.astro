@@ -77,7 +77,7 @@ const structuredData = {
           </p>
           <ShareButtons url={shareUrl} title={data.title} label={c.share} />
         </header>
-        {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} loading="eager" />}
+        {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" />}
         <div class="prose"><Content /></div>
         {data.tags.length > 0 && <ul class="tag-list" aria-label={c.tags}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
 

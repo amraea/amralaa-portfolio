@@ -11,6 +11,8 @@ tcodes:
   - AJRW
   - AJAB
 lang: ar
+cover: "/images/blog/ar-lesson-depreciation-and-asset-year-end-cover.jpg"
+coverAlt: "غلاف درس: تشغيل الإهلاك وإقفال سنة الأصول"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: تشغيل الإهلاك وإقفال سنة الأصول](/images/blog/ar-lesson-depreciation-and-asset-year-end-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | رحّل الإهلاك | AFAB | الـ Company code والسنة والفترة، والاختبار أولًا |

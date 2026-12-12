@@ -12,6 +12,8 @@ tcodes:
   - FAGLB03
   - F-03
 lang: ar
+cover: "/images/blog/ar-lesson-reconciliation-and-open-items-cover.jpg"
+coverAlt: "غلاف درس: حسابات المطابقة والبنود المفتوحة"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: حسابات المطابقة والبنود المفتوحة](/images/blog/ar-lesson-reconciliation-and-open-items-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | اضبط الحساب | FS00 | نوع حساب المطابقة أو إدارة البنود المفتوحة |

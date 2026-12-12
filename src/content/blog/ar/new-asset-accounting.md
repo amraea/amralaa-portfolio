@@ -8,6 +8,8 @@ tags:
   - S/4HANA
   - Depreciation areas
 lang: ar
+cover: "/images/blog/ar-new-asset-accounting-cover.jpg"
+coverAlt: "غلاف مقال: محاسبة الأصول الجديدة في S/4HANA: ما الذي تغيّر"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ draft: false
 ## ترحيل فوري لكل منطقة
 
 في محاسبة الأصول الكلاسيكية، كانت منطقة الدفاتر (Book area) وحدها تُرحَّل فوريًا، والمناطق الأخرى تُرحَّل بشكل دوري. الآن كل منطقة إهلاك (Depreciation area) تمثل Ledger تُرحَّل فوريًا إلى الـ Ledger الصحيح.
+
+![خريطة موضوعات المقال: محاسبة الأصول الجديدة في S/4HANA: ما الذي تغيّر](/images/blog/ar-new-asset-accounting-figure.webp)
 
 ## مناطق مرتبطة بالمبادئ المحاسبية
 

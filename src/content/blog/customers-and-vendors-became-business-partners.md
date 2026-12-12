@@ -9,6 +9,8 @@ tags:
   - Master data
   - S/4HANA
 lang: en
+cover: "/images/blog/customers-and-vendors-became-business-partners-cover.jpg"
+coverAlt: "Cover image for the article: Why customers and vendors became Business Partners"
 draft: false
 ---
 
@@ -19,6 +21,8 @@ Anyone moving from ECC to S/4HANA notices it on day one: XK01 and XD01 are gone.
 In ECC, a company that both sells to and buys from the same supplier kept two records with two addresses and two bank details. When one changed, the other often didn't.
 
 The Business Partner model keeps one central record for the organization or person, and adds roles for what you do with them. The FI vendor role and FI customer role carry the finance data, and the same partner can hold both.
+
+![Map of the topics covered in this article: Why customers and vendors became Business Partners](/images/blog/customers-and-vendors-became-business-partners-figure.webp)
 
 ## What did not change
 

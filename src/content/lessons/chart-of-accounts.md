@@ -10,6 +10,8 @@ tcodes:
   - OB13
   - OB62
 lang: en
+cover: "/images/blog/lesson-chart-of-accounts-cover.jpg"
+coverAlt: "Cover image for the lesson: The chart of accounts"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ The chart of accounts is the list of G/L accounts a company code can post to. Wh
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: The chart of accounts](/images/blog/lesson-chart-of-accounts-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Define the chart | OB13 | Key, description, language, account number length |

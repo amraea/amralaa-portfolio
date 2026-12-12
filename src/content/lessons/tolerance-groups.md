@@ -11,6 +11,8 @@ tcodes:
   - OB57
   - OBA3
 lang: en
+cover: "/images/blog/lesson-tolerance-groups-cover.jpg"
+coverAlt: "Cover image for the lesson: Tolerance groups and posting limits"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ Tolerances protect the company from large mistakes and save time on small differ
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Tolerance groups and posting limits](/images/blog/lesson-tolerance-groups-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Define employee tolerance groups | OBA4 | Blank group plus groups for seniors |

@@ -10,6 +10,8 @@ tcodes:
   - FBMP
   - F150
 lang: en
+cover: "/images/blog/lesson-dunning-cover.jpg"
+coverAlt: "Cover image for the lesson: Dunning: reminding customers"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ Dunning is the automatic version of "please pay us". It saves collectors time an
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Dunning: reminding customers](/images/blog/lesson-dunning-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Define the procedure | FBMP | Levels, days, charges, forms |

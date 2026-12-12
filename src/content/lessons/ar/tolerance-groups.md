@@ -11,6 +11,8 @@ tcodes:
   - OB57
   - OBA3
 lang: ar
+cover: "/images/blog/ar-lesson-tolerance-groups-cover.jpg"
+coverAlt: "غلاف درس: مجموعات التسامح وحدود الترحيل"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: مجموعات التسامح وحدود الترحيل](/images/blog/ar-lesson-tolerance-groups-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف مجموعات تسامح الموظفين | OBA4 | المجموعة الفارغة ومجموعات لكبار الموظفين |

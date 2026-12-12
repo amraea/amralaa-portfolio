@@ -9,6 +9,8 @@ duration: 10 min
 tcodes:
   - OB41
 lang: ar
+cover: "/images/blog/ar-lesson-posting-keys-cover.jpg"
+coverAlt: "غلاف درس: مفاتيح الترحيل (Posting keys)"
 draft: false
 ---
 
@@ -29,6 +31,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: مفاتيح الترحيل (Posting keys)](/images/blog/ar-lesson-posting-keys-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | اعرض مفاتيح الترحيل | OB41 | انظر إلى 40 و50 و01 و31 لترى المدين والدائن والـ Field status |

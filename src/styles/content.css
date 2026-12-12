@@ -300,3 +300,17 @@
 [dir="rtl"] .lesson-pager__next { text-align: left; }
 [dir="rtl"] .prose pre, [dir="rtl"] .prose code { direction: ltr; text-align: left; }
 [dir="rtl"] .prose table { direction: rtl; }
+
+/* Cover images on article cards, the article page and the lesson page */
+.article__cover { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.prose img { display: block; width: 100%; margin: 28px 0; border-radius: var(--radius); }
+.post-card { --card-pad: 24px; }
+.post-card__media { display: block; margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 10px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; }
+.post-card__media img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; transition: transform .4s ease; }
+.post-card:hover .post-card__media img { transform: scale(1.03); }
+.post-card--featured { --card-pad: clamp(26px, 3vw, 40px); }
+@media (min-width: 801px) {
+  .post-card--featured:has(.post-card__media) { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); column-gap: clamp(24px, 3vw, 44px); align-items: center; }
+  .post-card--featured:has(.post-card__media) > :not(.post-card__media) { grid-column: 1; }
+  .post-card--featured .post-card__media { grid-column: 2; grid-row: 1 / span 6; margin: 0; border-radius: var(--radius); box-shadow: 0 20px 40px -18px rgb(0 0 0 / 55%); }
+}

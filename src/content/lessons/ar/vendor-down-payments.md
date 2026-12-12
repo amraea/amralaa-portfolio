@@ -11,6 +11,8 @@ tcodes:
   - F-48
   - F-54
 lang: ar
+cover: "/images/blog/ar-lesson-vendor-down-payments-cover.jpg"
+coverAlt: "غلاف درس: الدفعات المقدمة للموردين"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: الدفعات المقدمة للموردين](/images/blog/ar-lesson-vendor-down-payments-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | الطلب | F-47 | اختياري، للموافقة ولتشغيل السداد |

@@ -10,6 +10,8 @@ tcodes:
   - OBA7
   - FBN1
 lang: en
+cover: "/images/blog/lesson-document-types-and-number-ranges-cover.jpg"
+coverAlt: "Cover image for the lesson: Document types and number ranges"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ The document type tells you, and the auditors, what kind of business event creat
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Document types and number ranges](/images/blog/lesson-document-types-and-number-ranges-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Review document types | OBA7 | Check number range key and allowed account types |

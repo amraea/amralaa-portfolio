@@ -38,6 +38,8 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
   title={`${numbers.get(lesson.id)} ${data.title} | ${course.data.title}`}
   description={data.description}
   ogType="article"
+  ogImage={data.cover}
+  ogImageAlt={data.coverAlt}
   noindex={data.draft || course.data.draft}
   lang={lang}
   alternates={hasOther ? { en: enPath, ar: arPath } : isAr ? { ar: arPath } : { en: enPath }}
@@ -63,6 +65,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
             </p>
             <div class="lesson-progress" role="progressbar" aria-label={c.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={`width: ${progress}%`}></span></div>
           </header>
+          {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" />}
           {data.tcodes.length > 0 && (
             <div class="tcode-box">
               <p>{c.tcodes}</p>

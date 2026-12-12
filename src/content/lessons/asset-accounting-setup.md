@@ -12,6 +12,8 @@ tcodes:
   - OAOA
   - AO90
 lang: en
+cover: "/images/blog/lesson-asset-accounting-setup-cover.jpg"
+coverAlt: "Cover image for the lesson: Asset accounting setup"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ Asset accounting is where many projects lose time, because a small setting in th
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Asset accounting setup](/images/blog/lesson-asset-accounting-setup-figure.webp)
 | Step | Where | What you do |
 | --- | --- | --- |
 | Copy chart of depreciation | EC08 | From the country reference |

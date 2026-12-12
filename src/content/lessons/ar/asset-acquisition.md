@@ -12,6 +12,8 @@ tcodes:
   - ABZON
   - AW01N
 lang: ar
+cover: "/images/blog/ar-lesson-asset-acquisition-cover.jpg"
+coverAlt: "غلاف درس: إنشاء الأصول واقتناؤها"
 draft: false
 ---
 
@@ -29,6 +31,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: إنشاء الأصول واقتناؤها](/images/blog/ar-lesson-asset-acquisition-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | أنشئ الأصل | AS01 | الفئة ومركز التكلفة والعمر الإنتاجي |

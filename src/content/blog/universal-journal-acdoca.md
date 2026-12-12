@@ -9,6 +9,8 @@ tags:
   - S/4HANA
   - Reporting
 lang: en
+cover: "/images/blog/universal-journal-acdoca-cover.jpg"
+coverAlt: "Cover image for the article: The Universal Journal (ACDOCA) in plain words"
 draft: false
 ---
 
@@ -17,6 +19,8 @@ If you learned SAP on ECC, you remember reconciling FI with CO, and the asset re
 ## What it is
 
 Every posting line from finance and controlling is written to ACDOCA once. One row carries the G/L account, the amounts in several currencies, the cost center, profit center, segment, functional area, asset, material and more.
+
+![Map of the topics covered in this article: The Universal Journal (ACDOCA) in plain words](/images/blog/universal-journal-acdoca-figure.webp)
 
 ## What it replaces
 

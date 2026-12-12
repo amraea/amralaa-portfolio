@@ -11,6 +11,8 @@ tcodes:
   - FBV0
   - FBV3
 lang: en
+cover: "/images/blog/lesson-park-and-post-cover.jpg"
+coverAlt: "Cover image for the lesson: Parking and posting documents"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ Parking supports the four-eyes principle: a junior accountant enters, a senior c
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Parking and posting documents](/images/blog/lesson-park-and-post-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Park a G/L document | FV50 | Same screen as FB50 with a Park button |

@@ -12,6 +12,8 @@ tcodes:
   - OX16
   - OBY6
 lang: en
+cover: "/images/blog/lesson-fi-enterprise-structure-cover.jpg"
+coverAlt: "Cover image for the lesson: Company and company code"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ Every FI document is posted in a **company code**. Before a single G/L account, 
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Company and company code](/images/blog/lesson-fi-enterprise-structure-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Define the company | OX15 | Key, name, country, currency |

@@ -11,6 +11,8 @@ tcodes:
   - FI01
   - FS00
 lang: en
+cover: "/images/blog/lesson-house-banks-cover.jpg"
+coverAlt: "Cover image for the lesson: House banks and bank accounts"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ Every payment and every bank statement needs to know which bank and which G/L ac
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: House banks and bank accounts](/images/blog/lesson-house-banks-figure.webp)
 | Step | Where | What you do |
 | --- | --- | --- |
 | Bank directory | FI01 | Create the bank key |

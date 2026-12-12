@@ -11,6 +11,8 @@ tcodes:
   - F-32
   - FBRA
 lang: en
+cover: "/images/blog/lesson-incoming-payments-cover.jpg"
+coverAlt: "Cover image for the lesson: Incoming payments and payment differences"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ Matching cash to invoices keeps receivables accurate and tells collections who s
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Incoming payments and payment differences](/images/blog/lesson-incoming-payments-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Post the payment | F-28 | Bank, amount, customer, process open items |

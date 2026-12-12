@@ -9,6 +9,8 @@ tags:
   - S/4HANA
   - Reporting
 lang: ar
+cover: "/images/blog/ar-universal-journal-acdoca-cover.jpg"
+coverAlt: "غلاف مقال: الـ Universal Journal (ACDOCA) بكلام بسيط"
 draft: false
 ---
 
@@ -17,6 +19,8 @@ draft: false
 ## ما هو
 
 كل سطر قيد من المالية والتكاليف يُكتب في ACDOCA مرة واحدة. والصف الواحد يحمل حساب الأستاذ العام، والمبالغ بعدة عملات، ومركز التكلفة، ومركز الربح، والقطاع، والمجال الوظيفي، والأصل، والمادة، وغيرها.
+
+![خريطة موضوعات المقال: الـ Universal Journal (ACDOCA) بكلام بسيط](/images/blog/ar-universal-journal-acdoca-figure.webp)
 
 ## ماذا يحل محله
 

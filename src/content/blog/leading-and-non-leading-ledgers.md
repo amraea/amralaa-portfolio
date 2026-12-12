@@ -9,6 +9,8 @@ tags:
   - IFRS
   - Local GAAP
 lang: en
+cover: "/images/blog/leading-and-non-leading-ledgers-cover.jpg"
+coverAlt: "Cover image for the article: Leading, non-leading and extension ledgers"
 draft: false
 ---
 
@@ -17,6 +19,8 @@ Companies often need two sets of books: one under group rules such as IFRS and o
 ## The leading ledger
 
 Ledger 0L is the leading ledger. Every company code is assigned to it, and it normally follows the group accounting principle. Controlling reads from it.
+
+![Map of the topics covered in this article: Leading, non-leading and extension ledgers](/images/blog/leading-and-non-leading-ledgers-figure.webp)
 
 ## Non-leading ledgers
 

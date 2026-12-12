@@ -8,6 +8,8 @@ tags:
   - Business Partner
   - S/4HANA
 lang: ar
+cover: "/images/blog/ar-master-data-across-companies-cover.jpg"
+coverAlt: "غلاف مقال: البيانات الرئيسية عبر عشر شركات مشكلة مالية"
 draft: false
 ---
 
@@ -21,6 +23,8 @@ draft: false
 - بيانات بنكية تغيرت في مكان ولم تتغير في مكان آخر.
 
 ولا شيء من هذا خطأ في النظام. كل واحد منها قرار في البيانات الرئيسية اتُّخذ من غير رؤية الصورة كاملة.
+
+![خريطة موضوعات المقال: البيانات الرئيسية عبر عشر شركات مشكلة مالية](/images/blog/ar-master-data-across-companies-figure.webp)
 
 ## النمط المعتاد: طلب لكل شركة
 

@@ -8,6 +8,8 @@ tags:
   - G/L accounts
   - Clearing
 lang: ar
+cover: "/images/blog/ar-open-item-management-on-gl-accounts-cover.jpg"
+coverAlt: "غلاف مقال: إدارة البنود المفتوحة على حسابات الأستاذ العام: متى ولماذا"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ draft: false
 ## ماذا تفعل
 
 في حساب يُدار بالبنود المفتوحة، يظل كل سطر مفتوحًا حتى تتم مطابقته (تسويته) مع سطور أخرى يكون مجموعها صفرًا. وتستطيع التقارير أن تعرض فقط ما زال مفتوحًا.
+
+![خريطة موضوعات المقال: إدارة البنود المفتوحة على حسابات الأستاذ العام: متى ولماذا](/images/blog/ar-open-item-management-on-gl-accounts-figure.webp)
 
 ## حسابات يجب أن تُدار بها
 

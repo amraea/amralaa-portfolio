@@ -11,6 +11,8 @@ tcodes:
   - FF_5
   - FEBAN
 lang: en
+cover: "/images/blog/lesson-bank-statements-cover.jpg"
+coverAlt: "Cover image for the lesson: Bank statements and reconciliation"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ Bank reconciliation proves that cash in SAP matches cash in the bank. Auditors c
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Bank statements and reconciliation](/images/blog/lesson-bank-statements-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Enter manually | FF67 | Statement header and lines |

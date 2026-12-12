@@ -11,6 +11,8 @@ tcodes:
   - MIRO
   - FBL1N
 lang: en
+cover: "/images/blog/lesson-vendor-invoices-cover.jpg"
+coverAlt: "Cover image for the lesson: Vendor invoices"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ Vendor invoices create the liabilities you will pay later. The way they are ente
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Vendor invoices](/images/blog/lesson-vendor-invoices-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Enter a non-PO invoice | FB60 | Vendor, invoice date, amount, tax, expense line |

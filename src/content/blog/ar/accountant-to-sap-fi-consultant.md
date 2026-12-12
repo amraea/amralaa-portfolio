@@ -8,6 +8,8 @@ tags:
   - SAP FI
   - Learning path
 lang: ar
+cover: "/images/blog/ar-accountant-to-sap-fi-consultant-cover.jpg"
+coverAlt: "غلاف مقال: من محاسب إلى استشاري SAP FI: خارطة طريق عملية"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ draft: false
 ## المرحلة 1: افهم الهيكل
 
 الـ Company code، ودليل الحسابات (Chart of accounts)، والـ Fiscal year variant، وفترات الترحيل، والعملات. إذا كنت تستطيع أن تشرح لماذا يحتاج كل قيد إلى كل واحد من هذه العناصر، فأنت جاهز للمرحلة التالية.
+
+![خريطة موضوعات المقال: من محاسب إلى استشاري SAP FI: خارطة طريق عملية](/images/blog/ar-accountant-to-sap-fi-consultant-figure.webp)
 
 ## المرحلة 2: دفتر الأستاذ العام
 

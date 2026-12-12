@@ -10,6 +10,8 @@ tcodes:
   - OBA7
   - FBN1
 lang: ar
+cover: "/images/blog/ar-lesson-document-types-and-number-ranges-cover.jpg"
+coverAlt: "غلاف درس: أنواع المستندات ونطاقات الترقيم"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: أنواع المستندات ونطاقات الترقيم](/images/blog/ar-lesson-document-types-and-number-ranges-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | راجع أنواع المستندات | OBA7 | راجع مفتاح نطاق الترقيم وأنواع الحسابات المسموح بها |

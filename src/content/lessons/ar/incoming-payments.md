@@ -11,6 +11,8 @@ tcodes:
   - F-32
   - FBRA
 lang: ar
+cover: "/images/blog/ar-lesson-incoming-payments-cover.jpg"
+coverAlt: "غلاف درس: المقبوضات وفروق السداد"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: المقبوضات وفروق السداد](/images/blog/ar-lesson-incoming-payments-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | رحّل السداد | F-28 | البنك والمبلغ والعميل ومعالجة البنود المفتوحة |

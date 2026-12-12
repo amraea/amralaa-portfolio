@@ -9,6 +9,8 @@ tags:
   - IFRS
   - Local GAAP
 lang: ar
+cover: "/images/blog/ar-leading-and-non-leading-ledgers-cover.jpg"
+coverAlt: "غلاف مقال: الـ Ledgers الرئيسية وغير الرئيسية والإضافية (Extension)"
 draft: false
 ---
 
@@ -17,6 +19,8 @@ draft: false
 ## الـ Ledger الرئيسي (Leading ledger)
 
 الـ Ledger رقم 0L هو الـ Ledger الرئيسي. كل Company code مرتبط به، وهو عادةً يتبع المبدأ المحاسبي للمجموعة. ومنه تقرأ محاسبة التكاليف (Controlling).
+
+![خريطة موضوعات المقال: الـ Ledgers الرئيسية وغير الرئيسية والإضافية (Extension)](/images/blog/ar-leading-and-non-leading-ledgers-figure.webp)
 
 ## الـ Ledgers غير الرئيسية (Non-leading ledgers)
 

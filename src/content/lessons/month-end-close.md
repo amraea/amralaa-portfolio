@@ -12,6 +12,8 @@ tcodes:
   - FAGL_FCV
   - FAGLB03
 lang: en
+cover: "/images/blog/lesson-month-end-close-cover.jpg"
+coverAlt: "Cover image for the lesson: Month-end close in FI"
 draft: false
 ---
 
@@ -31,6 +33,8 @@ A clean month end is the result of everything earlier in this course. This lesso
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Month-end close in FI](/images/blog/lesson-month-end-close-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Recurring entries | F.14 | Post for the period |

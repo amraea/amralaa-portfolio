@@ -10,6 +10,8 @@ tcodes:
   - FB70
   - FBL5N
 lang: ar
+cover: "/images/blog/ar-lesson-customer-invoices-cover.jpg"
+coverAlt: "غلاف درس: فواتير العملاء"
 draft: false
 ---
 
@@ -25,6 +27,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: فواتير العملاء](/images/blog/ar-lesson-customer-invoices-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | أدخل فاتورة | FB70 | العميل وتاريخ الفاتورة والمبلغ والضريبة وسطر الإيراد |

@@ -8,6 +8,8 @@ tags:
   - Business Partner
   - S/4HANA
 lang: en
+cover: "/images/blog/master-data-across-companies-cover.jpg"
+coverAlt: "Cover image for the article: Master data across ten companies is a finance problem"
 draft: false
 ---
 
@@ -21,6 +23,8 @@ When a group runs several companies on one SAP system, master data is often trea
 - Bank details changed in one place and not in another.
 
 None of these is a system bug. Each one is a master data decision made without the full picture.
+
+![Map of the topics covered in this article: Master data across ten companies is a finance problem](/images/blog/master-data-across-companies-figure.webp)
 
 ## The pattern: one request per company
 

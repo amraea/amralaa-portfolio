@@ -9,6 +9,8 @@ tags:
   - Profit center
   - Segment
 lang: ar
+cover: "/images/blog/ar-document-splitting-explained-cover.jpg"
+coverAlt: "غلاف مقال: تقسيم المستندات (Document splitting) بلا مصطلحات معقدة"
 draft: false
 ---
 
@@ -21,6 +23,8 @@ draft: false
 خذ فاتورة مورد بقيمة 1,000 فيها سطرا مصروف، 600 على مركز الربح A و400 على مركز الربح B. من غير تقسيم، يبقى الالتزام البالغ 1,000 بلا مركز ربح. ومع التقسيم، يسجل SAP الالتزام 600 على A و400 على B، فيتوازن كل مركز ربح وحده.
 
 هذا كل ما يفعله تقسيم المستندات: SAP ينسخ التوجيه المحاسبي (Account assignment) من السطور التي لها توجيه إلى السطور التي ليس لها، بحيث يتوازن كل مستند على مستوى كل خاصية.
+
+![خريطة موضوعات المقال: تقسيم المستندات (Document splitting) بلا مصطلحات معقدة](/images/blog/ar-document-splitting-explained-figure.webp)
 
 ## الأجزاء الثلاثة للإعداد
 

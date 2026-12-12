@@ -9,6 +9,8 @@ duration: 20 min
 tcodes:
   - BP
 lang: en
+cover: "/images/blog/lesson-business-partner-cover.jpg"
+coverAlt: "Cover image for the lesson: Business partners: customers and vendors in S/4HANA"
 draft: false
 ---
 
@@ -25,6 +27,8 @@ In S/4HANA you cannot create a vendor in XK01 or a customer in XD01 anymore. Eve
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Business partners: customers and vendors in S/4HANA](/images/blog/lesson-business-partner-figure.webp)
 | Step | Where | What you do |
 | --- | --- | --- |
 | Create the partner | BP | Choose organization or person, grouping |

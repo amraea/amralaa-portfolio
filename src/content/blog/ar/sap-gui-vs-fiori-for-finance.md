@@ -8,6 +8,8 @@ tags:
   - SAP GUI
   - User experience
 lang: ar
+cover: "/images/blog/ar-sap-gui-vs-fiori-for-finance-cover.jpg"
+coverAlt: "غلاف مقال: SAP GUI أم Fiori: ماذا يستخدم مستخدمو المالية"
 draft: false
 ---
 
@@ -18,6 +20,8 @@ draft: false
 - **التطبيقات التحليلية** مثل تحليل القيود اليومية وميزان المراجعة، مع فلاتر والتعمق في التفاصيل (Drill-down) على ACDOCA.
 - **التطبيقات الموجودة في Fiori فقط**، مثل Manage Bank Accounts وعدد من تطبيقات الإقفال والتقارير.
 - **الموافقات والمهام البسيطة** للمستخدمين غير الدائمين وللمديرين، بما في ذلك على الموبايل.
+
+![خريطة موضوعات المقال: SAP GUI أم Fiori: ماذا يستخدم مستخدمو المالية](/images/blog/ar-sap-gui-vs-fiori-for-finance-figure.webp)
 
 ## أين ما زال SAP GUI شائعًا
 

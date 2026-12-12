@@ -13,6 +13,8 @@ tcodes:
   - OBBP
   - OB52
 lang: en
+cover: "/images/blog/lesson-fiscal-year-and-posting-periods-cover.jpg"
+coverAlt: "Cover image for the lesson: Fiscal year variant and posting periods"
 draft: false
 ---
 
@@ -29,6 +31,8 @@ Every posting gets a fiscal year and a period from its posting date. If the peri
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Fiscal year variant and posting periods](/images/blog/lesson-fiscal-year-and-posting-periods-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Define or choose a fiscal year variant | OB29 | Use a standard one where possible |

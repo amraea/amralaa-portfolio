@@ -10,6 +10,8 @@ tcodes:
   - OBC4
   - OBC5
 lang: en
+cover: "/images/blog/lesson-field-status-cover.jpg"
+coverAlt: "Cover image for the lesson: Field status: which fields appear on a posting"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ When a posting says "cost center is a required field" or a field you need is mis
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Field status: which fields appear on a posting](/images/blog/lesson-field-status-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Define or copy the variant | OBC4 | Usually copy 0001 to your own variant |

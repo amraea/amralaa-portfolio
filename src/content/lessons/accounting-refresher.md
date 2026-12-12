@@ -8,6 +8,8 @@ order: 3
 duration: 15 min
 tcodes: []
 lang: en
+cover: "/images/blog/lesson-accounting-refresher-cover.jpg"
+coverAlt: "Cover image for the lesson: The accounting you need before SAP"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ draft: false
 SAP will not teach you accounting. It assumes you know it. Most students who struggle with FI are really struggling with the journal entry behind the screen.
 
 ## Key ideas
+
+![Key ideas in this lesson: The accounting you need before SAP](/images/blog/lesson-accounting-refresher-figure.webp)
 
 - **Five account types.** Assets, liabilities and equity sit on the balance sheet. Revenue and expenses sit on the income statement.
 - **Debit and credit.** Assets and expenses increase with a debit. Liabilities, equity and revenue increase with a credit.

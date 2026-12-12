@@ -9,6 +9,8 @@ duration: 10 min
 tcodes:
   - OB41
 lang: en
+cover: "/images/blog/lesson-posting-keys-cover.jpg"
+coverAlt: "Cover image for the lesson: Posting keys"
 draft: false
 ---
 
@@ -29,6 +31,8 @@ In classic SAP GUI posting screens such as F-02 you enter a posting key on every
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Posting keys](/images/blog/lesson-posting-keys-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Display posting keys | OB41 | Look at 40, 50, 01, 31 to see debit/credit and field status |

@@ -10,6 +10,8 @@ tcodes:
   - FB08
   - F.80
 lang: en
+cover: "/images/blog/lesson-reversals-cover.jpg"
+coverAlt: "Cover image for the lesson: Reversing a document"
 draft: false
 ---
 
@@ -25,6 +27,8 @@ In SAP you do not delete or edit amounts on a posted document. You reverse it, s
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Reversing a document](/images/blog/lesson-reversals-figure.webp)
 | Step | T-code | What you do |
 | --- | --- | --- |
 | Reverse one document | FB08 | Document number, year, reason |

@@ -10,6 +10,8 @@ tcodes:
   - FB50
   - FB03
 lang: ar
+cover: "/images/blog/ar-lesson-first-journal-entry-cover.jpg"
+coverAlt: "غلاف درس: أول قيد يومية لك"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: أول قيد يومية لك](/images/blog/ar-lesson-first-journal-entry-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | أدخل القيد | FB50 | رأس المستند، ثم سطرا المدين والدائن |

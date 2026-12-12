@@ -9,6 +9,8 @@ duration: 20 min
 tcodes:
   - FINSC_LEDGER
 lang: en
+cover: "/images/blog/lesson-ledgers-and-universal-journal-cover.jpg"
+coverAlt: "Cover image for the lesson: Ledgers and the Universal Journal"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ In older SAP systems, FI, CO, asset accounting and the material ledger each kept
 
 ## In the system
 
+
+![Steps and transaction codes in this lesson: Ledgers and the Universal Journal](/images/blog/lesson-ledgers-and-universal-journal-figure.webp)
 | Step | Where | What you do |
 | --- | --- | --- |
 | Review ledgers | FINSC_LEDGER | Check 0L is the leading ledger and add others if needed |

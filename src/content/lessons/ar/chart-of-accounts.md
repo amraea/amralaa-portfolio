@@ -10,6 +10,8 @@ tcodes:
   - OB13
   - OB62
 lang: ar
+cover: "/images/blog/ar-lesson-chart-of-accounts-cover.jpg"
+coverAlt: "غلاف درس: دليل الحسابات"
 draft: false
 ---
 
@@ -27,6 +29,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: دليل الحسابات](/images/blog/ar-lesson-chart-of-accounts-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف الدليل | OB13 | المفتاح والوصف واللغة وطول رقم الحساب |

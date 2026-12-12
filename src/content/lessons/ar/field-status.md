@@ -10,6 +10,8 @@ tcodes:
   - OBC4
   - OBC5
 lang: ar
+cover: "/images/blog/ar-lesson-field-status-cover.jpg"
+coverAlt: "غلاف درس: الـ Field status: أي الحقول تظهر في القيد"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: الـ Field status: أي الحقول تظهر في القيد](/images/blog/ar-lesson-field-status-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف الـ Variant أو انسخه | OBC4 | غالبًا انسخ 0001 إلى Variant خاص بك |

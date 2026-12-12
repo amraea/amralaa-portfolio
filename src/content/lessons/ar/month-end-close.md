@@ -12,6 +12,8 @@ tcodes:
   - FAGL_FCV
   - FAGLB03
 lang: ar
+cover: "/images/blog/ar-lesson-month-end-close-cover.jpg"
+coverAlt: "غلاف درس: إقفال نهاية الشهر في FI"
 draft: false
 ---
 
@@ -31,6 +33,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: إقفال نهاية الشهر في FI](/images/blog/ar-lesson-month-end-close-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | القيود المتكررة | F.14 | رحّلها للفترة |

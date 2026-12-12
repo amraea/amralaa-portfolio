@@ -10,6 +10,8 @@ tcodes:
   - FB03
   - FAGLL03H
 lang: ar
+cover: "/images/blog/ar-lesson-document-splitting-cover.jpg"
+coverAlt: "غلاف درس: تقسيم المستندات"
 draft: false
 ---
 
@@ -26,6 +28,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: تقسيم المستندات](/images/blog/ar-lesson-document-splitting-figure.webp)
 | الخطوة | المكان | ماذا تفعل |
 | --- | --- | --- |
 | فعّل التقسيم وحدد الخصائص | SPRO > Financial Accounting > General Ledger Accounting > Business Transactions > Document Splitting | طريقة التقسيم والخصائص وZero balance |

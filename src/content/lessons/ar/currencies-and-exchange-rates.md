@@ -11,6 +11,8 @@ tcodes:
   - OB07
   - OB08
 lang: ar
+cover: "/images/blog/ar-lesson-currencies-and-exchange-rates-cover.jpg"
+coverAlt: "غلاف درس: العملات وأسعار الصرف"
 draft: false
 ---
 
@@ -28,6 +30,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: العملات وأسعار الصرف](/images/blog/ar-lesson-currencies-and-exchange-rates-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | راجع أكواد العملات | OY03 | العملات موجودة بشكل قياسي ونادرًا ما تتغير |

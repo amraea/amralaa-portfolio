@@ -13,6 +13,8 @@ tcodes:
   - OBBP
   - OB52
 lang: ar
+cover: "/images/blog/ar-lesson-fiscal-year-and-posting-periods-cover.jpg"
+coverAlt: "غلاف درس: الـ Fiscal year variant وفترات الترحيل"
 draft: false
 ---
 
@@ -29,6 +31,8 @@ draft: false
 
 ## في النظام
 
+
+![خطوات الدرس وأكواد المعاملات: الـ Fiscal year variant وفترات الترحيل](/images/blog/ar-lesson-fiscal-year-and-posting-periods-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف Fiscal year variant أو اختر واحدًا | OB29 | استخدم الـ Variant القياسي كلما أمكن |

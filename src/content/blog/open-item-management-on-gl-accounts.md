@@ -8,6 +8,8 @@ tags:
   - G/L accounts
   - Clearing
 lang: en
+cover: "/images/blog/open-item-management-on-gl-accounts-cover.jpg"
+coverAlt: "Cover image for the article: Open item management on G/L accounts: when and why"
 draft: false
 ---
 
@@ -16,6 +18,8 @@ Open item management is a single checkbox in FS00. It looks small but it changes
 ## What it does
 
 On an open item account, each line stays open until it is matched (cleared) against other lines that net to zero. Reports can show only what is still open.
+
+![Map of the topics covered in this article: Open item management on G/L accounts: when and why](/images/blog/open-item-management-on-gl-accounts-figure.webp)
 
 ## Accounts that should have it
 
