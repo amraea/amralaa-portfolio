@@ -43,3 +43,13 @@ Articles live in `src/content/blog/*.md` and SAP FI lessons in `src/content/less
 - To add a course: create it in Courses, then add its file name to the `course` select options for lessons in `.pages.yml`.
 
 A project appears on the homepage and gets a case-study page only when its narrative exists in `src/content/caseStudies.ts`.
+
+## Production deployment (amralaa.site)
+
+`.github/workflows/production-deployment.yml` publishes the site to amralaa.site. It is manual only and stays off until all of these are set:
+
+1. Repository secrets `PROD_FTP_HOST`, `PROD_FTP_PORT`, `PROD_FTP_USER`, `PROD_FTP_PASSWORD` for an FTP account whose root is the folder that serves amralaa.site.
+2. A `production` environment (Settings > Environments) with yourself as a required reviewer.
+3. The repository variable `PRODUCTION_DEPLOY_ENABLED` set to `true`.
+
+Run it from Actions on branch `rebuild/astro` and type `amralaa.site` to confirm. Before uploading it checks that no public page has noindex and no draft is included, saves the live files it will replace as a 30 day artifact, then uploads without deleting anything. It never changes DNS or the domain.

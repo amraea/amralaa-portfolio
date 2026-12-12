@@ -1,0 +1,203 @@
+name: Production deployment (amralaa.site)
+
+# Manual only. This workflow never runs on push, schedule or pull request.
+# It deploys only when ALL of these are true:
+#   1. It is started by hand from the Actions tab on branch rebuild/astro.
+#   2. The repository variable PRODUCTION_DEPLOY_ENABLED is set to "true".
+#   3. The person starting it types amralaa.site in the confirm_domain box.
+#   4. The "production" environment approves it (add yourself as a required
+#      reviewer in Settings > Environments > production).
+# It uploads the built site over explicit FTPS and never deletes, renames or
+# changes permissions on the server. It does not touch DNS or the domain.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_domain:
+        description: 'Type amralaa.site to confirm a live deployment'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy-production:
+    if: >-
+      github.ref == 'refs/heads/rebuild/astro' &&
+      vars.PRODUCTION_DEPLOY_ENABLED == 'true' &&
+      inputs.confirm_domain == 'amralaa.site'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://amralaa.site
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js and pnpm
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          install: false
+          cache: true
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static site for production
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: pnpm build
+
+      - name: Verify production build
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d dist
+          required_files=(
+            dist/index.html
+            dist/404.html
+            dist/sitemap-index.xml
+            dist/robots.txt
+            dist/favicon.svg
+            dist/assets/cv.pdf
+            dist/blog/index.html
+            dist/learn/index.html
+          )
+          for file in "${required_files[@]}"; do
+            test -f "$file"
+          done
+
+          # A live page must never carry noindex (the 404 page is the only exception).
+          if grep -rl --include='*.html' 'noindex' dist | grep -v '^dist/404.html$'; then
+            echo 'Found noindex on a page that should be public. Stopping.' >&2
+            exit 1
+          fi
+
+          # Drafts must stay off the live site.
+          if grep -rl --include='*.html' 'draft-badge' dist; then
+            echo 'Found draft content in the production build. Stopping.' >&2
+            exit 1
+          fi
+
+          # The live site must not point search engines at the preview host.
+          if grep -rl 'preview.amralaa.site' dist; then
+            echo 'Found a preview.amralaa.site reference in the production build. Stopping.' >&2
+            exit 1
+          fi
+
+          grep -q 'https://amralaa.site/sitemap-index.xml' dist/robots.txt
+          file_count=$(find dist -type f | wc -l | tr -d ' ')
+          printf 'Production build verified; generated files: %s\n' "$file_count"
+
+      - name: Check production FTPS secrets
+        shell: bash
+        env:
+          PROD_FTP_HOST: ${{ secrets.PROD_FTP_HOST }}
+          PROD_FTP_PORT: ${{ secrets.PROD_FTP_PORT }}
+          PROD_FTP_USER: ${{ secrets.PROD_FTP_USER }}
+          PROD_FTP_PASSWORD: ${{ secrets.PROD_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ "$PROD_FTP_HOST" =~ ^[A-Za-z0-9.-]+$ ]]
+          [[ "$PROD_FTP_PORT" =~ ^[0-9]+$ ]]
+          (( PROD_FTP_PORT > 0 && PROD_FTP_PORT <= 65535 ))
+          [[ -n "$PROD_FTP_USER" && -n "$PROD_FTP_PASSWORD" ]]
+          echo 'Production FTPS secrets are present.'
+
+      - name: Back up live files that will be replaced
+        shell: bash
+        env:
+          PROD_FTP_HOST: ${{ secrets.PROD_FTP_HOST }}
+          PROD_FTP_PORT: ${{ secrets.PROD_FTP_PORT }}
+          PROD_FTP_USER: ${{ secrets.PROD_FTP_USER }}
+          PROD_FTP_PASSWORD: ${{ secrets.PROD_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          ftp_root="ftp://$PROD_FTP_HOST:$PROD_FTP_PORT"
+          mkdir -p backup
+          # Root listing, so you can see what was on the server before this run.
+          curl --fail --silent --show-error --connect-timeout 15 --max-time 60 \
+            --ssl-reqd --ftp-pasv --list-only \
+            --user "$PROD_FTP_USER:$PROD_FTP_PASSWORD" \
+            "$ftp_root/" > backup/root-listing.txt
+          saved=0
+          while IFS= read -r -d '' file; do
+            relative_path="${file#dist/}"
+            mkdir -p "backup/$(dirname "$relative_path")"
+            # A file that does not exist yet on the server is skipped.
+            if curl --fail --silent --connect-timeout 15 --max-time 120 \
+              --ssl-reqd --ftp-pasv \
+              --user "$PROD_FTP_USER:$PROD_FTP_PASSWORD" \
+              --output "backup/$relative_path" \
+              "$ftp_root/$relative_path"; then
+              saved=$((saved + 1))
+            else
+              rm -f "backup/$relative_path"
+            fi
+          done < <(find dist -type f -print0)
+          printf 'Backed up %s existing files that this run will replace.\n' "$saved"
+
+      - name: Keep the backup as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-backup-${{ github.run_id }}
+          path: backup
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Deploy files over explicit FTPS
+        shell: bash
+        env:
+          PROD_FTP_HOST: ${{ secrets.PROD_FTP_HOST }}
+          PROD_FTP_PORT: ${{ secrets.PROD_FTP_PORT }}
+          PROD_FTP_USER: ${{ secrets.PROD_FTP_USER }}
+          PROD_FTP_PASSWORD: ${{ secrets.PROD_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          ftp_root="ftp://$PROD_FTP_HOST:$PROD_FTP_PORT"
+          uploaded_count=0
+          while IFS= read -r -d '' file; do
+            relative_path="${file#dist/}"
+            # STOR replaces matching files only. No delete, rename or permission change.
+            curl --fail --silent --show-error --connect-timeout 15 --max-time 120 \
+              --ssl-reqd --ftp-pasv --ftp-create-dirs \
+              --user "$PROD_FTP_USER:$PROD_FTP_PASSWORD" \
+              --upload-file "$file" \
+              "$ftp_root/$relative_path"
+            uploaded_count=$((uploaded_count + 1))
+          done < <(find dist -type f -print0)
+          (( uploaded_count > 0 ))
+          printf 'Production deployment uploaded %s files.\n' "$uploaded_count"
+
+      - name: Verify live URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin='https://amralaa.site'
+          paths=(
+            /
+            /blog/
+            /learn/
+            /sitemap-index.xml
+            /robots.txt
+            /assets/cv.pdf
+          )
+          for path in "${paths[@]}"; do
+            status=$(curl --fail --silent --show-error --connect-timeout 15 --max-time 45 \
+              --output /dev/null --write-out '%{http_code}' "$origin$path")
+            [[ "$status" == '200' ]]
+            printf 'Live URL reachable: %s (HTTP %s)\n' "$path" "$status"
+          done
+          if curl --fail --silent --max-time 45 "$origin/" | grep -q 'noindex'; then
+            echo 'The live home page still carries noindex.' >&2
+            exit 1
+          fi
+          echo 'Live home page is indexable.'
