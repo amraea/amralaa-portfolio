@@ -2,39 +2,95 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { groupModules, levelLabel, loadCourses } from '../../lib/courses';
+import PageHero from '../../components/PageHero.astro';
+import { formatMinutes, groupModules, lessonNumbers, levelLabel, loadCourses, totalMinutes } from '../../lib/courses';
 import '../../styles/content.css';
 
 const courses = await loadCourses();
+const allLessons = courses.flatMap(({ lessons }) => lessons);
+const moduleCount = courses.reduce((sum, { lessons }) => sum + groupModules(lessons).length, 0);
+const first = courses[0];
+const firstLesson = first?.lessons[0];
+const stats = courses.length > 0 ? [
+  { value: String(courses.length), label: courses.length === 1 ? 'Course' : 'Courses' },
+  { value: String(moduleCount), label: 'Modules' },
+  { value: String(allLessons.length), label: 'Lessons' },
+  { value: formatMinutes(totalMinutes(allLessons)), label: 'Reading time' },
+] : [];
 ---
 
-<BaseLayout title="Learn SAP FI | Amr AlaaEldin Ahmed" description="Structured SAP FI lessons, organised by course and module, based on real training sessions.">
+<BaseLayout title="Learn SAP FI | Amr AlaaEldin Ahmed" description="A free, step-by-step SAP FI course on S/4HANA: enterprise structure, general ledger, payables, receivables, bank, assets and closing.">
   <div id="top" class="site-shell">
-    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
-    <main class="content-page page-width">
-      <header class="content-intro">
-        <p class="eyebrow">Learn SAP FI</p>
-        <h1>SAP FI, one module at a time</h1>
-        <p>Structured lessons drawn from the SAP FI course I teach: the configuration, the transaction codes and the finance logic behind them.</p>
-      </header>
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" current="learn" />
+    <main>
+      <PageHero
+        eyebrow="Learn SAP FI"
+        title="SAP FI on S/4HANA, step by step"
+        lead="A free course in plain language. Each lesson explains why a setting matters, what to do in the system, the mistakes to avoid and a short exercise."
+        stats={stats}
+      >
+        {firstLesson && (
+          <div class="page-hero__actions">
+            <a class="button button--blue" href={`/learn/${first.course.id}/${firstLesson.id}/`}>Start with lesson 1.1 <span aria-hidden="true">→</span></a>
+            <a class="button button--outline-light" href="#curriculum">See the full index</a>
+          </div>
+        )}
+      </PageHero>
 
-      {courses.length === 0 ? (
-        <p class="content-empty">The first lessons are on their way.</p>
-      ) : (
-        <ul class="course-list">
-          {courses.map(({ course, lessons }) => (
-            <li class="post-card" lang={course.data.lang} dir={course.data.lang === 'ar' ? 'rtl' : 'ltr'}>
-              <p class="post-meta">
-                <strong>{levelLabel[course.data.level]}</strong>
-                <span>{groupModules(lessons).length} modules · {lessons.length} lessons</span>
-                {course.data.draft && <span class="draft-badge">Draft</span>}
-              </p>
-              <h2><a href={`/learn/${course.id}/`}>{course.data.title}</a></h2>
-              <p>{course.data.description}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+      <div class="content-page page-width">
+        <section class="learn-steps" aria-labelledby="how-title">
+          <h2 id="how-title" class="visually-hidden">How to use this course</h2>
+          <ol>
+            <li><strong>Follow the order.</strong> Each lesson builds on the one before it, from company code to year-end close.</li>
+            <li><strong>Practice in a sandbox.</strong> Every lesson ends with a short exercise you can do in a training client.</li>
+            <li><strong>Keep the T-codes.</strong> The transaction codes for each lesson are listed at the top for quick reference.</li>
+          </ol>
+        </section>
+
+        {courses.length === 0 ? (
+          <p class="content-empty">The first lessons are on their way.</p>
+        ) : (
+          <div id="curriculum" class="curriculum">
+            {courses.map(({ course, lessons }, courseIndex) => {
+              const modules = groupModules(lessons);
+              const numbers = lessonNumbers(modules);
+              return (
+                <section class="curriculum-part" lang={course.data.lang} dir={course.data.lang === 'ar' ? 'rtl' : 'ltr'} aria-labelledby={`part-${course.id}`}>
+                  <header class="curriculum-part__header">
+                    <p class="curriculum-part__label">Part {courseIndex + 1} · {levelLabel[course.data.level]}</p>
+                    <h2 id={`part-${course.id}`}><a href={`/learn/${course.id}/`}>{course.data.title}</a></h2>
+                    <p>{course.data.description}</p>
+                    <p class="post-meta">
+                      <span>{modules.length} modules</span>
+                      <span>{lessons.length} lessons</span>
+                      <span>{formatMinutes(totalMinutes(lessons))}</span>
+                      {course.data.draft && <span class="draft-badge">Draft</span>}
+                    </p>
+                  </header>
+                  <div class="curriculum-modules">
+                    {modules.map((module, moduleIndex) => (
+                      <div class="curriculum-module">
+                        <h3><span>Module {moduleIndex + 1}</span>{module.title}</h3>
+                        <ol class="lesson-rows">
+                          {module.lessons.map((lesson) => (
+                            <li>
+                              <a href={`/learn/${course.id}/${lesson.id}/`}>
+                                <span class="lesson-rows__number">{numbers.get(lesson.id)}</span>
+                                <span class="lesson-rows__title">{lesson.data.title}{lesson.data.draft && <> <span class="draft-badge">Draft</span></>}</span>
+                                {lesson.data.duration && <small>{lesson.data.duration}</small>}
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </main>
     <SiteFooter />
   </div>

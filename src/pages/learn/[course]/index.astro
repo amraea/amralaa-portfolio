@@ -2,50 +2,72 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
-import { groupModules, levelLabel, loadCourses } from '../../../lib/courses';
+import PageHero from '../../../components/PageHero.astro';
+import { formatMinutes, groupModules, lessonNumbers, levelLabel, loadCourses, totalMinutes } from '../../../lib/courses';
 import '../../../styles/content.css';
 
 export async function getStaticPaths() {
   const courses = await loadCourses();
-  return courses.map(({ course, lessons }) => ({ params: { course: course.id }, props: { course, lessons } }));
+  return courses.map(({ course, lessons }, index) => ({
+    params: { course: course.id },
+    props: { course, lessons, part: index + 1, nextCourse: courses[index + 1]?.course },
+  }));
 }
 
-const { course, lessons } = Astro.props;
+const { course, lessons, part, nextCourse } = Astro.props;
 const modules = groupModules(lessons);
+const numbers = lessonNumbers(modules);
 const { data } = course;
 ---
 
 <BaseLayout title={`${data.title} | Learn SAP FI`} description={data.description} noindex={data.draft} lang={data.lang}>
   <div id="top" class="site-shell">
-    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
-    <main class="content-page page-width">
-      <header class="content-intro">
-        <ol class="breadcrumb" dir="ltr">
-          <li><a href="/">Home</a></li>
-          <li><a href="/learn/">Learn SAP FI</a></li>
-        </ol>
-        <h1>{data.title}</h1>
-        <p>{data.description}</p>
-        <p class="post-meta" style="margin-top: 12px">
-          <strong>{levelLabel[data.level]}</strong>
-          <span>{modules.length} modules · {lessons.length} lessons</span>
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" current="learn" />
+    <main>
+      <PageHero
+        crumbs={[{ href: '/', label: 'Home' }, { href: '/learn/', label: 'Learn SAP FI' }, { label: `Part ${part}` }]}
+        eyebrow={`Part ${part} · ${levelLabel[data.level]}`}
+        title={data.title}
+        lead={data.description}
+        stats={[
+          { value: String(modules.length), label: 'Modules' },
+          { value: String(lessons.length), label: 'Lessons' },
+          { value: formatMinutes(totalMinutes(lessons)), label: 'Reading time' },
+        ]}
+      >
+        <div class="page-hero__actions">
+          <a class="button button--blue" href={`/learn/${course.id}/${lessons[0].id}/`}>Start lesson 1.1 <span aria-hidden="true">→</span></a>
           {data.draft && <span class="draft-badge">Draft, visible on preview only</span>}
-        </p>
-      </header>
+        </div>
+      </PageHero>
 
-      <ol class="module-list">
-        {modules.map((module, index) => (
-          <li class="module">
-            <span class="module__index">Module {index + 1}</span>
-            <h2>{module.title}</h2>
-            <ol class="lesson-links">
-              {module.lessons.map((lesson) => (
-                <li><a href={`/learn/${course.id}/${lesson.id}/`}><span>{lesson.data.title}{lesson.data.draft && <> <span class="draft-badge">Draft</span></>}</span>{lesson.data.duration && <small>{lesson.data.duration}</small>}</a></li>
-              ))}
-            </ol>
-          </li>
-        ))}
-      </ol>
+      <div class="content-page page-width">
+        <ol class="module-list">
+          {modules.map((module, index) => (
+            <li class="module">
+              <div class="module__head">
+                <span class="module__index">Module {index + 1}</span>
+                <h2>{module.title}</h2>
+                <small>{module.lessons.length} lessons · {formatMinutes(totalMinutes(module.lessons))}</small>
+              </div>
+              <ol class="lesson-rows">
+                {module.lessons.map((lesson) => (
+                  <li>
+                    <a href={`/learn/${course.id}/${lesson.id}/`}>
+                      <span class="lesson-rows__number">{numbers.get(lesson.id)}</span>
+                      <span class="lesson-rows__title">{lesson.data.title}{lesson.data.draft && <> <span class="draft-badge">Draft</span></>}<em>{lesson.data.description}</em></span>
+                      {lesson.data.duration && <small>{lesson.data.duration}</small>}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))}
+        </ol>
+        {nextCourse && (
+          <p class="course-next">Finished this part? Continue with <a href={`/learn/${nextCourse.id}/`}>{nextCourse.data.title}</a>.</p>
+        )}
+      </div>
     </main>
     <SiteFooter />
   </div>

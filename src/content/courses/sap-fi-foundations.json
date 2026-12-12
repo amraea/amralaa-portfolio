@@ -1,8 +1,8 @@
 {
   "title": "SAP FI Foundations",
-  "description": "The enterprise structure, master data and everyday postings every SAP FI consultant and key user needs, in the order they are configured.",
+  "description": "Start here. What SAP FI is, how a company is set up in the system, the general ledger settings behind every posting, G/L accounts, and your first journal entries.",
   "level": "beginner",
   "order": 1,
   "lang": "en",
-  "draft": true
+  "draft": false
 }
