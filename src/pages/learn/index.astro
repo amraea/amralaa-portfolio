@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { groupModules, levelLabel, loadCourses } from '../../lib/courses';
+import '../../styles/content.css';
+
+const courses = await loadCourses();
+---
+
+<BaseLayout title="Learn SAP FI | Amr AlaaEldin Ahmed" description="Structured SAP FI lessons, organised by course and module, based on real training sessions.">
+  <div id="top" class="site-shell">
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
+    <main class="content-page page-width">
+      <header class="content-intro">
+        <p class="eyebrow">Learn SAP FI</p>
+        <h1>SAP FI, one module at a time</h1>
+        <p>Structured lessons drawn from the SAP FI course I teach: the configuration, the transaction codes and the finance logic behind them.</p>
+      </header>
+
+      {courses.length === 0 ? (
+        <p class="content-empty">The first lessons are on their way.</p>
+      ) : (
+        <ul class="course-list">
+          {courses.map(({ course, lessons }) => (
+            <li class="post-card" lang={course.data.lang} dir={course.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+              <p class="post-meta">
+                <strong>{levelLabel[course.data.level]}</strong>
+                <span>{groupModules(lessons).length} modules · {lessons.length} lessons</span>
+                {course.data.draft && <span class="draft-badge">Draft</span>}
+              </p>
+              <h2><a href={`/learn/${course.id}/`}>{course.data.title}</a></h2>
+              <p>{course.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>

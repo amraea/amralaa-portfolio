@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { groupModules, levelLabel, loadCourses } from '../../../lib/courses';
+import '../../../styles/content.css';
+
+export async function getStaticPaths() {
+  const courses = await loadCourses();
+  return courses.map(({ course, lessons }) => ({ params: { course: course.id }, props: { course, lessons } }));
+}
+
+const { course, lessons } = Astro.props;
+const modules = groupModules(lessons);
+const { data } = course;
+---
+
+<BaseLayout title={`${data.title} | Learn SAP FI`} description={data.description} noindex={data.draft} lang={data.lang}>
+  <div id="top" class="site-shell">
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
+    <main class="content-page page-width">
+      <header class="content-intro">
+        <ol class="breadcrumb" dir="ltr">
+          <li><a href="/">Home</a></li>
+          <li><a href="/learn/">Learn SAP FI</a></li>
+        </ol>
+        <h1>{data.title}</h1>
+        <p>{data.description}</p>
+        <p class="post-meta" style="margin-top: 12px">
+          <strong>{levelLabel[data.level]}</strong>
+          <span>{modules.length} modules · {lessons.length} lessons</span>
+          {data.draft && <span class="draft-badge">Draft, visible on preview only</span>}
+        </p>
+      </header>
+
+      <ol class="module-list">
+        {modules.map((module, index) => (
+          <li class="module">
+            <span class="module__index">Module {index + 1}</span>
+            <h2>{module.title}</h2>
+            <ol class="lesson-links">
+              {module.lessons.map((lesson) => (
+                <li><a href={`/learn/${course.id}/${lesson.id}/`}><span>{lesson.data.title}{lesson.data.draft && <> <span class="draft-badge">Draft</span></>}</span>{lesson.data.duration && <small>{lesson.data.duration}</small>}</a></li>
+              ))}
+            </ol>
+          </li>
+        ))}
+      </ol>
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>

@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { caseStudies } from '../content/caseStudies';
 
 const [profileEntry, experiences, projects, skills, programs, education, certifications] = await Promise.all([
   getEntry('profile', 'profile'),
@@ -40,7 +41,8 @@ const workSequence: Record<string, number> = {
   'master-data-automation-initiative': 2,
   'ai-maintenance-planner': 3,
 };
-const orderedProjects = projects.sort((a, b) => (workSequence[a.id] ?? 99) - (workSequence[b.id] ?? 99));
+// A project appears once its case-study narrative exists in src/content/caseStudies.ts.
+const orderedProjects = projects.filter((project) => project.id in caseStudies).sort((a, b) => (workSequence[a.id] ?? 99) - (workSequence[b.id] ?? 99));
 const coreSkills = skills
   .filter(({ data }) => data.exposure === 'professional-experience')
   .sort((a, b) => a.data.category.localeCompare(b.data.category) || a.data.order - b.data.order);
@@ -69,6 +71,7 @@ const projectLabels = {
   poc: 'PoC',
   hackathon: 'Hackathon PoC',
   experimental: 'Learning / Experimental',
+  'enterprise-application': 'Enterprise Application',
 } as const;
 const impactMetrics = [
   { value: '14+', label: 'Years in Finance & SAP' },

@@ -50,6 +50,8 @@ jobs:
             dist/projects/ai-maintenance-planner/index.html
             dist/projects/master-data-automation-initiative/index.html
             dist/projects/sap-support-analytics-power-bi/index.html
+            dist/blog/index.html
+            dist/learn/index.html
           )
           for file in "${required_files[@]}"; do
             test -f "$file"
@@ -137,6 +139,8 @@ jobs:
             /projects/ai-maintenance-planner/
             /projects/master-data-automation-initiative/
             /projects/sap-support-analytics-power-bi/
+            /blog/
+            /learn/
             /sitemap-index.xml
             /robots.txt
             /assets/cv.pdf

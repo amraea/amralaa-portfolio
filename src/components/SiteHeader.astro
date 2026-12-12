@@ -14,6 +14,10 @@ const links = [
   { href: '#contact', label: 'Contact' },
 ];
 const home = base || '/';
+const sectionLinks = [
+  { href: '/blog/', label: 'Blog' },
+  { href: '/learn/', label: 'Learn SAP FI' },
+];
 ---
 
 <header class="site-header">
@@ -24,12 +28,14 @@ const home = base || '/';
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {links.map((link) => <a href={`${home}${link.href}`}>{link.label}</a>)}
+      {sectionLinks.map((link) => <a href={link.href}>{link.label}</a>)}
       <a class="nav-cv" href="/assets/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </nav>
     <details class="mobile-nav">
       <summary aria-label="Open navigation menu"><span>Menu</span><span class="mobile-nav__icon" aria-hidden="true"><i></i><i></i></span></summary>
       <nav aria-label="Mobile navigation">
         {links.map((link) => <a href={`${home}${link.href}`}>{link.label}</a>)}
+        {sectionLinks.map((link) => <a href={link.href}>{link.label}</a>)}
         <a class="mobile-nav__cv" href="/assets/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
       </nav>
     </details>

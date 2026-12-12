@@ -6,6 +6,13 @@ media:
     categories: [image]
     extensions: [png, jpg, jpeg, webp, avif, svg]
     rename: safe
+  - name: blog_images
+    label: Blog and lesson images
+    input: public/images/blog
+    output: /images/blog
+    categories: [image]
+    extensions: [png, jpg, jpeg, webp, avif, svg]
+    rename: safe
 
 content:
   - name: portfolio
@@ -192,7 +199,7 @@ content:
             type: select
             required: true
             options:
-              values: [production, analytics, initiative, poc, hackathon, experimental]
+              values: [production, analytics, initiative, poc, hackathon, experimental, enterprise-application]
             description: Classifies the work. Do not label a PoC or initiative as production work.
           - name: status
             label: Delivery status
@@ -583,6 +590,217 @@ content:
             type: number
             required: true
             description: Controls display order within the category.
+
+  - name: writing
+    label: Blog & Learn SAP FI
+    type: group
+    items:
+      - name: blog
+        label: Blog articles
+        type: collection
+        path: src/content/blog
+        format: yaml-frontmatter
+        filename: "{title}.md"
+        view:
+          primary: title
+          fields: [title, category, date, draft]
+          sort: [date, title]
+          default:
+            sort: date
+            order: desc
+        operations:
+          create: true
+          rename: false
+          delete: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Summary (shown in lists and search results)
+            type: text
+            required: true
+          - name: date
+            label: Publish date
+            type: date
+            required: true
+          - name: updated
+            label: Last updated
+            type: date
+            required: false
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values: [SAP FI, SAP CO, S/4HANA Finance, Finance & Controlling, Data & Analytics, Career & Learning]
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+            required: false
+          - name: lang
+            label: Language
+            type: select
+            required: true
+            default: en
+            options:
+              values:
+                - name: en
+                  label: English
+                - name: ar
+                  label: Arabic
+          - name: cover
+            label: Cover image
+            type: image
+            required: false
+            options:
+              media: blog_images
+          - name: coverAlt
+            label: Cover image description
+            type: string
+            required: false
+          - name: draft
+            label: Draft (visible on preview only)
+            type: boolean
+            required: true
+            default: true
+          - name: body
+            label: Article
+            type: rich-text
+            options:
+              media: blog_images
+
+      - name: lessons
+        label: SAP FI lessons
+        type: collection
+        path: src/content/lessons
+        format: yaml-frontmatter
+        filename: "{title}.md"
+        view:
+          primary: title
+          fields: [title, module, moduleOrder, order, draft]
+          sort: [moduleOrder, order]
+          default:
+            sort: moduleOrder
+            order: asc
+        operations:
+          create: true
+          rename: false
+          delete: true
+        fields:
+          - name: title
+            label: Lesson title
+            type: string
+            required: true
+          - name: description
+            label: Summary
+            type: text
+            required: true
+          - name: course
+            label: Course
+            type: select
+            required: true
+            default: sap-fi-foundations
+            options:
+              values:
+                - name: sap-fi-foundations
+                  label: SAP FI Foundations
+            description: Stores the course file name. Add a new course in Courses first, then add it here.
+          - name: module
+            label: Module name
+            type: string
+            required: true
+            description: Lessons with the same module name and module number are grouped together.
+          - name: moduleOrder
+            label: Module number
+            type: number
+            required: true
+          - name: order
+            label: Lesson number within the module
+            type: number
+            required: true
+          - name: duration
+            label: Duration (for example 20 min)
+            type: string
+            required: false
+          - name: tcodes
+            label: Transaction codes
+            type: string
+            list: true
+            required: false
+          - name: lang
+            label: Language
+            type: select
+            required: true
+            default: en
+            options:
+              values:
+                - name: en
+                  label: English
+                - name: ar
+                  label: Arabic
+          - name: draft
+            label: Draft (visible on preview only)
+            type: boolean
+            required: true
+            default: true
+          - name: body
+            label: Lesson
+            type: rich-text
+            options:
+              media: blog_images
+
+      - name: courses
+        label: Courses
+        type: collection
+        path: src/content/courses
+        format: json
+        filename: "{title}.json"
+        view:
+          primary: title
+          fields: [title, level, order, draft]
+          sort: [order]
+        operations:
+          create: true
+          rename: false
+          delete: false
+        fields:
+          - name: title
+            label: Course title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: level
+            label: Level
+            type: select
+            required: true
+            options:
+              values: [beginner, intermediate, advanced]
+          - name: order
+            label: Order on the Learn page
+            type: number
+            required: true
+          - name: lang
+            label: Language
+            type: select
+            required: true
+            default: en
+            options:
+              values:
+                - name: en
+                  label: English
+                - name: ar
+                  label: Arabic
+          - name: draft
+            label: Draft (visible on preview only)
+            type: boolean
+            required: true
+            default: true
 
 settings:
   content:

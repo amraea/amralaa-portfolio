@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import { groupModules, loadCourses } from '../../../lib/courses';
+import '../../../styles/content.css';
+
+export async function getStaticPaths() {
+  const courses = await loadCourses();
+  return courses.flatMap(({ course, lessons }) => lessons.map((lesson, index) => ({
+    params: { course: course.id, lesson: lesson.id },
+    props: { course, lesson, lessons, previous: lessons[index - 1], next: lessons[index + 1] },
+  })));
+}
+
+const { course, lesson, lessons, previous, next } = Astro.props;
+const { data } = lesson;
+const { Content } = await render(lesson);
+const modules = groupModules(lessons);
+const moduleNumber = modules.findIndex((module) => module.lessons.some((item) => item.id === lesson.id)) + 1;
+---
+
+<BaseLayout title={`${data.title} | ${course.data.title}`} description={data.description} ogType="article" noindex={data.draft || course.data.draft} lang={data.lang}>
+  <div id="top" class="site-shell">
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
+    <main class="content-page page-width">
+      <div class="lesson-layout">
+        <article class="article">
+          <header class="article__header">
+            <ol class="breadcrumb" dir="ltr">
+              <li><a href="/learn/">Learn SAP FI</a></li>
+              <li><a href={`/learn/${course.id}/`}>{course.data.title}</a></li>
+              <li>Module {moduleNumber}: {data.module}</li>
+            </ol>
+            <h1>{data.title}</h1>
+            <p class="article__lead">{data.description}</p>
+            <p class="post-meta">
+              {data.duration && <span>{data.duration}</span>}
+              {data.draft && <span class="draft-badge">Draft, visible on preview only</span>}
+            </p>
+          </header>
+          {data.tcodes.length > 0 && <ul class="tcode-list" aria-label="Transaction codes in this lesson" dir="ltr">{data.tcodes.map((code) => <li>{code}</li>)}</ul>}
+          <div class="prose"><Content /></div>
+          <nav class="lesson-pager" aria-label="Lesson navigation">
+            {previous && <a href={`/learn/${course.id}/${previous.id}/`}><small>Previous</small>{previous.data.title}</a>}
+            {next && <a class="lesson-pager__next" href={`/learn/${course.id}/${next.id}/`}><small>Next</small>{next.data.title}</a>}
+          </nav>
+        </article>
+
+        <aside class="lesson-toc" aria-label="Course contents" dir="ltr">
+          <h2>{course.data.title}</h2>
+          {modules.map((module, index) => (
+            <section>
+              <h3>Module {index + 1}: {module.title}</h3>
+              <ol>
+                {module.lessons.map((item) => <li><a href={`/learn/${course.id}/${item.id}/`} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.data.title}</a></li>)}
+              </ol>
+            </section>
+          ))}
+        </aside>
+      </div>
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>
