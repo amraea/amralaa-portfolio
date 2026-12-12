@@ -13,6 +13,12 @@ media:
     categories: [image]
     extensions: [png, jpg, jpeg, webp, avif, svg]
     rename: safe
+  - name: practice_screenshots
+    label: Practice step screenshots (name each file by its step, e.g. FI-P08-003.webp)
+    input: public/build/fi/shots
+    output: /build/fi/shots
+    categories: [image]
+    extensions: [png, jpg, jpeg, webp]
 
 content:
   - name: portfolio

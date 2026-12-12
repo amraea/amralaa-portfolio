@@ -1,11 +1,12 @@
 ---
-import { profileLabel, testsOf, ui, type BuildStep } from '../../lib/build';
+import { profileLabel, shotOf, testsOf, ui, type BuildStep } from '../../lib/build';
 import type { Lang } from '../../i18n';
 interface Props { step: BuildStep; lang?: Lang }
 const { step, lang = 'en' } = Astro.props;
 const c = ui(lang);
 const isAr = lang === 'ar';
 const tests = testsOf(step.id);
+const shot = shotOf(step.id);
 const rows: [string, string][] = [
   [c.prereq, step.prereq], [c.tcode, step.tcode], [c.path, step.path], [c.values, step.values], [c.existing, step.existing],
   [c.verify, step.verify], [c.evidence, step.evidence], [c.errors, step.errors], [c.recovery, step.recovery],
@@ -36,6 +37,12 @@ const liveRows: [string, string | undefined][] = live ? [
           <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{label}</dt><dd>{value}</dd></div>
         ))}
       </dl>
+      {shot && (
+        <figure class="build-shot">
+          <a href={shot.src} target="_blank" rel="noopener"><img src={shot.src} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${c.shotAlt} ${step.id}`} /></a>
+          <figcaption>{c.shotCaption}</figcaption>
+        </figure>
+      )}
       {tests.map((test) => (
         <section class="build-test" data-keyable>
           <h4><span dir="ltr">{test.id}</span> · {isAr ? test.titleAr : test.title}</h4>

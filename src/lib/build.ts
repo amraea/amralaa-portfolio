@@ -58,7 +58,7 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
   helpLead: 'إذا ظهر خطأ: اقرأ الرسالة، وابحث عنها هنا، ونفّذ الإصلاح الآمن، وسجّل كود الخطأ. لا تحذف ولا تعمل Reset.',
   symptom: 'الرسالة أو العرض', cause: 'السبب المعتاد', fix: 'الإصلاح الآمن (الخطوة)', escalate: 'التصعيد إلى', situation: 'الموقف', doIt: 'افعل', never: 'لا تفعل أبدًا', envCodes: 'أكواد مشاكل النظام', code: 'الكود', meaning: 'المعنى',
   liveTitle: 'ماذا حدث في تشغيل حقيقي', liveLead: 'من تنفيذ كامل لنفس المشروع على نظام SAP S/4HANA 2023 تدريبي (مكتوب بمفاتيح ST01). افتحه بعد ما تنفذ الخطوة لتقارن نتيجتك.',
-  liveStatus: 'الحالة', liveAction: 'ما تم فعلًا', liveResult: 'النتيجة', liveError: 'رسالة SAP', liveCause: 'السبب', liveFix: 'الإصلاح', liveIssue: 'ملاحظة مفتوحة', liveTip: 'تصحيح للتعليمات',
+  liveStatus: 'الحالة', liveAction: 'ما تم فعلًا', liveResult: 'النتيجة', liveError: 'رسالة SAP', liveCause: 'السبب', liveFix: 'الإصلاح', liveIssue: 'ملاحظة مفتوحة', liveTip: 'تصحيح للتعليمات', shotCaption: 'لقطة من التشغيل المرجعي (الشركة ST00). أرقامك ستختلف حسب مفاتيحك.', shotAlt: 'لقطة شاشة SAP للخطوة',
   liveRulesTitle: 'دروس من التشغيل الحقيقي', liveRules: [
     'ارجع إلى SAP Easy Access بـ F3 قبل كتابة أي T-code. في شاشات Change View يكون المؤشر في أول خانة، والكتابة بدون تركيز على حقل الأوامر تغيّر البيانات.',
     'بعد أي خطوة عرض فقط، إذا ظهر سؤال Save changes? أجب No.',
@@ -105,7 +105,7 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
   helpLead: 'If an error appears: read the message, find it here, apply the safe fix and record the error code. Never delete or reset.',
   symptom: 'Message / symptom', cause: 'Typical cause', fix: 'Safe fix (step)', escalate: 'Escalate to', situation: 'Situation', doIt: 'Do', never: 'Never', envCodes: 'Environment codes', code: 'Code', meaning: 'Meaning',
   liveTitle: 'What happened in a live run', liveLead: 'From a full run of this same project on an SAP S/4HANA 2023 training system (written with the ST01 keys). Open it after you do the step and compare your result.',
-  liveStatus: 'Status', liveAction: 'What was actually done', liveResult: 'Result', liveError: 'SAP message', liveCause: 'Cause', liveFix: 'Fix', liveIssue: 'Open note', liveTip: 'Correction to the instructions',
+  liveStatus: 'Status', liveAction: 'What was actually done', liveResult: 'Result', liveError: 'SAP message', liveCause: 'Cause', liveFix: 'Fix', liveIssue: 'Open note', liveTip: 'Correction to the instructions', shotCaption: 'Screenshot from the reference run (company ST00). Your numbers will differ with your keys.', shotAlt: 'SAP screenshot for step',
   liveRulesTitle: 'Lessons from the live run', liveRules: [
     'Press F3 back to SAP Easy Access before typing any T-code. In change views the cursor sits in the first editable cell, and typing without command-field focus overwrites data.',
     'After any display-only check, if SAP asks "Save changes?", answer No.',
@@ -119,3 +119,20 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
   fictional: 'All names, banks and numbers in this project are fictional and for training only.',
   companyTitle: 'The company', companyFacts: [['Company', 'Nile Valve Industries (STC01)'], ['Company code', 'ST01 · Cairo · EGP'], ['Chart of accounts', 'SA01'], ['Fiscal year', '2026 · YA (12 + 4 special periods)'], ['Controlling area', 'ST01'], ['Chart of depreciation', 'CD01']],
 };
+
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import shotSizes from '../data/build-fi-shots.json';
+
+const SHOT_EXT = ['webp', 'png', 'jpg', 'jpeg'];
+export interface StepShot { src: string; width?: number; height?: number }
+/** Screenshot for a step: public/build/fi/shots/<STEP-ID>.<ext>. Files added later from the admin panel show without a size entry. */
+export function shotOf(id: string): StepShot | undefined {
+  for (const ext of SHOT_EXT) {
+    if (existsSync(join(process.cwd(), 'public/build/fi/shots', `${id}.${ext}`))) {
+      const size = (shotSizes as Record<string, number[]>)[id];
+      return { src: `/build/fi/shots/${id}.${ext}`, width: ext === 'webp' ? size?.[0] : undefined, height: ext === 'webp' ? size?.[1] : undefined };
+    }
+  }
+  return undefined;
+}

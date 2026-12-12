@@ -97,6 +97,11 @@ html:not(.build-all) .build-step--optional { display: none; }
 .build-live__lead { margin: 0; padding: 0 14px; color: var(--ink-soft); font-size: 13px; }
 .build-live .build-fields { padding: 0 14px 10px; }
 
+.build-shot { margin: 16px 0 0; }
+.build-shot a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.build-shot img { display: block; width: 100%; max-width: 100%; height: auto; }
+.build-shot figcaption { margin-top: 6px; color: var(--ink-soft); font-size: 12px; }
+
 .build-step__track { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--paper); border-radius: 0 0 var(--radius) var(--radius); font-size: 14px; }
 .build-step__done { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; cursor: pointer; }
 .build-step__done input { width: 18px; height: 18px; accent-color: #16a34a; }
