@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import BuildClient from './BuildClient.astro';
+import type { Lang } from '../../i18n';
+import '../../styles/content.css';
+import '../../styles/build.css';
+interface Props { lang?: Lang; title: string; description: string; path: string; client?: boolean }
+const { lang = 'en', title, description, path, client = true } = Astro.props;
+const en = path; const ar = `/ar${path}`;
+---
+<BaseLayout title={title} description={description} lang={lang} alternates={{ en, ar }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="build" altHref={lang === 'ar' ? en : ar} />
+    <main><slot /></main>
+    <SiteFooter lang={lang} />
+  </div>
+  {client && <BuildClient lang={lang} />}
+</BaseLayout>

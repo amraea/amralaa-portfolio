@@ -1,0 +1,32 @@
+---
+import BuildShell from './BuildShell.astro';
+import BuildSubnav from './BuildSubnav.astro';
+import { base, project, projectHref, ui } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const c = ui(lang);
+---
+<BuildShell lang={lang} title={`${c.data} | ${c.section}`} description={c.dataLead} path="/build/fi/data/">
+  <header class="build-phase-head page-width">
+    <ol class="breadcrumb"><li><a href={base(lang)}>{c.section}</a></li><li><a href={projectHref(lang)}>{project.company}</a></li><li>{c.data}</li></ol>
+    <h1>{c.data}</h1>
+    <p class="build-phase-head__lead">{c.dataLead}</p>
+  </header>
+  <BuildSubnav lang={lang} current="data" />
+  <section class="content-page page-width build-data">
+    {project.masterData.map((sheet, i) => (
+      <details class="build-sheet" open={i === 0}>
+        <summary dir="ltr">{sheet.name} <small>({sheet.rows.length - 1})</small></summary>
+        {sheet.notes && <p class="build-note" dir="ltr" lang="en">{sheet.notes}</p>}
+        <div class="build-table" dir="ltr" lang="en" data-keyable>
+          <table>
+            <thead><tr>{sheet.rows[0].map((h) => <th>{h}</th>)}</tr></thead>
+            <tbody>{sheet.rows.slice(1).map((r) => <tr>{r.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+    ))}
+    <p class="build-note">{c.fictional}</p>
+  </section>
+</BuildShell>

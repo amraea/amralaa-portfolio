@@ -1,0 +1,7 @@
+---
+import Page from '../../../components/build/BuildPhasePage.astro';
+import { project } from '../../../lib/build';
+export function getStaticPaths() { return project.phases.map((phase) => ({ params: { phase: phase.slug }, props: { phase } })); }
+const { phase } = Astro.props;
+---
+<Page lang="en" phase={phase} />

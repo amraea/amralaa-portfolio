@@ -1,0 +1,84 @@
+---
+import { profileLabel, testsOf, ui, type BuildStep } from '../../lib/build';
+import type { Lang } from '../../i18n';
+interface Props { step: BuildStep; lang?: Lang }
+const { step, lang = 'en' } = Astro.props;
+const c = ui(lang);
+const isAr = lang === 'ar';
+const tests = testsOf(step.id);
+const rows: [string, string][] = [
+  [c.prereq, step.prereq], [c.tcode, step.tcode], [c.path, step.path], [c.values, step.values], [c.existing, step.existing],
+  [c.verify, step.verify], [c.evidence, step.evidence], [c.errors, step.errors], [c.recovery, step.recovery],
+];
+const show = (v: string) => v && v !== '—';
+const live = (step as { live?: Record<string, string> }).live;
+const liveRows: [string, string | undefined][] = live ? [
+  [c.liveTip, live.tip], [c.liveAction, live.action], [c.liveResult, live.result], [c.liveError, live.error],
+  [c.liveCause, live.cause], [c.liveFix, live.fix], [c.liveIssue, live.issue],
+] : [];
+---
+<li class={`build-step build-step--${step.profile}`} data-step={step.id}>
+  <details id={step.id}>
+    <summary>
+      <span class="build-step__check" aria-hidden="true"></span>
+      <span class="build-step__id" dir="ltr">{step.id}</span>
+      <span class="build-step__title">{isAr ? step.titleAr : step.title}</span>
+      <span class="build-step__meta">
+        <code dir="ltr">{step.tcode.length > 28 ? step.tcode.slice(0, 26) + '…' : step.tcode}</code>
+        {step.profile !== 'core' && <span class={`build-badge build-badge--${step.profile}`}>{profileLabel(lang, step.profile)}</span>}
+        <span>~{step.minutes} {c.minutes}</span>
+      </span>
+    </summary>
+    <div class="build-step__body">
+      {isAr && <p class="build-step__en" dir="ltr" lang="en">{step.title}</p>}
+      <dl class="build-fields" dir="ltr" lang="en" data-keyable>
+        {rows.filter(([, v]) => show(v)).map(([label, value]) => (
+          <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      {tests.map((test) => (
+        <section class="build-test" data-keyable>
+          <h4><span dir="ltr">{test.id}</span> · {isAr ? test.titleAr : test.title}</h4>
+          <p class="build-test__meta" dir="ltr">
+            <span><b>{c.tcode}</b> {test.tcode}</span>
+            {test.docType && test.docType !== '—' && <span><b>{c.docType}</b> {test.docType}</span>}
+            <span><b>{c.postingDate}</b> {test.date}</span>
+            <span><b>{c.reference}</b> {test.ref}</span>
+          </p>
+          <dl class="build-fields" dir="ltr" lang="en">
+            <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{c.inputs}</dt><dd>{test.inputs}</dd></div>
+          </dl>
+          {test.lines.length > 0 && (
+            <div class="build-journal" dir="ltr">
+              <table>
+                <caption lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{c.journal}</caption>
+                <thead><tr><th>#</th><th>{c.account}</th><th>{c.text}</th><th>{c.partner}</th><th>{c.costObject}</th><th class="num">{c.debit}</th><th class="num">{c.credit}</th></tr></thead>
+                <tbody>{test.lines.map((line) => <tr>{line.map((cell, i) => <td class={i >= 5 ? 'num' : undefined}>{cell}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          <dl class="build-fields" dir="ltr" lang="en">
+            {show(test.expected) && <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{c.expected}</dt><dd>{test.expected}</dd></div>}
+            {show(test.check) && <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{c.check}</dt><dd>{test.check}</dd></div>}
+            {show(test.duplicate) && <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{c.duplicate}</dt><dd>{test.duplicate}</dd></div>}
+          </dl>
+        </section>
+      ))}
+      {live && (
+        <details class="build-live">
+          <summary>{c.liveTitle}{live.status && <span class="build-live__status" dir="ltr">{live.status}</span>}</summary>
+          <p class="build-live__lead">{c.liveLead}</p>
+          <dl class="build-fields" dir="ltr" lang="en" data-keyable>
+            {liveRows.filter(([, v]) => v).map(([label, value]) => (
+              <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </details>
+      )}
+    </div>
+  </details>
+  <div class="build-step__track">
+    <label class="build-step__done"><input type="checkbox" data-done /> {c.markDone}</label>
+    <label class="build-step__ref"><span class="sr-only">{c.refLabel} {step.id}</span><input type="text" data-ref maxlength="60" placeholder={c.refLabel} dir="ltr" /></label>
+  </div>
+</li>
