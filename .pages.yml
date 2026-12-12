@@ -65,6 +65,13 @@ content:
             label: Availability
             type: string
             required: false
+          - name: portrait
+            label: Profile photo (home page)
+            type: image
+            required: false
+            options:
+              media: portfolio_images
+            description: Upload a square photo. It shows in the round frame at the top of the home page.
           - name: impactMetrics
             label: Impact metrics
             type: object
@@ -102,9 +109,9 @@ content:
             sort: startDate
             order: desc
         operations:
-          create: false
+          create: true
           rename: false
-          delete: false
+          delete: true
         fields:
           - name: company
             label: Company
@@ -171,6 +178,24 @@ content:
                 - name: ai-maintenance-planner
                   label: AI Maintenance Planner — SAP MDEP-CE Cohort 7
             description: Stores exact Astro project entry IDs. Update these options if project IDs change.
+          - name: companyAr
+            label: Company (Arabic)
+            type: string
+            required: false
+            description: Shown on the Arabic site. Leave empty to show the English name.
+          - name: roleAr
+            label: Role (Arabic)
+            type: string
+            required: false
+          - name: summaryAr
+            label: Summary (Arabic)
+            type: text
+            required: false
+          - name: responsibilitiesAr
+            label: Responsibilities (Arabic)
+            type: string
+            list: true
+            required: false
 
       - name: projects
         label: Projects (existing entries only)
