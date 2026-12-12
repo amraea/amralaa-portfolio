@@ -54,7 +54,7 @@ jobs:
             dist/robots.txt
             dist/favicon.svg
             dist/assets/cv.pdf
-            dist/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png
+            dist/ar/index.html
             dist/projects/ai-maintenance-planner/index.html
             dist/projects/master-data-automation-initiative/index.html
             dist/projects/sap-support-analytics-power-bi/index.html

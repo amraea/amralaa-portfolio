@@ -45,10 +45,20 @@ const personStructuredData = {
   sameAs: profile.linkedin ? [profile.linkedin] : undefined,
 };
 
-const egpc = experiences.find(({ data }) => data.company.includes('EGPC'));
-const corcRoles = experiences
-  .filter(({ data }) => data.company.includes('CORC'))
-  .sort((a, b) => a.data.startDate.localeCompare(b.data.startDate));
+// Experience is grouped automatically, so a role added in the CMS shows up
+// without code changes: current roles are featured, earlier roles are grouped
+// by company with the most recent company first.
+const byStartDesc = (a: { data: { startDate: string } }, b: { data: { startDate: string } }) => b.data.startDate.localeCompare(a.data.startDate);
+const currentRoles = experiences.filter(({ data }) => data.currentRole).sort(byStartDesc);
+const pastRoles = experiences.filter(({ data }) => !data.currentRole);
+const companyGroups = [...new Set(pastRoles.map(({ data }) => data.company))]
+  .map((company) => {
+    const roles = pastRoles.filter(({ data }) => data.company === company).sort((a, b) => a.data.startDate.localeCompare(b.data.startDate));
+    const start = roles[0].data.startDate;
+    const end = roles.map(({ data }) => data.endDate ?? '').sort().at(-1) || undefined;
+    return { company, roles, start, end };
+  })
+  .sort((a, b) => (b.end ?? '9999').localeCompare(a.end ?? '9999'));
 const orderedCertifications = certifications.sort((a, b) => (b.data.issueDate ?? '').localeCompare(a.data.issueDate ?? ''));
 const orderedEducation = education.sort((a, b) => (a.data.endDate ?? '').localeCompare(b.data.endDate ?? ''));
 const programOrder: Record<string, number> = { 'mdep-ce-cohort-7': 0, 'mdep-hackathon-win': 1, depi: 2 };
@@ -102,8 +112,24 @@ const projectLabelsAr: Record<string, string> = {
 const projectLabel = (category: string) => (isAr ? projectLabelsAr[category] : projectLabels[category]);
 const skillName = (id: string, name: string) => (isAr ? skillsAr[id] ?? name : name);
 const categoryName = (category: string) => (isAr ? skillCategoryAr[category] ?? category : category);
-const egpcText = egpc ? { ...egpc.data, ...(isAr ? experienceAr[egpc.id] : {}) } : null;
-const roleName = (id: string, role: string) => (isAr ? experienceAr[id]?.role ?? role : role);
+type ExperienceData = (typeof experiences)[number]['data'];
+// Arabic text comes from the Arabic fields in the CMS first, then from the built-in translations.
+const expText = (id: string, data: ExperienceData) => {
+  if (!isAr) return { company: data.company, role: data.role, summary: data.summary, responsibilities: data.responsibilities };
+  const fallback = experienceAr[id] ?? {};
+  return {
+    company: data.companyAr || fallback.company || data.company,
+    role: data.roleAr || fallback.role || data.role,
+    summary: data.summaryAr || fallback.summary || data.summary,
+    responsibilities: data.responsibilitiesAr?.length ? data.responsibilitiesAr : fallback.responsibilities ?? data.responsibilities,
+  };
+};
+// "Cairo Oil Refining Company (CORC)" -> name and short name.
+const splitCompany = (company: string) => {
+  const match = company.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  return match ? { name: match[1], short: match[2] } : { name: company, short: '' };
+};
+const companyLabel = (group: { company: string; roles: { id: string; data: ExperienceData }[] }) => splitCompany(expText(group.roles[0].id, group.roles[0].data).company);
 const programText = (id: string, data: { title: string; organization?: string; location?: string; date?: string; summary: string }) => ({ ...data, ...(isAr ? programsAr[id] : {}) });
 const certText = (id: string, data: { name: string; issuer: string }) => ({ ...data, ...(isAr ? certificationsAr[id] : {}) });
 const eduText = (id: string, data: { institution: string; qualification: string; fieldOfStudy?: string }) => ({ ...data, ...(isAr ? educationAr[id] : {}) });
@@ -113,7 +139,7 @@ const h = isAr ? {
   first: 'عمرو علاء الدين', last: 'أحمد',
   lead: 'أحوّل خبرتي المالية إلى إجراءات SAP أفضل، وتحليلات، وأتمتة، وذكاء اصطناعي تطبيقي.',
   expertise: ['SAP FI/CO', 'S/4HANA Finance', 'تحسين الإجراءات', 'Power BI', 'BTP', 'الذكاء الاصطناعي التطبيقي'],
-  explore: 'استعرض أعمالي', contact: 'تواصل معي', portraitAlt: 'صورة توضيحية تمثل عمرو علاء', certSmall: 'معتمد من SAP', certStrong: 'S/4HANA Financial Accounting', metricsAria: 'خبرة ونطاق مشروعات موثّق',
+  explore: 'استعرض أعمالي', contact: 'تواصل معي', portraitAlt: 'صورة عمرو علاء', certSmall: 'معتمد من SAP', certStrong: 'S/4HANA Financial Accounting', metricsAria: 'خبرة ونطاق مشروعات موثّق',
   aboutEyebrow: 'أساس مالي', aboutTitle: 'من العمليات المالية إلى التحول المؤسسي', aboutDesc: 'الخيط الواصل هو فهم عميق للمالية، امتد عبر SAP والتطبيق والتحليلات والتقنيات الناشئة.',
   story1: 'أسست سنوات المالية والموازنة في شركة القاهرة لتكرير البترول القاعدة. وفي الهيئة المصرية العامة للبترول، يربط دعم SAP FI/CO والخزينة وإدارة العقارات هذه القاعدة بتوضيح المتطلبات واختبارات SIT وUAT والتحقق من الأعمال وتطبيق الأنظمة في الشركات.',
   story2: 'يمد العمل على Power BI وتحسين الإجراءات هذه الخبرة إلى التحليلات والأتمتة. ويضيف برنامج MDEP-CE خبرة عملية في BTP ومفاهيم وكلاء الذكاء الاصطناعي، وهي قدرات تُبنى على أساس عمرو في المالية وSAP.',
@@ -124,7 +150,7 @@ const h = isAr ? {
   workEyebrow: 'أعمال مختارة', workTitle: 'خبرة تطبيقية واضحة', workDesc: 'تحليلات تشغيلية، وتحسين إجراءات عبر عدة شركات، واستكشاف جماعي للذكاء الاصطناعي التطبيقي.',
   sequence: ['الرؤية', 'التحسين', 'الاستكشاف'],
   expEyebrow: 'الخبرة العملية', expTitle: 'مسار مهني متدرج', expDesc: 'رحلة متصلة من المالية والموازنة إلى دعم SAP المالية وتطبيقه.',
-  current: 'الوظيفة الحالية', present: 'حتى الآن', egpcName: 'الهيئة المصرية العامة للبترول', foundation: 'الأساس المالي', corcPeriod: 'أكتوبر 2010 حتى مايو 2024', corcName: 'شركة القاهرة لتكرير البترول',
+  current: 'الوظيفة الحالية', present: 'حتى الآن', egpcName: 'الهيئة المصرية العامة للبترول', foundation: 'الأساس المالي', earlier: 'خبرة سابقة', corcPeriod: 'أكتوبر 2010 حتى مايو 2024', corcName: 'شركة القاهرة لتكرير البترول',
   credEyebrow: 'الشهادات والبرامج', credTitle: 'التعلم من خلال الممارسة', credDesc: 'البرامج والإنجازات الجماعية معروضة منفصلة عن التعليم الرسمي والشهادات.',
   formalAria: 'الشهادات الرسمية والتعليم', formalIndex: 'الشهادات الرسمية', certsTitle: 'الشهادات', passed: (d: string) => `اجتاز الاختبار في ${d}`, eduIndex: 'التعليم', eduTitle: 'المؤهلات الدراسية',
   programsIndex: 'البرامج والإنجازات', programsTitle: 'برامج وإنجازات مختارة', teamAchievement: 'إنجاز جماعي', program: 'برنامج',
@@ -138,7 +164,7 @@ const h = isAr ? {
   first: 'AMR ALAAELDIN', last: 'AHMED',
   lead: 'Turning finance experience into better SAP processes, analytics, automation and applied AI.',
   expertise: ['SAP FI/CO', 'S/4HANA Finance', 'Process Improvement', 'Power BI', 'BTP', 'Applied AI'],
-  explore: 'Explore my work', contact: 'Get in touch', portraitAlt: 'Illustrated portrait representing Amr Alaa', certSmall: 'SAP Certified', certStrong: 'S/4HANA Financial Accounting', metricsAria: 'Verified experience and project scope',
+  explore: 'Explore my work', contact: 'Get in touch', portraitAlt: 'Portrait of Amr Alaa', certSmall: 'SAP Certified', certStrong: 'S/4HANA Financial Accounting', metricsAria: 'Verified experience and project scope',
   aboutEyebrow: 'A finance-led foundation', aboutTitle: 'From financial operations to business transformation', aboutDesc: 'The through-line is a deep understanding of finance, extended through SAP, implementation, analytics and emerging technology.',
   story1: 'Finance and budgeting at CORC established the foundation. At EGPC, SAP FI/CO, Treasury and Real Estate Management support connect it to requirements clarification, SIT, UAT, business validation and company implementations.',
   story2: 'Power BI and process-improvement work extend that experience into analytics and automation. MDEP-CE adds hands-on exposure to BTP and AI-agent concepts, developing capabilities built on Amr’s finance and SAP core.',
@@ -149,7 +175,7 @@ const h = isAr ? {
   workEyebrow: 'Selected work', workTitle: 'Applied experience, made visible', workDesc: 'Operational analytics, cross-company process improvement, and collaborative applied-AI exploration.',
   sequence: ['SEE', 'IMPROVE', 'EXPLORE'],
   expEyebrow: 'Experience', expTitle: 'A career in progression', expDesc: 'One continuous journey from finance and budgeting into SAP Finance support and implementation.',
-  current: 'CURRENT ROLE', present: 'Present', egpcName: 'Egyptian General Petroleum Corporation', foundation: 'FINANCE FOUNDATION', corcPeriod: 'October 2010 – May 2024', corcName: 'Cairo Oil Refining Company',
+  current: 'CURRENT ROLE', present: 'Present', egpcName: 'Egyptian General Petroleum Corporation', foundation: 'FINANCE FOUNDATION', earlier: 'EARLIER ROLE', corcPeriod: 'October 2010 – May 2024', corcName: 'Cairo Oil Refining Company',
   credEyebrow: 'Credentials and programs', credTitle: 'Learning in practice', credDesc: 'Programs and team recognition are shown separately from formal education and certifications.',
   formalAria: 'Formal certifications and education', formalIndex: 'FORMAL CERTIFICATIONS', certsTitle: 'Certifications', passed: (d: string) => `Passed ${d}`, eduIndex: 'EDUCATION', eduTitle: 'Education',
   programsIndex: 'PROGRAMS & ACHIEVEMENTS', programsTitle: 'Selected programs and recognition', teamAchievement: 'Team achievement', program: 'Program',
@@ -172,7 +198,7 @@ const impactMetrics = isAr ? [
   { value: '3', label: 'Company Implementations / Go-Lives', detail: 'Participated in' },
   { value: '11', label: 'Companies covered by SAP Support Analytics' },
 ];
-const portrait = '/images/Gemini_Generated_Image_fawrrsfawrrsfawr.png';
+const portrait = profile.portrait ?? '/images/portrait.webp';
 const sapCertification = certifications.find(({ data }) => data.issuer === 'SAP');
 const cardTones = ['accent', 'teal', 'navy'] as const;
 const skillIcons: Record<string, string> = {
@@ -211,7 +237,7 @@ const skillIcons: Record<string, string> = {
           <figure class="hero-portrait">
             <div class="hero-portrait__glow" aria-hidden="true"></div>
             <div class="hero-portrait__frame">
-              <img src={portrait} width="1024" height="1024" alt={h.portraitAlt} fetchpriority="high" />
+              <img src={portrait} width="800" height="800" alt={h.portraitAlt} fetchpriority="high" />
             </div>
             {sapCertification && (
               <figcaption class="hero-portrait__badge">
@@ -308,36 +334,38 @@ const skillIcons: Record<string, string> = {
         <div class="page-width">
           <SectionHeading eyebrow={h.expEyebrow} title={h.expTitle} description={h.expDesc} />
           <div class="career-layout">
-            {egpc && egpcText && (
+            {currentRoles.map(({ id, data }) => { const text = expText(id, data); const company = splitCompany(text.company); return (
               <article class="career-current">
                 <div class="career-current__top">
                   <span class="section-index">{h.current}</span>
-                  <p>{dateLabel(egpc.data.startDate, true)} {isAr ? 'حتى الآن' : '– Present'}</p>
+                  <p>{dateLabel(data.startDate, true)} {isAr ? 'حتى الآن' : '– Present'}</p>
                 </div>
-                <p class="career-current__company">{h.egpcName}</p>
-                <h3>{egpcText.role}</h3>
-                <p class="career-current__summary">{egpcText.summary}</p>
+                <p class="career-current__company">{company.name}</p>
+                <h3>{text.role}</h3>
+                {text.summary && <p class="career-current__summary">{text.summary}</p>}
                 <ul class="fact-list">
-                  {egpcText.responsibilities.map((item) => <li>{item}</li>)}
+                  {text.responsibilities.map((item) => <li>{item}</li>)}
                 </ul>
               </article>
-            )}
+            ); })}
 
-            <section class="career-journey" aria-labelledby="corc-title">
-              <div class="career-journey__heading">
-                <span class="section-index">{h.foundation}</span>
-                <p>{h.corcPeriod}</p>
-              </div>
-              <h3 id="corc-title">{h.corcName} <span>CORC</span></h3>
-              <ol class="role-timeline">
-                {corcRoles.map(({ id, data }) => (
-                  <li>
-                    <span class="role-timeline__marker" aria-hidden="true"></span>
-                    <div><h4>{roleName(id, data.role)}</h4><p>{dateLabel(data.startDate, true)} {isAr ? 'إلى' : '–'} {dateLabel(data.endDate, true)}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            {companyGroups.map((group, index) => { const company = companyLabel(group); return (
+              <section class="career-journey" aria-labelledby={`company-${index}`}>
+                <div class="career-journey__heading">
+                  <span class="section-index">{index === companyGroups.length - 1 ? h.foundation : h.earlier}</span>
+                  <p>{dateLabel(group.start, true)} {isAr ? 'إلى' : '–'} {dateLabel(group.end, true)}</p>
+                </div>
+                <h3 id={`company-${index}`}>{company.name} {company.short && <span>{company.short}</span>}</h3>
+                <ol class="role-timeline">
+                  {group.roles.map(({ id, data }) => (
+                    <li>
+                      <span class="role-timeline__marker" aria-hidden="true"></span>
+                      <div><h4>{expText(id, data).role}</h4><p>{dateLabel(data.startDate, true)} {isAr ? 'إلى' : '–'} {dateLabel(data.endDate, true)}</p></div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ); })}
           </div>
         </div>
       </section>

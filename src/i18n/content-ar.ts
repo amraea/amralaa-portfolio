@@ -21,12 +21,12 @@ export const experienceAr: Record<string, { company?: string; role?: string; sum
       'دعم أنشطة التطبيق والتشغيل الفعلي.',
     ],
   },
-  'corc-budget-department-head': { role: 'رئيس قسم الموازنة' },
-  'corc-investment-budget-section-head': { role: 'رئيس قسم، محاسب موازنة الاستثمارات' },
-  'corc-junior-budget-accountant': { role: 'محاسب موازنة' },
-  'corc-senior-budget-analyst': { role: 'محلل موازنة أول' },
-  'corc-senior-financial-analyst': { role: 'محلل مالي أول' },
-  'corc-technical-team-lead': { role: 'قائد الفريق الفني' },
+  'corc-budget-department-head': { company: 'شركة القاهرة لتكرير البترول (CORC)', role: 'رئيس قسم الموازنة' },
+  'corc-investment-budget-section-head': { company: 'شركة القاهرة لتكرير البترول (CORC)', role: 'رئيس قسم، محاسب موازنة الاستثمارات' },
+  'corc-junior-budget-accountant': { company: 'شركة القاهرة لتكرير البترول (CORC)', role: 'محاسب موازنة' },
+  'corc-senior-budget-analyst': { company: 'شركة القاهرة لتكرير البترول (CORC)', role: 'محلل موازنة أول' },
+  'corc-senior-financial-analyst': { company: 'شركة القاهرة لتكرير البترول (CORC)', role: 'محلل مالي أول' },
+  'corc-technical-team-lead': { company: 'شركة القاهرة لتكرير البترول (CORC)', role: 'قائد الفريق الفني' },
 };
 
 export const projectsAr: Record<string, { title?: string; developmentContext?: string; organization?: string; shortDescription?: string; myRole?: string; impact?: string; metricUnit?: string }> = {

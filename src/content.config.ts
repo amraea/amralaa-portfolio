@@ -35,6 +35,7 @@ const profile = defineCollection({
     github: z.string().url().optional(),
     resume: z.string().optional(),
     availability: z.string().optional(),
+    portrait: z.string().optional(),
     impactMetrics: z.array(z.object({
       label: z.string(),
       value: z.string(),
@@ -57,6 +58,10 @@ const experience = defineCollection({
     achievements: z.array(z.string()),
     technologies: z.array(z.string()),
     relatedProjects: z.array(reference('projects')),
+    companyAr: z.string().optional(),
+    roleAr: z.string().optional(),
+    summaryAr: z.string().optional(),
+    responsibilitiesAr: z.array(z.string()).optional(),
   }),
 });
 
