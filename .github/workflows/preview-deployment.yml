@@ -2,6 +2,14 @@ name: Preview deployment verification
 
 on:
   workflow_dispatch:
+  # Every change saved from Pages CMS (or pushed) to rebuild/astro is published to preview.amralaa.site.
+  push:
+    branches:
+      - rebuild/astro
+
+concurrency:
+  group: preview-deployment
+  cancel-in-progress: false
 
 permissions:
   contents: read

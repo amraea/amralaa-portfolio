@@ -52,4 +52,4 @@ A project appears on the homepage and gets a case-study page only when its narra
 2. A `production` environment (Settings > Environments) with yourself as a required reviewer.
 3. The repository variable `PRODUCTION_DEPLOY_ENABLED` set to `true`.
 
-Run it from Actions on branch `rebuild/astro` and type `amralaa.site` to confirm. Before uploading it checks that no public page has noindex and no draft is included, saves the live files it will replace as a 30 day artifact, then uploads without deleting anything. It never changes DNS or the domain.
+Preview updates by itself on every push to `rebuild/astro`, including saves from Pages CMS. Run production from Actions on branch `rebuild/astro` and type `amralaa.site` to confirm. Before uploading it checks that no public page has noindex and no draft is included, saves the live files it will replace as a 30 day artifact, then uploads without deleting anything. It never changes DNS or the domain.
