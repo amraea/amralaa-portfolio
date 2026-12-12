@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { formatDate, isoDate, isVisible } from '../../lib/publishing';
+import '../../styles/content.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', isVisible);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: isoDate(data.date),
+  dateModified: isoDate(data.updated ?? data.date),
+  inLanguage: data.lang,
+  author: { '@type': 'Person', name: 'Amr AlaaEldin Ahmed', url: 'https://amralaa.site/' },
+};
+---
+
+<BaseLayout
+  title={`${data.title} | Amr AlaaEldin Ahmed`}
+  description={data.description}
+  ogType="article"
+  ogImage={data.cover}
+  ogImageAlt={data.coverAlt}
+  noindex={data.draft}
+  lang={data.lang}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <div id="top" class="site-shell">
+    <SiteHeader name="AMR ALAAELDIN AHMED" base="/" />
+    <main class="content-page page-width">
+      <article class="article">
+        <header class="article__header">
+          <ol class="breadcrumb" dir="ltr">
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li>{data.category}</li>
+          </ol>
+          <h1>{data.title}</h1>
+          <p class="article__lead">{data.description}</p>
+          <p class="post-meta">
+            <time datetime={isoDate(data.date)}>{formatDate(data.date, data.lang)}</time>
+            {data.updated && <span>Updated <time datetime={isoDate(data.updated)}>{formatDate(data.updated, data.lang)}</time></span>}
+            {data.draft && <span class="draft-badge">Draft, visible on preview only</span>}
+          </p>
+        </header>
+        {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} loading="eager" />}
+        <div class="prose"><Content /></div>
+        {data.tags.length > 0 && <ul class="tag-list" aria-label="Tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+      </article>
+    </main>
+    <SiteFooter />
+  </div>
+</BaseLayout>

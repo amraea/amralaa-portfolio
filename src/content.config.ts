@@ -1,4 +1,5 @@
 import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -63,7 +64,7 @@ const projects = defineCollection({
   loader: jsonDirectory('projects'),
   schema: z.object({
     title: z.string(),
-    category: z.enum(['production', 'analytics', 'initiative', 'poc', 'hackathon', 'experimental']),
+    category: z.enum(['production', 'analytics', 'initiative', 'poc', 'hackathon', 'experimental', 'enterprise-application']),
     status: z.enum(['completed', 'in-progress', 'planned']).optional(),
     deploymentStatus: z.enum(['production', 'non-production']).optional(),
     developmentContext: z.string().optional(),
@@ -154,7 +155,65 @@ const programs = defineCollection({
   }),
 });
 
+// Blog articles and SAP FI lessons are Markdown files edited through Pages CMS.
+// Drafts are rendered on the preview build only (SITE_ENV=preview or `pnpm dev`).
+const blogCategories = [
+  'SAP FI',
+  'SAP CO',
+  'S/4HANA Finance',
+  'Finance & Controlling',
+  'Data & Analytics',
+  'Career & Learning',
+] as const;
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    category: z.enum(blogCategories),
+    tags: z.array(z.string()).default([]),
+    lang: z.enum(['en', 'ar']).default('en'),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const courses = defineCollection({
+  loader: jsonDirectory('courses'),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    level: z.enum(['beginner', 'intermediate', 'advanced']),
+    order: z.number(),
+    lang: z.enum(['en', 'ar']).default('en'),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const lessons = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lessons' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    course: reference('courses'),
+    module: z.string(),
+    moduleOrder: z.number(),
+    order: z.number(),
+    duration: z.string().optional(),
+    tcodes: z.array(z.string()).default([]),
+    lang: z.enum(['en', 'ar']).default('en'),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
+  blog,
+  courses,
+  lessons,
   profile,
   experience,
   projects,
