@@ -6,31 +6,37 @@ interface Props {
   categoryLabel: string;
   number: string;
   sequence: string;
-  featured?: boolean;
+  tone?: 'accent' | 'teal' | 'navy';
 }
 
-const { project, categoryLabel, number, sequence, featured = false } = Astro.props;
+const { project, categoryLabel, number, sequence, tone = 'navy' } = Astro.props;
 const { data } = project;
 const metric = data.metrics[0];
 const displayTitle = project.id === 'ai-maintenance-planner' ? 'AI Maintenance Planner' : data.title;
 ---
 
-<article class:list={["work-item", { 'work-item--featured': featured }]}>
-  <div class="work-item__index" aria-hidden="true"><strong>{number}</strong><span>{sequence}</span></div>
-  <div class="work-item__body">
-    <div class="work-item__meta">
-      <span class="work-item__category">{categoryLabel}</span>
-      {data.developmentContext && <span>{data.developmentContext}</span>}
-      {data.organization && <span>{data.organization}</span>}
+<article class={`work-card work-card--${tone}`}>
+  <div class="work-card__header">
+    <span class="work-card__number" aria-hidden="true">{number}</span>
+    <div>
+      <span class="work-card__sequence">{sequence}</span>
+      <span class="work-card__category">{categoryLabel}</span>
     </div>
-    <h3><a href={`/projects/${project.id}/`}>{displayTitle}<span aria-hidden="true"> ↗</span></a></h3>
-    <p class="work-item__description">{data.shortDescription}</p>
-    {data.myRole && <p class="work-item__role"><span>Contribution</span>{data.myRole}</p>}
-    <div class="work-item__foot">
-      {data.technologies.length > 0 && <p>{data.technologies.join(' · ')}</p>}
-      {metric && <p class="work-item__metric"><strong>{metric.value}</strong> {metric.unit ?? metric.label}</p>}
-      {data.impact && <p class="work-item__impact">{data.impact}</p>}
-      <a class="work-item__link" href={`/projects/${project.id}/`}>Explore project <span aria-hidden="true">↗</span></a>
-    </div>
+  </div>
+  <div class="work-card__body">
+    {(data.developmentContext || data.organization) && (
+      <p class="work-card__meta">{[data.developmentContext, data.organization].filter(Boolean).join(' · ')}</p>
+    )}
+    <h3><a href={`/projects/${project.id}/`}>{displayTitle}</a></h3>
+    <p class="work-card__description">{data.shortDescription}</p>
+    {data.myRole && <p class="work-card__role"><span>Contribution</span>{data.myRole}</p>}
+    {data.impact && <p class="work-card__impact">{data.impact}</p>}
+    {metric && <p class="work-card__metric"><strong>{metric.value}</strong> {metric.unit ?? metric.label}</p>}
+    {data.technologies.length > 0 && (
+      <ul class="work-card__tags" aria-label="Technologies">
+        {data.technologies.map((tech) => <li>{tech}</li>)}
+      </ul>
+    )}
+    <a class="work-card__link" href={`/projects/${project.id}/`}>Explore project <span aria-hidden="true">→</span></a>
   </div>
 </article>
