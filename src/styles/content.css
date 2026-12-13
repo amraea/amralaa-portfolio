@@ -342,6 +342,17 @@
 .comments__who { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; color: var(--muted); font-size: 14px; }
 .comments__link { padding: 0; border: 0; font: inherit; font-size: 13px; color: var(--ink-soft); text-decoration: underline; background: none; cursor: pointer; }
 .comments__link--danger { color: #b42318; }
+.comments__link--ok { color: #067647; font-weight: 650; }
+.comments__replies { display: grid; gap: 12px; margin: 12px 0 0; padding: 0; padding-inline-start: 18px; list-style: none; border-inline-start: 2px solid var(--line); }
+.comment--owner > .comment__head strong { color: var(--ink); }
+.comment__badge { padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 650; color: var(--white); background: var(--ink); }
+.comment__flag--pending { color: #93370d; background: #fef0c7; }
+.comment--pending { opacity: .85; }
+.comment__reply-form { display: grid; gap: 8px; margin-top: 10px; }
+.comment__reply-form textarea { width: 100%; resize: vertical; }
+.comment__reply-actions { display: flex; align-items: center; gap: 12px; margin: 0; }
+.comments-admin__table tr.is-pending { background: #fffaeb; }
+.comments-admin__reply { color: var(--muted); }
 .comments__status { min-height: 1.5em; margin: 10px 0 0; color: var(--ink-soft); font-size: 14px; }
 .comments-admin { padding-block: 48px; }
 .comments-admin__table { width: 100%; border-collapse: collapse; font-size: 14px; }

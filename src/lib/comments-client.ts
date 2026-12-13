@@ -16,13 +16,26 @@ export interface CommentRow {
   id: number;
   page: string;
   body: string;
-  status: 'published' | 'hidden';
+  status: 'pending' | 'published' | 'hidden';
   created_at: string;
   user_id: string;
+  /** Set once supabase/migrations/002 has run; missing on older databases. */
+  parent_id?: number | null;
+  by_admin?: boolean;
   profiles: { display_name: string; avatar_url: string | null } | null;
 }
 
-export const commentSelect = 'id, page, body, status, created_at, user_id, profiles(display_name, avatar_url)';
+export const commentSelect = 'id, page, body, status, created_at, user_id, parent_id, by_admin, profiles(display_name, avatar_url)';
+/** Columns that exist before migration 002, used as a fallback so comments keep working. */
+export const commentSelectBasic = 'id, page, body, status, created_at, user_id, profiles(display_name, avatar_url)';
+
+/** Runs a comments query with the full column list, falling back to the basic one on an older database. */
+export async function selectComments<T>(run: (columns: string) => PromiseLike<{ data: T[] | null; error: unknown }>) {
+  const full = await run(commentSelect);
+  if (!full.error) return { rows: full.data ?? [], replies: true };
+  const basic = await run(commentSelectBasic);
+  return { rows: basic.error ? null : basic.data ?? [], replies: false };
+}
 
 export async function isAdmin(sb: SupabaseClient): Promise<boolean> {
   const { data, error } = await sb.rpc('is_admin');

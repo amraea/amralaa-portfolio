@@ -42,16 +42,22 @@ const c = isAr ? {
 )}
 
 <script>
-  import { supabase, isAdmin, commentSelect, el, formatWhen, type CommentRow } from '../lib/comments-client';
+  import { supabase, isAdmin, selectComments, el, formatWhen, type CommentRow } from '../lib/comments-client';
 
   const strings = {
     en: {
       empty: 'No comments yet. Be the first.', sent: 'Check your inbox for the sign-in link.', error: 'Something went wrong. Please try again.',
-      posted: 'Your comment is up.', hide: 'Hide', show: 'Show', del: 'Delete', hidden: 'Hidden', confirm: 'Delete this comment?', signedIn: 'Signed in as',
+      posted: 'Your comment is up.', pendingPosted: 'Thanks. Your comment will show here once it is reviewed.',
+      hide: 'Hide', show: 'Show', del: 'Delete', approve: 'Approve', hidden: 'Hidden', pending: 'Awaiting review', owner: 'Site author',
+      confirm: 'Delete this comment?', signedIn: 'Signed in as', reply: 'Reply', replyPlaceholder: 'Write your reply', send: 'Send reply',
+      cancel: 'Cancel', signInToReply: 'Sign in below to reply.',
     },
     ar: {
       empty: 'لا توجد تعليقات بعد. كن أول من يعلّق.', sent: 'افتح بريدك، أرسلنا لك رابط الدخول.', error: 'حدث خطأ. حاول مرة أخرى.',
-      posted: 'تم نشر تعليقك.', hide: 'إخفاء', show: 'إظهار', del: 'حذف', hidden: 'مخفي', confirm: 'حذف هذا التعليق؟', signedIn: 'مسجّل باسم',
+      posted: 'تم نشر تعليقك.', pendingPosted: 'شكرًا لك. سيظهر تعليقك هنا بعد مراجعته.',
+      hide: 'إخفاء', show: 'إظهار', del: 'حذف', approve: 'موافقة', hidden: 'مخفي', pending: 'في انتظار المراجعة', owner: 'صاحب الموقع',
+      confirm: 'حذف هذا التعليق؟', signedIn: 'مسجّل باسم', reply: 'رد', replyPlaceholder: 'اكتب ردك', send: 'إرسال الرد',
+      cancel: 'إلغاء', signInToReply: 'سجّل الدخول بالأسفل لتتمكن من الرد.',
     },
   };
 
@@ -67,38 +73,65 @@ const c = isAr ? {
     const say = (msg: string) => { status.textContent = msg; };
     let admin = false;
     let userId: string | null = null;
+    let repliesOn = false;
+    let jumped = false;
 
     async function load() {
-      const { data, error } = await sb!.from('comments').select(commentSelect).eq('page', page).order('created_at', { ascending: true });
-      if (error) { say(s.error); return; }
-      const rows = (data ?? []) as unknown as CommentRow[];
-      list.replaceChildren(...rows.map(render));
+      const result = await selectComments<CommentRow>((columns) =>
+        sb!.from('comments').select(columns).eq('page', page).order('created_at', { ascending: true }) as unknown as PromiseLike<{ data: CommentRow[] | null; error: unknown }>);
+      if (!result.rows) { say(s.error); return; }
+      repliesOn = result.replies;
+      const rows = result.rows;
+      const children = new Map<number, CommentRow[]>();
+      for (const row of rows) if (row.parent_id) children.set(row.parent_id, [...(children.get(row.parent_id) ?? []), row]);
+      const top = rows.filter((row) => !row.parent_id);
+      list.replaceChildren(...top.map((row) => render(row, children.get(row.id) ?? [])));
       const visible = rows.filter((r) => r.status === 'published').length;
       q('[data-count]').textContent = visible ? `(${new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en').format(visible)})` : '';
       const empty = q<HTMLParagraphElement>('[data-empty]');
       empty.textContent = s.empty;
       empty.hidden = rows.length > 0;
+      if (!jumped && window.location.hash.startsWith('#comment-')) {
+        jumped = true;
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'center' });
+      }
     }
 
-    function render(row: CommentRow) {
-      const item = el('li', { class: `comment${row.status === 'hidden' ? ' comment--hidden' : ''}` });
+    async function setStatus(id: number, value: CommentRow['status']) {
+      const { error } = await sb!.from('comments').update({ status: value }).eq('id', id);
+      if (error) say(s.error); else load();
+    }
+
+    function render(row: CommentRow, replies: CommentRow[] = [], isReply = false) {
+      const item = el('li', { class: `comment comment--${row.status}${isReply ? ' comment--reply' : ''}${row.by_admin ? ' comment--owner' : ''}`, id: `comment-${row.id}` });
       const head = el('p', { class: 'comment__head' });
       const name = row.profiles?.display_name ?? 'Reader';
       if (row.profiles?.avatar_url) head.append(el('img', { class: 'comment__avatar', src: row.profiles.avatar_url, alt: '', width: '28', height: '28', loading: 'lazy', referrerpolicy: 'no-referrer' }));
-      head.append(el('strong', {}, name), el('time', { datetime: row.created_at }, formatWhen(row.created_at, lang)));
+      head.append(el('strong', {}, name));
+      if (row.by_admin) head.append(el('span', { class: 'comment__badge' }, s.owner));
+      head.append(el('time', { datetime: row.created_at }, formatWhen(row.created_at, lang)));
       if (row.status === 'hidden') head.append(el('span', { class: 'comment__flag' }, s.hidden));
+      if (row.status === 'pending') head.append(el('span', { class: 'comment__flag comment__flag--pending' }, s.pending));
       const body = el('p', { class: 'comment__body', dir: 'auto' }, row.body);
       item.append(head, body);
-      if (admin || row.user_id === userId) {
-        const tools = el('p', { class: 'comment__tools' });
-        if (admin) {
-          const toggle = el('button', { type: 'button', class: 'comments__link' }, row.status === 'hidden' ? s.show : s.hide);
-          toggle.addEventListener('click', async () => {
-            const { error } = await sb!.from('comments').update({ status: row.status === 'hidden' ? 'published' : 'hidden' }).eq('id', row.id);
-            if (error) say(s.error); else load();
-          });
-          tools.append(toggle);
+
+      const tools = el('p', { class: 'comment__tools' });
+      if (!isReply && repliesOn && row.status === 'published') {
+        const replyBtn = el('button', { type: 'button', class: 'comments__link' }, s.reply);
+        replyBtn.addEventListener('click', () => openReply(item, row));
+        tools.append(replyBtn);
+      }
+      if (admin) {
+        if (row.status === 'pending') {
+          const approve = el('button', { type: 'button', class: 'comments__link comments__link--ok' }, s.approve);
+          approve.addEventListener('click', () => setStatus(row.id, 'published'));
+          tools.append(approve);
         }
+        const toggle = el('button', { type: 'button', class: 'comments__link' }, row.status === 'published' ? s.hide : s.show);
+        toggle.addEventListener('click', () => setStatus(row.id, row.status === 'published' ? 'hidden' : 'published'));
+        tools.append(toggle);
+      }
+      if (admin || row.user_id === userId) {
         const del = el('button', { type: 'button', class: 'comments__link comments__link--danger' }, s.del);
         del.addEventListener('click', async () => {
           if (!window.confirm(s.confirm)) return;
@@ -106,9 +139,40 @@ const c = isAr ? {
           if (error) say(s.error); else load();
         });
         tools.append(del);
-        item.append(tools);
+      }
+      if (tools.childElementCount) item.append(tools);
+
+      if (replies.length) {
+        const sub = el('ol', { class: 'comments__replies' });
+        sub.append(...replies.map((reply) => render(reply, [], true)));
+        item.append(sub);
       }
       return item;
+    }
+
+    function openReply(item: HTMLElement, row: CommentRow) {
+      if (!userId) { say(s.signInToReply); q<HTMLElement>('[data-signed-out]').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (item.querySelector('.comment__reply-form')) return;
+      const form = el('form', { class: 'comment__reply-form' });
+      const box = el('textarea', { rows: '3', maxlength: '2000', required: '', placeholder: s.replyPlaceholder, 'aria-label': s.replyPlaceholder, dir: 'auto' });
+      const send = el('button', { type: 'submit', class: 'comments__btn' }, s.send);
+      const cancel = el('button', { type: 'button', class: 'comments__link' }, s.cancel);
+      cancel.addEventListener('click', () => form.remove());
+      const actions = el('p', { class: 'comment__reply-actions' });
+      actions.append(send, cancel);
+      form.append(box, actions);
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const text = box.value.trim();
+        if (!text) return;
+        const { error } = await sb!.from('comments').insert({ page, body: text, parent_id: row.id });
+        if (error) { say(error.message.includes('Too many') ? error.message : s.error); return; }
+        say(admin ? s.posted : s.pendingPosted);
+        await load();
+      });
+      const tools = item.querySelector(':scope > .comment__tools');
+      (tools ?? item.querySelector(':scope > .comment__body'))!.after(form);
+      box.focus();
     }
 
     async function refreshUser() {
@@ -149,7 +213,7 @@ const c = isAr ? {
       const { error } = await sb.from('comments').insert({ page, body: text });
       if (error) { say(error.message.includes('Too many') ? error.message : s.error); return; }
       box.value = '';
-      say(s.posted);
+      say(admin || !repliesOn ? s.posted : s.pendingPosted);
       await load();
     });
 

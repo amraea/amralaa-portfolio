@@ -1,6 +1,9 @@
 -- amralaa.site comments: run this once in Supabase > SQL Editor > New query > Run.
 -- Safe to run again: every statement checks before it creates.
 
+-- Later updates live in supabase/migrations/. On a new project run this file, then each
+-- migration in order.
+
 -- 1. Public profile for each signed-in visitor (name and avatar only, no email).
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
