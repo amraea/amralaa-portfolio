@@ -229,6 +229,7 @@ button, summary { font: inherit; }
 .site-footer a { color: inherit; font-size: 10px; font-weight: 670; letter-spacing: .07em; text-decoration: none; }
 .site-footer span { font-size: 10px; }
 .site-footer .back-to-top { letter-spacing: 0; }
+.site-footer__legal a { letter-spacing: 0; }
 
 @media (max-width: 1000px) {
   .desktop-nav { gap: 13px; }

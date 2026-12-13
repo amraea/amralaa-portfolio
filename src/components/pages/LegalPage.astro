@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import profile from '../../content/profile/profile.json';
+
+interface Props { lang: 'en' | 'ar'; kind: 'privacy' | 'terms' }
+const { lang, kind } = Astro.props;
+const isAr = lang === 'ar';
+const email = profile.email;
+const updated = isAr ? 'آخر تحديث: 13 ديسمبر 2026' : 'Last updated: 13 December 2026';
+const paths = { privacy: { en: '/privacy/', ar: '/ar/privacy/' }, terms: { en: '/terms/', ar: '/ar/terms/' } };
+const other = kind === 'privacy' ? 'terms' : 'privacy';
+
+type Section = { h: string; p?: string[]; li?: string[] };
+const privacyEn: Section[] = [
+  { h: 'Who runs this site', p: [`amralaa.site is the personal website of Amr AlaaEldin Ahmed. It holds articles, SAP FI lessons, a practice project and exams for students. For any privacy question, write to ${email}.`] },
+  { h: 'What you can do without an account', p: ['You can read every article and lesson without signing in. The site does not use advertising or analytics trackers.'] },
+  { h: 'What we keep when you sign in', p: ['You can sign in with Google or with a link sent to your email. When you do, the site keeps:'], li: [
+    'Your email address, and your name and profile picture if you sign in with Google.',
+    'Your role on the site (student, instructor or admin).',
+    'Your exam attempts, answers, scores and results.',
+    'Your practice answers, bookmarked questions and progress in the practice project.',
+    'Comments you post and their approval status.',
+  ] },
+  { h: 'Why we keep it', li: [
+    'To let you sign in and keep your progress between visits.',
+    'To grade exams and show you your results and review.',
+    'To let the site owner and instructors follow student results and moderate comments.',
+  ] },
+  { h: 'Who can see it', p: [
+    'Your name and approved comments are public on the page where you commented. Your email, answers and results are visible only to you, the site owner and instructors on the site.',
+    'The data is stored with Supabase, which hosts the database and sign-in for this site. Google is used only when you choose to sign in with Google. The site files are hosted by HostGator. We do not sell or share your data with anyone else.',
+  ] },
+  { h: 'In your browser', p: ['The site keeps your sign-in session and some progress (such as an open practice session) in your browser\'s local storage. Clearing your browser data signs you out and removes it.'] },
+  { h: 'How long we keep it and your choices', p: [`We keep your data while your account exists. You can ask for a copy of your data, a correction, or for your account and data to be deleted by writing to ${email}. We will answer within 30 days.`] },
+  { h: 'Changes', p: ['If this policy changes, the new version will be posted on this page with a new date.'] },
+];
+const privacyAr: Section[] = [
+  { h: 'من يدير هذا الموقع', p: [`amralaa.site هو الموقع الشخصي لعمرو علاء الدين أحمد، ويضم مقالات ودروس SAP FI ومشروعًا تطبيقيًا وامتحانات للطلاب. لأي سؤال عن الخصوصية راسلنا على ${email}.`] },
+  { h: 'ما يمكنك فعله دون حساب', p: ['يمكنك قراءة كل المقالات والدروس دون تسجيل الدخول. لا يستخدم الموقع إعلانات ولا أدوات تتبع أو تحليلات.'] },
+  { h: 'ما نحفظه عند تسجيل الدخول', p: ['يمكنك الدخول بحساب Google أو برابط يصلك على بريدك الإلكتروني. عندها يحفظ الموقع:'], li: [
+    'بريدك الإلكتروني، واسمك وصورتك إذا دخلت بحساب Google.',
+    'دورك في الموقع (طالب أو محاضر أو مدير).',
+    'محاولاتك في الامتحانات وإجاباتك ودرجاتك ونتائجك.',
+    'إجاباتك في التدريب والأسئلة المحفوظة في المفضلة وتقدمك في المشروع التطبيقي.',
+    'التعليقات التي تكتبها وحالة اعتمادها.',
+  ] },
+  { h: 'لماذا نحفظها', li: [
+    'لتسجيل دخولك وحفظ تقدمك بين الزيارات.',
+    'لتصحيح الامتحانات وعرض نتائجك ومراجعتها.',
+    'ليتابع صاحب الموقع والمحاضرون نتائج الطلاب ويراجعوا التعليقات.',
+  ] },
+  { h: 'من يرى هذه البيانات', p: [
+    'اسمك وتعليقاتك المعتمدة تظهر للجميع في الصفحة التي علّقت عليها. أما بريدك وإجاباتك ونتائجك فلا يراها إلا أنت وصاحب الموقع والمحاضرون فيه.',
+    'تُحفظ البيانات لدى Supabase، وهي الخدمة التي تستضيف قاعدة البيانات وتسجيل الدخول لهذا الموقع. يُستخدم Google فقط إذا اخترت الدخول به. ملفات الموقع مستضافة لدى HostGator. لا نبيع بياناتك ولا نشاركها مع أي جهة أخرى.',
+  ] },
+  { h: 'في متصفحك', p: ['يحفظ الموقع جلسة دخولك وبعض التقدم (مثل جلسة تدريب مفتوحة) في التخزين المحلي لمتصفحك. مسح بيانات المتصفح يسجّل خروجك ويحذفها.'] },
+  { h: 'مدة الحفظ وحقوقك', p: [`نحتفظ ببياناتك ما دام حسابك موجودًا. يمكنك طلب نسخة من بياناتك أو تصحيحها أو حذف حسابك وبياناتك بمراسلتنا على ${email}، وسنرد خلال 30 يومًا.`] },
+  { h: 'التعديلات', p: ['إذا تغيرت هذه السياسة ننشر النسخة الجديدة في هذه الصفحة بتاريخ جديد.'] },
+];
+const termsEn: Section[] = [
+  { h: 'About these terms', p: [`These terms apply to amralaa.site, the personal website of Amr AlaaEldin Ahmed. By creating an account or using the exams, practice or comments, you agree to them. Questions go to ${email}.`] },
+  { h: 'The content', p: ['Articles, lessons, questions and practice material are for learning. They are written in good faith but may contain mistakes, and they are not official SAP material or professional advice. SAP and S/4HANA are trademarks of SAP SE; this site is not affiliated with SAP.', 'The content belongs to the site owner. You may read it and share links to it. Do not copy or republish the lessons, questions or exams without written permission.'] },
+  { h: 'Your account', li: [
+    'Use your own account and keep it to yourself.',
+    'Do your exams on your own. Results are for your learning and do not count as a certificate.',
+    'The site owner may block an account that cheats, shares exam questions, or misuses the site.',
+  ] },
+  { h: 'Comments', p: ['Keep comments respectful and on topic. Comments are reviewed before they appear, and the site owner may edit or remove any comment.'] },
+  { h: 'Availability', p: ['The site is offered as is and for free. It may change, pause or stop at any time, and saved progress may be lost in rare cases.'] },
+  { h: 'Privacy', p: ['How your data is handled is explained in the privacy policy.'] },
+  { h: 'Changes', p: ['If these terms change, the new version will be posted on this page with a new date.'] },
+];
+const termsAr: Section[] = [
+  { h: 'عن هذه الشروط', p: [`تنطبق هذه الشروط على amralaa.site، الموقع الشخصي لعمرو علاء الدين أحمد. بإنشاء حساب أو استخدام الامتحانات أو التدريب أو التعليقات فأنت توافق عليها. للأسئلة راسلنا على ${email}.`] },
+  { h: 'المحتوى', p: ['المقالات والدروس والأسئلة ومواد التطبيق هدفها التعلم. كُتبت بحسن نية لكنها قد تحتوي على أخطاء، وليست مواد رسمية من SAP ولا استشارة مهنية. SAP وS/4HANA علامتان تجاريتان لشركة SAP SE، ولا يتبع هذا الموقع شركة SAP.', 'المحتوى ملك لصاحب الموقع. يمكنك قراءته ومشاركة روابطه، ولا يجوز نسخ الدروس أو الأسئلة أو الامتحانات أو إعادة نشرها دون إذن مكتوب.'] },
+  { h: 'حسابك', li: [
+    'استخدم حسابك الخاص ولا تشاركه مع غيرك.',
+    'أدِّ امتحاناتك بنفسك. النتائج لتعلمك ولا تُعد شهادة.',
+    'يجوز لصاحب الموقع حظر أي حساب يغش أو ينشر أسئلة الامتحانات أو يسيء استخدام الموقع.',
+  ] },
+  { h: 'التعليقات', p: ['اجعل تعليقاتك محترمة وفي صلب الموضوع. تُراجع التعليقات قبل ظهورها، ولصاحب الموقع تعديل أي تعليق أو حذفه.'] },
+  { h: 'توفر الخدمة', p: ['يُقدَّم الموقع كما هو ومجانًا، وقد يتغير أو يتوقف مؤقتًا أو نهائيًا في أي وقت، وقد يضيع التقدم المحفوظ في حالات نادرة.'] },
+  { h: 'الخصوصية', p: ['توضح سياسة الخصوصية كيف نتعامل مع بياناتك.'] },
+  { h: 'التعديلات', p: ['إذا تغيرت هذه الشروط ننشر النسخة الجديدة في هذه الصفحة بتاريخ جديد.'] },
+];
+const sections = kind === 'privacy' ? (isAr ? privacyAr : privacyEn) : (isAr ? termsAr : termsEn);
+const heading = kind === 'privacy' ? (isAr ? 'سياسة الخصوصية' : 'Privacy policy') : (isAr ? 'شروط الاستخدام' : 'Terms of service');
+const otherLabel = other === 'privacy' ? (isAr ? 'سياسة الخصوصية' : 'Privacy policy') : (isAr ? 'شروط الاستخدام' : 'Terms of service');
+const description = kind === 'privacy'
+  ? (isAr ? 'ما يحفظه amralaa.site من بيانات عند تسجيل الدخول، ولماذا، ومن يراها، وكيف تطلب حذفها.' : 'What amralaa.site keeps when you sign in, why, who can see it, and how to ask for it to be deleted.')
+  : (isAr ? 'شروط استخدام amralaa.site والحسابات والامتحانات والتعليقات.' : 'Terms for using amralaa.site, accounts, exams and comments.');
+const mailParts = (text: string) => text.split(email);
+---
+<BaseLayout title={`${heading} | ${isAr ? 'عمرو علاء' : 'Amr Alaa'}`} description={description} lang={lang} alternates={paths[kind]}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} altHref={isAr ? paths[kind].en : paths[kind].ar} />
+    <main class="page-width legal-page">
+      <h1>{heading}</h1>
+      <p class="legal-page__date">{updated}</p>
+      <div class="prose">
+        {sections.map((section) => (
+          <section>
+            <h2>{section.h}</h2>
+            {section.p?.map((text) => <p>{mailParts(text).map((part, i) => i === 0 ? part : <><a href={`mailto:${email}`}>{email}</a>{part}</>)}</p>)}
+            {section.li && <ul>{section.li.map((item) => <li>{item}</li>)}</ul>}
+          </section>
+        ))}
+        <p><a href={paths[other][lang]}>{otherLabel}</a></p>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .legal-page { max-width: 760px; padding-block: 56px 72px; }
+  .legal-page__date { color: var(--muted); font-size: 14px; }
+</style>
