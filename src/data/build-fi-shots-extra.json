@@ -1,0 +1,1044 @@
+{
+ "FI-P00-001": [
+  {
+   "file": "FI-P00-001-products.webp",
+   "w": 766,
+   "h": 422,
+   "kind": "step",
+   "en": "Capture system readiness: system result on the practice run",
+   "ar": "تسجيل جاهزية النظام: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P00-002": [
+  {
+   "file": "FI-P00-002-SU3-defaults.webp",
+   "w": 584,
+   "h": 460,
+   "kind": "step",
+   "en": "Log on and check user defaults: system result on the practice run",
+   "ar": "تسجيل الدخول ومراجعة إعدادات المستخدم: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P00-003": [
+  {
+   "file": "FI-P00-003.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Inventory your existing own objects: system result on the practice run",
+   "ar": "جرد الكائنات التي أنشأتها من قبل: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P00-004": [
+  {
+   "file": "FI-P00-004-components.webp",
+   "w": 766,
+   "h": 422,
+   "kind": "step",
+   "en": "Check release and record product versions: system result on the practice run",
+   "ar": "مراجعة الإصدار وتسجيل نسخ المكونات: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P00-005": [
+  {
+   "file": "FI-P00-005-SE09.webp",
+   "w": 542,
+   "h": 200,
+   "kind": "step",
+   "en": "Create your customizing transport request: system result on the practice run",
+   "ar": "إنشاء Transport Request للإعدادات: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P00-006": [
+  {
+   "file": "FI-P00-006-OX02-ST00.webp",
+   "w": 544,
+   "h": 116,
+   "kind": "step",
+   "en": "Check every key in your Key Map against the system: system result on the practice run",
+   "ar": "مطابقة كل مفتاح في Key Map مع النظام: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P00-007": [
+  {
+   "file": "FI-P00-007-OBC4-reference.webp",
+   "w": 584,
+   "h": 325,
+   "kind": "step",
+   "en": "Identify and validate reference objects: system result on the practice run",
+   "ar": "تحديد الكائنات المرجعية والتحقق منها: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P02-007": [
+  {
+   "file": "FI-P02-007-0L-ST00-empty.webp",
+   "w": 800,
+   "h": 681,
+   "kind": "step",
+   "en": "Accounting principle for ledger group / company code (display & check): system result on the practice run",
+   "ar": "المبدأ المحاسبي للـ Ledger Group (عرض وتحقق): نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P03-001": [
+  {
+   "file": "FI-P03-001-KR.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Review document types (display): system result on the practice run (1/2)",
+   "ar": "مراجعة أنواع المستندات (عرض): نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P03-001.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Review document types (display): system result on the practice run (2/2)",
+   "ar": "مراجعة أنواع المستندات (عرض): نتيجة السيستم في التطبيق العملي (2/2)"
+  }
+ ],
+ "FI-P03-006": [
+  {
+   "file": "FI-P03-006.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Review posting keys (display): system result on the practice run",
+   "ar": "مراجعة Posting Keys (عرض): نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P03-008": [
+  {
+   "file": "FI-P03-008.webp",
+   "w": 771,
+   "h": 620,
+   "kind": "step",
+   "en": "Assign your user to the tolerance group: system result on the practice run",
+   "ar": "ربط المستخدم بالـ Tolerance Group: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P05-002": [
+  {
+   "file": "FI-P05-002.webp",
+   "w": 771,
+   "h": 500,
+   "kind": "step",
+   "en": "Set controlling area: system result on the practice run",
+   "ar": "تحديد Controlling Area للجلسة: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P05-005": [
+  {
+   "file": "FI-P05-005.webp",
+   "w": 660,
+   "h": 375,
+   "kind": "step",
+   "en": "Ledger / CO consistency check: system result on the practice run",
+   "ar": "فحص توافق Ledger مع CO: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P06-007": [
+  {
+   "file": "FI-P06-007-194100.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Create Full-challenge G/L accounts: system result on the practice run (1/3)",
+   "ar": "إنشاء حسابات G/L الخاصة بالتحدي الكامل: نتيجة السيستم في التطبيق العملي (1/3)"
+  },
+  {
+   "file": "FI-P06-007-287110.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Create Full-challenge G/L accounts: system result on the practice run (2/3)",
+   "ar": "إنشاء حسابات G/L الخاصة بالتحدي الكامل: نتيجة السيستم في التطبيق العملي (2/3)"
+  },
+  {
+   "file": "FI-P06-007-334110.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Create Full-challenge G/L accounts: system result on the practice run (3/3)",
+   "ar": "إنشاء حسابات G/L الخاصة بالتحدي الكامل: نتيجة السيستم في التطبيق العملي (3/3)"
+  }
+ ],
+ "FI-P08-004": [
+  {
+   "file": "FI-P08-004-f14-session.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Recurring entry for office rent: system result on the practice run (1/5)",
+   "ar": "قيد متكرر لإيجار المكتب: نتيجة السيستم في التطبيق العملي (1/5)"
+  },
+  {
+   "file": "FI-P08-004-fbd1-saved.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Recurring entry for office rent: system result on the practice run (2/5)",
+   "ar": "قيد متكرر لإيجار المكتب: نتيجة السيستم في التطبيق العملي (2/5)"
+  },
+  {
+   "file": "FI-P08-004-fbd1.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Recurring entry for office rent: system result on the practice run (3/5)",
+   "ar": "قيد متكرر لإيجار المكتب: نتيجة السيستم في التطبيق العملي (3/5)"
+  },
+  {
+   "file": "FI-P08-004-fbl3n-nov.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Recurring entry for office rent: system result on the practice run (4/5)",
+   "ar": "قيد متكرر لإيجار المكتب: نتيجة السيستم في التطبيق العملي (4/5)"
+  },
+  {
+   "file": "FI-P08-004.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Recurring entry for office rent: system result on the practice run (5/5)",
+   "ar": "قيد متكرر لإيجار المكتب: نتيجة السيستم في التطبيق العملي (5/5)"
+  },
+  {
+   "file": "FIX-SPLIT-CLASS-SA00-194-287-334.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: document splitting classification for 194100, 287110 and 334110",
+   "ar": "إصلاح إضافي: تصنيف 194100 و287110 و334110 في تقسيم المستندات"
+  }
+ ],
+ "FI-P09-008": [
+  {
+   "file": "FI-P09-008.webp",
+   "w": 771,
+   "h": 600,
+   "kind": "step",
+   "en": "Assign ranges to supplier groups: system result on the practice run",
+   "ar": "ربط النطاقات بمجموعات الموردين: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P09-016": [
+  {
+   "file": "FI-P09-016.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Special G/L A for customers (down payment): system result on the practice run",
+   "ar": "Special G/L A للعملاء (الدفعات المقدمة): نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P11-010": [
+  {
+   "file": "FI-P11-010-journal.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Cash journal setup: system result on the practice run (1/2)",
+   "ar": "إعداد الخزينة (Cash Journal): نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P11-010.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Cash journal setup: system result on the practice run (2/2)",
+   "ar": "إعداد الخزينة (Cash Journal): نتيجة السيستم في التطبيق العملي (2/2)"
+  }
+ ],
+ "FI-P13-007": [
+  {
+   "file": "FI-P13-007-AR10-entry.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (1/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (1/11)"
+  },
+  {
+   "file": "FI-P13-007-AR10-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (2/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (2/11)"
+  },
+  {
+   "file": "FI-P13-007-AR11-overview.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (3/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (3/11)"
+  },
+  {
+   "file": "FI-P13-007-AR11-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (4/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (4/11)"
+  },
+  {
+   "file": "FI-P13-007-AR12-overview.webp",
+   "w": 771,
+   "h": 750,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (5/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (5/11)"
+  },
+  {
+   "file": "FI-P13-007-AR12-posted.webp",
+   "w": 771,
+   "h": 845,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (6/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (6/11)"
+  },
+  {
+   "file": "FI-P13-007-AR13-choose.webp",
+   "w": 800,
+   "h": 689,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (7/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (7/11)"
+  },
+  {
+   "file": "FI-P13-007-AR13-posted.webp",
+   "w": 771,
+   "h": 845,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (8/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (8/11)"
+  },
+  {
+   "file": "FI-P13-007-AR14-openitems.webp",
+   "w": 800,
+   "h": 638,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (9/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (9/11)"
+  },
+  {
+   "file": "FI-P13-007-AR14-posted.webp",
+   "w": 771,
+   "h": 845,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (10/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (10/11)"
+  },
+  {
+   "file": "FI-P13-007.webp",
+   "w": 800,
+   "h": 321,
+   "kind": "step",
+   "en": "Customer down payment cycle: system result on the practice run (11/11)",
+   "ar": "دورة الدفعة المقدمة من العميل: نتيجة السيستم في التطبيق العملي (11/11)"
+  },
+  {
+   "file": "FIX-OBXR-F-SA00.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: down payment request (F) special G/L account 171100 to 287110",
+   "ar": "إصلاح إضافي: حساب الدفعة المقدمة F من 171100 إلى 287110"
+  }
+ ],
+ "FI-P15-018": [
+  {
+   "file": "FI-P15-018.webp",
+   "w": 771,
+   "h": 560,
+   "kind": "step",
+   "en": "Depreciation posting rules: system result on the practice run",
+   "ar": "قواعد ترحيل الإهلاك: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P15-020": [
+  {
+   "file": "FI-P15-020.webp",
+   "w": 771,
+   "h": 620,
+   "kind": "step",
+   "en": "AuC settlement profile: system result on the practice run",
+   "ar": "Settlement Profile للأصول تحت الإنشاء: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P16-006": [
+  {
+   "file": "FI-P16-006.webp",
+   "w": 800,
+   "h": 498,
+   "kind": "step",
+   "en": "AuC: distribution rule + settlement: system result on the practice run",
+   "ar": "أصول تحت الإنشاء: قاعدة التوزيع والتسوية: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P17-006": [
+  {
+   "file": "FI-P17-006.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Purchasing group: system result on the practice run",
+   "ar": "مجموعة المشتريات: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P17-007": [
+  {
+   "file": "FI-P17-007-V1.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Purchasing data for V1 and V3: system result on the practice run (1/4)",
+   "ar": "بيانات الشراء للموردين V1 و V3: نتيجة السيستم في التطبيق العملي (1/4)"
+  },
+  {
+   "file": "FI-P17-007-V3-griv.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Purchasing data for V1 and V3: system result on the practice run (2/4)",
+   "ar": "بيانات الشراء للموردين V1 و V3: نتيجة السيستم في التطبيق العملي (2/4)"
+  },
+  {
+   "file": "FI-P17-007-V3.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Purchasing data for V1 and V3: system result on the practice run (3/4)",
+   "ar": "بيانات الشراء للموردين V1 و V3: نتيجة السيستم في التطبيق العملي (3/4)"
+  },
+  {
+   "file": "FI-P17-007.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Purchasing data for V1 and V3: system result on the practice run (4/4)",
+   "ar": "بيانات الشراء للموردين V1 و V3: نتيجة السيستم في التطبيق العملي (4/4)"
+  }
+ ],
+ "FI-P17-008": [
+  {
+   "file": "FI-P17-008.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Valuation grouping code: system result on the practice run",
+   "ar": "Valuation Grouping Code: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P17-009": [
+  {
+   "file": "FI-P17-009.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "MM period: system result on the practice run",
+   "ar": "فترة MM: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P17-010": [
+  {
+   "file": "FI-P17-010-BSX.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Automatic postings: system result on the practice run (1/4)",
+   "ar": "الترحيلات الآلية (OBYC): نتيجة السيستم في التطبيق العملي (1/4)"
+  },
+  {
+   "file": "FI-P17-010-GBB.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Automatic postings: system result on the practice run (2/4)",
+   "ar": "الترحيلات الآلية (OBYC): نتيجة السيستم في التطبيق العملي (2/4)"
+  },
+  {
+   "file": "FI-P17-010-PRD.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Automatic postings: system result on the practice run (3/4)",
+   "ar": "الترحيلات الآلية (OBYC): نتيجة السيستم في التطبيق العملي (3/4)"
+  },
+  {
+   "file": "FI-P17-010-WRX.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Automatic postings: system result on the practice run (4/4)",
+   "ar": "الترحيلات الآلية (OBYC): نتيجة السيستم في التطبيق العملي (4/4)"
+  }
+ ],
+ "FI-P17-011": [
+  {
+   "file": "FI-P17-011.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice verification defaults: system result on the practice run",
+   "ar": "الإعدادات الافتراضية لمراجعة الفواتير: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P17-012": [
+  {
+   "file": "FI-P17-012.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Field status for PO account assignment A: system result on the practice run",
+   "ar": "Field Status لتوجيه أمر الشراء A: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P17-013": [
+  {
+   "file": "FI-P17-013-acc1.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Material master: system result on the practice run (1/2)",
+   "ar": "بيانات المادة الأساسية: نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P17-013.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Material master: system result on the practice run (2/2)",
+   "ar": "بيانات المادة الأساسية: نتيجة السيستم في التطبيق العملي (2/2)"
+  },
+  {
+   "file": "ML-CKMSTART.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: Material Ledger set productive for plant ST00",
+   "ar": "إصلاح إضافي: تشغيل Material Ledger فعليًا لمصنع ST00"
+  },
+  {
+   "file": "ML-OMX1.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: Material Ledger activated for valuation area ST00",
+   "ar": "إصلاح إضافي: تفعيل Material Ledger لمنطقة التقييم ST00"
+  },
+  {
+   "file": "ML-OMX3.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: Material Ledger type for ST00 changed to one that matches the ledger currencies",
+   "ar": "إصلاح إضافي: تغيير نوع Material Ledger لـ ST00 لنوع متوافق مع عملات الليدجر"
+  }
+ ],
+ "FI-P18-001": [
+  {
+   "file": "FI-P18-001-PR.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Asset PO cycle: PR → PO: system result on the practice run (1/2)",
+   "ar": "دورة شراء أصل: طلب ثم أمر شراء: نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P18-001.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Asset PO cycle: PR → PO: system result on the practice run (2/2)",
+   "ar": "دورة شراء أصل: طلب ثم أمر شراء: نتيجة السيستم في التطبيق العملي (2/2)"
+  }
+ ],
+ "FI-P18-002": [
+  {
+   "file": "FI-P18-002-FI.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Goods receipt for the asset: system result on the practice run (1/4)",
+   "ar": "استلام الأصل: نتيجة السيستم في التطبيق العملي (1/4)"
+  },
+  {
+   "file": "FI-P18-002-matdoc.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Goods receipt for the asset: system result on the practice run (2/4)",
+   "ar": "استلام الأصل: نتيجة السيستم في التطبيق العملي (2/4)"
+  },
+  {
+   "file": "FI-P18-002-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Goods receipt for the asset: system result on the practice run (3/4)",
+   "ar": "استلام الأصل: نتيجة السيستم في التطبيق العملي (3/4)"
+  },
+  {
+   "file": "FI-P18-002.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Goods receipt for the asset: system result on the practice run (4/4)",
+   "ar": "استلام الأصل: نتيجة السيستم في التطبيق العملي (4/4)"
+  },
+  {
+   "file": "FIX-169P-ST00.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: duplicate invoice check entry for ST00 (table 169P), needed before the goods receipt could post",
+   "ar": "إصلاح إضافي: إدخال ST00 في جدول فحص تكرار الفواتير 169P، كان لازم عشان استلام البضاعة يترحل"
+  },
+  {
+   "file": "FIX-900100-LC.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: GR/IR account 900100 set to balances in local currency only",
+   "ar": "إصلاح إضافي: حساب GR/IR رقم 900100 اتظبط على أرصدة بالعملة المحلية فقط"
+  }
+ ],
+ "FI-P18-003": [
+  {
+   "file": "FI-P18-003-FI.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice receipt: system result on the practice run (1/4)",
+   "ar": "استلام الفاتورة: نتيجة السيستم في التطبيق العملي (1/4)"
+  },
+  {
+   "file": "FI-P18-003-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice receipt: system result on the practice run (2/4)",
+   "ar": "استلام الفاتورة: نتيجة السيستم في التطبيق العملي (2/4)"
+  },
+  {
+   "file": "FI-P18-003-sim.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice receipt: system result on the practice run (3/4)",
+   "ar": "استلام الفاتورة: نتيجة السيستم في التطبيق العملي (3/4)"
+  },
+  {
+   "file": "FI-P18-003.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice receipt: system result on the practice run (4/4)",
+   "ar": "استلام الفاتورة: نتيجة السيستم في التطبيق العملي (4/4)"
+  },
+  {
+   "file": "FIX-909299-taxcat.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: account 909299 tax category set to input tax only",
+   "ar": "إصلاح إضافي: فئة الضريبة لحساب 909299 بقت ضريبة مدخلات فقط"
+  },
+  {
+   "file": "FIX-V0-rate.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: tax code V0 input tax rate set to 0%",
+   "ar": "إصلاح إضافي: نسبة ضريبة المدخلات لكود V0 اتحطت 0%"
+  }
+ ],
+ "FI-P18-004": [
+  {
+   "file": "FI-P18-004-GR-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Stock material PO + GR: system result on the practice run (1/5)",
+   "ar": "أمر شراء واستلام مادة مخزنية: نتيجة السيستم في التطبيق العملي (1/5)"
+  },
+  {
+   "file": "FI-P18-004-GR.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Stock material PO + GR: system result on the practice run (2/5)",
+   "ar": "أمر شراء واستلام مادة مخزنية: نتيجة السيستم في التطبيق العملي (2/5)"
+  },
+  {
+   "file": "FI-P18-004-PO-created.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Stock material PO + GR: system result on the practice run (3/5)",
+   "ar": "أمر شراء واستلام مادة مخزنية: نتيجة السيستم في التطبيق العملي (3/5)"
+  },
+  {
+   "file": "FI-P18-004-PO.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Stock material PO + GR: system result on the practice run (4/5)",
+   "ar": "أمر شراء واستلام مادة مخزنية: نتيجة السيستم في التطبيق العملي (4/5)"
+  },
+  {
+   "file": "FI-P18-004.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Stock material PO + GR: system result on the practice run (5/5)",
+   "ar": "أمر شراء واستلام مادة مخزنية: نتيجة السيستم في التطبيق العملي (5/5)"
+  },
+  {
+   "file": "FIX-OMC0-VP.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: tolerance key VP created for ST00",
+   "ar": "إصلاح إضافي: إنشاء مفتاح السماحية VP لـ ST00"
+  }
+ ],
+ "FI-P18-005": [
+  {
+   "file": "FI-P18-005-FI.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice for stock material: system result on the practice run (1/4)",
+   "ar": "فاتورة المادة المخزنية: نتيجة السيستم في التطبيق العملي (1/4)"
+  },
+  {
+   "file": "FI-P18-005-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice for stock material: system result on the practice run (2/4)",
+   "ar": "فاتورة المادة المخزنية: نتيجة السيستم في التطبيق العملي (2/4)"
+  },
+  {
+   "file": "FI-P18-005-sim.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice for stock material: system result on the practice run (3/4)",
+   "ar": "فاتورة المادة المخزنية: نتيجة السيستم في التطبيق العملي (3/4)"
+  },
+  {
+   "file": "FI-P18-005.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Invoice for stock material: system result on the practice run (4/4)",
+   "ar": "فاتورة المادة المخزنية: نتيجة السيستم في التطبيق العملي (4/4)"
+  }
+ ],
+ "FI-P18-006": [
+  {
+   "file": "FI-P18-006-GI.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Goods issue to cost center: system result on the practice run (1/3)",
+   "ar": "صرف مادة على مركز تكلفة: نتيجة السيستم في التطبيق العملي (1/3)"
+  },
+  {
+   "file": "FI-P18-006-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Goods issue to cost center: system result on the practice run (2/3)",
+   "ar": "صرف مادة على مركز تكلفة: نتيجة السيستم في التطبيق العملي (2/3)"
+  },
+  {
+   "file": "FI-P18-006.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Goods issue to cost center: system result on the practice run (3/3)",
+   "ar": "صرف مادة على مركز تكلفة: نتيجة السيستم في التطبيق العملي (3/3)"
+  },
+  {
+   "file": "FIX-311100-split.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: account 311100 classified as expense for document splitting",
+   "ar": "إصلاح إضافي: تصنيف حساب 311100 كمصروف في تقسيم المستندات"
+  }
+ ],
+ "FI-P18-007": [
+  {
+   "file": "FI-P18-007-MMBE.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "GR/IR and stock review: system result on the practice run (1/2)",
+   "ar": "مراجعة GR/IR والمخزون: نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P18-007.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "GR/IR and stock review: system result on the practice run (2/2)",
+   "ar": "مراجعة GR/IR والمخزون: نتيجة السيستم في التطبيق العملي (2/2)"
+  }
+ ],
+ "FI-P19-001": [
+  {
+   "file": "FI-P19-001-FI.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Depreciation run: system result on the practice run (1/4)",
+   "ar": "تشغيل الإهلاك: نتيجة السيستم في التطبيق العملي (1/4)"
+  },
+  {
+   "file": "FI-P19-001-bg.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Depreciation run: system result on the practice run (2/4)",
+   "ar": "تشغيل الإهلاك: نتيجة السيستم في التطبيق العملي (2/4)"
+  },
+  {
+   "file": "FI-P19-001-test.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Depreciation run: system result on the practice run (3/4)",
+   "ar": "تشغيل الإهلاك: نتيجة السيستم في التطبيق العملي (3/4)"
+  },
+  {
+   "file": "FI-P19-001.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Depreciation run: system result on the practice run (4/4)",
+   "ar": "تشغيل الإهلاك: نتيجة السيستم في التطبيق العملي (4/4)"
+  }
+ ],
+ "FI-P19-003": [
+  {
+   "file": "FI-P19-003-header.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Electricity accrual with reversal date (GL-07): system result on the practice run (1/4)",
+   "ar": "مستحق الكهرباء مع تاريخ عكس (GL-07): نتيجة السيستم في التطبيق العملي (1/4)"
+  },
+  {
+   "file": "FI-P19-003-posted.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Electricity accrual with reversal date (GL-07): system result on the practice run (2/4)",
+   "ar": "مستحق الكهرباء مع تاريخ عكس (GL-07): نتيجة السيستم في التطبيق العملي (2/4)"
+  },
+  {
+   "file": "FI-P19-003-sim.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Electricity accrual with reversal date (GL-07): system result on the practice run (3/4)",
+   "ar": "مستحق الكهرباء مع تاريخ عكس (GL-07): نتيجة السيستم في التطبيق العملي (3/4)"
+  },
+  {
+   "file": "FI-P19-003.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Electricity accrual with reversal date (GL-07): system result on the practice run (4/4)",
+   "ar": "مستحق الكهرباء مع تاريخ عكس (GL-07): نتيجة السيستم في التطبيق العملي (4/4)"
+  }
+ ],
+ "FI-P19-004": [
+  {
+   "file": "FI-P19-004-before.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Open 2027 periods: system result on the practice run (1/2)",
+   "ar": "فتح فترات 2027: نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P19-004.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Open 2027 periods: system result on the practice run (2/2)",
+   "ar": "فتح فترات 2027: نتيجة السيستم في التطبيق العملي (2/2)"
+  }
+ ],
+ "FI-P19-005": [
+  {
+   "file": "FI-P19-005-log.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Reverse accrual: system result on the practice run (1/3)",
+   "ar": "عكس المستحق: نتيجة السيستم في التطبيق العملي (1/3)"
+  },
+  {
+   "file": "FI-P19-005-test.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Reverse accrual: system result on the practice run (2/3)",
+   "ar": "عكس المستحق: نتيجة السيستم في التطبيق العملي (2/3)"
+  },
+  {
+   "file": "FI-P19-005.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Reverse accrual: system result on the practice run (3/3)",
+   "ar": "عكس المستحق: نتيجة السيستم في التطبيق العملي (3/3)"
+  }
+ ],
+ "FI-P19-007": [
+  {
+   "file": "FI-P19-007-test.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Balance carryforward: system result on the practice run (1/2)",
+   "ar": "ترحيل الأرصدة: نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P19-007.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Balance carryforward: system result on the practice run (2/2)",
+   "ar": "ترحيل الأرصدة: نتيجة السيستم في التطبيق العملي (2/2)"
+  }
+ ],
+ "FI-P19-008": [
+  {
+   "file": "FI-P19-008.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Year-end closing AA (optional): system result on the practice run",
+   "ar": "إقفال سنة الأصول (اختياري): نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P20-001": [
+  {
+   "file": "FI-P20-001-left.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Trial balance 2026: system result on the practice run (1/3)",
+   "ar": "ميزان المراجعة 2026: نتيجة السيستم في التطبيق العملي (1/3)"
+  },
+  {
+   "file": "FI-P20-001-totals.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Trial balance 2026: system result on the practice run (2/3)",
+   "ar": "ميزان المراجعة 2026: نتيجة السيستم في التطبيق العملي (2/3)"
+  },
+  {
+   "file": "FI-P20-001.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Trial balance 2026: system result on the practice run (3/3)",
+   "ar": "ميزان المراجعة 2026: نتيجة السيستم في التطبيق العملي (3/3)"
+  }
+ ],
+ "FI-P20-003": [
+  {
+   "file": "FI-P20-003.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Cost center report: system result on the practice run",
+   "ar": "تقرير مراكز التكلفة: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P20-004": [
+  {
+   "file": "FI-P20-004-nodata.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Profit center line items: system result on the practice run",
+   "ar": "بنود مراكز الربحية: نتيجة السيستم في التطبيق العملي"
+  }
+ ],
+ "FI-P20-005": [
+  {
+   "file": "FI-P20-005-bookval.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Asset history: system result on the practice run (1/2)",
+   "ar": "سجل الأصول: نتيجة السيستم في التطبيق العملي (1/2)"
+  },
+  {
+   "file": "FI-P20-005.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Asset history: system result on the practice run (2/2)",
+   "ar": "سجل الأصول: نتيجة السيستم في التطبيق العملي (2/2)"
+  }
+ ],
+ "FI-P20-008": [
+  {
+   "file": "FI-P20-008-noTF123.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Optional: GR/IR automatic clearing: system result on the practice run (1/3)",
+   "ar": "اختياري: مقاصة GR/IR آليًا: نتيجة السيستم في التطبيق العملي (1/3)"
+  },
+  {
+   "file": "FI-P20-008-sel.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Optional: GR/IR automatic clearing: system result on the practice run (2/3)",
+   "ar": "اختياري: مقاصة GR/IR آليًا: نتيجة السيستم في التطبيق العملي (2/3)"
+  },
+  {
+   "file": "FI-P20-008.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Optional: GR/IR automatic clearing: system result on the practice run (3/3)",
+   "ar": "اختياري: مقاصة GR/IR آليًا: نتيجة السيستم في التطبيق العملي (3/3)"
+  },
+  {
+   "file": "FIX-OB74-SA00-900100.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "fix",
+   "en": "Extra fix: automatic clearing rule for 900100 in chart SA00 (PO number and item)",
+   "ar": "إصلاح إضافي: قاعدة المقاصة الآلية لحساب 900100 في دليل SA00 برقم أمر الشراء والبند"
+  }
+ ],
+ "FI-P20-010": [
+  {
+   "file": "FI-P20-010.webp",
+   "w": 800,
+   "h": 570,
+   "kind": "step",
+   "en": "Baseline reconciliation and sign-off: system result on the practice run",
+   "ar": "مطابقة Baseline والاعتماد: نتيجة السيستم في التطبيق العملي"
+  }
+ ]
+}
