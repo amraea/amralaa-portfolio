@@ -573,3 +573,15 @@ html[lang="ar"] p, html[lang="ar"] li { line-height: 1.8; }
   .desktop-nav { display: none; }
   .mobile-actions { display: flex; }
 }
+
+/* Header fit: more sections now, so keep labels on one line and move to the menu button earlier. */
+.desktop-nav a { white-space: nowrap; }
+.desktop-nav { gap: clamp(12px, 1.3vw, 22px); }
+@media (max-width: 1360px) {
+  .desktop-nav .nav-search span { display: none; }
+  .desktop-nav .nav-search { padding: 8px; }
+}
+@media (max-width: 1240px) {
+  .desktop-nav { display: none; }
+  .mobile-actions { display: flex; }
+}
