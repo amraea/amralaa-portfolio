@@ -10,10 +10,13 @@ export interface Topic { id: number; title_en: string; title_ar: string; sort: n
 export interface Question {
   id: number; topic_id: number; kind: 'mcq' | 'tf' | 'multi'; body_en: string; body_ar: string; choices: Choice[];
   correct: number; correct_set: number[] | null; explanation_en: string; explanation_ar: string; active: boolean; created_at: string;
+  difficulty?: Difficulty; choice_notes?: string[];
 }
+export type Difficulty = 'Foundation' | 'Intermediate' | 'Advanced';
+export const difficulties: Difficulty[] = ['Foundation', 'Intermediate', 'Advanced'];
 export interface Exam {
   id: number; topic_id: number | null; title_en: string; title_ar: string; question_count: number;
-  time_limit_min: number; pass_percent: number; max_attempts: number | null; published: boolean;
+  time_limit_min: number; pass_percent: number; max_attempts: number | null; published: boolean; show_review?: boolean;
 }
 export interface Attempt {
   id: number; exam_id: number; user_id: string; started_at: string; deadline: string; submitted_at: string | null;
@@ -90,7 +93,7 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-export const csvTemplateHeader = ['topic', 'type', 'question_en', 'question_ar', 'choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e', 'choice_f', 'correct', 'explanation_en', 'explanation_ar'];
+export const csvTemplateHeader = ['topic', 'type', 'question_en', 'question_ar', 'choice_a', 'choice_b', 'choice_c', 'choice_d', 'choice_e', 'choice_f', 'correct', 'explanation_en', 'explanation_ar', 'difficulty', 'why_a', 'why_b', 'why_c', 'why_d', 'why_e', 'why_f'];
 
 export interface ParsedQuestion { topic: string; row: Omit<Question, 'id' | 'topic_id' | 'created_at'> }
 
@@ -112,14 +115,20 @@ export function readQuestionRow(cells: string[], header: string[]): ParsedQuesti
   if (!topic) return 'topic is empty';
   if (!body_en && !body_ar) return 'question is empty';
   let choices: Choice[];
-  if (kind === 'tf') choices = trueFalse;
+  let notes: string[];
+  const letters = ['a', 'b', 'c', 'd', 'e', 'f'];
+  if (kind === 'tf') { choices = trueFalse; notes = ['a', 'b'].map((letter) => get(`why_${letter}`)); }
   else {
-    choices = ['a', 'b', 'c', 'd', 'e', 'f'].map((letter) => get(`choice_${letter}`)).filter(Boolean).map((text) => {
-      const [en, ar] = text.split('||').map((part) => part.trim());
+    const used = letters.filter((letter) => get(`choice_${letter}`));
+    choices = used.map((letter) => {
+      const [en, ar] = get(`choice_${letter}`).split('||').map((part) => part.trim());
       return ar ? { en: en || ar, ar } : { en };
     });
+    notes = used.map((letter) => get(`why_${letter}`));
     if (choices.length < 2) return 'needs at least two choices';
   }
+  const level = readDifficulty(get('difficulty'));
+  if (level === null) return 'difficulty must be Foundation, Intermediate or Advanced';
   const raw = get('correct').toUpperCase().replace(/\s+/g, '');
   const parts = raw.split(/[,;+&/]/).filter(Boolean);
   const indexOf = (part: string) => {
@@ -140,8 +149,19 @@ export function readQuestionRow(cells: string[], header: string[]): ParsedQuesti
     row: {
       kind, body_en: body_en || body_ar, body_ar, choices, correct, correct_set: kind === 'multi' ? set : null,
       explanation_en: get('explanation_en'), explanation_ar: get('explanation_ar'), active: true,
+      difficulty: level, choice_notes: notes.some(Boolean) ? notes : [],
     },
   };
+}
+
+/** Accepts the English level names, easy/medium/hard and the Arabic names; empty means Intermediate. */
+export function readDifficulty(text: string): Difficulty | null {
+  const value = text.trim().toLowerCase();
+  if (!value) return 'Intermediate';
+  if (/^(foundation|basic|easy|أساسي|اساسي|سهل)$/.test(value)) return 'Foundation';
+  if (/^(intermediate|medium|متوسط)$/.test(value)) return 'Intermediate';
+  if (/^(advanced|hard|متقدم|صعب)$/.test(value)) return 'Advanced';
+  return null;
 }
 
 export function formatDate(iso: string | null, lang: LmsLang) {
@@ -202,6 +222,12 @@ const en = {
   failed: 'Not passed yet',
   right: 'Correct',
   wrong: 'Wrong',
+  practiceCta: 'Practice mode: answer one question at a time and see the explanation straight away.',
+  openPracticeMode: 'Open practice mode',
+  reviewTitle: 'Review your answers',
+  reviewHidden: 'The answers for this exam are not shown to students.',
+  submitNow: 'Submit exam',
+  difficulty: 'Level', choiceNotes: 'Why each choice is right or wrong (one line per choice, optional)', showReview: 'Show the right answers after the exam',
   backToExams: 'Back to exams',
   examError: 'Something went wrong. Please try again.',
   // Admin
@@ -287,6 +313,12 @@ const ar: typeof en = {
   failed: 'لم تنجح بعد',
   right: 'صحيحة',
   wrong: 'خاطئة',
+  practiceCta: 'وضع التدريب: أجب سؤالًا سؤالًا وشاهد الشرح فورًا.',
+  openPracticeMode: 'افتح وضع التدريب',
+  reviewTitle: 'مراجعة إجاباتك',
+  reviewHidden: 'إجابات هذا الامتحان لا تظهر للطلاب.',
+  submitNow: 'إنهاء الامتحان',
+  difficulty: 'المستوى', choiceNotes: 'سبب صحة أو خطأ كل اختيار (سطر لكل اختيار، اختياري)', showReview: 'إظهار الإجابات الصحيحة بعد الامتحان',
   backToExams: 'العودة إلى الامتحانات',
   examError: 'حدث خطأ. حاول مرة أخرى.',
   adminTitle: 'لوحة الإدارة',

@@ -43,7 +43,7 @@ const tabs = Object.entries(L.tabs);
 <script>
   import { supabase, el } from '../../lib/comments-client';
   import {
-    lmsText, myRole, missingSetup, pick, wireSignIn, formatDate, downloadCsv, parseCsv, readQuestionRow, csvTemplateHeader, trueFalse, rightChoices,
+    lmsText, myRole, missingSetup, pick, wireSignIn, formatDate, downloadCsv, parseCsv, readQuestionRow, csvTemplateHeader, trueFalse, rightChoices, difficulties,
     type LmsLang, type Account, type Topic, type Question, type Exam, type Attempt, type Role, type Choice,
   } from '../../lib/lms';
 
@@ -194,9 +194,9 @@ const tabs = Object.entries(L.tabs);
       const importRow = el('div', { class: 'lms-row' });
       importRow.append(file, button(L.importBtn, () => runImport(), 'lms-btn lms-btn--light'), button(L.template, () => downloadCsv('question-bank-template.csv', [
         csvTemplateHeader,
-        ['GL postings', 'mcq', 'Which transaction posts a G/L document?', 'ما المعاملة التي ترحل مستند دفتر أستاذ؟', 'FB50 || FB50', 'FS00 || FS00', 'OB52 || OB52', '', '', '', 'A', 'FB50 is G/L account document entry.', 'FB50 هي إدخال مستند حساب أستاذ.'],
-        ['GL postings', 'multi', 'Which two items are master data?', 'أي عنصرين من البيانات الرئيسية؟', 'G/L account || حساب الأستاذ', 'Journal entry || قيد يومية', 'Business partner || شريك العمل', 'Posting date || تاريخ الترحيل', '', '', 'A,C', '', ''],
-        ['GL postings', 'tf', 'A posting period must be open to post a document.', 'يجب أن تكون فترة الترحيل مفتوحة لترحيل مستند.', '', '', '', '', '', '', 'TRUE', '', ''],
+        ['GL postings', 'mcq', 'Which transaction posts a G/L document?', 'ما المعاملة التي ترحل مستند دفتر أستاذ؟', 'FB50 || FB50', 'FS00 || FS00', 'OB52 || OB52', '', '', '', 'A', 'FB50 is G/L account document entry.', 'FB50 هي إدخال مستند حساب أستاذ.', 'Foundation', 'FB50 enters a G/L document.', 'FS00 maintains the G/L account master.', 'OB52 opens and closes posting periods.', '', '', ''],
+        ['GL postings', 'multi', 'Which two items are master data?', 'أي عنصرين من البيانات الرئيسية؟', 'G/L account || حساب الأستاذ', 'Journal entry || قيد يومية', 'Business partner || شريك العمل', 'Posting date || تاريخ الترحيل', '', '', 'A,C', '', '', 'Intermediate', '', '', '', '', '', ''],
+        ['GL postings', 'tf', 'A posting period must be open to post a document.', 'يجب أن تكون فترة الترحيل مفتوحة لترحيل مستند.', '', '', '', '', '', '', 'TRUE', '', '', 'Foundation', '', '', '', '', '', ''],
       ])));
       importCard.append(importRow, importStatus);
 
@@ -241,6 +241,8 @@ const tabs = Object.entries(L.tabs);
         let manyKeep = new Set<number>(question ? rightChoices(question) : []);
         const expEn = area(question?.explanation_en ?? '', '2');
         const expAr = area(question?.explanation_ar ?? '', '2');
+        const level = select(difficulties.map((value) => [value, value] as [string, string]), question?.difficulty ?? 'Intermediate');
+        const notes = area((question?.choice_notes ?? []).join('\n'), '4');
         const active = el('input', { type: 'checkbox' }) as HTMLInputElement;
         active.checked = question?.active ?? true;
         const choiceField = field(L.choicesHelp, choices);
@@ -248,6 +250,10 @@ const tabs = Object.entries(L.tabs);
           const [en, ar] = line.split('||').map((part) => part.trim());
           return ar ? { en: en || ar, ar } : { en };
         });
+        const readNotes = () => {
+          const lines = notes.value.split('\n').map((line) => line.trim()).slice(0, readChoices().length);
+          return lines.some(Boolean) ? lines : [];
+        };
         const refreshCorrect = () => {
           const keep = correct.value || String(question?.correct ?? 0);
           const many = kind.value === 'multi';
@@ -272,12 +278,12 @@ const tabs = Object.entries(L.tabs);
         choices.addEventListener('input', refreshCorrect);
         refreshCorrect();
         const activeLabel = el('label', { class: 'lms-check' }); activeLabel.append(active, ` ${L.active}`);
-        const grid = el('div', { class: 'lms-grid2' }); grid.append(field(L.topic, topic), field(L.type, kind));
+        const grid = el('div', { class: 'lms-grid2' }); grid.append(field(L.topic, topic), field(L.type, kind), field(L.difficulty, level));
         const grid2 = el('div', { class: 'lms-grid2' }); grid2.append(field(L.bodyEn, bodyEn), field(L.bodyAr, bodyAr));
         const grid3 = el('div', { class: 'lms-grid2' }); grid3.append(field(L.explanationEn, expEn), field(L.explanationAr, expAr));
         const actions = el('div', { class: 'lms-row' });
         actions.append(el('button', { type: 'submit', class: 'lms-btn' }, L.saveQuestion), button(L.cancel, () => editorBox.replaceChildren()));
-        form.append(grid, grid2, choiceField, correctField, manyField, grid3, activeLabel, actions);
+        form.append(grid, grid2, choiceField, correctField, manyField, grid3, field(L.choiceNotes, notes), activeLabel, actions);
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
           const set = [...manyKeep].filter((index) => index < readChoices().length).sort((a, b) => a - b);
@@ -286,6 +292,7 @@ const tabs = Object.entries(L.tabs);
             topic_id: Number(topic.value), kind: kind.value, body_en: bodyEn.value.trim() || bodyAr.value.trim(), body_ar: bodyAr.value.trim(),
             choices: readChoices(), correct: kind.value === 'multi' ? set[0] : Number(correct.value), correct_set: kind.value === 'multi' ? set : null,
             explanation_en: expEn.value.trim(), explanation_ar: expAr.value.trim(), active: active.checked,
+            difficulty: level.value, choice_notes: readNotes(),
           };
           const { error } = question ? await sb!.from('questions').update(row).eq('id', question.id) : await sb!.from('questions').insert(row);
           if (error) { say(`${L.failedSave} ${error.message}`); return; }
@@ -340,16 +347,19 @@ const tabs = Object.entries(L.tabs);
         const tries = input({ type: 'number', min: '1', max: '50' }, exam?.max_attempts ? String(exam.max_attempts) : '');
         const published = el('input', { type: 'checkbox' }) as HTMLInputElement; published.checked = exam?.published ?? false;
         const pubLabel = el('label', { class: 'lms-check' }); pubLabel.append(published, ` ${L.published}`);
+        const review = el('input', { type: 'checkbox' }) as HTMLInputElement; review.checked = exam?.show_review ?? true;
+        const reviewLabel = el('label', { class: 'lms-check' }); reviewLabel.append(review, ` ${L.showReview}`);
         const g1 = el('div', { class: 'lms-grid2' }); g1.append(field(L.topic, topic), field(L.examTitleEn, tEn), field(L.examTitleAr, tAr));
         const g2 = el('div', { class: 'lms-grid2' }); g2.append(field(L.qCount, count), field(L.timeLimit, minutes), field(L.passPercent, pass), field(L.maxAttempts, tries));
         const actions = el('div', { class: 'lms-row' });
         actions.append(el('button', { type: 'submit', class: 'lms-btn' }, L.saveExam), button(L.cancel, () => editorBox.replaceChildren()));
-        form.append(g1, help, g2, pubLabel, actions);
+        form.append(g1, help, g2, pubLabel, reviewLabel, actions);
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
           const row = {
             topic_id: topic.value ? Number(topic.value) : null, title_en: tEn.value.trim(), title_ar: tAr.value.trim(), question_count: Number(count.value),
             time_limit_min: Number(minutes.value), pass_percent: Number(pass.value), max_attempts: tries.value ? Number(tries.value) : null, published: published.checked,
+            show_review: review.checked,
           };
           const { error } = exam ? await sb!.from('exams').update(row).eq('id', exam.id) : await sb!.from('exams').insert(row);
           if (error) { say(`${L.failedSave} ${error.message}`); return; }

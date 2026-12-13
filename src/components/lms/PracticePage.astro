@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SignInBox from './SignInBox.astro';
+import { lmsText, type LmsLang } from '../../lib/lms';
+import { practiceText } from '../../lib/quiz-ui';
+import '../../styles/lms.css';
+
+interface Props { lang: LmsLang }
+const { lang } = Astro.props;
+const L = lmsText(lang);
+const P = practiceText(lang);
+const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+const alternates = { en: '/practice/', ar: '/ar/practice/' };
+const examsHref = lang === 'ar' ? '/ar/exams/' : '/exams/';
+---
+<BaseLayout title={`${P.title} | Amr Alaa`} description={P.intro} canonicalURL={null} noindex lang={lang}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} current="exams" altHref={lang === "ar" ? alternates.en : alternates.ar} />
+    <main class="page-width lms" data-practice data-lang={lang}>
+      <h1>{P.title}</h1>
+      <p>{P.intro} <a href={examsHref}>{P.toExams}</a></p>
+      {enabled ? (
+        <>
+          <p class="lms-status" data-note role="status">{L.loading}</p>
+          <SignInBox lang={lang} id="practice-email" />
+          <section class="lms" data-home hidden>
+            <div class="lms-card">
+              <h2>{P.dashTitle}</h2>
+              <div class="quiz-stats" data-tiles></div>
+              <div class="lms-row" data-quick></div>
+            </div>
+            <form class="lms-card" data-setup>
+              <h2>{P.setupTitle}</h2>
+              <div class="quiz-setup">
+                <label>{P.topic}<select name="topic"><option value="">{P.allTopics}</option></select></label>
+                <label>{P.level}<select name="level"><option value="">{P.allLevels}</option><option value="Foundation">{P.levels.Foundation}</option><option value="Intermediate">{P.levels.Intermediate}</option><option value="Advanced">{P.levels.Advanced}</option></select></label>
+                <label>{P.kind}<select name="kind"><option value="">{P.allKinds}</option><option value="mcq">{L.mcq}</option><option value="multi">{L.multi}</option><option value="tf">{L.tf}</option></select></label>
+                <label>{P.source}<select name="source"><option value="all">{P.sources.all}</option><option value="new">{P.sources.new}</option><option value="wrong">{P.sources.wrong}</option><option value="bookmarked">{P.sources.bookmarked}</option></select></label>
+                <label>{P.count}<select name="count"><option>10</option><option selected>20</option><option>50</option><option>100</option><option value="500">{P.all}</option></select></label>
+                <label>{P.order}<select name="order"><option value="random">{P.random}</option><option value="seq">{P.sequential}</option></select></label>
+              </div>
+              <p class="lms-status" data-setup-status role="status"></p>
+              <p><button type="submit" class="lms-btn">{P.startBtn}</button></p>
+            </form>
+            <div class="lms-card" data-topics-card hidden>
+              <h2>{P.byTopic}</h2>
+              <div class="lms-table-wrap"><table class="lms-table"><thead><tr><th>{P.topic}</th><th>{P.accuracy}</th><th>{P.mastered}</th><th></th></tr></thead><tbody data-topics></tbody></table></div>
+              <h2>{P.byLevel}</h2>
+              <div class="quiz-stats" data-levels></div>
+            </div>
+          </section>
+          <section class="lms" data-session hidden>
+            <div class="lms-timer"><span data-session-title></span><span data-session-count></span></div>
+            <div class="lms" data-player></div>
+            <div class="lms-row"><button type="button" class="lms-btn lms-btn--light" data-finish>{P.finish}</button></div>
+          </section>
+          <section class="lms" data-summary hidden>
+            <div class="lms-card">
+              <h2>{P.summaryTitle}</h2>
+              <p class="lms-score" data-summary-score></p>
+              <div class="lms-table-wrap"><table class="lms-table"><tbody data-summary-topics></tbody></table></div>
+              <div class="lms-row" data-summary-actions></div>
+            </div>
+          </section>
+        </>
+      ) : <p>{L.notEnabled}</p>}
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase, el } from '../../lib/comments-client';
+  import { lmsText, myRole, missingSetup, pick, wireSignIn, type LmsLang, type Topic } from '../../lib/lms';
+  import { createPlayer, practiceText, hasAnswer, type Answer, type Graded, type PlayQuestion } from '../../lib/quiz-ui';
+
+  interface Stat { bank: number; attempted: number; mastered: number; answers: number; rights: number }
+  interface TopicStat extends Stat { topic_id: number; title_en: string; title_ar: string }
+  interface LevelStat { difficulty: string; bank: number; answers: number; rights: number }
+  interface Stats extends Stat { wrong_now: number; bookmarks: number; topics: TopicStat[] | null; levels: LevelStat[] | null }
+  interface Session { title: string; questions: PlayQuestion[]; answers: Record<string, Answer>; graded: Record<string, Graded>; flagged: number[]; current: number }
+
+  const pct = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
+
+  async function start() {
+    const root = document.querySelector<HTMLElement>('[data-practice]');
+    const sb = supabase();
+    if (!root || !sb) return;
+    const lang = root.dataset.lang as LmsLang;
+    const L = lmsText(lang);
+    const P = practiceText(lang);
+    const q = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const note = q('[data-note]');
+    wireSignIn(q('[data-signin]'), sb, lang);
+
+    const { data } = await sb.auth.getSession();
+    const user = data.session?.user;
+    if (!user) { note.textContent = P.signInFirst; q('[data-signin]').hidden = false; return; }
+    const role = await myRole(sb);
+    if (role === 'blocked') { note.textContent = L.blocked; return; }
+
+    const storeKey = `practice-session:${user.id}`;
+    const [topicsRes, marks] = await Promise.all([
+      sb.from('topics').select('*').order('sort'),
+      sb.from('bookmarks').select('question_id'),
+    ]);
+    if (topicsRes.error || marks.error) { note.textContent = missingSetup(marks.error ?? topicsRes.error) ? P.needSetup : L.examError; return; }
+    const topics = (topicsRes.data ?? []) as Topic[];
+    const topicName = new Map(topics.map((topic) => [topic.id, pick(lang, topic.title_en, topic.title_ar)]));
+    const nameOf = (id: number) => topicName.get(id) ?? '';
+    const bookmarks = new Set<number>(((marks.data ?? []) as { question_id: number }[]).map((row) => row.question_id));
+    const setup = q<HTMLFormElement>('[data-setup]');
+    const topicSelect = setup.elements.namedItem('topic') as HTMLSelectElement;
+    topicSelect.append(...topics.map((topic) => el('option', { value: String(topic.id) }, nameOf(topic.id))));
+    note.hidden = true;
+
+    const show = (part: 'home' | 'session' | 'summary') => {
+      q('[data-home]').hidden = part !== 'home';
+      q('[data-session]').hidden = part !== 'session';
+      q('[data-summary]').hidden = part !== 'summary';
+      window.scrollTo({ top: 0 });
+    };
+
+    let player: ReturnType<typeof createPlayer> | null = null;
+    let session: Session | null = null;
+
+    const saved = localStorage.getItem(storeKey);
+    if (saved) {
+      try { session = JSON.parse(saved) as Session; } catch { session = null; }
+    }
+
+    await dashboard();
+    const params = new URLSearchParams(location.search);
+    if (session?.questions?.length) openSession(session);
+    else if (params.get('source') || params.get('topic')) {
+      if (params.get('topic')) topicSelect.value = params.get('topic')!;
+      if (params.get('source')) (setup.elements.namedItem('source') as HTMLSelectElement).value = params.get('source')!;
+      begin();
+    } else show('home');
+
+    setup.addEventListener('submit', (event) => { event.preventDefault(); begin(); });
+
+    async function dashboard() {
+      const res = await sb!.rpc('my_stats');
+      if (res.error) { q('[data-tiles]').replaceChildren(el('p', { class: 'lms-muted' }, missingSetup(res.error) ? P.needSetup : L.examError)); return; }
+      const stats = res.data as Stats;
+      const tile = (value: string, label: string) => { const box = el('div', { class: 'quiz-stat' }); box.append(el('strong', {}, value), el('span', {}, label)); return box; };
+      q('[data-tiles]').replaceChildren(
+        tile(`${pct(stats.rights, stats.answers)}%`, P.accuracyAll(stats.answers)),
+        tile(`${stats.attempted} / ${stats.bank}`, P.attempted),
+        tile(`${stats.mastered} / ${stats.bank}`, P.masteredLong),
+        tile(String(stats.wrong_now), P.wrongNow),
+        tile(String(stats.bookmarks), P.sources.bookmarked),
+      );
+      const quick = q('[data-quick]');
+      const go = (label: string, source: string, light = true) => {
+        const button = el('button', { type: 'button', class: light ? 'lms-btn lms-btn--light' : 'lms-btn' }, label);
+        button.addEventListener('click', () => { setupValues({ source }); begin(); });
+        return button;
+      };
+      quick.replaceChildren(go(P.quickNew, 'new', false));
+      if (stats.wrong_now) quick.append(go(P.quickWrong(stats.wrong_now), 'wrong'));
+      if (stats.bookmarks) quick.append(go(P.quickBookmarks(stats.bookmarks), 'bookmarked'));
+
+      const rows = (stats.topics ?? []).filter((topic) => topic.bank > 0);
+      if (!rows.length) return;
+      q('[data-topics-card]').hidden = false;
+      const order = [...rows].sort((a, b) => {
+        const score = (t: TopicStat) => (t.answers ? t.rights / t.answers : 2);
+        return score(a) - score(b) || a.topic_id - b.topic_id;
+      });
+      q('[data-topics]').replaceChildren(...order.map((topic) => {
+        const tr = el('tr');
+        const accuracy = pct(topic.rights, topic.answers);
+        const bar = el('div', { class: 'quiz-topic-bar' });
+        const track = el('div', { class: 'lms-bar' }); const fill = el('i'); fill.style.width = `${topic.answers ? accuracy : 0}%`; track.append(fill);
+        bar.append(el('span', {}, topic.answers ? `${accuracy}% (${topic.rights}/${topic.answers})` : P.notYet), track);
+        const button = el('button', { type: 'button', class: 'lms-link' }, P.practiceThis);
+        button.addEventListener('click', () => { setupValues({ topic: String(topic.topic_id), source: 'all' }); begin(); });
+        const tdName = el('td', { dir: 'auto' }, pick(lang, topic.title_en, topic.title_ar));
+        const tdBar = el('td'); tdBar.append(bar);
+        const tdBtn = el('td'); tdBtn.append(button);
+        tr.append(tdName, tdBar, el('td', {}, `${topic.mastered} / ${topic.bank}`), tdBtn);
+        return tr;
+      }));
+      q('[data-levels]').replaceChildren(...(stats.levels ?? []).map((level) =>
+        tile(level.answers ? `${pct(level.rights, level.answers)}%` : '–', `${P.levels[level.difficulty] ?? level.difficulty} · ${P.answersOf(level.answers, level.bank)}`)));
+    }
+
+    function setupValues(values: Record<string, string>) {
+      for (const [name, value] of Object.entries(values)) (setup.elements.namedItem(name) as HTMLSelectElement).value = value;
+    }
+
+    async function begin() {
+      const read = (name: string) => (setup.elements.namedItem(name) as HTMLSelectElement).value;
+      const status = q('[data-setup-status]');
+      status.textContent = L.loading;
+      const res = await sb!.rpc('practice_set', {
+        p_topic: read('topic') ? Number(read('topic')) : null, p_difficulty: read('level') || null, p_kind: read('kind') || null,
+        p_source: read('source'), p_count: Number(read('count')), p_random: read('order') === 'random',
+      });
+      if (res.error) { status.textContent = missingSetup(res.error) ? P.needSetup : (res.error.message || L.examError); show('home'); return; }
+      const questions = (res.data ?? []) as PlayQuestion[];
+      if (!questions.length) { status.textContent = P.noneFound; show('home'); return; }
+      status.textContent = '';
+      const parts = [read('topic') ? nameOf(Number(read('topic'))) : P.allTopics, P.sources[read('source') as keyof typeof P.sources]];
+      if (read('level')) parts.push(P.levels[read('level')]);
+      openSession({ title: parts.join(' · '), questions, answers: {}, graded: {}, flagged: [], current: 0 });
+    }
+
+    function openSession(next: Session) {
+      session = next;
+      player?.destroy();
+      show('session');
+      q('[data-session-title]').textContent = next.title;
+      const count = q('[data-session-count]');
+      const save = () => {
+        if (!player || !session) return;
+        session = { ...session, answers: player.answers, graded: player.graded, flagged: [...player.flagged], current: player.current };
+        const done = Object.keys(player.graded).length;
+        const right = Object.values(player.graded).filter((item) => item.right).length;
+        count.textContent = P.progress(done, next.questions.length, right);
+        try { localStorage.setItem(storeKey, JSON.stringify(session)); } catch { /* storage full or blocked */ }
+      };
+      player = createPlayer(q('[data-player]'), {
+        lang, mode: 'practice', questions: next.questions, answers: next.answers, graded: next.graded, flagged: next.flagged, start: next.current,
+        topicName: nameOf, bookmarks,
+        onBookmark: async (id, on) => {
+          const { error } = on ? await sb!.from('bookmarks').insert({ question_id: id }) : await sb!.from('bookmarks').delete().eq('question_id', id);
+          return !error;
+        },
+        check: async (id, answer) => {
+          const res = await sb!.rpc('check_answer', { p_question: id, p_answer: answer });
+          if (res.error) return res.error.message || L.examError;
+          return res.data as Graded;
+        },
+        onChange: save,
+      });
+      save();
+    }
+
+    q('[data-finish]').addEventListener('click', () => {
+      if (!player || !session) return;
+      const unchecked = session.questions.filter((question) => !player!.graded[question.id]).length;
+      if (unchecked && Object.keys(player.graded).length && !window.confirm(P.finishAsk(unchecked))) return;
+      summary();
+    });
+
+    function summary() {
+      if (!player || !session) return;
+      const current = session;
+      const graded = player.graded;
+      player.destroy();
+      player = null;
+      localStorage.removeItem(storeKey);
+      show('summary');
+      const done = current.questions.filter((question) => graded[question.id]);
+      const right = done.filter((question) => graded[question.id].right);
+      q('[data-summary-score]').textContent = P.summaryScore(right.length, done.length, current.questions.length, pct(right.length, done.length));
+      const byTopic = new Map<number, { done: number; right: number }>();
+      for (const question of done) {
+        const row = byTopic.get(question.topic_id ?? 0) ?? { done: 0, right: 0 };
+        row.done += 1; if (graded[question.id].right) row.right += 1;
+        byTopic.set(question.topic_id ?? 0, row);
+      }
+      q('[data-summary-topics]').replaceChildren(...[...byTopic.entries()].map(([id, row]) => {
+        const tr = el('tr');
+        tr.append(el('td', { dir: 'auto' }, nameOf(id)), el('td', {}, `${row.right} / ${row.done}`), el('td', {}, `${pct(row.right, row.done)}%`));
+        return tr;
+      }));
+      const actions = q('[data-summary-actions]');
+      actions.replaceChildren();
+      const wrong = done.filter((question) => !graded[question.id].right);
+      if (wrong.length) {
+        const retry = el('button', { type: 'button', class: 'lms-btn' }, P.retryWrong(wrong.length));
+        retry.addEventListener('click', () => openSession({ title: `${current.title} · ${P.retryTag}`, questions: wrong, answers: {}, graded: {}, flagged: [], current: 0 }));
+        actions.append(retry);
+      }
+      const flagged = current.questions.filter((question) => current.flagged.includes(question.id));
+      if (flagged.length) {
+        const again = el('button', { type: 'button', class: 'lms-btn lms-btn--light' }, P.retryFlagged(flagged.length));
+        again.addEventListener('click', () => openSession({ title: `${current.title} · ${P.flagTag}`, questions: flagged, answers: {}, graded: {}, flagged: [], current: 0 }));
+        actions.append(again);
+      }
+      const home = el('button', { type: 'button', class: 'lms-btn lms-btn--light' }, P.backHome);
+      home.addEventListener('click', async () => { await dashboard(); show('home'); });
+      actions.append(home);
+      if (!done.length && !current.questions.some((question) => hasAnswer(current.answers[question.id]))) { dashboard().then(() => show('home')); }
+    }
+  }
+  start();
+</script>
