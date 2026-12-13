@@ -130,8 +130,8 @@ grant select on public.admins to authenticated;
 
 -- 6. Make yourself admin: sign in once on the site with your email or Google,
 --    then put your email below and run only these two lines.
-insert into public.admins (user_id)
-select id from auth.users where email = 'acc.a.alaa@gmail.com' on conflict do nothing;
+-- insert into public.admins (user_id)
+-- select id from auth.users where email = 'acc.a.alaa@gmail.com' on conflict do nothing;
 
 
 -- ---------------------------------------------------------------
