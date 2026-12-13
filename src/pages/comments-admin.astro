@@ -29,7 +29,7 @@ const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.P
 </BaseLayout>
 
 <script>
-  import { supabase, isAdmin, commentSelect, el, formatWhen, type CommentRow } from '../lib/comments-client';
+  import { supabase, isAdmin, selectComments, el, formatWhen, type CommentRow } from '../lib/comments-client';
 
   async function start() {
     const root = document.querySelector<HTMLElement>('[data-admin]');
@@ -43,33 +43,49 @@ const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.P
     if (!(await isAdmin(sb))) { note.textContent = `Signed in as ${session.session.user.email ?? 'a visitor'}, which is not an admin account.`; return; }
 
     async function load() {
-      const { data, error } = await sb!.from('comments').select(commentSelect).order('created_at', { ascending: false }).limit(200);
-      if (error) { note.textContent = 'Could not load comments.'; return; }
-      const list = (data ?? []) as unknown as CommentRow[];
-      note.textContent = `${list.length} most recent comments.`;
+      const result = await selectComments<CommentRow>((columns) =>
+        sb!.from('comments').select(columns).order('created_at', { ascending: false }).limit(200) as unknown as PromiseLike<{ data: CommentRow[] | null; error: unknown }>);
+      if (!result.rows) { note.textContent = 'Could not load comments.'; return; }
+      const order = { pending: 0, published: 1, hidden: 2 } as const;
+      const list = [...result.rows].sort((a, b) => order[a.status] - order[b.status]);
+      const waiting = list.filter((row) => row.status === 'pending').length;
+      note.textContent = `${list.length} most recent comments${waiting ? `, ${waiting} waiting for approval (shown first)` : ''}.`;
+      if (!result.replies) note.textContent += ' Approval and replies switch on after you run supabase/migrations/002 in Supabase.';
       table.hidden = false;
       rows.replaceChildren(...list.map((row) => {
-        const tr = el('tr', { class: row.status === 'hidden' ? 'is-hidden' : '' });
-        const link = el('a', { href: `${row.page}#comments` }, row.page);
+        const tr = el('tr', { class: `is-${row.status}` });
+        const link = el('a', { href: `${row.page}#comment-${row.parent_id ?? row.id}` }, row.page);
         const pageCell = el('td'); pageCell.append(link);
-        const toggle = el('button', { type: 'button', class: 'comments__link' }, row.status === 'hidden' ? 'Show' : 'Hide');
+        const tools = el('td');
+        if (row.status === 'pending') {
+          const approve = el('button', { type: 'button', class: 'comments__link comments__link--ok' }, 'Approve');
+          approve.addEventListener('click', async () => {
+            await sb!.from('comments').update({ status: 'published' }).eq('id', row.id);
+            load();
+          });
+          tools.append(approve, ' ');
+        }
+        const toggle = el('button', { type: 'button', class: 'comments__link' }, row.status === 'published' ? 'Hide' : 'Show');
         toggle.addEventListener('click', async () => {
-          await sb!.from('comments').update({ status: row.status === 'hidden' ? 'published' : 'hidden' }).eq('id', row.id);
+          await sb!.from('comments').update({ status: row.status === 'published' ? 'hidden' : 'published' }).eq('id', row.id);
           load();
         });
+        const replyLink = el('a', { href: `${row.page}#comment-${row.parent_id ?? row.id}`, class: 'comments__link' }, 'Reply on page');
         const del = el('button', { type: 'button', class: 'comments__link comments__link--danger' }, 'Delete');
         del.addEventListener('click', async () => {
           if (!window.confirm('Delete this comment for good?')) return;
           await sb!.from('comments').delete().eq('id', row.id);
           load();
         });
-        const tools = el('td'); tools.append(toggle, ' ', del);
+        tools.append(toggle, ' ', del, ' ', replyLink);
+        const comment = el('td', { dir: 'auto' }, row.body);
+        if (row.parent_id) comment.prepend(el('small', { class: 'comments-admin__reply' }, `Reply to #${row.parent_id} · `));
         tr.append(
           el('td', {}, formatWhen(row.created_at, 'en')),
           el('td', {}, row.profiles?.display_name ?? 'Reader'),
           pageCell,
-          el('td', { dir: 'auto' }, row.body),
-          el('td', {}, row.status),
+          comment,
+          el('td', {}, row.status === 'pending' ? 'waiting' : row.status),
           tools,
         );
         return tr;
