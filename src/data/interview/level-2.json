@@ -1,0 +1,844 @@
+[
+ {
+  "ref": "IV-L2-001",
+  "level": 2,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "A user gets \"Field Cost Center is a required entry\" when posting. What does it mean and how do you solve it?",
+   "ar": "يظهر للمستخدم \"Field Cost Center is a required entry\" عند الترحيل. ماذا يعني ذلك وكيف تحله؟"
+  },
+  "a": {
+   "en": "The G/L account's field status group (or the posting key) makes the cost center field required, and the account is also a cost element, so CO needs an object. First ask the user for the right cost center and post with it; that is the normal fix. Only if the requirement is wrong for that account would the consultant review the field status group in OBC4 or the account setup, never just make the field optional to remove the error.",
+   "ar": "مجموعة حالة الحقول لحساب الأستاذ العام (أو مفتاح الترحيل) تجعل حقل مركز التكلفة إلزاميًا، والحساب أيضًا عنصر تكلفة فيحتاج CO كائنًا. الحل الطبيعي أولًا أن يحدد المستخدم مركز التكلفة الصحيح ويرحل به. وفقط إذا كان الإلزام خاطئًا لهذا الحساب يراجع الاستشاري مجموعة حالة الحقول في OBC4 أو إعداد الحساب، ولا يجعل الحقل اختياريًا لمجرد إخفاء الخطأ."
+  },
+  "wants": {
+   "en": "Understanding field status and cost elements, and fixing the posting before touching configuration.",
+   "ar": "فهم حالة الحقول وعناصر التكلفة، وتصحيح الترحيل قبل تغيير الإعدادات."
+  },
+  "mistake": {
+   "en": "Changing the field status to optional, which leaves expenses with no cost center.",
+   "ar": "تغيير حالة الحقل إلى اختياري، فتبقى المصروفات بلا مركز تكلفة."
+  },
+  "lesson": "field-status"
+ },
+ {
+  "ref": "IV-L2-002",
+  "level": 2,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How do you reverse a posted document, and what are the reversal reasons?",
+   "ar": "كيف تعكس مستندًا مرحّلًا، وما هي أسباب العكس؟"
+  },
+  "a": {
+   "en": "Use FB08 for one document (F.80 for mass reversal) or the \"Manage Journal Entries\" app. You enter a reversal reason, which controls whether a different posting date is allowed and whether a negative posting is used. A negative posting reverses the original amounts in the same debit or credit side, so the account totals are not inflated. Documents created by other modules, such as MIRO invoices or billing, must be reversed in their own module.",
+   "ar": "يُستخدم FB08 لمستند واحد (وF.80 للعكس الجماعي) أو تطبيق \"Manage Journal Entries\". وتُدخل سبب العكس الذي يحدد هل يُسمح بتاريخ ترحيل مختلف وهل يُستخدم الترحيل السالب. والترحيل السالب يعكس المبالغ في نفس جانب المدين أو الدائن الأصلي، فلا تتضخم مجاميع الحساب. أما المستندات القادمة من موديولات أخرى مثل فواتير MIRO أو الفوترة فتُعكس من موديولها."
+  },
+  "wants": {
+   "en": "FB08, reversal reason, negative posting, and module-specific reversals.",
+   "ar": "FB08 وسبب العكس والترحيل السالب، والعكس من الموديول المصدر."
+  },
+  "mistake": {
+   "en": "Reversing a logistics invoice with FB08; the system blocks it for a reason.",
+   "ar": "عكس فاتورة لوجستية بـ FB08، والنظام يمنع ذلك لسبب."
+  },
+  "lesson": "reversals"
+ },
+ {
+  "ref": "IV-L2-003",
+  "level": 2,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How do you handle a monthly accrual, such as rent or an expense not yet invoiced?",
+   "ar": "كيف تتعامل مع مستحق شهري مثل الإيجار أو مصروف لم تصل فاتورته؟"
+  },
+  "a": {
+   "en": "For a fixed amount every month, use a recurring entry (FBD1) and run it monthly with F.14. For an estimate that should reverse next month, post an accrual with an automatic reversal date (FBS1 accrual/deferral document, reversed with F.81), so the expense is in the right month and the actual invoice next month does not double count. Larger companies can use the Accrual Engine or Manage Accruals apps.",
+   "ar": "إذا كان المبلغ ثابتًا كل شهر يُستخدم القيد المتكرر (FBD1) ويُشغل شهريًا بـ F.14. وإذا كان تقديرًا يجب عكسه في الشهر التالي يُرحَّل قيد استحقاق بتاريخ عكس تلقائي (مستند FBS1 ويُعكس بـ F.81)، فيكون المصروف في شهره الصحيح ولا تتكرر الفاتورة الفعلية في الشهر التالي. والشركات الأكبر قد تستخدم Accrual Engine أو تطبيقات Manage Accruals."
+  },
+  "wants": {
+   "en": "Choosing the right tool for fixed versus estimated amounts, and the reason for reversal.",
+   "ar": "اختيار الأداة المناسبة للمبالغ الثابتة مقابل التقديرية، وسبب العكس."
+  },
+  "mistake": {
+   "en": "Posting an accrual without reversing it, so the expense is counted twice.",
+   "ar": "ترحيل مستحق دون عكسه، فيُحتسب المصروف مرتين."
+  },
+  "lesson": "recurring-entries"
+ },
+ {
+  "ref": "IV-L2-004",
+  "level": 2,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How are foreign currency transactions recorded, and what is exchange rate type M?",
+   "ar": "كيف تُسجَّل العمليات بالعملة الأجنبية، وما هو نوع سعر الصرف M؟"
+  },
+  "a": {
+   "en": "The document is entered in the transaction currency, for example USD, and SAP converts it to the company code currency using the exchange rate table (OB08) for the posting date. Rate type M is the standard average rate used for postings; other types such as B (bank selling) and G (bank buying) can be used for valuation. Later differences between the invoice rate and the payment rate are posted automatically as realized exchange gains or losses.",
+   "ar": "يُدخل المستند بعملة العملية مثل الدولار، ويحوله SAP إلى عملة الـ Company Code باستخدام جدول أسعار الصرف (OB08) بتاريخ الترحيل. ونوع السعر M هو السعر المتوسط القياسي للترحيل، ويمكن استخدام أنواع أخرى مثل B (بيع البنك) وG (شراء البنك) في التقييم. والفروق اللاحقة بين سعر الفاتورة وسعر السداد تُرحَّل تلقائيًا كأرباح أو خسائر صرف محققة."
+  },
+  "wants": {
+   "en": "Translation at posting date, rate type M, and realized differences on payment.",
+   "ar": "التحويل بتاريخ الترحيل، ونوع السعر M، والفروق المحققة عند السداد."
+  },
+  "mistake": {
+   "en": "Thinking the company code currency amount changes when the rate changes later.",
+   "ar": "الاعتقاد بأن المبلغ بعملة الـ Company Code يتغير عند تغير السعر لاحقًا."
+  },
+  "lesson": "currencies-and-exchange-rates"
+ },
+ {
+  "ref": "IV-L2-005",
+  "level": 2,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How do you check the line items of a G/L account?",
+   "ar": "كيف تراجع حركات حساب أستاذ عام؟"
+  },
+  "a": {
+   "en": "Use FBL3N or FAGLL03 in SAP GUI, or the Fiori app \"Display Line Items in General Ledger\". You select the account, company code and either open items at a key date or all items for a period. You can add fields through the layout, filter by document type or user, total and subtotal, and drill into each document. For balances only, use FAGLB03 or \"Display G/L Account Balances\".",
+   "ar": "يُستخدم FBL3N أو FAGLL03 في SAP GUI، أو تطبيق \"Display Line Items in General Ledger\". تختار الحساب والـ Company Code، ثم البنود المفتوحة في تاريخ معين أو كل البنود لفترة. ويمكن إضافة حقول عن طريق الـ Layout، والتصفية بنوع المستند أو المستخدم، وعمل مجاميع فرعية، والدخول إلى كل مستند. وللأرصدة فقط يُستخدم FAGLB03 أو \"Display G/L Account Balances\"."
+  },
+  "wants": {
+   "en": "The right reports, open item versus all items, and using layouts.",
+   "ar": "التقارير الصحيحة، والفرق بين البنود المفتوحة وكل البنود، واستخدام الـ Layouts."
+  },
+  "mistake": {
+   "en": "Exporting everything to Excel instead of using the report's own filters and totals.",
+   "ar": "تصدير كل شيء إلى Excel بدل استخدام فلاتر التقرير ومجاميعه."
+  },
+  "lesson": "reconciliation-and-open-items"
+ },
+ {
+  "ref": "IV-L2-006",
+  "level": 2,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "What are tolerance groups?",
+   "ar": "ما هي مجموعات السماح (Tolerance Groups)؟"
+  },
+  "a": {
+   "en": "Tolerance groups set limits for users: the maximum amount per document, per open item and the cash discount percentage a user can post, plus the payment differences they may accept automatically. User tolerance groups are set in OBA4 and assigned to users in OB57; customer and vendor tolerance groups (OBA3) set limits for payment differences per partner. They are an important internal control.",
+   "ar": "مجموعات السماح تحدد حدودًا للمستخدمين: أقصى مبلغ للمستند وللبند المفتوح ونسبة الخصم النقدي التي يمكن للمستخدم ترحيلها، والفروق التي يقبلها تلقائيًا عند السداد. وتُعرّف مجموعات سماح المستخدمين في OBA4 وتُربط بالمستخدمين في OB57، ومجموعات سماح العملاء والموردين (OBA3) تحدد حدود فروق السداد لكل شريك. وهي أداة رقابة داخلية مهمة."
+  },
+  "wants": {
+   "en": "Employee versus customer/vendor tolerances and their control purpose.",
+   "ar": "الفرق بين سماح الموظفين وسماح العملاء والموردين، والهدف الرقابي."
+  },
+  "mistake": {
+   "en": "Leaving everyone in one unlimited group because it is easier.",
+   "ar": "ترك الجميع في مجموعة واحدة بلا حدود لأنها أسهل."
+  },
+  "lesson": "tolerance-groups"
+ },
+ {
+  "ref": "IV-L2-007",
+  "level": 2,
+  "topic": "ap",
+  "kind": "technical",
+  "q": {
+   "en": "How do you handle a down payment to a vendor?",
+   "ar": "كيف تعالج دفعة مقدمة لمورد؟"
+  },
+  "a": {
+   "en": "A down payment uses a special G/L indicator (usually A) so it goes to a separate reconciliation account for advances, not to normal payables. Optionally you post a down payment request (F-47, special G/L F, a noted item) that the payment run can pay. The payment is posted with F-48. When the invoice arrives, you clear the down payment against it with F-54, so the vendor only shows the net amount still owed.",
+   "ar": "الدفعة المقدمة تستخدم مؤشر Special G/L (عادة A) فتذهب إلى حساب ربط منفصل للدفعات المقدمة وليس الموردين العاديين. ويمكن أولًا ترحيل طلب دفعة مقدمة (F-47 بمؤشر F، وهو بند ملحوظ) يستطيع تشغيل الدفع سداده. ويُرحَّل الدفع بـ F-48. وعند وصول الفاتورة تُسوى الدفعة المقدمة معها بـ F-54، فيظهر على المورد صافي المبلغ المتبقي فقط."
+  },
+  "wants": {
+   "en": "Special G/L indicator, separate reconciliation account, and the clearing step.",
+   "ar": "مؤشر Special G/L، وحساب الربط المنفصل، وخطوة التسوية."
+  },
+  "mistake": {
+   "en": "Forgetting F-54, which leaves both the invoice and the down payment open.",
+   "ar": "نسيان F-54، فتبقى الفاتورة والدفعة المقدمة مفتوحتين."
+  },
+  "lesson": "vendor-down-payments"
+ },
+ {
+  "ref": "IV-L2-008",
+  "level": 2,
+  "topic": "ap",
+  "kind": "technical",
+  "q": {
+   "en": "What are the steps of an automatic payment run (F110)?",
+   "ar": "ما هي خطوات تشغيل الدفع التلقائي (F110)؟"
+  },
+  "a": {
+   "en": "1. Enter the run date and an identification. 2. Maintain parameters: company codes, payment methods, next payment date and the vendors or customers. 3. Run the proposal and review it: block or remove items, check exceptions. 4. Run the payment run, which posts the payments and clears the invoices. 5. Print or create the payment medium, such as the bank file or checks. In S/4HANA the Fiori app \"Manage Automatic Payments\" does the same.",
+   "ar": "1. إدخال تاريخ التشغيل ورمز تعريف. 2. تحديد المعايير: الـ Company Codes وطرق الدفع وتاريخ الدفع التالي والموردين أو العملاء. 3. تشغيل الاقتراح ومراجعته: إيقاف أو حذف بنود ومراجعة الاستثناءات. 4. تنفيذ الدفع، فيرحّل المدفوعات ويسوي الفواتير. 5. طباعة أو إنشاء وسيلة الدفع مثل ملف البنك أو الشيكات. وفي S/4HANA يؤدي تطبيق \"Manage Automatic Payments\" نفس الوظيفة."
+  },
+  "wants": {
+   "en": "The five steps in order, with the proposal review as the control point.",
+   "ar": "الخطوات الخمس بالترتيب، ومراجعة الاقتراح كنقطة رقابة."
+  },
+  "mistake": {
+   "en": "Thinking the next payment date is optional; it decides which items are due now.",
+   "ar": "الاعتقاد بأن تاريخ الدفع التالي اختياري، بينما هو الذي يحدد البنود المستحقة الآن."
+  },
+  "lesson": "outgoing-payments"
+ },
+ {
+  "ref": "IV-L2-009",
+  "level": 2,
+  "topic": "ap",
+  "kind": "scenario",
+  "q": {
+   "en": "A vendor says they were not paid, but the invoice exists in SAP. How do you investigate?",
+   "ar": "مورد يقول إنه لم يُدفع له، رغم أن الفاتورة موجودة في SAP. كيف تبحث في الأمر؟"
+  },
+  "a": {
+   "en": "Check the invoice in the vendor line items (FBL1N or \"Manage Supplier Line Items\"): is it open or cleared? If cleared, find the payment document and check the bank file or check was sent and the bank account used. If open, look at why the payment run skipped it: payment block, due date not reached, missing payment method or bank details on the BP, or it was in the exception list of the last proposal.",
+   "ar": "ابحث عن الفاتورة في حركات المورد (FBL1N أو \"Manage Supplier Line Items\"): هل هي مفتوحة أم مسواة؟ إذا كانت مسواة فابحث عن مستند الدفع وتأكد من إرسال ملف البنك أو الشيك والحساب البنكي المستخدم. وإذا كانت مفتوحة فابحث لماذا تجاهلها تشغيل الدفع: إيقاف دفع، أو لم يحن الاستحقاق، أو طريقة دفع أو بيانات بنكية ناقصة على الـ BP، أو ظهرت في قائمة الاستثناءات في آخر اقتراح."
+  },
+  "wants": {
+   "en": "A structured check: open or cleared, then the specific reasons a payment run skips items.",
+   "ar": "فحص منظم: مفتوحة أم مسواة، ثم الأسباب المحددة لتجاهل تشغيل الدفع للبنود."
+  },
+  "mistake": {
+   "en": "Posting a manual payment immediately without checking, which can pay the vendor twice.",
+   "ar": "ترحيل دفع يدوي فورًا دون فحص، وقد يُدفع للمورد مرتين."
+  },
+  "lesson": "outgoing-payments"
+ },
+ {
+  "ref": "IV-L2-010",
+  "level": 2,
+  "topic": "ap",
+  "kind": "technical",
+  "q": {
+   "en": "What is the GR/IR clearing account, and why does it need attention at month end?",
+   "ar": "ما هو حساب GR/IR، ولماذا يحتاج متابعة في نهاية الشهر؟"
+  },
+  "a": {
+   "en": "GR/IR (goods received / invoice received) is a clearing account between the goods receipt and the invoice. A credit balance means goods were received but not yet invoiced; a debit balance means invoices arrived before the goods. At month end you analyze and regroup it (F.19 or the GR/IR monitor apps) so the balance sheet shows those amounts as accrued liabilities or as advances, and old items are investigated.",
+   "ar": "حساب GR/IR (استلام البضاعة / استلام الفاتورة) حساب وسيط بين استلام البضاعة والفاتورة. الرصيد الدائن يعني بضاعة استُلمت ولم تصل فاتورتها، والرصيد المدين يعني فواتير وصلت قبل البضاعة. وفي نهاية الشهر يتم تحليله وإعادة تبويبه (F.19 أو تطبيقات متابعة GR/IR) لتظهر هذه المبالغ في الميزانية كالتزامات مستحقة أو مدفوعات مقدمة، ويتم بحث البنود القديمة."
+  },
+  "wants": {
+   "en": "Meaning of each balance side and the regrouping at month end.",
+   "ar": "معنى كل جانب من الرصيد، وإعادة التبويب في نهاية الشهر."
+  },
+  "mistake": {
+   "en": "Clearing old GR/IR items with a manual journal entry without understanding them.",
+   "ar": "تسوية بنود GR/IR القديمة بقيد يدوي دون فهم سببها."
+  },
+  "lesson": "vendor-invoices"
+ },
+ {
+  "ref": "IV-L2-011",
+  "level": 2,
+  "topic": "ap",
+  "kind": "technical",
+  "q": {
+   "en": "What does a payment block on an invoice mean, and how is it removed?",
+   "ar": "ماذا يعني إيقاف الدفع على فاتورة، وكيف يُزال؟"
+  },
+  "a": {
+   "en": "A payment block stops the payment run from paying that item. It can be set manually, set from the vendor master, or set automatically, for example R in MIRO when the invoice price or quantity differs from the purchase order beyond tolerance. Manual blocks are removed in the invoice (FB02) or in the payment proposal; blocks from invoice verification are released with MRBR after the difference is checked.",
+   "ar": "إيقاف الدفع يمنع تشغيل الدفع من سداد هذا البند. ويمكن وضعه يدويًا أو من بيانات المورد أو تلقائيًا، مثل الإيقاف R في MIRO عندما يختلف سعر الفاتورة أو كميتها عن أمر الشراء بأكثر من السماح. ويُزال الإيقاف اليدوي من الفاتورة (FB02) أو من اقتراح الدفع، أما الإيقاف الناتج عن مطابقة الفواتير فيُفرج عنه بـ MRBR بعد مراجعة الفرق."
+  },
+  "wants": {
+   "en": "Sources of blocks and the right way to release each.",
+   "ar": "مصادر الإيقاف وطريقة الإفراج الصحيحة لكل منها."
+  },
+  "mistake": {
+   "en": "Removing an R block in FB02 without checking the price difference.",
+   "ar": "إزالة الإيقاف R من FB02 دون مراجعة فرق السعر."
+  },
+  "lesson": "vendor-invoices"
+ },
+ {
+  "ref": "IV-L2-012",
+  "level": 2,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "A customer pays less than the invoice amount. What are your options?",
+   "ar": "عميل دفع أقل من قيمة الفاتورة. ما هي الخيارات المتاحة؟"
+  },
+  "a": {
+   "en": "In F-28 you can post it as a partial payment, which leaves the invoice open with the payment linked to it; as a residual item, which clears the invoice and creates a new open item for the difference; or charge the difference off to an expense account if it is within the user and customer tolerances, optionally with a reason code that decides the account. The choice depends on whether the difference is still owed.",
+   "ar": "في F-28 يمكن ترحيله كدفعة جزئية، فتبقى الفاتورة مفتوحة والدفعة مربوطة بها، أو كبند متبقٍ، فتُسوى الفاتورة ويُنشأ بند مفتوح جديد بالفرق، أو شطب الفرق على حساب مصروف إذا كان في حدود سماح المستخدم والعميل، مع إمكانية استخدام Reason Code يحدد الحساب. ويتوقف الاختيار على هل الفرق ما زال مستحقًا أم لا."
+  },
+  "wants": {
+   "en": "The three options, tolerances and reason codes.",
+   "ar": "الخيارات الثلاثة، وحدود السماح، والـ Reason Codes."
+  },
+  "mistake": {
+   "en": "Writing off every difference without asking whether the customer still owes it.",
+   "ar": "شطب كل فرق دون السؤال هل ما زال العميل مدينًا به."
+  },
+  "lesson": "incoming-payments"
+ },
+ {
+  "ref": "IV-L2-013",
+  "level": 2,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "How do you see what each customer owes and how old the debt is?",
+   "ar": "كيف تعرف مديونية كل عميل وعمر هذه المديونية؟"
+  },
+  "a": {
+   "en": "Use FBL5N or \"Manage Customer Line Items\" for open items, and FD10N or the balance apps for balances. For aging, use the Fiori apps \"Aging Analysis\" or \"Days Sales Outstanding\", or S_ALR_87012178 (due date analysis) in SAP GUI, which groups open items by days overdue (0 to 30, 31 to 60 and so on). Credit controllers use this to plan collections and dunning.",
+   "ar": "يُستخدم FBL5N أو \"Manage Customer Line Items\" للبنود المفتوحة، وFD10N أو تطبيقات الأرصدة للأرصدة. ولأعمار الديون تُستخدم تطبيقات Fiori مثل \"Aging Analysis\" و\"Days Sales Outstanding\"، أو التقرير S_ALR_87012178 في SAP GUI الذي يجمع البنود المفتوحة حسب أيام التأخير (0 إلى 30 و31 إلى 60 وهكذا). ويستخدمها مسؤولو الائتمان لتخطيط التحصيل والتذكيرات."
+  },
+  "wants": {
+   "en": "Correct reports and what aging is used for.",
+   "ar": "التقارير الصحيحة، واستخدام تقرير الأعمار."
+  },
+  "mistake": {
+   "en": "Building the aging manually in Excel every month.",
+   "ar": "إعداد تقرير الأعمار يدويًا في Excel كل شهر."
+  },
+  "lesson": "customer-invoices"
+ },
+ {
+  "ref": "IV-L2-014",
+  "level": 2,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "What is the difference between a credit memo and an invoice cancellation?",
+   "ar": "ما الفرق بين الإشعار الدائن وإلغاء الفاتورة؟"
+  },
+  "a": {
+   "en": "A cancellation (reversal) removes the invoice completely as if it was posted in error, for example with VF11 for a billing document. A credit memo is a new document that reduces what the customer owes for a valid business reason, such as a price reduction, returned goods or a discount, and it can be partial. Auditors prefer that real business events are credit memos, not reversals.",
+   "ar": "الإلغاء (العكس) يحذف أثر الفاتورة بالكامل كأنها رُحّلت بالخطأ، مثل VF11 لمستند الفوترة. أما الإشعار الدائن فمستند جديد يخفض مديونية العميل لسبب تجاري حقيقي، مثل تخفيض السعر أو مرتجع البضاعة أو خصم، ويمكن أن يكون جزئيًا. والمراجعون يفضلون أن تُسجل الأحداث التجارية الحقيقية بإشعارات دائنة وليس بعكس المستندات."
+  },
+  "wants": {
+   "en": "Error versus business event, and partial credits.",
+   "ar": "الخطأ مقابل الحدث التجاري، والإشعار الجزئي."
+  },
+  "mistake": {
+   "en": "Reversing an old invoice in a closed period to give a discount.",
+   "ar": "عكس فاتورة قديمة في فترة مغلقة لمنح خصم."
+  },
+  "lesson": "customer-invoices"
+ },
+ {
+  "ref": "IV-L2-015",
+  "level": 2,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "How does credit management work for customers?",
+   "ar": "كيف تعمل إدارة الائتمان للعملاء؟"
+  },
+  "a": {
+   "en": "In S/4HANA, SAP Credit Management (FIN-FSCM-CR) keeps a credit limit and risk class per business partner in a credit segment. When a sales order is created, the system checks the open orders, deliveries and receivables against the limit. If the limit is exceeded, the order is blocked for credit, and the credit controller reviews and releases it (UKM_CASE or the Fiori credit apps).",
+   "ar": "في S/4HANA يحتفظ SAP Credit Management بحد ائتمان وفئة مخاطر لكل Business Partner في Credit Segment. وعند إنشاء أمر بيع يقارن النظام الأوامر المفتوحة والتسليمات والمديونيات بالحد. وإذا تجاوزه يُوقف الأمر ائتمانيًا، فيراجعه مسؤول الائتمان ويفرج عنه (UKM_CASE أو تطبيقات Fiori للائتمان)."
+  },
+  "wants": {
+   "en": "Limit on the BP, the check at sales order, and the release step.",
+   "ar": "الحد على الـ BP، والفحص عند أمر البيع، وخطوة الإفراج."
+  },
+  "mistake": {
+   "en": "Describing the old ECC credit control area setup as the S/4HANA way.",
+   "ar": "وصف إعداد Credit Control Area القديم في ECC على أنه طريقة S/4HANA."
+  },
+  "lesson": "customer-invoices"
+ },
+ {
+  "ref": "IV-L2-016",
+  "level": 2,
+  "topic": "aa",
+  "kind": "technical",
+  "q": {
+   "en": "What is a chart of depreciation, and what is a depreciation area?",
+   "ar": "ما هو دليل الإهلاك (Chart of Depreciation)، وما هي منطقة الإهلاك (Depreciation Area)؟"
+  },
+  "a": {
+   "en": "The chart of depreciation is a country-specific list of depreciation areas, assigned to the company code. Each depreciation area values the asset for one purpose: area 01 for the main book (for example IFRS), others for local GAAP, tax or group reporting. Each area can have its own useful life and method, and in S/4HANA each posting area is linked to a ledger or accounting principle.",
+   "ar": "دليل الإهلاك قائمة بمناطق الإهلاك خاصة بدولة، ويُربط بالـ Company Code. وكل منطقة إهلاك تقيّم الأصل لغرض واحد: المنطقة 01 للدفاتر الرئيسية (مثل IFRS)، ومناطق أخرى للمعايير المحلية أو الضرائب أو تقارير المجموعة. ولكل منطقة عمر إنتاجي وطريقة خاصة، وفي S/4HANA ترتبط كل منطقة ترحيل بـ Ledger أو مبدأ محاسبي."
+  },
+  "wants": {
+   "en": "Different valuations for different purposes, and the link to ledgers in S/4HANA.",
+   "ar": "تقييمات مختلفة لأغراض مختلفة، والربط بالـ Ledgers في S/4HANA."
+  },
+  "mistake": {
+   "en": "Thinking depreciation areas are just copies with no business reason.",
+   "ar": "الاعتقاد بأن مناطق الإهلاك مجرد نسخ بلا سبب تجاري."
+  },
+  "lesson": "asset-accounting-setup"
+ },
+ {
+  "ref": "IV-L2-017",
+  "level": 2,
+  "topic": "aa",
+  "kind": "technical",
+  "q": {
+   "en": "How do you retire (sell or scrap) an asset?",
+   "ar": "كيف تستبعد أصلًا (بيعًا أو تخريدًا)؟"
+  },
+  "a": {
+   "en": "For a sale with revenue to a customer, use F-92 or the \"Retire Fixed Asset\" app with customer; SAP posts the revenue, removes the cost and accumulated depreciation, and books the gain or loss. For a sale without a customer, ABAON; for scrapping, ABAVN, which removes the net book value as a loss. You can retire fully or partially, and depreciation is calculated up to the retirement date first.",
+   "ar": "في البيع مع إيراد لعميل يُستخدم F-92 أو تطبيق \"Retire Fixed Asset\" مع عميل، فيرحّل SAP الإيراد ويستبعد التكلفة ومجمع الإهلاك ويسجل الربح أو الخسارة. وفي البيع بدون عميل يُستخدم ABAON، وفي التخريد ABAVN الذي يستبعد صافي القيمة الدفترية كخسارة. ويمكن الاستبعاد كليًا أو جزئيًا، ويُحتسب الإهلاك أولًا حتى تاريخ الاستبعاد."
+  },
+  "wants": {
+   "en": "The right transaction per case, gain or loss, and depreciation to the retirement date.",
+   "ar": "المعاملة المناسبة لكل حالة، والربح أو الخسارة، والإهلاك حتى تاريخ الاستبعاد."
+  },
+  "mistake": {
+   "en": "Removing the asset with a manual G/L journal entry, which leaves the asset subledger wrong.",
+   "ar": "استبعاد الأصل بقيد أستاذ عام يدوي، فيبقى الدفتر المساعد للأصول خاطئًا."
+  },
+  "lesson": "depreciation-and-asset-year-end"
+ },
+ {
+  "ref": "IV-L2-018",
+  "level": 2,
+  "topic": "aa",
+  "kind": "technical",
+  "q": {
+   "en": "What is an asset under construction (AuC)?",
+   "ar": "ما هو الأصل تحت الإنشاء (AuC)؟"
+  },
+  "a": {
+   "en": "An AuC collects costs for an asset that is being built over time, such as a building or a large machine installation. Costs are posted to the AuC as they occur, usually without depreciation. When the asset is complete, the AuC is settled (AIAB to define the distribution rule, AIBU to settle) to one or more final assets, which then start depreciating.",
+   "ar": "الأصل تحت الإنشاء يجمع تكاليف أصل يُبنى على مدار فترة، مثل مبنى أو تركيب آلة كبيرة. تُرحَّل التكاليف عليه أولًا بأول، وعادة دون إهلاك. وعند اكتمال الأصل تتم تسوية الـ AuC (AIAB لتحديد قاعدة التوزيع وAIBU للتسوية) على أصل نهائي أو أكثر يبدأ إهلاكه بعدها."
+  },
+  "wants": {
+   "en": "Collecting costs, no depreciation, and the settlement to final assets.",
+   "ar": "تجميع التكاليف، وعدم الإهلاك، والتسوية على الأصول النهائية."
+  },
+  "mistake": {
+   "en": "Starting depreciation on the AuC before the asset is used.",
+   "ar": "بدء الإهلاك على الأصل تحت الإنشاء قبل استخدامه."
+  },
+  "lesson": "asset-acquisition"
+ },
+ {
+  "ref": "IV-L2-019",
+  "level": 2,
+  "topic": "aa",
+  "kind": "technical",
+  "q": {
+   "en": "Which reports would you use to show fixed assets to an auditor?",
+   "ar": "ما التقارير التي تستخدمها لعرض الأصول الثابتة على المراجع؟"
+  },
+  "a": {
+   "en": "The asset history sheet (S_ALR_87011990 or the Fiori \"Asset History Sheet\" app) shows opening balance, acquisitions, retirements, transfers, depreciation and closing balance per asset class; it is the standard audit report. The asset balances report (S_ALR_87011963) lists net book values, the asset explorer (AW01N) shows one asset in detail, and the depreciation simulation shows planned depreciation for future periods.",
+   "ar": "تقرير حركة الأصول (S_ALR_87011990 أو تطبيق \"Asset History Sheet\") يعرض الرصيد الافتتاحي والإضافات والاستبعادات والتحويلات والإهلاك والرصيد الختامي لكل فئة أصول، وهو تقرير المراجعة القياسي. وتقرير أرصدة الأصول (S_ALR_87011963) يعرض صافي القيم الدفترية، والـ Asset Explorer (AW01N) يعرض تفاصيل أصل واحد، ومحاكاة الإهلاك تعرض الإهلاك المخطط للفترات القادمة."
+  },
+  "wants": {
+   "en": "The asset history sheet first, then supporting reports.",
+   "ar": "تقرير حركة الأصول أولًا، ثم التقارير المساندة."
+  },
+  "mistake": {
+   "en": "Only knowing AW01N, which shows one asset at a time.",
+   "ar": "معرفة AW01N فقط، وهو يعرض أصلًا واحدًا في كل مرة."
+  },
+  "lesson": "depreciation-and-asset-year-end"
+ },
+ {
+  "ref": "IV-L2-020",
+  "level": 2,
+  "topic": "bank",
+  "kind": "technical",
+  "q": {
+   "en": "How is a bank statement processed in SAP?",
+   "ar": "كيف يتم معالجة كشف الحساب البنكي في SAP؟"
+  },
+  "a": {
+   "en": "The bank statement is uploaded electronically (for example MT940 or CAMT.053 with FF_5, or the Fiori \"Manage Bank Statements\" app) or entered manually (FF67). SAP reads each line, uses posting rules and the text or reference to post to the bank account and clear the bank clearing accounts, customer payments or vendor payments. Lines it cannot match go to post-processing (FEBAN or \"Reprocess Bank Statement Items\").",
+   "ar": "يُرفع كشف الحساب البنكي إلكترونيًا (مثل MT940 أو CAMT.053 من FF_5 أو تطبيق \"Manage Bank Statements\") أو يُدخل يدويًا (FF67). يقرأ SAP كل سطر ويستخدم قواعد الترحيل والنص أو المرجع للترحيل على حساب البنك وتسوية حسابات البنك الوسيطة أو تحصيلات العملاء أو مدفوعات الموردين. والسطور التي لا يستطيع مطابقتها تذهب لمعالجة لاحقة (FEBAN أو \"Reprocess Bank Statement Items\")."
+  },
+  "wants": {
+   "en": "Electronic formats, posting rules, automatic clearing and post-processing.",
+   "ar": "الصيغ الإلكترونية، وقواعد الترحيل، والتسوية التلقائية، والمعالجة اللاحقة."
+  },
+  "mistake": {
+   "en": "Posting every bank line manually with FB50.",
+   "ar": "ترحيل كل سطر في كشف البنك يدويًا بـ FB50."
+  },
+  "lesson": "bank-statements"
+ },
+ {
+  "ref": "IV-L2-021",
+  "level": 2,
+  "topic": "bank",
+  "kind": "technical",
+  "q": {
+   "en": "What is a house bank, and why do we use bank clearing accounts?",
+   "ar": "ما هو الـ House Bank، ولماذا نستخدم حسابات بنكية وسيطة؟"
+  },
+  "a": {
+   "en": "A house bank is a bank where the company has accounts, defined per company code with its bank accounts (account IDs), each linked to a G/L account. Companies usually use a main bank G/L account plus clearing (sub) accounts, for example outgoing checks or incoming transfers. Payments first go to the clearing account, and the bank statement later clears them and posts to the main account, so you always know what is still in transit.",
+   "ar": "الـ House Bank هو بنك للشركة فيه حسابات، ويُعرّف لكل Company Code مع حساباته البنكية (Account IDs)، وكل حساب مرتبط بحساب أستاذ عام. وعادة تستخدم الشركات حساب بنك رئيسيًا مع حسابات وسيطة، مثل الشيكات الصادرة أو التحويلات الواردة. فيُرحَّل الدفع أولًا على الحساب الوسيط، ثم يسويه كشف البنك لاحقًا ويرحل على الحساب الرئيسي، فتعرف دائمًا ما زال في الطريق."
+  },
+  "wants": {
+   "en": "The structure house bank, account ID and G/L, and the purpose of clearing accounts.",
+   "ar": "هيكل House Bank وAccount ID وحساب الأستاذ العام، وهدف الحسابات الوسيطة."
+  },
+  "mistake": {
+   "en": "Posting payments straight to the main bank account, which makes reconciliation hard.",
+   "ar": "ترحيل المدفوعات مباشرة على حساب البنك الرئيسي، مما يصعّب المطابقة."
+  },
+  "lesson": "house-banks"
+ },
+ {
+  "ref": "IV-L2-022",
+  "level": 2,
+  "topic": "bank",
+  "kind": "technical",
+  "q": {
+   "en": "What is the cash journal, and when is it used?",
+   "ar": "ما هو الـ Cash Journal، ومتى يُستخدم؟"
+  },
+  "a": {
+   "en": "The cash journal (FBCJ) manages petty cash in a company code: cash receipts, cash payments, and transfers to or from the bank, with business transaction types that decide the offset account and tax. It shows the opening and closing cash balance per day, and entries are saved first then posted to the G/L. It is for small cash amounts, not for bank transactions.",
+   "ar": "الـ Cash Journal (FBCJ) يدير النقدية الصغيرة (العهدة) في الـ Company Code: المقبوضات والمدفوعات النقدية والتحويلات من البنك وإليه، مع أنواع عمليات تجارية تحدد الحساب المقابل والضريبة. ويعرض الرصيد النقدي الافتتاحي والختامي لكل يوم، وتُحفظ القيود أولًا ثم تُرحَّل للأستاذ العام. وهو للمبالغ النقدية الصغيرة، وليس للعمليات البنكية."
+  },
+  "wants": {
+   "en": "Petty cash use, business transactions and the save then post step.",
+   "ar": "استخدامه للعهدة، وأنواع العمليات، وخطوة الحفظ ثم الترحيل."
+  },
+  "mistake": {
+   "en": "Using the cash journal for bank transfers between company accounts.",
+   "ar": "استخدام الـ Cash Journal للتحويلات البنكية بين حسابات الشركة."
+  },
+  "lesson": "bank-statements"
+ },
+ {
+  "ref": "IV-L2-023",
+  "level": 2,
+  "topic": "bank",
+  "kind": "scenario",
+  "q": {
+   "en": "After uploading the bank statement, several incoming payments were not cleared against customers. What do you do?",
+   "ar": "بعد رفع كشف البنك، لم تتم تسوية عدة تحصيلات مع العملاء. ماذا تفعل؟"
+  },
+  "a": {
+   "en": "Open the unmatched lines in post-processing (FEBAN). Check why matching failed: the customer wrote a wrong or missing invoice number, paid several invoices together, paid a different amount, or the search string rules do not recognize the reference. Clear each one manually against the right customer and invoices. If the same pattern repeats, propose a search string or interpretation algorithm change so it matches automatically next time.",
+   "ar": "افتح السطور غير المطابقة في المعالجة اللاحقة (FEBAN). وتحقق من سبب فشل المطابقة: العميل كتب رقم فاتورة خاطئًا أو لم يكتبه، أو سدد عدة فواتير معًا، أو سدد مبلغًا مختلفًا، أو قواعد Search String لا تتعرف على المرجع. وسوِّ كل سطر يدويًا مع العميل والفواتير الصحيحة. وإذا تكرر نفس النمط فاقترح تعديل Search String أو خوارزمية التفسير لتتم المطابقة تلقائيًا في المرة القادمة."
+  },
+  "wants": {
+   "en": "Fixing today's items and improving the rule so it does not repeat.",
+   "ar": "حل بنود اليوم وتحسين القاعدة حتى لا يتكرر الأمر."
+  },
+  "mistake": {
+   "en": "Posting the money to a suspense account and leaving it there.",
+   "ar": "ترحيل المبالغ على حساب معلق وتركها هناك."
+  },
+  "lesson": "bank-statements"
+ },
+ {
+  "ref": "IV-L2-024",
+  "level": 2,
+  "topic": "org",
+  "kind": "technical",
+  "q": {
+   "en": "What is a business area, and what is a segment?",
+   "ar": "ما هو الـ Business Area، وما هو الـ Segment؟"
+  },
+  "a": {
+   "en": "A business area is an older, optional way to produce internal balance sheets for lines of business across company codes. A segment is a division of the company used for segment reporting under IFRS 8; in S/4HANA it is usually derived from the profit center. With document splitting, both can get a balanced balance sheet. For new implementations, profit centers and segments are preferred over business areas.",
+   "ar": "الـ Business Area طريقة قديمة واختيارية لإعداد ميزانيات داخلية لخطوط النشاط عبر الـ Company Codes. أما الـ Segment فهو قسم من الشركة يُستخدم في تقارير القطاعات حسب IFRS 8، وفي S/4HANA يُشتق عادة من مركز الربح. ومع الـ Document Splitting يمكن أن يكون لكل منهما ميزانية متوازنة. وفي التطبيقات الجديدة تُفضَّل مراكز الربح والـ Segments على الـ Business Areas."
+  },
+  "wants": {
+   "en": "The purpose of each and the current preference for profit centers and segments.",
+   "ar": "الهدف من كل منهما، والتفضيل الحالي لمراكز الربح والـ Segments."
+  },
+  "mistake": {
+   "en": "Activating business areas in a new project only because the old system had them.",
+   "ar": "تفعيل الـ Business Areas في مشروع جديد فقط لأن النظام القديم كان يستخدمها."
+  },
+  "lesson": "fi-enterprise-structure"
+ },
+ {
+  "ref": "IV-L2-025",
+  "level": 2,
+  "topic": "org",
+  "kind": "technical",
+  "q": {
+   "en": "What is the difference between internal and external number assignment?",
+   "ar": "ما الفرق بين الترقيم الداخلي والخارجي؟"
+  },
+  "a": {
+   "en": "With internal number assignment, SAP gives the next number from the range automatically; this is the normal case for journal entries and invoices and guarantees no gaps are created by users. With external number assignment, the user or an interface enters the number, for example when migrating legacy documents or customer numbers from another system. Number ranges are defined per company code and fiscal year for FI documents (FBN1).",
+   "ar": "في الترقيم الداخلي يعطي SAP الرقم التالي من النطاق تلقائيًا، وهو الوضع المعتاد للقيود والفواتير ويضمن عدم ترك المستخدمين فجوات. وفي الترقيم الخارجي يُدخل المستخدم أو الواجهة الرقم، مثل نقل مستندات النظام القديم أو أرقام العملاء من نظام آخر. ونطاقات الترقيم تُعرّف لكل Company Code وسنة مالية لمستندات FI (FBN1)."
+  },
+  "wants": {
+   "en": "When each is used and that FI ranges are per company code and year.",
+   "ar": "متى يُستخدم كل منهما، وأن نطاقات FI لكل Company Code وسنة."
+  },
+  "mistake": {
+   "en": "Forgetting to create the new year's number ranges before January.",
+   "ar": "نسيان إنشاء نطاقات ترقيم السنة الجديدة قبل يناير."
+  },
+  "lesson": "document-types-and-number-ranges"
+ },
+ {
+  "ref": "IV-L2-026",
+  "level": 2,
+  "topic": "tax",
+  "kind": "technical",
+  "q": {
+   "en": "How is input and output VAT handled in SAP?",
+   "ar": "كيف تُعالج ضريبة القيمة المضافة على المدخلات والمخرجات في SAP؟"
+  },
+  "a": {
+   "en": "Each tax rate is a tax code (FTXP) linked to the country's tax procedure and to G/L accounts for input and output tax. When an invoice is posted with a tax code, SAP calculates the tax and posts it to the tax account automatically: output tax on sales, input tax on purchases. At period end, the tax reports (S_ALR_87012357 or the Advanced Compliance Reporting apps) give the figures for the return, and the payable is settled with the tax authority.",
+   "ar": "كل نسبة ضريبة تُعرّف كـ Tax Code (FTXP) مرتبط بإجراء الضريبة الخاص بالدولة وبحسابات الأستاذ العام لضريبة المدخلات والمخرجات. وعند ترحيل فاتورة بـ Tax Code يحسب SAP الضريبة ويرحلها على حساب الضريبة تلقائيًا: ضريبة المخرجات على المبيعات، وضريبة المدخلات على المشتريات. وفي نهاية الفترة تعطي تقارير الضريبة (S_ALR_87012357 أو تطبيقات Advanced Compliance Reporting) أرقام الإقرار، ويُسوى المستحق مع مصلحة الضرائب."
+  },
+  "wants": {
+   "en": "Tax codes, automatic posting, and period-end reporting.",
+   "ar": "الـ Tax Codes، والترحيل التلقائي، وتقارير نهاية الفترة."
+  },
+  "mistake": {
+   "en": "Posting tax manually as a separate G/L line instead of using tax codes.",
+   "ar": "ترحيل الضريبة يدويًا كسطر أستاذ عام منفصل بدل استخدام الـ Tax Codes."
+  }
+ },
+ {
+  "ref": "IV-L2-027",
+  "level": 2,
+  "topic": "tax",
+  "kind": "technical",
+  "q": {
+   "en": "What is withholding tax, and how does SAP handle it?",
+   "ar": "ما هي ضريبة الخصم من المنبع، وكيف يعالجها SAP؟"
+  },
+  "a": {
+   "en": "Withholding tax is deducted from a payment to a vendor and paid to the tax authority on the vendor's behalf. In S/4HANA extended withholding tax uses withholding tax types (when it is calculated, at invoice or payment) and codes (the rate), assigned to the vendor's BP. When the invoice or payment is posted, SAP reduces the amount paid to the vendor and posts the withheld amount to a liability account, and certificates and reports are produced for the authority.",
+   "ar": "ضريبة الخصم من المنبع تُخصم من دفعة للمورد وتُسدد لمصلحة الضرائب نيابة عنه. وفي S/4HANA يستخدم Extended Withholding Tax أنواع الضريبة (متى تُحسب، عند الفاتورة أو الدفع) والأكواد (النسبة)، وتُربط ببيانات المورد في الـ BP. وعند ترحيل الفاتورة أو الدفع يخفض SAP المبلغ المدفوع للمورد ويرحّل المبلغ المخصوم على حساب التزام، وتُصدر الشهادات والتقارير للمصلحة."
+  },
+  "wants": {
+   "en": "Type versus code, assignment on the vendor, and the timing at invoice or payment.",
+   "ar": "النوع مقابل الكود، والربط على المورد، والتوقيت عند الفاتورة أو الدفع."
+  },
+  "mistake": {
+   "en": "Confusing withholding tax with input VAT.",
+   "ar": "الخلط بين ضريبة الخصم من المنبع وضريبة المدخلات."
+  }
+ },
+ {
+  "ref": "IV-L2-028",
+  "level": 2,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What is a cost element, and what changed in S/4HANA?",
+   "ar": "ما هو عنصر التكلفة (Cost Element)، وما الذي تغير في S/4HANA؟"
+  },
+  "a": {
+   "en": "A cost element classifies costs in CO. Primary cost elements correspond to P&L accounts such as salaries or rent; secondary cost elements exist only in CO for internal allocations, such as assessments or activity allocations. In S/4HANA cost elements are G/L accounts: you create them in FS00 with the G/L account type \"Primary costs or revenue\" or \"Secondary costs\" and a cost element category, and KA01 is no longer used.",
+   "ar": "عنصر التكلفة يصنف التكاليف في CO. عناصر التكلفة الأولية تقابل حسابات الأرباح والخسائر مثل الرواتب أو الإيجار، وعناصر التكلفة الثانوية موجودة فقط في CO للتوزيعات الداخلية مثل الـ Assessment أو توزيع الأنشطة. وفي S/4HANA أصبحت عناصر التكلفة حسابات أستاذ عام: تُنشأ من FS00 بنوع حساب \"Primary costs or revenue\" أو \"Secondary costs\" مع Cost Element Category، ولم يعد KA01 مستخدمًا."
+  },
+  "wants": {
+   "en": "Primary versus secondary, and that cost elements are now G/L accounts in FS00.",
+   "ar": "الأولي مقابل الثانوي، وأن عناصر التكلفة أصبحت حسابات أستاذ عام من FS00."
+  },
+  "mistake": {
+   "en": "Saying cost elements disappeared in S/4HANA; they were merged into the G/L account master.",
+   "ar": "القول بأن عناصر التكلفة اختفت في S/4HANA، بينما دُمجت في بيانات حساب الأستاذ العام."
+  }
+ },
+ {
+  "ref": "IV-L2-029",
+  "level": 2,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "How do you see actual costs against plan for a cost center?",
+   "ar": "كيف تعرض التكاليف الفعلية مقابل المخطط لمركز تكلفة؟"
+  },
+  "a": {
+   "en": "Use S_ALR_87013611 (cost centers: actual/plan/variance) or KSB1 for actual line items in SAP GUI, or the Fiori apps \"Cost Centers: Actuals\" and \"Cost Centers: Plan/Actual\". They show each cost element with plan, actual, variance and percentage, so the cost center manager can explain overruns.",
+   "ar": "يُستخدم التقرير S_ALR_87013611 (مراكز التكلفة: فعلي/مخطط/انحراف) أو KSB1 للحركات الفعلية في SAP GUI، أو تطبيقات Fiori مثل \"Cost Centers: Actuals\" و\"Cost Centers: Plan/Actual\". وتعرض كل عنصر تكلفة بالمخطط والفعلي والانحراف والنسبة، ليشرح مدير مركز التكلفة أسباب التجاوز."
+  },
+  "wants": {
+   "en": "The right report names and the purpose of variance analysis.",
+   "ar": "أسماء التقارير الصحيحة، والهدف من تحليل الانحرافات."
+  },
+  "mistake": {
+   "en": "Using G/L reports for cost center analysis and losing the CO view.",
+   "ar": "استخدام تقارير الأستاذ العام لتحليل مراكز التكلفة وفقدان رؤية CO."
+  }
+ },
+ {
+  "ref": "IV-L2-030",
+  "level": 2,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What is settlement in CO?",
+   "ar": "ما هي التسوية (Settlement) في CO؟"
+  },
+  "a": {
+   "en": "Settlement moves the costs collected on a temporary object, such as an internal order, a project (WBS element) or a production order, to its final receivers: cost centers, assets, G/L accounts, profitability segments or other orders. The settlement rule on the object defines the receivers and percentages. For an internal order it is run with KO88 (single) or KO8G (collective) at period end.",
+   "ar": "التسوية تنقل التكاليف المجمعة على كائن مؤقت، مثل أمر داخلي أو مشروع (WBS Element) أو أمر إنتاج، إلى المستقبلين النهائيين: مراكز تكلفة أو أصول أو حسابات أستاذ عام أو Profitability Segments أو أوامر أخرى. وقاعدة التسوية على الكائن تحدد المستقبلين والنسب. وللأوامر الداخلية تُشغَّل بـ KO88 (فردي) أو KO8G (جماعي) في نهاية الفترة."
+  },
+  "wants": {
+   "en": "Sender, receiver, settlement rule and the period-end transaction.",
+   "ar": "المرسل والمستقبل وقاعدة التسوية ومعاملة نهاية الفترة."
+  },
+  "mistake": {
+   "en": "Confusing settlement with assessment, which allocates cost center costs.",
+   "ar": "الخلط بين التسوية والـ Assessment الذي يوزع تكاليف مراكز التكلفة."
+  }
+ },
+ {
+  "ref": "IV-L2-031",
+  "level": 2,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "What are the main FI month-end closing steps?",
+   "ar": "ما هي أهم خطوات الإقفال الشهري في FI؟"
+  },
+  "a": {
+   "en": "A typical order: open the next period (OB52) and keep the current one open for adjustments; post recurring entries and accruals; run depreciation; clear GR/IR and regroup it; revalue foreign currency open items (FAGL_FCV); reconcile banks, subledgers and intercompany balances; run CO allocations and settlements; review the trial balance and financial statements; then close the period. In S/4HANA, SAP Advanced Financial Closing or the Fiori closing cockpit can organize the tasks.",
+   "ar": "ترتيب نموذجي: فتح الفترة التالية (OB52) مع إبقاء الحالية مفتوحة للتسويات، وترحيل القيود المتكررة والمستحقات، وتشغيل الإهلاك، وتسوية GR/IR وإعادة تبويبه، وإعادة تقييم البنود المفتوحة بالعملة الأجنبية (FAGL_FCV)، ومطابقة البنوك والدفاتر المساعدة والأرصدة بين الشركات، وتشغيل توزيعات CO والتسويات، ومراجعة ميزان المراجعة والقوائم المالية، ثم إغلاق الفترة. وفي S/4HANA يمكن تنظيم المهام بـ SAP Advanced Financial Closing أو تطبيقات الإقفال في Fiori."
+  },
+  "wants": {
+   "en": "A logical order with dependencies, such as depreciation before reports and allocations after postings.",
+   "ar": "ترتيب منطقي يراعي التبعيات، مثل الإهلاك قبل التقارير والتوزيعات بعد الترحيلات."
+  },
+  "mistake": {
+   "en": "Listing steps in random order or forgetting to close the period at the end.",
+   "ar": "سرد الخطوات بترتيب عشوائي أو نسيان إغلاق الفترة في النهاية."
+  },
+  "lesson": "month-end-close"
+ },
+ {
+  "ref": "IV-L2-032",
+  "level": 2,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "How are posting periods opened and closed?",
+   "ar": "كيف تُفتح فترات الترحيل وتُغلق؟"
+  },
+  "a": {
+   "en": "Posting periods are controlled by the posting period variant (OB52 or the \"Manage Posting Periods\" app), assigned to the company code. For each account type (+ for all, A assets, D customers, K vendors, M materials, S G/L) you define open period ranges, often with a second range for a special authorization group. This lets finance close accounts payable and receivable while keeping G/L open a few more days for adjustments.",
+   "ar": "تتحكم في فترات الترحيل الـ Posting Period Variant (OB52 أو تطبيق \"Manage Posting Periods\") المرتبطة بالـ Company Code. ولكل نوع حساب (+ للكل، وA للأصول، وD للعملاء، وK للموردين، وM للمواد، وS للأستاذ العام) تحدد نطاقات الفترات المفتوحة، وغالبًا نطاقًا ثانيًا لمجموعة صلاحيات خاصة. وهذا يسمح بإغلاق الموردين والعملاء مع إبقاء الأستاذ العام مفتوحًا بضعة أيام للتسويات."
+  },
+  "wants": {
+   "en": "Account types and the use of two ranges for controlled late adjustments.",
+   "ar": "أنواع الحسابات واستخدام نطاقين للتسويات المتأخرة تحت الرقابة."
+  },
+  "mistake": {
+   "en": "Thinking materials (MM) periods are closed in OB52; MM periods are closed with MMPV.",
+   "ar": "الاعتقاد بأن فترات المواد تُغلق من OB52، بينما فترات MM تُغلق من MMPV."
+  },
+  "lesson": "fiscal-year-and-posting-periods"
+ },
+ {
+  "ref": "IV-L2-033",
+  "level": 2,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "What is foreign currency valuation at month end?",
+   "ar": "ما هو تقييم العملات الأجنبية في نهاية الشهر؟"
+  },
+  "a": {
+   "en": "Open items and balances in foreign currency, such as customer invoices in USD or a USD bank account, are revalued at the month-end rate (FAGL_FCV or the Fiori \"Perform Foreign Currency Valuation\"). The difference from the original rate is posted as an unrealized gain or loss. For open items the valuation is usually reversed at the start of the next period, so that the real difference is realized when the item is paid.",
+   "ar": "البنود المفتوحة والأرصدة بالعملة الأجنبية، مثل فواتير العملاء بالدولار أو حساب بنكي بالدولار، يُعاد تقييمها بسعر نهاية الشهر (FAGL_FCV أو تطبيق \"Perform Foreign Currency Valuation\"). ويُرحَّل الفرق عن السعر الأصلي كربح أو خسارة غير محققة. وللبنود المفتوحة يُعكس التقييم عادة في بداية الفترة التالية، لتتحقق الفروق الفعلية عند السداد."
+  },
+  "wants": {
+   "en": "Unrealized versus realized differences and the reversal.",
+   "ar": "الفرق بين المحقق وغير المحقق، والعكس."
+  },
+  "mistake": {
+   "en": "Not reversing the valuation, so unrealized and realized gains are counted together.",
+   "ar": "عدم عكس التقييم، فتُحتسب الأرباح غير المحققة والمحققة معًا."
+  },
+  "lesson": "currencies-and-exchange-rates"
+ },
+ {
+  "ref": "IV-L2-034",
+  "level": 2,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "What is automatic account determination between MM and FI?",
+   "ar": "ما هو التحديد التلقائي للحسابات بين MM وFI؟"
+  },
+  "a": {
+   "en": "When a goods movement or invoice happens in MM, SAP finds the G/L accounts automatically in OBYC using the valuation class from the material master, the transaction key (such as BSX for inventory, WRX for GR/IR, GBB for offsetting entries, PRD for price differences) and the valuation area. Finance users never choose these accounts; they are configured once, so wrong configuration shows up as wrong accounts in many postings.",
+   "ar": "عند حدوث حركة بضاعة أو فاتورة في MM يحدد SAP حسابات الأستاذ العام تلقائيًا من OBYC باستخدام الـ Valuation Class من بيانات المادة، ومفتاح العملية (مثل BSX للمخزون وWRX لحساب GR/IR وGBB للقيود المقابلة وPRD لفروق الأسعار)، ومنطقة التقييم. ولا يختار مستخدمو المالية هذه الحسابات بل تُعد مرة واحدة، لذلك يظهر أي خطأ في الإعداد كحسابات خاطئة في ترحيلات كثيرة."
+  },
+  "wants": {
+   "en": "Valuation class, transaction keys, and OBYC.",
+   "ar": "الـ Valuation Class، ومفاتيح العمليات، وOBYC."
+  },
+  "mistake": {
+   "en": "Fixing wrong MM postings with journal entries every month instead of correcting OBYC.",
+   "ar": "تصحيح ترحيلات MM الخاطئة بقيود كل شهر بدل تصحيح OBYC."
+  }
+ },
+ {
+  "ref": "IV-L2-035",
+  "level": 2,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "How do sales postings find their revenue account?",
+   "ar": "كيف تجد ترحيلات المبيعات حساب الإيراد الخاص بها؟"
+  },
+  "a": {
+   "en": "Through revenue account determination in SD (VKOA). It uses the chart of accounts, sales organization, customer account assignment group, material account assignment group and the account key from the pricing procedure (such as ERL for revenue, ERS for discounts). So, for example, export customers and local customers can post to different revenue accounts automatically.",
+   "ar": "من خلال تحديد حسابات الإيراد في SD (VKOA). ويستخدم دليل الحسابات ومنظمة المبيعات ومجموعة ربط حسابات العميل ومجموعة ربط حسابات المادة ومفتاح الحساب من إجراء التسعير (مثل ERL للإيراد وERS للخصومات). وبذلك مثلًا يمكن أن يُرحَّل إيراد عملاء التصدير والعملاء المحليين على حسابات مختلفة تلقائيًا."
+  },
+  "wants": {
+   "en": "VKOA and the main determination fields.",
+   "ar": "VKOA وأهم حقول التحديد."
+  },
+  "mistake": {
+   "en": "Thinking the revenue account is entered by the billing clerk.",
+   "ar": "الاعتقاد بأن حساب الإيراد يُدخله موظف الفوترة."
+  }
+ },
+ {
+  "ref": "IV-L2-036",
+  "level": 2,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "A senior user asks you to post an entry that you think is wrong. What do you do?",
+   "ar": "مستخدم أقدم منك يطلب ترحيل قيد تراه خاطئًا. ماذا تفعل؟"
+  },
+  "a": {
+   "en": "Ask for the business reason and supporting documents first; there may be context you do not know. If you still believe it is wrong, explain the accounting or control issue clearly and politely, with the effect on the accounts. If they insist, escalate to your supervisor or the finance controller in writing before posting. Never post without approval just to avoid conflict, and never refuse without explaining why.",
+   "ar": "اسأل أولًا عن السبب التجاري والمستندات المؤيدة، فقد يكون هناك سياق لا تعرفه. وإذا بقيت مقتنعًا بأنه خاطئ فاشرح المشكلة المحاسبية أو الرقابية بوضوح وأدب، مع أثرها على الحسابات. وإذا أصر فارفع الأمر إلى مشرفك أو المراقب المالي كتابيًا قبل الترحيل. ولا ترحّل دون اعتماد لتجنب الخلاف، ولا ترفض دون أن توضح السبب."
+  },
+  "wants": {
+   "en": "Respect, evidence, clear explanation and proper escalation.",
+   "ar": "الاحترام والمستندات والشرح الواضح والتصعيد الصحيح."
+  },
+  "mistake": {
+   "en": "Either posting silently or refusing in a confrontational way.",
+   "ar": "إما الترحيل بصمت أو الرفض بطريقة صدامية."
+  }
+ },
+ {
+  "ref": "IV-L2-037",
+  "level": 2,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you explain an SAP error to a business user who is not technical?",
+   "ar": "كيف تشرح خطأ في SAP لمستخدم غير تقني؟"
+  },
+  "a": {
+   "en": "Translate the message into business terms and give the next step. For example, instead of reading \"Account 600100 requires an assignment to a CO object\", say: \"This expense needs a cost center so the right department pays for it. Which department is this for?\" Then show them where to enter it, so they can solve it themselves next time.",
+   "ar": "ترجم الرسالة إلى لغة العمل وأعطه الخطوة التالية. مثلًا بدل قراءة \"Account 600100 requires an assignment to a CO object\" قل: \"هذا المصروف يحتاج مركز تكلفة ليتحمله القسم الصحيح. لأي قسم هذا المصروف؟\" ثم وضّح له مكان إدخاله ليحل المشكلة بنفسه في المرة القادمة."
+  },
+  "wants": {
+   "en": "Clear business language and teaching the user, not just fixing it.",
+   "ar": "لغة عمل واضحة، وتعليم المستخدم وليس الحل فقط."
+  },
+  "mistake": {
+   "en": "Repeating the technical message or fixing it silently every time.",
+   "ar": "تكرار الرسالة التقنية أو حلها بصمت كل مرة."
+  }
+ }
+]

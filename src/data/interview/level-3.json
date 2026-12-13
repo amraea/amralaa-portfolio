@@ -1,0 +1,879 @@
+[
+ {
+  "ref": "IV-L3-001",
+  "level": 3,
+  "topic": "org",
+  "kind": "technical",
+  "q": {
+   "en": "Walk me through the FI and CO enterprise structure.",
+   "ar": "اشرح الهيكل التنظيمي لـ FI وCO."
+  },
+  "a": {
+   "en": "The client is the top level. Under it, the company code is the legal entity with its own balance sheet and P&L, and it is assigned a chart of accounts, a fiscal year variant and a local currency. On the CO side, the controlling area groups one or more company codes for internal reporting. Several company codes can share a controlling area only if they use the same operational chart of accounts and fiscal year variant. Business area and segment add reporting dimensions, and segment is mainly for IFRS 8.\n\nIn an interview, add a short example: \"for a group of five companies in two countries we used one controlling area so we could allocate costs across companies and report in group currency.\"",
+   "ar": "أعلى مستوى هو الـ Client، وتحته الـ Company Code وهو الكيان القانوني الذي له ميزانية وقائمة دخل مستقلة، ويُربط بدليل حسابات وFiscal Year Variant وعملة محلية. وفي جانب CO تجمع الـ Controlling Area شركة أو أكثر للتقارير الداخلية، ولا تشترك عدة شركات في Controlling Area واحدة إلا إذا استخدمت نفس دليل الحسابات التشغيلي ونفس الـ Fiscal Year Variant. والـ Business Area والـ Segment أبعاد تقارير إضافية، والـ Segment أساسًا لـ IFRS 8.\n\nوفي المقابلة أضف مثالًا قصيرًا: \"لمجموعة من خمس شركات في دولتين استخدمنا Controlling Area واحدة لتوزيع التكاليف بين الشركات والتقارير بعملة المجموعة.\""
+  },
+  "wants": {
+   "en": "A clear top-down structure, the conditions for sharing a controlling area, and a real design example.",
+   "ar": "هيكل واضح من أعلى لأسفل، وشروط مشاركة الـ Controlling Area، ومثال تصميم حقيقي."
+  },
+  "mistake": {
+   "en": "Listing objects without explaining how they relate or why a design was chosen.",
+   "ar": "سرد الكائنات دون شرح علاقتها ببعض أو سبب اختيار التصميم."
+  },
+  "lesson": "fi-enterprise-structure"
+ },
+ {
+  "ref": "IV-L3-002",
+  "level": 3,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "What is the difference between the operational, group and country chart of accounts?",
+   "ar": "ما الفرق بين دليل الحسابات التشغيلي ودليل المجموعة ودليل الدولة؟"
+  },
+  "a": {
+   "en": "The operational chart is used for daily postings in the company code. The group chart is used for consolidation when company codes have different operational charts, linked through the group account number on each G/L account. The country chart covers local statutory reporting, linked through the alternative account number in the company code segment of the G/L account.",
+   "ar": "الدليل التشغيلي يُستخدم في الترحيلات اليومية للـ Company Code. ودليل المجموعة يُستخدم في التجميع عندما تستخدم الشركات أدلة تشغيلية مختلفة، ويُربط من خلال Group Account Number في كل حساب. ودليل الدولة يغطي التقارير القانونية المحلية، ويُربط من خلال Alternative Account Number في جزء الـ Company Code من حساب الأستاذ العام."
+  },
+  "wants": {
+   "en": "The purpose of each chart and the exact link field.",
+   "ar": "الهدف من كل دليل، وحقل الربط الصحيح."
+  },
+  "mistake": {
+   "en": "Saying one company code can post to two operational charts.",
+   "ar": "القول بأن Company Code واحدة يمكنها الترحيل على دليلين تشغيليين."
+  },
+  "lesson": "chart-of-accounts"
+ },
+ {
+  "ref": "IV-L3-003",
+  "level": 3,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How do you configure field status, and what controls a field in the end?",
+   "ar": "كيف تُعد حالة الحقول، وما الذي يتحكم في الحقل في النهاية؟"
+  },
+  "a": {
+   "en": "The field status variant (OBC4) is assigned to the company code and holds field status groups; each G/L account gets a group in FS00. Posting keys also have a field status (OB41). When the two disagree, SAP applies the stricter rule: suppressed against required is an error, and required wins over optional. For automatic postings and reconciliation accounts, the field status of the account controls the entry.",
+   "ar": "الـ Field Status Variant (OBC4) تُربط بالـ Company Code وتحتوي مجموعات حالة الحقول، وكل حساب يأخذ مجموعة في FS00. ولمفاتيح الترحيل أيضًا حالة حقول (OB41). وعند التعارض يطبق SAP القاعدة الأشد: المخفي مع الإلزامي يعطي خطأ، والإلزامي يغلب الاختياري. وفي الترحيلات التلقائية وحسابات الربط تحكم حالة حقول الحساب الإدخال."
+  },
+  "wants": {
+   "en": "The two sources of field status and the rule when they conflict.",
+   "ar": "مصدرا حالة الحقول، والقاعدة عند التعارض."
+  },
+  "mistake": {
+   "en": "Forgetting the posting key's field status when debugging a field error.",
+   "ar": "نسيان حالة حقول مفتاح الترحيل عند تتبع خطأ في الحقول."
+  },
+  "lesson": "field-status"
+ },
+ {
+  "ref": "IV-L3-004",
+  "level": 3,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "What does the document type control?",
+   "ar": "بماذا يتحكم نوع المستند؟"
+  },
+  "a": {
+   "en": "The document type (OBA7) controls which account types can be posted (assets, customers, vendors, materials, G/L), the number range, whether a reference or header text is required, the reversal document type, and whether net posting or exchange rate type rules apply. Many companies also use document types to separate postings for reporting and authorization, for example SA for G/L, KR for vendor invoices, DR for customer invoices.",
+   "ar": "نوع المستند (OBA7) يتحكم في أنواع الحسابات المسموح الترحيل عليها (أصول وعملاء وموردين ومواد وأستاذ عام)، ونطاق الترقيم، وهل المرجع أو نص الرأس إلزامي، ونوع مستند العكس، وبعض قواعد الترحيل الصافي وسعر الصرف. وكثير من الشركات تستخدم أنواع المستندات أيضًا لفصل الترحيلات في التقارير والصلاحيات، مثل SA للأستاذ العام وKR لفواتير الموردين وDR لفواتير العملاء."
+  },
+  "wants": {
+   "en": "The main controls and practical use for reporting and authorization.",
+   "ar": "أهم الضوابط، والاستخدام العملي في التقارير والصلاحيات."
+  },
+  "mistake": {
+   "en": "Saying only \"it gives a number\" and missing the account type control.",
+   "ar": "الاكتفاء بقول \"يعطي رقمًا\" وإغفال التحكم في أنواع الحسابات."
+  },
+  "lesson": "document-types-and-number-ranges"
+ },
+ {
+  "ref": "IV-L3-005",
+  "level": 3,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "Explain document splitting and how it is configured.",
+   "ar": "اشرح الـ Document Splitting وطريقة إعداده."
+  },
+  "a": {
+   "en": "Document splitting lets you produce a complete balance sheet per profit center or segment. SAP splits lines such as payables, receivables and taxes using the characteristics on the expense or revenue lines of the same document.\n\nConfiguration: classify G/L accounts into item categories, classify document types into business transactions and variants, define the splitting method, choose the split characteristics (for example profit center and segment, with zero balancing and mandatory flags), define the zero balance clearing account, then activate it for the company codes.",
+   "ar": "الـ Document Splitting يتيح إعداد ميزانية كاملة لكل مركز ربح أو Segment. يقسم SAP سطورًا مثل الموردين والعملاء والضرائب حسب الخصائص الموجودة على سطور المصروف أو الإيراد في نفس المستند.\n\nالإعداد: تصنيف حسابات الأستاذ العام إلى Item Categories، وتصنيف أنواع المستندات إلى Business Transactions وVariants، وتحديد الـ Splitting Method، واختيار خصائص التقسيم (مثل مركز الربح والـ Segment مع Zero Balancing والإلزام)، وتحديد حساب تسوية الـ Zero Balance، ثم التفعيل للـ Company Codes."
+  },
+  "wants": {
+   "en": "The business reason first, then the configuration steps in order.",
+   "ar": "السبب التجاري أولًا، ثم خطوات الإعداد بالترتيب."
+  },
+  "mistake": {
+   "en": "Activating splitting in a live system without a migration plan for open items.",
+   "ar": "تفعيل التقسيم في نظام عامل دون خطة نقل للبنود المفتوحة."
+  },
+  "lesson": "document-splitting"
+ },
+ {
+  "ref": "IV-L3-006",
+  "level": 3,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "What is zero balancing in document splitting?",
+   "ar": "ما هو الـ Zero Balancing في الـ Document Splitting؟"
+  },
+  "a": {
+   "en": "Zero balancing makes every document balance to zero for each split characteristic. If one line belongs to profit center A and its offset to profit center B, the system adds clearing lines on the zero balance clearing account so that A and B each balance. Without it, a profit center balance sheet would not add up.",
+   "ar": "الـ Zero Balancing يجعل كل مستند متوازنًا لكل خاصية تقسيم. فإذا كان سطر يخص مركز الربح A والسطر المقابل يخص مركز الربح B، يضيف النظام سطور تسوية على حساب الـ Zero Balance Clearing ليتوازن كل من A وB. وبدونه لا تتوازن ميزانية مركز الربح."
+  },
+  "wants": {
+   "en": "The concept with a simple two-profit-center example.",
+   "ar": "المفهوم مع مثال بسيط بمركزي ربح."
+  },
+  "mistake": {
+   "en": "Confusing zero balancing with clearing open items.",
+   "ar": "الخلط بين الـ Zero Balancing وتسوية البنود المفتوحة."
+  },
+  "lesson": "document-splitting"
+ },
+ {
+  "ref": "IV-L3-007",
+  "level": 3,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "Explain the procure-to-pay flow from a finance point of view.",
+   "ar": "اشرح دورة الشراء حتى السداد من وجهة نظر مالية."
+  },
+  "a": {
+   "en": "The purchase order has no accounting entry. Goods receipt posts Dr Inventory (or expense), Cr GR/IR. Invoice receipt in MIRO posts Dr GR/IR, Dr input tax, Cr Vendor. The payment run posts Dr Vendor, Cr Bank (or bank clearing). Differences between PO price and invoice price go to a price difference account or to inventory, depending on price control and stock coverage.",
+   "ar": "أمر الشراء ليس له قيد محاسبي. استلام البضاعة يرحّل: من حـ/ المخزون (أو المصروف) إلى حـ/ GR/IR. وفاتورة المورد في MIRO ترحّل: من حـ/ GR/IR ومن حـ/ ضريبة المدخلات إلى حـ/ المورد. وتشغيل الدفع يرحّل: من حـ/ المورد إلى حـ/ البنك (أو البنك الوسيط). وفروق السعر بين أمر الشراء والفاتورة تذهب إلى حساب فروق الأسعار أو إلى المخزون حسب نوع السعر وتغطية المخزون."
+  },
+  "wants": {
+   "en": "Each step with its entry, and where price differences go.",
+   "ar": "كل خطوة بقيدها، وأين تذهب فروق الأسعار."
+  },
+  "mistake": {
+   "en": "Saying the purchase order posts a commitment in FI.",
+   "ar": "القول بأن أمر الشراء يرحّل التزامًا في FI."
+  },
+  "lesson": "vendor-invoices"
+ },
+ {
+  "ref": "IV-L3-008",
+  "level": 3,
+  "topic": "ap",
+  "kind": "technical",
+  "q": {
+   "en": "What do you configure in FBZP for the payment program?",
+   "ar": "ما الذي تُعده في FBZP لبرنامج الدفع؟"
+  },
+  "a": {
+   "en": "All company codes (tolerance days, sending and paying company code), paying company codes (minimum amounts, forms), payment methods per country (type, required master data, document types), payment methods per company code (amount limits, foreign currency, payment medium), bank determination (ranking order per payment method and currency, bank accounts, available amounts, value date). Then F110 runs with parameters, proposal, payment and payment medium.",
+   "ar": "الـ Company Codes عمومًا (أيام السماح والشركة المرسلة والدافعة)، والشركات الدافعة (الحدود الدنيا والنماذج)، وطرق الدفع لكل دولة (النوع والبيانات الأساسية المطلوبة وأنواع المستندات)، وطرق الدفع لكل Company Code (حدود المبالغ والعملة الأجنبية ووسيلة الدفع)، وتحديد البنك (ترتيب الأولوية لكل طريقة دفع وعملة، والحسابات البنكية، والمبالغ المتاحة، وتاريخ القيمة). ثم يعمل F110 بالمعايير والاقتراح والدفع ووسيلة الدفع."
+  },
+  "wants": {
+   "en": "The five areas of FBZP, especially bank determination.",
+   "ar": "المناطق الخمس في FBZP، وخاصة تحديد البنك."
+  },
+  "mistake": {
+   "en": "Only describing F110 and not knowing where its rules come from.",
+   "ar": "وصف F110 فقط دون معرفة مصدر قواعده."
+  },
+  "lesson": "outgoing-payments"
+ },
+ {
+  "ref": "IV-L3-009",
+  "level": 3,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "How do you set up dunning?",
+   "ar": "كيف تُعد التذكيرات بالمديونيات (Dunning)؟"
+  },
+  "a": {
+   "en": "The dunning procedure (FBMP) defines the dunning interval, the number of levels, days in arrears per level, minimum amounts, charges, and the form texts per level. The procedure is assigned in the customer's company code data, together with the dunning clerk if used. F150 runs dunning: parameters, proposal, review, then print. Each level is saved on the open items and the customer so the next run escalates correctly.",
+   "ar": "إجراء التذكير (FBMP) يحدد فترة التذكير وعدد المستويات وأيام التأخير لكل مستوى والحد الأدنى والرسوم ونصوص الخطاب لكل مستوى. ويُربط الإجراء في بيانات العميل على مستوى الـ Company Code، مع مسؤول التذكير إن وُجد. ويُشغَّل التذكير بـ F150: المعايير ثم الاقتراح ثم المراجعة ثم الطباعة. ويُحفظ المستوى على البنود المفتوحة والعميل ليتصاعد التشغيل التالي بشكل صحيح."
+  },
+  "wants": {
+   "en": "Procedure, assignment and the run, with levels escalating.",
+   "ar": "الإجراء والربط والتشغيل، مع تصاعد المستويات."
+  },
+  "mistake": {
+   "en": "Running dunning without checking blocked or disputed items first.",
+   "ar": "تشغيل التذكير دون مراجعة البنود الموقوفة أو المتنازع عليها أولًا."
+  },
+  "lesson": "dunning"
+ },
+ {
+  "ref": "IV-L3-010",
+  "level": 3,
+  "topic": "ap",
+  "kind": "technical",
+  "q": {
+   "en": "What is a special G/L transaction? Give examples.",
+   "ar": "ما هي عملية Special G/L؟ أعط أمثلة."
+  },
+  "a": {
+   "en": "A special G/L transaction posts a customer or vendor item to an alternative reconciliation account instead of the normal one, so it is shown separately on the balance sheet. Examples: A for down payments, F for down payment requests, W for bills of exchange, G for guarantees. Noted items such as down payment requests do not update the G/L; they only remind the payment program or dunning. Statistical postings such as guarantees post to an offsetting account automatically.",
+   "ar": "عملية Special G/L ترحّل بند عميل أو مورد على حساب ربط بديل بدل الحساب العادي، فيظهر منفصلًا في الميزانية. أمثلة: A للدفعات المقدمة، وF لطلبات الدفعات المقدمة، وW للكمبيالات، وG للضمانات. والبنود الملحوظة مثل طلبات الدفعات المقدمة لا تؤثر على الأستاذ العام، بل تنبه برنامج الدفع أو التذكير فقط. والترحيلات الإحصائية مثل الضمانات ترحّل على حساب مقابل تلقائيًا."
+  },
+  "wants": {
+   "en": "Alternative reconciliation account, examples, and noted versus statistical items.",
+   "ar": "حساب الربط البديل، والأمثلة، والفرق بين البنود الملحوظة والإحصائية."
+  },
+  "mistake": {
+   "en": "Not knowing that a down payment request has no G/L effect.",
+   "ar": "عدم معرفة أن طلب الدفعة المقدمة ليس له أثر على الأستاذ العام."
+  },
+  "lesson": "vendor-down-payments"
+ },
+ {
+  "ref": "IV-L3-011",
+  "level": 3,
+  "topic": "aa",
+  "kind": "technical",
+  "q": {
+   "en": "What changed in Asset Accounting in S/4HANA?",
+   "ar": "ما الذي تغير في محاسبة الأصول في S/4HANA؟"
+  },
+  "a": {
+   "en": "New Asset Accounting is mandatory. All depreciation areas that post can post in real time to their own ledger or accounting principle, so parallel valuation does not need delta areas. Integrated acquisition with a vendor uses a technical clearing account. Planned depreciation is recalculated with every posting, and the depreciation run (AFAB) only posts the values, so the old repeat and restart modes are gone. Asset values are stored in the Universal Journal.",
+   "ar": "أصبح New Asset Accounting إلزاميًا. وكل مناطق الإهلاك التي ترحّل يمكنها الترحيل لحظيًا على الـ Ledger أو المبدأ المحاسبي الخاص بها، فلا يحتاج التقييم الموازي إلى مناطق فروق (Delta Areas). وشراء الأصل مع مورد يستخدم حسابًا تقنيًا وسيطًا (Technical Clearing Account). ويُعاد حساب الإهلاك المخطط مع كل ترحيل، وتشغيل الإهلاك (AFAB) يرحّل القيم فقط، فاختفت أوضاع Repeat وRestart القديمة. وقيم الأصول محفوظة في الـ Universal Journal."
+  },
+  "wants": {
+   "en": "Real-time parallel posting, technical clearing account and the simpler depreciation run.",
+   "ar": "الترحيل الموازي اللحظي، والحساب التقني الوسيط، وتبسيط تشغيل الإهلاك."
+  },
+  "mistake": {
+   "en": "Describing ECC delta areas and periodic posting (ASKB) as the S/4HANA design.",
+   "ar": "وصف مناطق الفروق والترحيل الدوري (ASKB) في ECC على أنها تصميم S/4HANA."
+  },
+  "lesson": "asset-accounting-setup"
+ },
+ {
+  "ref": "IV-L3-012",
+  "level": 3,
+  "topic": "aa",
+  "kind": "technical",
+  "q": {
+   "en": "How would you design asset acquisition through a project or internal order?",
+   "ar": "كيف تصمم شراء أصل من خلال مشروع أو أمر داخلي؟"
+  },
+  "a": {
+   "en": "Costs are collected on an internal order or WBS element whose investment profile creates an asset under construction automatically, or on an AuC directly. At period end the order is settled to the AuC. When the asset is ready, the settlement rule is changed to the final asset (or several), and a full settlement capitalizes it; line item settlement lets you send individual cost lines to different final assets.",
+   "ar": "تُجمّع التكاليف على أمر داخلي أو WBS Element له Investment Profile ينشئ أصلًا تحت الإنشاء تلقائيًا، أو على الـ AuC مباشرة. وفي نهاية الفترة يُسوّى الأمر على الـ AuC. وعند جاهزية الأصل تُغيّر قاعدة التسوية إلى الأصل النهائي (أو عدة أصول)، وتسوية كاملة ترسمله، والتسوية بالسطر تتيح إرسال سطور تكلفة مختلفة إلى أصول نهائية مختلفة."
+  },
+  "wants": {
+   "en": "Investment profile, periodic settlement and final capitalization.",
+   "ar": "الـ Investment Profile، والتسوية الدورية، والرسملة النهائية."
+  },
+  "mistake": {
+   "en": "Capitalizing project costs directly to a final asset that is not yet in use.",
+   "ar": "رسملة تكاليف المشروع مباشرة على أصل نهائي لم يُستخدم بعد."
+  },
+  "lesson": "asset-acquisition"
+ },
+ {
+  "ref": "IV-L3-013",
+  "level": 3,
+  "topic": "bank",
+  "kind": "technical",
+  "q": {
+   "en": "How do you configure the electronic bank statement?",
+   "ar": "كيف تُعد كشف الحساب البنكي الإلكتروني؟"
+  },
+  "a": {
+   "en": "Define house banks and account IDs, then create account symbols (for example bank, bank clearing, customer), assign G/L accounts to them, define posting rules that say which symbols are debited and credited, and map the bank's external transaction codes to posting rules in a transaction type. Then assign the transaction type to the house bank. Search strings and interpretation algorithms help SAP find the invoice or payment reference so it can clear open items automatically.",
+   "ar": "يُعرّف الـ House Bank والـ Account IDs، ثم Account Symbols (مثل البنك والبنك الوسيط والعميل) وتُربط بحسابات الأستاذ العام، ثم Posting Rules تحدد أي الرموز مدين وأيها دائن، ثم تُربط أكواد العمليات الخارجية للبنك بالـ Posting Rules في Transaction Type. ثم يُربط الـ Transaction Type بالـ House Bank. وتساعد الـ Search Strings وخوارزميات التفسير SAP في إيجاد مرجع الفاتورة أو الدفع ليسوي البنود المفتوحة تلقائيًا."
+  },
+  "wants": {
+   "en": "The chain from external code to posting rule to accounts, plus automatic clearing.",
+   "ar": "السلسلة من الكود الخارجي إلى قاعدة الترحيل إلى الحسابات، مع التسوية التلقائية."
+  },
+  "mistake": {
+   "en": "Not knowing what an external transaction code is.",
+   "ar": "عدم معرفة ما هو كود العملية الخارجي."
+  },
+  "lesson": "bank-statements"
+ },
+ {
+  "ref": "IV-L3-014",
+  "level": 3,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "How is foreign currency valuation configured?",
+   "ar": "كيف يُعد تقييم العملات الأجنبية؟"
+  },
+  "a": {
+   "en": "You define valuation methods (for example lowest value principle or always revalue, and the exchange rate type for debit and credit balances), valuation areas that link a method to a currency type and accounting principle, and account determination for unrealized gains and losses and balance sheet adjustment accounts (OBA1). FAGL_FCV then revalues open items and balances at the key date, with optional reversal on the next day.",
+   "ar": "تُعرّف طرق التقييم (مثل مبدأ أقل القيمتين أو إعادة التقييم دائمًا، ونوع سعر الصرف للأرصدة المدينة والدائنة)، ومناطق التقييم التي تربط الطريقة بنوع عملة ومبدأ محاسبي، وتحديد حسابات الأرباح والخسائر غير المحققة وحسابات تسوية الميزانية (OBA1). ثم يعيد FAGL_FCV تقييم البنود المفتوحة والأرصدة في تاريخ معين، مع إمكانية العكس في اليوم التالي."
+  },
+  "wants": {
+   "en": "Methods, valuation areas, OBA1 and the run.",
+   "ar": "الطرق ومناطق التقييم وOBA1 والتشغيل."
+  },
+  "mistake": {
+   "en": "Revaluing G/L accounts that are managed on open item basis as balances.",
+   "ar": "إعادة تقييم حسابات تُدار بالبنود المفتوحة كأرصدة."
+  },
+  "lesson": "currencies-and-exchange-rates"
+ },
+ {
+  "ref": "IV-L3-015",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "Cost center versus profit center: what is the difference?",
+   "ar": "ما الفرق بين مركز التكلفة ومركز الربح؟"
+  },
+  "a": {
+   "en": "A cost center collects costs for an area of responsibility, such as HR or maintenance, and is used for cost control and allocations. A profit center is a management unit that tracks revenues and costs to measure profitability, often by product line or region. Every cost center is assigned to a profit center. In S/4HANA profit center accounting is part of the Universal Journal, so there is no separate EC-PCA ledger.",
+   "ar": "مركز التكلفة يجمع تكاليف مجال مسؤولية مثل الموارد البشرية أو الصيانة، ويُستخدم لرقابة التكاليف والتوزيعات. ومركز الربح وحدة إدارية تتابع الإيرادات والتكاليف لقياس الربحية، غالبًا حسب خط الإنتاج أو المنطقة. وكل مركز تكلفة مرتبط بمركز ربح. وفي S/4HANA أصبحت محاسبة مراكز الربح جزءًا من الـ Universal Journal، فلا يوجد Ledger منفصل لـ EC-PCA."
+  },
+  "wants": {
+   "en": "Purpose of each, the link between them, and the S/4HANA change.",
+   "ar": "هدف كل منهما، والعلاقة بينهما، والتغيير في S/4HANA."
+  },
+  "mistake": {
+   "en": "Saying a profit center is \"a bigger cost center\".",
+   "ar": "القول بأن مركز الربح \"مركز تكلفة أكبر\"."
+  }
+ },
+ {
+  "ref": "IV-L3-016",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "Assessment versus distribution: what is the difference?",
+   "ar": "ما الفرق بين الـ Assessment والـ Distribution؟"
+  },
+  "a": {
+   "en": "Both are allocation cycles that move costs from sender cost centers to receivers using rules such as fixed percentages or statistical key figures. Distribution keeps the original primary cost element, so the receiver sees the original cost type, and it can only move primary costs. Assessment uses a secondary assessment cost element, so detail is summarized, and it can move primary and secondary costs. Assessment is run with KSU5, distribution with KSV5 (or the Fiori allocation apps).",
+   "ar": "الاثنان دورات توزيع تنقل التكاليف من مراكز تكلفة مرسلة إلى مستقبلين باستخدام قواعد مثل النسب الثابتة أو الـ Statistical Key Figures. الـ Distribution يحتفظ بعنصر التكلفة الأولي الأصلي فيرى المستقبل نوع التكلفة الأصلي، ولا ينقل إلا التكاليف الأولية. والـ Assessment يستخدم عنصر تكلفة ثانويًا من نوع Assessment فتُلخّص التفاصيل، وينقل التكاليف الأولية والثانوية. ويُشغَّل الـ Assessment بـ KSU5 والـ Distribution بـ KSV5 (أو تطبيقات التوزيع في Fiori)."
+  },
+  "wants": {
+   "en": "Cost element behavior and which costs each can move.",
+   "ar": "سلوك عنصر التكلفة، وأي التكاليف يمكن لكل منهما نقلها."
+  },
+  "mistake": {
+   "en": "Saying they are the same with different names.",
+   "ar": "القول بأنهما نفس الشيء بأسماء مختلفة."
+  }
+ },
+ {
+  "ref": "IV-L3-017",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "How do internal orders work, and what do you configure?",
+   "ar": "كيف تعمل الأوامر الداخلية، وما الذي تُعده لها؟"
+  },
+  "a": {
+   "en": "Internal orders collect costs for a specific activity or event, such as a marketing campaign, a trade fair or an asset under construction. You configure the order type with number range, settlement profile (allowed receivers, cost element), budget profile and availability control if budgets are used, and status management. Costs are posted to the order, then it is settled at period end to cost centers, G/L accounts, assets or profitability segments. Statistical orders only report and are not settled.",
+   "ar": "الأوامر الداخلية تجمع تكاليف نشاط أو حدث محدد، مثل حملة تسويق أو معرض أو أصل تحت الإنشاء. ويُعد نوع الأمر مع نطاق الترقيم والـ Settlement Profile (المستقبلون المسموحون وعنصر التكلفة) والـ Budget Profile ومراقبة التوفر إن كانت هناك ميزانيات، وإدارة الحالة. وتُرحَّل التكاليف على الأمر ثم يُسوّى في نهاية الفترة على مراكز تكلفة أو حسابات أو أصول أو Profitability Segments. والأوامر الإحصائية للتقارير فقط ولا تُسوّى."
+  },
+  "wants": {
+   "en": "Use cases, order type settings and real versus statistical orders.",
+   "ar": "حالات الاستخدام، وإعدادات نوع الأمر، والفرق بين الأوامر الفعلية والإحصائية."
+  },
+  "mistake": {
+   "en": "Forgetting to settle, which leaves costs on the order at year end.",
+   "ar": "نسيان التسوية، فتبقى التكاليف على الأمر في نهاية السنة."
+  }
+ },
+ {
+  "ref": "IV-L3-018",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What is an activity type and how is its plan price calculated?",
+   "ar": "ما هو الـ Activity Type، وكيف يُحسب سعره المخطط؟"
+  },
+  "a": {
+   "en": "An activity type measures the output of a cost center, such as machine hours or labor hours. You plan the cost center's costs (KP06) and the activity quantity (KP26), then run plan price calculation (KSPI), or enter a price manually. Production orders and other receivers consume the activity: the receiver is debited and the sending cost center credited with a secondary cost element. At period end actual prices and variances can be calculated.",
+   "ar": "الـ Activity Type يقيس مخرجات مركز التكلفة، مثل ساعات الآلة أو ساعات العمل. تُخطط تكاليف مركز التكلفة (KP06) وكمية النشاط (KP26)، ثم يُشغَّل حساب السعر المخطط (KSPI) أو يُدخل السعر يدويًا. وأوامر الإنتاج والمستقبلون الآخرون يستهلكون النشاط: يُحمَّل المستقبل ويُخفَّض مركز التكلفة المرسل بعنصر تكلفة ثانوي. وفي نهاية الفترة يمكن حساب الأسعار الفعلية والانحرافات."
+  },
+  "wants": {
+   "en": "Planning steps, KSPI and the allocation entry.",
+   "ar": "خطوات التخطيط، وKSPI، وقيد التوزيع."
+  },
+  "mistake": {
+   "en": "Not knowing that the sending cost center is credited.",
+   "ar": "عدم معرفة أن مركز التكلفة المرسل يتم تخفيضه."
+  }
+ },
+ {
+  "ref": "IV-L3-019",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "Costing-based versus account-based CO-PA: what is recommended in S/4HANA?",
+   "ar": "الـ CO-PA القائم على التكلفة مقابل القائم على الحسابات: ما الموصى به في S/4HANA؟"
+  },
+  "a": {
+   "en": "Account-based CO-PA, now called Margin Analysis, is SAP's recommended approach in S/4HANA. It uses G/L accounts and is stored in the Universal Journal, so it always reconciles with FI. Costing-based CO-PA uses value fields in its own tables; in S/4HANA on-premise it can still run in parallel, for example when a company needs sales deductions before billing or its own valuation, but new designs should start from Margin Analysis.",
+   "ar": "الـ CO-PA القائم على الحسابات، والذي أصبح اسمه Margin Analysis، هو النهج الذي توصي به SAP في S/4HANA. فهو يستخدم حسابات الأستاذ العام ومحفوظ في الـ Universal Journal، فيتطابق دائمًا مع FI. أما القائم على التكلفة فيستخدم Value Fields في جداوله الخاصة، ويمكن تشغيله بالتوازي في S/4HANA On-premise، مثلًا عند الحاجة لرؤية خصومات المبيعات قبل الفوترة أو تقييم خاص، لكن التصميمات الجديدة يجب أن تبدأ من Margin Analysis."
+  },
+  "wants": {
+   "en": "Margin Analysis as the default, reconciliation with FI, and when costing-based is still used.",
+   "ar": "الـ Margin Analysis كخيار افتراضي، والتطابق مع FI، ومتى يُستخدم القائم على التكلفة."
+  },
+  "mistake": {
+   "en": "Recommending costing-based by default because it was common in ECC.",
+   "ar": "التوصية بالقائم على التكلفة افتراضيًا لأنه كان شائعًا في ECC."
+  }
+ },
+ {
+  "ref": "IV-L3-020",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What are characteristics and value fields in profitability analysis?",
+   "ar": "ما هي الخصائص (Characteristics) والـ Value Fields في تحليل الربحية؟"
+  },
+  "a": {
+   "en": "Characteristics are the dimensions you analyze by, such as customer, product, region, sales organization or customer group; together they form a profitability segment. Value fields hold amounts and quantities in costing-based CO-PA, such as revenue or discounts. In Margin Analysis, G/L accounts play the role of value fields, and characteristics are derived on each posting.",
+   "ar": "الخصائص هي أبعاد التحليل، مثل العميل والمنتج والمنطقة ومنظمة المبيعات ومجموعة العملاء، ومعًا تكوّن الـ Profitability Segment. والـ Value Fields تحمل المبالغ والكميات في CO-PA القائم على التكلفة، مثل الإيراد أو الخصومات. وفي Margin Analysis تقوم حسابات الأستاذ العام بدور الـ Value Fields، وتُشتق الخصائص في كل ترحيل."
+  },
+  "wants": {
+   "en": "Dimensions versus amounts, and how Margin Analysis replaces value fields.",
+   "ar": "الأبعاد مقابل المبالغ، وكيف تحل الـ Margin Analysis محل الـ Value Fields."
+  },
+  "mistake": {
+   "en": "Calling customer a value field.",
+   "ar": "تسمية العميل Value Field."
+  }
+ },
+ {
+  "ref": "IV-L3-021",
+  "level": 3,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "How does the cost of goods sold split work in Margin Analysis?",
+   "ar": "كيف يعمل تقسيم تكلفة البضاعة المباعة في Margin Analysis؟"
+  },
+  "a": {
+   "en": "Using the cost component split from the material's standard cost estimate, SAP can post cost of goods sold at goods issue to separate G/L accounts per component, such as material, labor and overhead. This gives a detailed contribution margin in Margin Analysis without a separate valuation step. It is configured by assigning cost components to COGS accounts.",
+   "ar": "باستخدام Cost Component Split من تقدير التكلفة القياسي للمادة، يمكن لـ SAP ترحيل تكلفة البضاعة المباعة عند صرف البضاعة على حسابات منفصلة لكل مكون، مثل المواد والعمالة والتكاليف غير المباشرة. وهذا يعطي هامش مساهمة مفصلًا في Margin Analysis دون خطوة تقييم منفصلة. ويُعد بربط مكونات التكلفة بحسابات تكلفة المبيعات."
+  },
+  "wants": {
+   "en": "The link between the cost estimate and margin reporting.",
+   "ar": "العلاقة بين تقدير التكلفة وتقارير الهامش."
+  },
+  "mistake": {
+   "en": "Thinking COGS can only be one account.",
+   "ar": "الاعتقاد بأن تكلفة المبيعات حساب واحد فقط."
+  }
+ },
+ {
+  "ref": "IV-L3-022",
+  "level": 3,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "Explain the standard cost estimate.",
+   "ar": "اشرح تقدير التكلفة القياسي (Standard Cost Estimate)."
+  },
+  "a": {
+   "en": "CK11N creates a cost estimate for a material using the bill of materials (BOM), the routing, material prices and activity prices. The costing variant controls the valuation strategy, dates and quantity structure. For many materials you use a costing run (CK40N). CK24 marks and releases the estimate, and release updates the standard price in the material master for the period.",
+   "ar": "ينشئ CK11N تقدير تكلفة للمادة باستخدام قائمة المواد (BOM) والـ Routing وأسعار المواد وأسعار الأنشطة. والـ Costing Variant يتحكم في استراتيجية التقييم والتواريخ وهيكل الكميات. ولعدد كبير من المواد يُستخدم الـ Costing Run (CK40N). ويقوم CK24 بالـ Mark والـ Release، والـ Release يحدّث السعر القياسي في بيانات المادة للفترة."
+  },
+  "wants": {
+   "en": "Inputs, costing variant, mark and release.",
+   "ar": "المدخلات، والـ Costing Variant، والـ Mark والـ Release."
+  },
+  "mistake": {
+   "en": "Thinking CK11N alone changes the material price.",
+   "ar": "الاعتقاد بأن CK11N وحده يغير سعر المادة."
+  }
+ },
+ {
+  "ref": "IV-L3-023",
+  "level": 3,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "What is the Material Ledger, and why is it mandatory in S/4HANA?",
+   "ar": "ما هو الـ Material Ledger، ولماذا هو إلزامي في S/4HANA؟"
+  },
+  "a": {
+   "en": "In S/4HANA the Material Ledger is active for inventory valuation in every plant, which allows inventory to be held in up to three currencies or valuations. Actual Costing is optional: when activated, it collects price and exchange rate differences during the period and, at period end, revalues inventory and cost of goods sold so they reflect actual cost.",
+   "ar": "في S/4HANA يكون الـ Material Ledger مفعّلًا لتقييم المخزون في كل مصنع، وهذا يسمح بالاحتفاظ بالمخزون في حتى ثلاث عملات أو تقييمات. أما الـ Actual Costing فاختياري: عند تفعيله يجمع فروق الأسعار وفروق الصرف خلال الفترة، وفي نهايتها يعيد تقييم المخزون وتكلفة المبيعات لتعكس التكلفة الفعلية."
+  },
+  "wants": {
+   "en": "Mandatory valuation versus optional actual costing.",
+   "ar": "التقييم الإلزامي مقابل التكلفة الفعلية الاختيارية."
+  },
+  "mistake": {
+   "en": "Saying Actual Costing is mandatory in S/4HANA.",
+   "ar": "القول بأن الـ Actual Costing إلزامي في S/4HANA."
+  }
+ },
+ {
+  "ref": "IV-L3-024",
+  "level": 3,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "Standard price versus moving average price?",
+   "ar": "السعر القياسي مقابل السعر المتوسط المتحرك؟"
+  },
+  "a": {
+   "en": "With standard price (price control S), inventory is valued at a fixed price for the period, and any difference at goods receipt or invoice goes to a price difference account. With moving average price (V), the price is updated with each receipt, and differences go into inventory as long as stock covers them. Produced materials usually use S so variances are visible; purchased materials often use V.",
+   "ar": "مع السعر القياسي (Price Control S) يُقيَّم المخزون بسعر ثابت للفترة، وأي فرق عند الاستلام أو الفاتورة يذهب إلى حساب فروق الأسعار. ومع السعر المتوسط المتحرك (V) يتحدث السعر مع كل استلام، وتذهب الفروق إلى المخزون ما دام المخزون يغطيها. والمواد المصنّعة عادة تستخدم S لتظهر الانحرافات، والمواد المشتراة غالبًا V."
+  },
+  "wants": {
+   "en": "Where differences go and typical use per material type.",
+   "ar": "أين تذهب الفروق، والاستخدام المعتاد حسب نوع المادة."
+  },
+  "mistake": {
+   "en": "Saying moving average price never creates price differences.",
+   "ar": "القول بأن السعر المتوسط المتحرك لا ينتج فروق أسعار أبدًا."
+  }
+ },
+ {
+  "ref": "IV-L3-025",
+  "level": 3,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "Explain OBYC and give examples of transaction keys.",
+   "ar": "اشرح OBYC وأعط أمثلة لمفاتيح العمليات."
+  },
+  "a": {
+   "en": "OBYC is automatic account determination for inventory postings. It uses the chart of accounts, valuation grouping code (from the plant's valuation area), transaction key, account modifier and valuation class. Examples: BSX inventory, WRX GR/IR clearing, PRD price differences, GBB offsetting entries such as consumption with modifiers like VBR for goods issue to a cost center or VAX/VAY for sales, UMB revaluation, KDM exchange rate differences.",
+   "ar": "OBYC هو التحديد التلقائي للحسابات لترحيلات المخزون. ويستخدم دليل الحسابات والـ Valuation Grouping Code (من منطقة تقييم المصنع) ومفتاح العملية والـ Account Modifier والـ Valuation Class. أمثلة: BSX للمخزون، وWRX لحساب GR/IR، وPRD لفروق الأسعار، وGBB للقيود المقابلة مثل الاستهلاك مع Modifiers مثل VBR للصرف على مركز تكلفة أو VAX/VAY للمبيعات، وUMB لإعادة التقييم، وKDM لفروق الصرف."
+  },
+  "wants": {
+   "en": "The determination fields and several keys with meaning.",
+   "ar": "حقول التحديد، وعدة مفاتيح مع معناها."
+  },
+  "mistake": {
+   "en": "Knowing the keys but not the valuation class link.",
+   "ar": "معرفة المفاتيح دون معرفة علاقتها بالـ Valuation Class."
+  }
+ },
+ {
+  "ref": "IV-L3-026",
+  "level": 3,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "What is the role of the valuation class?",
+   "ar": "ما دور الـ Valuation Class؟"
+  },
+  "a": {
+   "en": "The valuation class is in the accounting view of the material master. Allowed valuation classes depend on the material type through the account category reference. In OBYC the valuation class decides the G/L account, so raw materials, trading goods and finished goods can post to different inventory and consumption accounts automatically.",
+   "ar": "الـ Valuation Class موجودة في عرض المحاسبة ببيانات المادة. والقيم المسموحة تعتمد على نوع المادة من خلال الـ Account Category Reference. وفي OBYC تحدد الـ Valuation Class حساب الأستاذ العام، فتُرحَّل المواد الخام والبضاعة التجارية والمنتجات التامة على حسابات مخزون واستهلاك مختلفة تلقائيًا."
+  },
+  "wants": {
+   "en": "Material master link, account category reference and OBYC.",
+   "ar": "الربط ببيانات المادة، والـ Account Category Reference، وOBYC."
+  },
+  "mistake": {
+   "en": "Changing a valuation class when stock exists without knowing the system blocks it.",
+   "ar": "تغيير الـ Valuation Class مع وجود مخزون دون معرفة أن النظام يمنع ذلك."
+  }
+ },
+ {
+  "ref": "IV-L3-027",
+  "level": 3,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "Explain order-to-cash from a finance point of view.",
+   "ar": "اشرح دورة البيع حتى التحصيل من وجهة نظر مالية."
+  },
+  "a": {
+   "en": "The sales order has no posting. Goods issue posts Dr Cost of goods sold, Cr Inventory. Billing posts Dr Customer, Cr Revenue and Cr Output tax, and updates Margin Analysis. The incoming payment posts Dr Bank (or bank clearing), Cr Customer and clears the open item.",
+   "ar": "أمر البيع ليس له ترحيل. وصرف البضاعة يرحّل: من حـ/ تكلفة البضاعة المباعة إلى حـ/ المخزون. والفوترة ترحّل: من حـ/ العميل إلى حـ/ الإيراد وإلى حـ/ ضريبة المخرجات، وتحدّث الـ Margin Analysis. والتحصيل يرحّل: من حـ/ البنك (أو البنك الوسيط) إلى حـ/ العميل ويسوي البند المفتوح."
+  },
+  "wants": {
+   "en": "Each step and its entry.",
+   "ar": "كل خطوة وقيدها."
+  },
+  "mistake": {
+   "en": "Putting cost of goods sold at billing instead of goods issue.",
+   "ar": "وضع تكلفة المبيعات عند الفوترة بدل صرف البضاعة."
+  },
+  "lesson": "customer-invoices"
+ },
+ {
+  "ref": "IV-L3-028",
+  "level": 3,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "What happens in FI and CO when goods are issued to a cost center?",
+   "ar": "ماذا يحدث في FI وCO عند صرف بضاعة على مركز تكلفة؟"
+  },
+  "a": {
+   "en": "Movement type 201 posts Dr Consumption (GBB with modifier VBR), Cr Inventory (BSX). Because the consumption account is a primary cost element, the cost center is debited in CO in the same document. The value is the material's current price.",
+   "ar": "حركة المخزون 201 ترحّل: من حـ/ الاستهلاك (GBB مع Modifier VBR) إلى حـ/ المخزون (BSX). ولأن حساب الاستهلاك عنصر تكلفة أولي، يُحمّل مركز التكلفة في CO في نفس المستند. والقيمة هي السعر الحالي للمادة."
+  },
+  "wants": {
+   "en": "Movement type, keys and the CO effect.",
+   "ar": "نوع الحركة، والمفاتيح، والأثر على CO."
+  },
+  "mistake": {
+   "en": "Not knowing the consumption account must be a cost element.",
+   "ar": "عدم معرفة أن حساب الاستهلاك يجب أن يكون عنصر تكلفة."
+  }
+ },
+ {
+  "ref": "IV-L3-029",
+  "level": 3,
+  "topic": "close",
+  "kind": "scenario",
+  "q": {
+   "en": "A user cannot post to period 12. What do you check?",
+   "ar": "مستخدم لا يستطيع الترحيل على الفترة 12. ماذا تراجع؟"
+  },
+  "a": {
+   "en": "First read the exact message. Then check the posting period variant in OB52 for that company code and account type, including the second range and the authorization group. Then check the fiscal year variant and the posting date the user entered, especially for special periods 13 to 16. If the posting also updates CO, check the CO period lock (OKP1) for that business transaction. For inventory postings, check MMPV.",
+   "ar": "اقرأ نص الرسالة بالضبط أولًا. ثم راجع الـ Posting Period Variant في OB52 للـ Company Code ونوع الحساب، بما في ذلك النطاق الثاني ومجموعة الصلاحيات. ثم راجع الـ Fiscal Year Variant وتاريخ الترحيل الذي أدخله المستخدم، خاصة للفترات الخاصة من 13 إلى 16. وإذا كان الترحيل يحدّث CO فراجع قفل فترات CO (OKP1) لهذه العملية. ولترحيلات المخزون راجع MMPV."
+  },
+  "wants": {
+   "en": "A logical order of checks across FI, CO and MM.",
+   "ar": "ترتيب منطقي للفحص عبر FI وCO وMM."
+  },
+  "mistake": {
+   "en": "Opening all periods for everyone to solve one user's problem.",
+   "ar": "فتح كل الفترات للجميع لحل مشكلة مستخدم واحد."
+  },
+  "lesson": "fiscal-year-and-posting-periods"
+ },
+ {
+  "ref": "IV-L3-030",
+  "level": 3,
+  "topic": "ap",
+  "kind": "scenario",
+  "q": {
+   "en": "The GR/IR account has an old balance that does not clear. Why, and what do you do?",
+   "ar": "حساب GR/IR فيه رصيد قديم لا يُسوّى. لماذا، وماذا تفعل؟"
+  },
+  "a": {
+   "en": "Usual causes: quantity or price differences between goods receipt and invoice, invoices never posted, goods receipts reversed after invoicing, or invoices without goods receipt. Analyze per purchase order with the GR/IR reports or the Fiori GR/IR monitor. After business approval, clear small differences with MR11 (maintain GR/IR clearing account), and at month end run the GR/IR regrouping so the balance sheet shows the correct liability or asset.",
+   "ar": "الأسباب المعتادة: فروق كمية أو سعر بين الاستلام والفاتورة، أو فواتير لم تُرحَّل، أو استلامات عُكست بعد الفاتورة، أو فواتير بلا استلام. حلل الرصيد لكل أمر شراء بتقارير GR/IR أو تطبيق المتابعة في Fiori. وبعد موافقة العمل سوِّ الفروق الصغيرة بـ MR11، وفي نهاية الشهر شغّل إعادة تبويب GR/IR لتظهر الميزانية الالتزام أو الأصل الصحيح."
+  },
+  "wants": {
+   "en": "Root causes, analysis per PO, approval, MR11 and regrouping.",
+   "ar": "الأسباب الجذرية، والتحليل لكل أمر شراء، والموافقة، وMR11، وإعادة التبويب."
+  },
+  "mistake": {
+   "en": "Running MR11 on everything without asking purchasing.",
+   "ar": "تشغيل MR11 على كل شيء دون سؤال المشتريات."
+  },
+  "lesson": "vendor-invoices"
+ },
+ {
+  "ref": "IV-L3-031",
+  "level": 3,
+  "topic": "gl",
+  "kind": "scenario",
+  "q": {
+   "en": "The client wants a balance sheet by profit center. How do you deliver it?",
+   "ar": "العميل يريد ميزانية لكل مركز ربح. كيف تنفذ ذلك؟"
+  },
+  "a": {
+   "en": "Activate document splitting with profit center (and usually segment) as split characteristics with zero balancing and the mandatory flag. Make sure every posting gets a profit center: from the cost center, material master, sales order, or defaults and substitutions for balance sheet postings. Plan how to handle existing open items and balances if the system is already live, and test reports such as the profit center balance sheet.",
+   "ar": "فعّل الـ Document Splitting بمركز الربح (والـ Segment عادة) كخصائص تقسيم مع Zero Balancing والإلزام. وتأكد أن كل ترحيل يأخذ مركز ربح: من مركز التكلفة أو بيانات المادة أو أمر البيع، أو من القيم الافتراضية والـ Substitutions لترحيلات الميزانية. وخطط لمعالجة البنود المفتوحة والأرصدة الحالية إذا كان النظام عاملًا، واختبر التقارير مثل ميزانية مركز الربح."
+  },
+  "wants": {
+   "en": "Splitting plus derivation of the profit center plus the live system impact.",
+   "ar": "التقسيم، واشتقاق مركز الربح، والأثر على النظام العامل."
+  },
+  "mistake": {
+   "en": "Only saying \"activate document splitting\" and ignoring how the profit center is derived.",
+   "ar": "الاكتفاء بقول \"فعّل الـ Document Splitting\" وتجاهل اشتقاق مركز الربح."
+  },
+  "lesson": "document-splitting"
+ },
+ {
+  "ref": "IV-L3-032",
+  "level": 3,
+  "topic": "integration",
+  "kind": "scenario",
+  "q": {
+   "en": "A goods issue fails with an account determination error. What do you check?",
+   "ar": "صرف بضاعة يفشل بخطأ في تحديد الحسابات. ماذا تراجع؟"
+  },
+  "a": {
+   "en": "Read the message to see the transaction key and valuation class it is looking for. Check the valuation class in the material's accounting view, the valuation grouping code of the plant's valuation area (OMWD), then OBYC for that key, usually GBB with the right account modifier for the movement type. Finally check the G/L account exists in the company code and is a cost element if a cost object is needed.",
+   "ar": "اقرأ الرسالة لتعرف مفتاح العملية والـ Valuation Class المطلوبين. راجع الـ Valuation Class في عرض المحاسبة للمادة، ثم الـ Valuation Grouping Code لمنطقة تقييم المصنع (OMWD)، ثم OBYC لهذا المفتاح، غالبًا GBB مع الـ Account Modifier الصحيح لنوع الحركة. وأخيرًا تأكد أن الحساب موجود في الـ Company Code وأنه عنصر تكلفة إذا كان مطلوبًا كائن تكلفة."
+  },
+  "wants": {
+   "en": "Using the message details and a systematic path through the determination.",
+   "ar": "استخدام تفاصيل الرسالة، ومسار منظم في التحديد."
+  },
+  "mistake": {
+   "en": "Creating a new G/L account before finding which key is missing.",
+   "ar": "إنشاء حساب جديد قبل معرفة المفتاح الناقص."
+  }
+ },
+ {
+  "ref": "IV-L3-033",
+  "level": 3,
+  "topic": "integration",
+  "kind": "scenario",
+  "q": {
+   "en": "A billing document is not released to accounting. What do you do?",
+   "ar": "مستند فوترة لم يُرحَّل للمحاسبة. ماذا تفعل؟"
+  },
+  "a": {
+   "en": "Open VFX3 to list blocked billing documents and read the error log. Common causes: revenue account determination (VKOA) missing for the account key, a missing customer or material account assignment group, a closed posting period, or a missing profit center or tax code. Fix the cause, then release the document to accounting from VFX3.",
+   "ar": "افتح VFX3 لعرض مستندات الفوترة غير المرحّلة واقرأ سجل الأخطاء. الأسباب الشائعة: نقص تحديد حساب الإيراد (VKOA) لمفتاح الحساب، أو نقص مجموعة ربط حسابات العميل أو المادة، أو فترة ترحيل مغلقة، أو نقص مركز الربح أو الـ Tax Code. عالج السبب ثم أرسل المستند للمحاسبة من VFX3."
+  },
+  "wants": {
+   "en": "VFX3, the common causes, and the release step.",
+   "ar": "VFX3، والأسباب الشائعة، وخطوة الإرسال."
+  },
+  "mistake": {
+   "en": "Cancelling and recreating the billing document without fixing the cause.",
+   "ar": "إلغاء مستند الفوترة وإعادة إنشائه دون علاج السبب."
+  }
+ },
+ {
+  "ref": "IV-L3-034",
+  "level": 3,
+  "topic": "ap",
+  "kind": "scenario",
+  "q": {
+   "en": "The payment run picked the wrong bank account. Where do you look?",
+   "ar": "تشغيل الدفع اختار حسابًا بنكيًا خاطئًا. أين تبحث؟"
+  },
+  "a": {
+   "en": "In FBZP bank determination: the ranking order per payment method and currency, the bank accounts, and the available amounts per house bank account for that run date (if the first bank's available amount is used up, the next one is taken). Also check whether the vendor item has a house bank set manually, and the payment method in the vendor master or invoice.",
+   "ar": "في تحديد البنك في FBZP: ترتيب الأولوية لكل طريقة دفع وعملة، والحسابات البنكية، والمبالغ المتاحة لكل حساب House Bank في تاريخ التشغيل (إذا نفد المبلغ المتاح للبنك الأول يؤخذ التالي). وراجع أيضًا هل بند المورد عليه House Bank محدد يدويًا، وطريقة الدفع في بيانات المورد أو الفاتورة."
+  },
+  "wants": {
+   "en": "Ranking order, available amounts and item-level overrides.",
+   "ar": "ترتيب الأولوية، والمبالغ المتاحة، والتحديد على مستوى البند."
+  },
+  "mistake": {
+   "en": "Not knowing that available amounts can push the run to another bank.",
+   "ar": "عدم معرفة أن المبالغ المتاحة قد تدفع التشغيل لبنك آخر."
+  },
+  "lesson": "outgoing-payments"
+ },
+ {
+  "ref": "IV-L3-035",
+  "level": 3,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "What is a functional specification, and what goes in it?",
+   "ar": "ما هي الـ Functional Specification، وماذا تحتوي؟"
+  },
+  "a": {
+   "en": "A functional specification describes a gap that needs development, so the technical team can build it. It contains the business requirement and why standard does not cover it, the current and proposed process, input and output fields, the processing logic and calculations, validations and error messages, authorizations, dependencies, and test scenarios with expected results. A good spec can be built and tested without a meeting.",
+   "ar": "الـ Functional Specification تصف فجوة تحتاج تطويرًا ليبنيها الفريق التقني. وتحتوي المتطلب التجاري وسبب عدم تغطيته بالقياسي، والعملية الحالية والمقترحة، وحقول المدخلات والمخرجات، ومنطق المعالجة والحسابات، والتحققات ورسائل الأخطاء، والصلاحيات، والاعتماديات، وسيناريوهات الاختبار بالنتائج المتوقعة. والمواصفة الجيدة يمكن بناؤها واختبارها دون اجتماع."
+  },
+  "wants": {
+   "en": "Structure and clarity, including test scenarios.",
+   "ar": "الهيكل والوضوح، بما في ذلك سيناريوهات الاختبار."
+  },
+  "mistake": {
+   "en": "Writing only the business wish with no logic or test cases.",
+   "ar": "كتابة رغبة العمل فقط دون منطق أو حالات اختبار."
+  }
+ },
+ {
+  "ref": "IV-L3-036",
+  "level": 3,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "What kinds of testing does a FICO consultant do?",
+   "ar": "ما أنواع الاختبارات التي يقوم بها استشاري FICO؟"
+  },
+  "a": {
+   "en": "Unit testing of their own configuration, string or integration testing end to end with MM, SD and other modules (system integration testing), regression testing after changes, and supporting user acceptance testing where key users run real scenarios while the consultant logs and fixes defects. Each test has a script, data, expected result and evidence, and defects are tracked to closure.",
+   "ar": "اختبار الوحدة لإعداداته، واختبار التكامل من البداية للنهاية مع MM وSD وموديولات أخرى (SIT)، واختبار الانحدار بعد التغييرات، ودعم اختبار قبول المستخدم (UAT) حيث يشغّل المستخدمون الرئيسيون سيناريوهات حقيقية والاستشاري يسجل الأخطاء ويعالجها. ولكل اختبار سيناريو وبيانات ونتيجة متوقعة ودليل، وتُتابع الأخطاء حتى إغلاقها."
+  },
+  "wants": {
+   "en": "The test levels and disciplined evidence and defect tracking.",
+   "ar": "مستويات الاختبار، والانضباط في الأدلة ومتابعة الأخطاء."
+  },
+  "mistake": {
+   "en": "Saying \"I test by posting a few documents\" with no scripts or evidence.",
+   "ar": "قول \"أختبر بترحيل بعض المستندات\" دون سيناريوهات أو أدلة."
+  }
+ },
+ {
+  "ref": "IV-L3-037",
+  "level": 3,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "Tell me about a difficult issue you solved.",
+   "ar": "احكِ عن مشكلة صعبة قمت بحلها."
+  },
+  "a": {
+   "en": "Use the STAR structure: Situation, Task, Action, Result. Describe the problem in business terms, your role, the concrete steps you took (analyzing the document, account determination, configuration or data), and the measurable result, such as hours saved, users unblocked or an amount corrected. Spend most of the time on Action and Result, and end with what you changed to prevent it from happening again.",
+   "ar": "استخدم هيكل STAR: الموقف، والمهمة، والإجراء، والنتيجة. صف المشكلة بلغة العمل، ودورك، والخطوات العملية التي قمت بها (تحليل المستند أو تحديد الحسابات أو الإعدادات أو البيانات)، والنتيجة القابلة للقياس مثل ساعات تم توفيرها أو مستخدمين عادوا للعمل أو مبلغ تم تصحيحه. واقضِ معظم الوقت على الإجراء والنتيجة، واختم بما غيرته لمنع تكرارها."
+  },
+  "wants": {
+   "en": "A real example with your own actions and a measurable result.",
+   "ar": "مثال حقيقي بإجراءاتك أنت ونتيجة قابلة للقياس."
+  },
+  "mistake": {
+   "en": "Describing what \"the team\" did without your own role, or no result.",
+   "ar": "وصف ما فعله \"الفريق\" دون دورك أنت، أو دون نتيجة."
+  }
+ },
+ {
+  "ref": "IV-L3-038",
+  "level": 3,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you answer a question about something you have not configured on a real project?",
+   "ar": "كيف تجيب عن سؤال في شيء لم تُعدّه في مشروع حقيقي؟"
+  },
+  "a": {
+   "en": "Be honest and still show understanding: \"I haven't configured that on a client project, but my understanding is...\" then explain the concept, the main configuration steps you know, and how you would validate it, for example in a sandbox or with SAP documentation. Interviewers value honesty and reasoning more than a guessed answer.",
+   "ar": "كن صادقًا مع إظهار الفهم: \"لم أُعدّ ذلك في مشروع لعميل، لكن فهمي هو...\" ثم اشرح المفهوم وخطوات الإعداد الرئيسية التي تعرفها وكيف ستتحقق منها، مثلًا في نظام تجريبي أو من توثيق SAP. والمقابِلون يقدّرون الصدق والتفكير المنطقي أكثر من إجابة مخمّنة."
+  },
+  "wants": {
+   "en": "Honesty plus real understanding.",
+   "ar": "الصدق مع فهم حقيقي."
+  },
+  "mistake": {
+   "en": "Inventing project experience that falls apart at the first follow-up question.",
+   "ar": "اختلاق خبرة مشروع تنهار عند أول سؤال متابعة."
+  }
+ },
+ {
+  "ref": "IV-L3-039",
+  "level": 3,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "What questions would you ask the interviewer at the end?",
+   "ar": "ما الأسئلة التي تسألها للمقابِل في النهاية؟"
+  },
+  "a": {
+   "en": "Ask two or three questions that show interest in the work: what kind of projects the role would join first (implementation, rollout or support) and in which countries; which S/4HANA deployment models the team works with most (on-premise, private cloud or public cloud); how the team works with onshore colleagues day to day; what success looks like in the first six months; and what the next steps are. Leave salary for the HR conversation.",
+   "ar": "اسأل سؤالين أو ثلاثة يظهرون اهتمامك بالعمل: نوع المشاريع التي سينضم لها الدور أولًا (تنفيذ أو Rollout أو دعم) وفي أي دول، وأكثر نماذج S/4HANA التي يعمل بها الفريق (On-premise أو Private Cloud أو Public Cloud)، وكيف يعمل الفريق مع الزملاء في الخارج يوميًا، وكيف يبدو النجاح في أول ستة أشهر، وما الخطوات التالية. واترك الراتب لمحادثة الموارد البشرية."
+  },
+  "wants": {
+   "en": "Curiosity about the actual work and growth.",
+   "ar": "الاهتمام بطبيعة العمل الفعلي والنمو."
+  },
+  "mistake": {
+   "en": "Saying \"no questions\" or starting with salary in a technical interview.",
+   "ar": "قول \"لا أسئلة\" أو البدء بالراتب في مقابلة تقنية."
+  }
+ }
+]

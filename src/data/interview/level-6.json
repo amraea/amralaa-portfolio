@@ -1,0 +1,377 @@
+[
+ {
+  "ref": "IV-L6-001",
+  "level": 6,
+  "topic": "project",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you build and run an SAP finance team?",
+   "ar": "كيف تبني فريق SAP Finance وتديره؟"
+  },
+  "a": {
+   "en": "Start from the demand: which modules, how many projects or support tickets, onshore and offshore needs. Hire a mix of senior architects, consultants and juniors, with clear role descriptions and a skills matrix (GL, AP, AR, AA, CO, costing, S/4HANA migration, integration). Set standards for design documents, testing and knowledge sharing, run regular coaching and certification plans, and measure delivery quality, utilization and client feedback. Keep a succession plan so no single person holds critical knowledge.",
+   "ar": "ابدأ من الطلب: أي الموديولات، وكم مشروعًا أو طلب دعم، واحتياجات العمل داخليًا وعن بعد. وعيّن مزيجًا من مصممي الحلول والاستشاريين والمبتدئين، بأوصاف أدوار واضحة ومصفوفة مهارات (الأستاذ العام والموردين والعملاء والأصول وCO والتكاليف ونقل S/4HANA والتكامل). وضع معايير لوثائق التصميم والاختبار ومشاركة المعرفة، وطبّق خطط توجيه وشهادات منتظمة، وقِس جودة التسليم ونسبة الاستغلال ورضا العملاء. واحتفظ بخطة إحلال حتى لا تتركز المعرفة الحرجة في شخص واحد."
+  },
+  "wants": {
+   "en": "Demand-driven structure, standards, development and measurement.",
+   "ar": "هيكل مبني على الطلب، ومعايير، وتطوير، وقياس."
+  },
+  "mistake": {
+   "en": "Hiring only senior people and having no way to grow juniors.",
+   "ar": "تعيين الخبراء فقط دون طريق لتطوير المبتدئين."
+  }
+ },
+ {
+  "ref": "IV-L6-002",
+  "level": 6,
+  "topic": "project",
+  "kind": "behavioral",
+  "q": {
+   "en": "A project is behind schedule and over budget. What do you do as FICO manager?",
+   "ar": "مشروع متأخر عن الجدول ويتجاوز الميزانية. ماذا تفعل كمدير FICO؟"
+  },
+  "a": {
+   "en": "Get the facts first: which deliverables are late, why (scope growth, unclear requirements, resource gaps, dependencies), and the real remaining effort. Separate must-haves for go-live from what can move to a later release. Options: re-plan with the client, add or change resources, reduce scope, or adjust the go-live date, each with cost and risk. Agree the recovery plan with the project manager and client sponsor, track it weekly, and fix the root cause, such as weak change control.",
+   "ar": "اجمع الحقائق أولًا: أي المخرجات متأخرة، ولماذا (زيادة النطاق، أو متطلبات غير واضحة، أو نقص موارد، أو اعتماديات)، والجهد المتبقي الحقيقي. وافصل ما هو ضروري للإطلاق عما يمكن نقله لإصدار لاحق. والخيارات: إعادة التخطيط مع العميل، أو إضافة أو تغيير الموارد، أو تقليل النطاق، أو تعديل موعد الإطلاق، ولكل منها تكلفة ومخاطر. واتفق على خطة التعافي مع مدير المشروع وراعي المشروع لدى العميل، وتابعها أسبوعيًا، وعالج السبب الجذري مثل ضعف إدارة التغيير."
+  },
+  "wants": {
+   "en": "Facts, options with trade-offs, stakeholder agreement and root cause.",
+   "ar": "الحقائق، والخيارات بمقابلها، واتفاق أصحاب المصلحة، والسبب الجذري."
+  },
+  "mistake": {
+   "en": "Asking the team to work weekends without changing the plan.",
+   "ar": "مطالبة الفريق بالعمل في العطلات دون تغيير الخطة."
+  }
+ },
+ {
+  "ref": "IV-L6-003",
+  "level": 6,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "How do you manage scope and change requests on a fixed-price project?",
+   "ar": "كيف تدير النطاق وطلبات التغيير في مشروع بسعر ثابت؟"
+  },
+  "a": {
+   "en": "A clear baseline is essential: scope items, assumptions, out-of-scope list and acceptance criteria in the contract and design documents. Every new request goes through a change request with impact on effort, cost, timeline and risk, decided by a change board. Track small changes too, because they add up. Keep the relationship positive by offering options (now with a cost, or in a later phase) rather than a flat no.",
+   "ar": "الخط الأساسي الواضح ضروري: الـ Scope Items والافتراضات وقائمة ما هو خارج النطاق ومعايير القبول في العقد ووثائق التصميم. وكل طلب جديد يمر بطلب تغيير يوضح أثره على الجهد والتكلفة والجدول والمخاطر، وتقرره لجنة التغيير. وتابع التغييرات الصغيرة أيضًا لأنها تتراكم. وحافظ على علاقة إيجابية بتقديم خيارات (الآن بتكلفة، أو في مرحلة لاحقة) بدل الرفض المطلق."
+  },
+  "wants": {
+   "en": "Baseline, change process, tracking and client relationship.",
+   "ar": "الخط الأساسي، وعملية التغيير، والمتابعة، والعلاقة مع العميل."
+  },
+  "mistake": {
+   "en": "Accepting small changes informally until the budget is gone.",
+   "ar": "قبول التغييرات الصغيرة دون توثيق حتى تنفد الميزانية."
+  }
+ },
+ {
+  "ref": "IV-L6-004",
+  "level": 6,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "What KPIs would you use to measure an SAP finance support team?",
+   "ar": "ما مؤشرات الأداء التي تستخدمها لقياس فريق دعم SAP Finance؟"
+  },
+  "a": {
+   "en": "Ticket volume and backlog trend, response and resolution time against SLA by priority, first-time fix rate, reopened tickets, number of recurring incidents removed by root-cause fixes, change requests delivered on time, defects introduced by changes, user satisfaction, and close-related incidents during month end. Use them to improve the process, not only to rank people.",
+   "ar": "حجم الطلبات واتجاه المتراكم، وزمن الاستجابة والحل مقابل اتفاقية مستوى الخدمة حسب الأولوية، ونسبة الحل من أول مرة، والطلبات المعاد فتحها، وعدد المشاكل المتكررة التي أُزيلت بعلاج أسبابها، وطلبات التغيير المسلمة في موعدها، والأخطاء الناتجة عن التغييرات، ورضا المستخدمين، والمشاكل المرتبطة بالإقفال في نهاية الشهر. واستخدمها لتحسين العملية وليس لترتيب الأشخاص فقط."
+  },
+  "wants": {
+   "en": "Balanced KPIs including quality and root-cause removal.",
+   "ar": "مؤشرات متوازنة تشمل الجودة وإزالة الأسباب الجذرية."
+  },
+  "mistake": {
+   "en": "Measuring only the number of tickets closed.",
+   "ar": "قياس عدد الطلبات المغلقة فقط."
+  }
+ },
+ {
+  "ref": "IV-L6-005",
+  "level": 6,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "How do you build the business case for moving finance to S/4HANA?",
+   "ar": "كيف تبني المبرر التجاري لنقل المالية إلى S/4HANA؟"
+  },
+  "a": {
+   "en": "Combine drivers and value: end of mainstream maintenance for ECC, faster close, real-time reporting from one ledger, reduced reconciliation effort, automation and AI features that need S/4HANA, simpler data model and lower custom code. Quantify where possible (days to close, FTE effort on reconciliations, report preparation time) and include costs: licenses or subscription, implementation, data migration, change management and risk. Present options such as conversion now, phased approach, or a new cloud ERP.",
+   "ar": "اجمع الدوافع والقيمة: انتهاء الدعم الأساسي لـ ECC، وإقفال أسرع، وتقارير لحظية من Ledger واحد، وتقليل جهد المطابقة، ومزايا الأتمتة والذكاء الاصطناعي التي تحتاج S/4HANA، ونموذج بيانات أبسط وبرامج مخصصة أقل. وقِس حيث أمكن (أيام الإقفال، وجهد الموظفين في المطابقات، ووقت إعداد التقارير)، وأضف التكاليف: التراخيص أو الاشتراك، والتنفيذ، ونقل البيانات، وإدارة التغيير، والمخاطر. واعرض خيارات مثل التحويل الآن، أو نهج مرحلي، أو ERP سحابي جديد."
+  },
+  "wants": {
+   "en": "Drivers, quantified value, full costs and options.",
+   "ar": "الدوافع، والقيمة المقاسة، والتكاليف الكاملة، والخيارات."
+  },
+  "mistake": {
+   "en": "Presenting only technical features with no numbers.",
+   "ar": "عرض المزايا التقنية فقط دون أرقام."
+  }
+ },
+ {
+  "ref": "IV-L6-006",
+  "level": 6,
+  "topic": "project",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you handle a client stakeholder who resists the new process?",
+   "ar": "كيف تتعامل مع أحد أصحاب المصلحة لدى العميل يقاوم العملية الجديدة؟"
+  },
+  "a": {
+   "en": "Find out what they are worried about: losing control, extra work, job security or a real gap in the design. Involve them early, show the process with their own data, and make them part of the solution, for example as a key user or approver. Address real gaps through change control, and support adoption with training and quick wins. If resistance blocks the project, escalate through the sponsor with facts, not complaints.",
+   "ar": "اعرف ما يقلقهم: فقدان السيطرة، أو عمل إضافي، أو الأمان الوظيفي، أو فجوة حقيقية في التصميم. وأشركهم مبكرًا، واعرض العملية ببياناتهم، واجعلهم جزءًا من الحل، مثل مستخدم رئيسي أو معتمد. وعالج الفجوات الحقيقية عبر إدارة التغيير، وادعم التبني بالتدريب والنجاحات السريعة. وإذا عطلت المقاومة المشروع فصعّد عبر الراعي بالحقائق وليس بالشكوى."
+  },
+  "wants": {
+   "en": "Empathy, involvement, change control and fact-based escalation.",
+   "ar": "التعاطف، والإشراك، وإدارة التغيير، والتصعيد المبني على الحقائق."
+  },
+  "mistake": {
+   "en": "Labeling them as difficult and working around them.",
+   "ar": "وصفهم بالصعوبة والعمل من حولهم."
+  }
+ },
+ {
+  "ref": "IV-L6-007",
+  "level": 6,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "What are the main risks in an S/4HANA finance program, and how do you mitigate them?",
+   "ar": "ما أهم المخاطر في برنامج S/4HANA للمالية، وكيف تقللها؟"
+  },
+  "a": {
+   "en": "Data quality (start cleansing early, mock migrations with reconciliations), unclear or changing design (design authority, signed decisions), integration gaps (joint end-to-end testing), key users not available (agree time commitments with management), custom code and interfaces (inventory and remediate early), cutover and first close (rehearsals, hypercare plan), and change adoption (training, communications, super users). Keep a risk register with owners and review it regularly.",
+   "ar": "جودة البيانات (ابدأ التنقية مبكرًا، وتجارب نقل مع مطابقات)، والتصميم غير الواضح أو المتغير (سلطة تصميم وقرارات موقعة)، وفجوات التكامل (اختبار مشترك من البداية للنهاية)، وعدم تفرغ المستخدمين الرئيسيين (اتفاق مع الإدارة على الوقت)، والبرامج المخصصة والواجهات (حصرها ومعالجتها مبكرًا)، والانتقال وأول إقفال (تجارب وخطة دعم)، وتبني التغيير (تدريب وتواصل ومستخدمين متميزين). واحتفظ بسجل مخاطر بمسؤولين وراجعه بانتظام."
+  },
+  "wants": {
+   "en": "Realistic risks, concrete mitigations and a risk register.",
+   "ar": "مخاطر واقعية، وإجراءات محددة لتقليلها، وسجل مخاطر."
+  },
+  "mistake": {
+   "en": "Listing only \"budget and time\" as risks.",
+   "ar": "ذكر \"الميزانية والوقت\" فقط كمخاطر."
+  }
+ },
+ {
+  "ref": "IV-L6-008",
+  "level": 6,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you develop junior consultants into strong FICO consultants?",
+   "ar": "كيف تطور الاستشاريين المبتدئين ليصبحوا استشاري FICO أقوياء؟"
+  },
+  "a": {
+   "en": "Give a structured path: accounting basics, core FI configuration, integration with MM and SD, then CO and S/4HANA topics. Pair them with a senior on real tasks, let them own small configuration items with review, ask them to write and present test scripts and functional specs, and support certification. Give regular, specific feedback and gradually increase client exposure.",
+   "ar": "ضع مسارًا منظمًا: أساسيات المحاسبة، ثم إعدادات FI الأساسية، ثم التكامل مع MM وSD، ثم CO وموضوعات S/4HANA. واجعل كل مبتدئ مع استشاري خبير في مهام حقيقية، ودعهم يتحملون مسؤولية إعدادات صغيرة مع مراجعة، واطلب منهم كتابة وعرض سيناريوهات الاختبار والمواصفات الوظيفية، وادعم الشهادات. وأعطِ ملاحظات منتظمة ومحددة، وزد التعامل مع العميل تدريجيًا."
+  },
+  "wants": {
+   "en": "A clear learning path, pairing, ownership and feedback.",
+   "ar": "مسار تعلم واضح، والعمل مع خبير، وتحمل المسؤولية، والملاحظات."
+  },
+  "mistake": {
+   "en": "Leaving juniors to learn only from tickets.",
+   "ar": "ترك المبتدئين يتعلمون من الطلبات فقط."
+  }
+ },
+ {
+  "ref": "IV-L6-009",
+  "level": 6,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you balance delivery quality with commercial targets such as utilization?",
+   "ar": "كيف توازن بين جودة التسليم والأهداف التجارية مثل نسبة الاستغلال؟"
+  },
+  "a": {
+   "en": "Plan staffing with realistic utilization that leaves time for quality reviews, documentation and learning. Protect quality gates such as design reviews and test evidence, because rework and escalations cost more than the hours saved. Be transparent with leadership about trade-offs, and use reusable assets (templates, test scripts, accelerators) to deliver faster without cutting quality.",
+   "ar": "خطط للموارد بنسبة استغلال واقعية تترك وقتًا لمراجعات الجودة والتوثيق والتعلم. واحمِ بوابات الجودة مثل مراجعات التصميم وأدلة الاختبار، لأن إعادة العمل والتصعيدات تكلف أكثر من الساعات الموفرة. وكن شفافًا مع القيادة بشأن المقابل، واستخدم أصولًا قابلة لإعادة الاستخدام (قوالب وسيناريوهات اختبار ومسرّعات) للتسليم أسرع دون خفض الجودة."
+  },
+  "wants": {
+   "en": "Commercial awareness without sacrificing quality, and reusable assets.",
+   "ar": "الوعي التجاري دون التضحية بالجودة، والأصول القابلة لإعادة الاستخدام."
+  },
+  "mistake": {
+   "en": "Treating quality and utilization as unrelated.",
+   "ar": "التعامل مع الجودة والاستغلال كأمرين منفصلين."
+  }
+ },
+ {
+  "ref": "IV-L6-010",
+  "level": 6,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "The CFO wants to close in three days instead of eight. How do you plan it?",
+   "ar": "المدير المالي يريد الإقفال في ثلاثة أيام بدل ثمانية. كيف تخطط لذلك؟"
+  },
+  "a": {
+   "en": "Baseline the current close by task, owner, duration and dependency, and find the critical path. Move work before day one (soft close, continuous accounting, daily reconciliations), automate repetitive tasks and allocations, simplify reporting with real-time Universal Journal reports, agree materiality thresholds for estimates, and orchestrate tasks with a closing tool. Phase it: for example eight to five days in the first quarter, then five to three, measuring each month.",
+   "ar": "حدد خط الأساس للإقفال الحالي حسب المهمة والمسؤول والمدة والتبعية، وابحث عن المسار الحرج. وانقل العمل قبل اليوم الأول (Soft Close، والمحاسبة المستمرة، والمطابقات اليومية)، وأتمت المهام المتكررة والتوزيعات، وبسّط التقارير بتقارير الـ Universal Journal اللحظية، واتفق على حدود الأهمية النسبية للتقديرات، ونظّم المهام بأداة إقفال. وطبّق على مراحل: مثلًا من ثمانية إلى خمسة أيام في الربع الأول، ثم من خمسة إلى ثلاثة، مع القياس كل شهر."
+  },
+  "wants": {
+   "en": "Baseline, critical path, process and system levers, and phasing.",
+   "ar": "خط الأساس، والمسار الحرج، وأدوات العملية والنظام، والتطبيق المرحلي."
+  },
+  "mistake": {
+   "en": "Promising three days by configuration alone.",
+   "ar": "الوعد بثلاثة أيام بالإعدادات فقط."
+  },
+  "lesson": "month-end-close"
+ },
+ {
+  "ref": "IV-L6-011",
+  "level": 6,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "How do you structure a support model after go-live?",
+   "ar": "كيف تنظم نموذج الدعم بعد الإطلاق؟"
+  },
+  "a": {
+   "en": "Define support levels: key users and super users for first questions, an application support team for configuration and incidents, developers and Basis for technical issues, and SAP for product defects. Set a ticketing tool with priorities and SLAs, a release calendar for changes, a knowledge base, and extra coverage around month end and year end. Plan the handover from the project team after hypercare with documentation and shadowing.",
+   "ar": "حدد مستويات الدعم: المستخدمون الرئيسيون والمتميزون للأسئلة الأولى، وفريق دعم التطبيقات للإعدادات والمشاكل، والمطورون وفريق Basis للمشاكل التقنية، وSAP لأخطاء المنتج. واستخدم أداة طلبات بأولويات واتفاقيات مستوى خدمة، وجدول إصدارات للتغييرات، وقاعدة معرفة، وتغطية إضافية حول نهاية الشهر ونهاية السنة. وخطط للتسليم من فريق المشروع بعد فترة الدعم بوثائق ومرافقة عملية."
+  },
+  "wants": {
+   "en": "Levels, tools, release management and handover.",
+   "ar": "المستويات، والأدوات، وإدارة الإصدارات، والتسليم."
+  },
+  "mistake": {
+   "en": "No plan for month-end peaks.",
+   "ar": "عدم التخطيط لذروة نهاية الشهر."
+  }
+ },
+ {
+  "ref": "IV-L6-012",
+  "level": 6,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "How do you plan the release and upgrade strategy for S/4HANA finance?",
+   "ar": "كيف تخطط استراتيجية الإصدارات والترقيات في S/4HANA للمالية؟"
+  },
+  "a": {
+   "en": "Follow SAP's release and maintenance schedule for the chosen edition. Plan regular upgrades and feature packs, review \"What's New\" and simplification items for finance before each one, run regression testing with automated scripts where possible, and decide which new features to adopt, such as new Fiori apps or AI capabilities. Keeping a clean core makes each upgrade smaller and cheaper.",
+   "ar": "اتبع جدول الإصدارات والصيانة من SAP للنسخة المختارة. وخطط لترقيات منتظمة وحزم المزايا، وراجع \"What's New\" والـ Simplification Items الخاصة بالمالية قبل كل ترقية، ونفذ اختبار انحدار بسيناريوهات آلية حيث أمكن، وقرر أي المزايا الجديدة ستُعتمد مثل تطبيقات Fiori الجديدة أو قدرات الذكاء الاصطناعي. والحفاظ على الـ Clean Core يجعل كل ترقية أصغر وأرخص."
+  },
+  "wants": {
+   "en": "A regular rhythm, impact review, regression testing and adoption decisions.",
+   "ar": "إيقاع منتظم، ومراجعة الأثر، واختبار الانحدار، وقرارات الاعتماد."
+  },
+  "mistake": {
+   "en": "Postponing upgrades for years until support ends.",
+   "ar": "تأجيل الترقيات لسنوات حتى ينتهي الدعم."
+  }
+ },
+ {
+  "ref": "IV-L6-013",
+  "level": 6,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "What should a FICO manager know about internal controls and audit in SAP?",
+   "ar": "ما الذي يجب أن يعرفه مدير FICO عن الرقابة الداخلية والمراجعة في SAP؟"
+  },
+  "a": {
+   "en": "Key controls are configured or automated in the system: segregation of duties, approval workflows, tolerance limits, posting period control, validations, three-way match in invoice verification, payment approvals, and change management for configuration. Auditors will test these and request reports and logs (change documents, user access, payment runs). The manager should map controls to risks, keep evidence ready, and include auditors early in design decisions that affect controls.",
+   "ar": "الضوابط الرئيسية تُعد أو تُؤتمت في النظام: الفصل بين المهام، وسير عمل الموافقات، وحدود السماح، والتحكم في فترات الترحيل، والـ Validations، والمطابقة الثلاثية في التحقق من الفواتير، وموافقات الدفع، وإدارة التغيير للإعدادات. والمراجعون يختبرونها ويطلبون التقارير والسجلات (سجلات التغيير وصلاحيات المستخدمين وتشغيلات الدفع). وعلى المدير ربط الضوابط بالمخاطر، وتجهيز الأدلة، وإشراك المراجعين مبكرًا في قرارات التصميم التي تؤثر على الضوابط."
+  },
+  "wants": {
+   "en": "Automated controls, audit evidence and early auditor involvement.",
+   "ar": "الضوابط الآلية، وأدلة المراجعة، وإشراك المراجعين مبكرًا."
+  },
+  "mistake": {
+   "en": "Treating audit as something to deal with after go-live.",
+   "ar": "التعامل مع المراجعة كأمر يُعالج بعد الإطلاق."
+  }
+ },
+ {
+  "ref": "IV-L6-014",
+  "level": 6,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "Where do you see the role of the FICO consultant in the next five years?",
+   "ar": "أين ترى دور استشاري FICO في السنوات الخمس القادمة؟"
+  },
+  "a": {
+   "en": "Less time on manual configuration and routine tickets, more on process design, data, integration and business value. Consultants will need to understand cloud editions and clean core, analytics, and AI capabilities such as Joule and finance agents: where they help, how to govern them and how to measure the result. Strong accounting knowledge and communication with finance leaders will matter even more.",
+   "ar": "وقت أقل في الإعدادات اليدوية والطلبات الروتينية، ووقت أكثر في تصميم العمليات والبيانات والتكامل والقيمة للعمل. وسيحتاج الاستشاريون لفهم النسخ السحابية والـ Clean Core والتحليلات وقدرات الذكاء الاصطناعي مثل Joule ووكلاء المالية: أين تساعد، وكيف تُحكم، وكيف تُقاس نتيجتها. وستزداد أهمية المعرفة المحاسبية القوية والتواصل مع قيادات المالية."
+  },
+  "wants": {
+   "en": "A realistic view of change and the skills that will matter.",
+   "ar": "نظرة واقعية للتغيير، والمهارات المهمة."
+  },
+  "mistake": {
+   "en": "Saying AI will replace consultants, or that nothing will change.",
+   "ar": "القول بأن الذكاء الاصطناعي سيحل محل الاستشاريين، أو أن لا شيء سيتغير."
+  }
+ },
+ {
+  "ref": "IV-L6-015",
+  "level": 6,
+  "topic": "project",
+  "kind": "scenario",
+  "q": {
+   "en": "A client's go-live is in two weeks and the last mock migration failed reconciliation. What is your decision process?",
+   "ar": "إطلاق العميل بعد أسبوعين وآخر تجربة نقل فشلت في المطابقة. كيف تتخذ القرار؟"
+  },
+  "a": {
+   "en": "Quantify the gap: which objects, amounts and root causes, and whether fixes are clear and testable in time. Assess the option of an extra mock or a delta reconciliation run, and the impact of moving go-live (business calendar, year end, contracts). Present a go or no-go recommendation to the steering committee with criteria agreed in advance, such as zero unexplained differences in balances. Never go live on hope.",
+   "ar": "حدد حجم الفجوة: أي الكائنات والمبالغ والأسباب الجذرية، وهل الحلول واضحة وقابلة للاختبار في الوقت المتاح. وقيّم خيار تجربة إضافية أو مطابقة للفروق، وأثر تأجيل الإطلاق (جدول العمل ونهاية السنة والعقود). واعرض توصية Go أو No-go على اللجنة التوجيهية بمعايير متفق عليها مسبقًا، مثل عدم وجود فروق غير مفسرة في الأرصدة. ولا تطلق النظام على الأمل."
+  },
+  "wants": {
+   "en": "Quantified gap, options, pre-agreed criteria and governance.",
+   "ar": "حجم الفجوة، والخيارات، والمعايير المتفق عليها مسبقًا، والحوكمة."
+  },
+  "mistake": {
+   "en": "Going live and planning to fix balances afterwards.",
+   "ar": "الإطلاق مع خطة لإصلاح الأرصدة بعده."
+  }
+ },
+ {
+  "ref": "IV-L6-016",
+  "level": 6,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you handle an escalation from an unhappy client executive?",
+   "ar": "كيف تتعامل مع تصعيد من مدير تنفيذي غير راضٍ لدى العميل؟"
+  },
+  "a": {
+   "en": "Respond quickly and listen fully before defending. Confirm the facts with your team the same day, acknowledge what went wrong, and come back with a clear recovery plan: actions, owners, dates and how you will report progress. Follow up until the issue is closed, then review what caused it and change the way of working so it does not repeat.",
+   "ar": "استجب بسرعة واستمع بالكامل قبل الدفاع. وتأكد من الحقائق مع فريقك في نفس اليوم، واعترف بما حدث من خطأ، وعُد بخطة تعافٍ واضحة: إجراءات ومسؤولون ومواعيد وكيف ستبلغ بالتقدم. وتابع حتى تُحل المشكلة، ثم راجع ما سببها وغيّر طريقة العمل حتى لا تتكرر."
+  },
+  "wants": {
+   "en": "Listening, ownership, a concrete plan and follow-through.",
+   "ar": "الاستماع، وتحمل المسؤولية، وخطة محددة، والمتابعة."
+  },
+  "mistake": {
+   "en": "Blaming the client's team or the product in the first call.",
+   "ar": "لوم فريق العميل أو المنتج في أول مكالمة."
+  }
+ },
+ {
+  "ref": "IV-L6-017",
+  "level": 6,
+  "topic": "project",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you decide between a standard SAP feature and a custom development requested by the business?",
+   "ar": "كيف تختار بين ميزة قياسية في SAP وتطوير مخصص يطلبه العمل؟"
+  },
+  "a": {
+   "en": "Ask what business outcome the request serves and whether a standard feature, a configuration option, a released Fiori app or a partner solution can meet most of it. Compare the total cost of ownership: build, testing, upgrade impact and support for custom code versus process change for standard. Approve custom development only with a clear business case, and build it in a clean-core way (released APIs, BTP).",
+   "ar": "اسأل عن النتيجة التجارية التي يخدمها الطلب، وهل يمكن لميزة قياسية أو خيار إعداد أو تطبيق Fiori معتمد أو حل شريك تحقيق معظمها. وقارن التكلفة الإجمالية للملكية: البناء والاختبار وأثر الترقية والدعم للتطوير المخصص، مقابل تغيير العملية للقياسي. واعتمد التطوير المخصص فقط بمبرر تجاري واضح، وابنه بطريقة الـ Clean Core (الـ APIs المعتمدة وBTP)."
+  },
+  "wants": {
+   "en": "Outcome first, total cost of ownership and clean core.",
+   "ar": "النتيجة أولًا، والتكلفة الإجمالية للملكية، والـ Clean Core."
+  },
+  "mistake": {
+   "en": "Approving every request to keep users happy.",
+   "ar": "اعتماد كل طلب لإرضاء المستخدمين."
+  }
+ }
+]

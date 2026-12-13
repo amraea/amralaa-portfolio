@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import { interviewRows } from '../../data/interview';
+import { loadCourses, lessonHref, slugOf } from '../../lib/courses';
+import { cardHtml, ivKinds, ivLevels, ivText, ivTopics, kindName, levelName, levelNote, topicName, type IvLang, type IvLessons } from '../../lib/interview';
+import '../../styles/lms.css';
+import '../../styles/interview.css';
+
+interface Props { lang: IvLang }
+const { lang } = Astro.props;
+const T = ivText(lang);
+const alternates = { en: '/interview/', ar: '/ar/interview/' };
+
+const lessons: IvLessons = {};
+for (const { course, lessons: list } of await loadCourses(lang)) {
+  for (const lesson of list) lessons[slugOf(lesson.id)] = { href: lessonHref(course.id, lesson), title: lesson.data.title };
+}
+const usedTopics = ivTopics.filter((topic) => interviewRows.some((row) => row.topic === topic));
+const total = interviewRows.length;
+const accountHref = lang === 'ar' ? '/ar/account/' : '/account/';
+---
+<BaseLayout title={`${T.title} | Amr Alaa`} description={T.intro} lang={lang} alternates={alternates}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} current="interview" altHref={lang === 'ar' ? alternates.en : alternates.ar} />
+    <main class="page-width lms iv" data-iv data-lang={lang} data-total={total}>
+      <h1>{T.title}</h1>
+      <p class="iv-intro">{T.intro}</p>
+
+      <section class="lms-card" aria-labelledby="iv-progress">
+        <h2 id="iv-progress">{T.progressTitle}</h2>
+        <div class="iv-levels" data-iv-progress>
+          {ivLevels.map((level) => (
+            <a class="iv-level" href={`#level-${level}`} data-iv-level-stat={level}>
+              <strong>{levelName(lang, level)}</strong>
+              <span class="lms-bar"><i style="width:0%"></i></span>
+              <span class="lms-muted" data-iv-level-text>0 / {interviewRows.filter((row) => row.level === level).length}</span>
+            </a>
+          ))}
+        </div>
+        <p class="lms-muted" data-iv-saved>{T.progressLocal} <a href={accountHref}>{T.signIn}</a></p>
+      </section>
+
+      <form class="lms-card iv-filters" data-iv-filters>
+        <div class="quiz-setup">
+          <label>{T.level}<select name="level"><option value="">{T.allLevels}</option>{ivLevels.map((level) => <option value={String(level)}>{levelName(lang, level)}</option>)}</select></label>
+          <label>{T.topic}<select name="topic"><option value="">{T.allTopics}</option>{usedTopics.map((topic) => <option value={topic}>{topicName(lang, topic)}</option>)}</select></label>
+          <label>{T.kind}<select name="kind"><option value="">{T.allKinds}</option>{ivKinds.map((kind) => <option value={kind}>{kindName(lang, kind)}</option>)}</select></label>
+          <label>{T.show}<select name="status"><option value="">{T.showAll}</option><option value="new">{T.showNew}</option><option value="known">{T.showKnown}</option><option value="review">{T.showReview}</option></select></label>
+          <label class="iv-search">{T.search}<input type="search" name="text" autocomplete="off" /></label>
+        </div>
+        <div class="lms-row">
+          <div class="iv-mode" role="group">
+            <button type="button" class="lms-btn" data-iv-mode="list" aria-pressed="true">{T.listBtn}</button>
+            <button type="button" class="lms-btn lms-btn--light" data-iv-mode="cards" aria-pressed="false">{T.cardsBtn}</button>
+          </div>
+          <button type="button" class="lms-link" data-iv-open>{T.openAll}</button>
+          <span class="lms-status" data-iv-count role="status">{T.count(total, total)}</span>
+        </div>
+      </form>
+
+      <div class="iv-list" data-iv-list>
+        {ivLevels.map((level) => (
+          <section class="iv-group" id={`level-${level}`} data-iv-group={level}>
+            <h2>{levelName(lang, level)}</h2>
+            <p class="lms-muted">{levelNote(lang, level)}</p>
+            <Fragment set:html={interviewRows.filter((row) => row.level === level).map((row) => cardHtml(row, lang, lessons)).join('')} />
+          </section>
+        ))}
+      </div>
+
+      <section class="lms-card iv-flash" data-iv-flash hidden>
+        <p class="lms-muted">{T.cardsIntro}</p>
+        <div class="lms-row iv-flash__top"><span data-iv-flash-count></span><button type="button" class="lms-link" data-iv-shuffle>{T.shuffle}</button></div>
+        <div data-iv-flash-card></div>
+        <div class="lms-row" data-iv-flash-controls>
+          <button type="button" class="lms-btn lms-btn--light" data-iv-prev>{T.prev}</button>
+          <button type="button" class="lms-btn" data-iv-reveal>{T.reveal}</button>
+          <button type="button" class="lms-btn" data-iv-rate="known" hidden>{T.gotIt}</button>
+          <button type="button" class="lms-btn lms-btn--light" data-iv-rate="review" hidden>{T.notYet}</button>
+          <button type="button" class="lms-btn lms-btn--light" data-iv-next>{T.next}</button>
+        </div>
+        <p class="lms-status" data-iv-flash-done role="status"></p>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+  <script type="application/json" data-iv-lessons set:html={JSON.stringify(lessons)} />
+</BaseLayout>
+
+<script>
+  import { supabase } from '../../lib/comments-client';
+  import { cardHtml, ivLevels, ivText, levelName, levelNote, type IvLang, type IvLessons, type IvRow, type IvStatus } from '../../lib/interview';
+
+  const STORE = 'iv-progress';
+
+  async function start() {
+    const root = document.querySelector<HTMLElement>('[data-iv]');
+    if (!root) return;
+    const lang = root.dataset.lang as IvLang;
+    const T = ivText(lang);
+    const q = <E extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<E>(sel)!;
+    const list = q('[data-iv-list]');
+    const form = q<HTMLFormElement>('[data-iv-filters]');
+    const lessons = JSON.parse(document.querySelector('[data-iv-lessons]')?.textContent || '{}') as IvLessons;
+    const marks = new Map<string, IvStatus>();
+    let userId: string | null = null;
+    const sb = supabase();
+
+    const cards = () => [...list.querySelectorAll<HTMLElement>('[data-iv-card]')];
+
+    // Progress: this device first, then the account when signed in.
+    try { for (const [ref, status] of Object.entries(JSON.parse(localStorage.getItem(STORE) || '{}') as Record<string, IvStatus>)) marks.set(ref, status); } catch { /* ignore */ }
+    const saveLocal = () => { try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(marks))); } catch { /* ignore */ } };
+
+    function paintMarks() {
+      for (const card of cards()) {
+        const status = marks.get(card.dataset.ref!);
+        card.dataset.status = status ?? '';
+        const badge = card.querySelector<HTMLElement>('[data-iv-mark]');
+        if (badge) { badge.textContent = status === 'known' ? T.known : status === 'review' ? T.toReview : ''; badge.className = `iv-mark${status ? ` iv-mark--${status}` : ''}`; }
+      }
+      for (const level of ivLevels) {
+        const box = root!.querySelector<HTMLElement>(`[data-iv-level-stat="${level}"]`);
+        if (!box) continue;
+        const inLevel = cards().filter((card) => card.dataset.level === String(level));
+        const known = inLevel.filter((card) => marks.get(card.dataset.ref!) === 'known').length;
+        const review = inLevel.filter((card) => marks.get(card.dataset.ref!) === 'review').length;
+        box.querySelector<HTMLElement>('.lms-bar > i')!.style.width = inLevel.length ? `${Math.round((known / inLevel.length) * 100)}%` : '0%';
+        box.querySelector<HTMLElement>('[data-iv-level-text]')!.textContent = `${known} / ${inLevel.length} ${T.known}${review ? ` · ${review} ${T.toReview}` : ''}`;
+      }
+    }
+
+    async function setMark(ref: string, status: IvStatus | '') {
+      if (status) marks.set(ref, status); else marks.delete(ref);
+      saveLocal();
+      paintMarks();
+      applyFilters(false, false);
+      if (sb && userId) {
+        const res = status
+          ? await sb.from('interview_progress').upsert({ user_id: userId, ref, status, updated_at: new Date().toISOString() })
+          : await sb.from('interview_progress').delete().eq('user_id', userId).eq('ref', ref);
+        if (res.error) console.warn(res.error.message);
+      }
+    }
+
+    list.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-iv-set]');
+      const card = button?.closest<HTMLElement>('[data-iv-card]');
+      if (button && card) setMark(card.dataset.ref!, button.dataset.ivSet as IvStatus | '');
+    });
+
+    // Filters.
+    function matches(card: HTMLElement) {
+      const data = new FormData(form);
+      const level = String(data.get('level') || '');
+      const topic = String(data.get('topic') || '');
+      const kind = String(data.get('kind') || '');
+      const status = String(data.get('status') || '');
+      const text = String(data.get('text') || '').trim().toLowerCase();
+      const mark = marks.get(card.dataset.ref!) ?? '';
+      return (!level || card.dataset.level === level)
+        && (!topic || card.dataset.topic === topic)
+        && (!kind || card.dataset.kind === kind)
+        && (!status || (status === 'new' ? !mark : mark === status))
+        && (!text || (card.textContent ?? '').toLowerCase().includes(text));
+    }
+    function visibleCards() { return cards().filter(matches); }
+    function applyFilters(syncUrl = true, rebuildDeck = true) {
+      let shown = 0;
+      for (const card of cards()) { const ok = matches(card); card.hidden = !ok; if (ok) shown++; }
+      for (const group of list.querySelectorAll<HTMLElement>('[data-iv-group]')) group.hidden = !group.querySelector('[data-iv-card]:not([hidden])');
+      q('[data-iv-count]').textContent = T.count(shown, cards().length);
+      if (syncUrl) {
+        const params = new URLSearchParams();
+        for (const [key, value] of new FormData(form)) if (value) params.set(key, String(value));
+        history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
+      }
+      if (rebuildDeck && mode === 'cards') resetDeck();
+    }
+    const fromUrl = new URLSearchParams(location.search);
+    for (const name of ['level', 'topic', 'kind', 'status', 'text']) {
+      const control = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+      if (control && fromUrl.get(name)) control.value = fromUrl.get(name)!;
+    }
+    form.addEventListener('input', () => applyFilters());
+    form.addEventListener('submit', (event) => event.preventDefault());
+
+    const openButton = q('[data-iv-open]');
+    openButton.addEventListener('click', () => {
+      const open = openButton.dataset.open !== 'yes';
+      for (const details of list.querySelectorAll('details')) details.open = open;
+      openButton.dataset.open = open ? 'yes' : 'no';
+      openButton.textContent = open ? T.closeAll : T.openAll;
+    });
+
+    // Flashcards.
+    let mode: 'list' | 'cards' = 'list';
+    let deck: HTMLElement[] = [];
+    let at = 0;
+    let round = { known: 0, review: 0 };
+    const flash = q('[data-iv-flash]');
+    const flashCard = q('[data-iv-flash-card]');
+    const reveal = q('[data-iv-reveal]');
+    const rateButtons = [...flash.querySelectorAll<HTMLElement>('[data-iv-rate]')];
+    function resetDeck() { deck = visibleCards(); at = 0; round = { known: 0, review: 0 }; q('[data-iv-flash-done]').textContent = ''; showCard(); }
+    function showCard() {
+      const card = deck[at];
+      q('[data-iv-flash-count]').textContent = deck.length ? T.cardOf(at + 1, deck.length) : '';
+      flashCard.replaceChildren();
+      reveal.hidden = !card;
+      rateButtons.forEach((button) => { button.hidden = true; });
+      if (!card) { flashCard.textContent = T.noCards; return; }
+      const front = document.createElement('div');
+      front.className = 'iv-flash__q';
+      front.append(card.querySelector('summary')!.cloneNode(true));
+      const back = card.querySelector('.iv-body')!.cloneNode(true) as HTMLElement;
+      back.querySelector('.iv-actions')?.remove();
+      back.hidden = true;
+      back.dataset.back = '';
+      flashCard.append(front, back);
+    }
+    reveal.addEventListener('click', () => {
+      const back = flashCard.querySelector<HTMLElement>('[data-back]');
+      if (back) back.hidden = false;
+      reveal.hidden = true;
+      rateButtons.forEach((button) => { button.hidden = false; });
+    });
+    for (const button of rateButtons) button.addEventListener('click', () => {
+      const card = deck[at];
+      if (!card) return;
+      const status = button.dataset.ivRate as IvStatus;
+      round[status === 'known' ? 'known' : 'review']++;
+      setMark(card.dataset.ref!, status);
+      if (at < deck.length - 1) { at++; showCard(); }
+      else {
+        q('[data-iv-flash-done]').textContent = T.done(round.known, round.review);
+        flashCard.replaceChildren();
+        const again = document.createElement('button');
+        again.type = 'button'; again.className = 'lms-btn'; again.textContent = T.again;
+        again.addEventListener('click', resetDeck);
+        flashCard.append(again);
+        rateButtons.forEach((item) => { item.hidden = true; });
+      }
+    });
+    q('[data-iv-next]').addEventListener('click', () => { if (at < deck.length - 1) { at++; showCard(); } });
+    q('[data-iv-prev]').addEventListener('click', () => { if (at > 0) { at--; showCard(); } });
+    q('[data-iv-shuffle]').addEventListener('click', () => {
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      at = 0; showCard();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (mode !== 'cards' || (event.target as HTMLElement).closest('input, select, textarea')) return;
+      const rtl = lang === 'ar';
+      if (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) q('[data-iv-next]').click();
+      if (event.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) q('[data-iv-prev]').click();
+      if (event.key === ' ' && !reveal.hidden) { event.preventDefault(); reveal.click(); }
+    });
+    const modeButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-iv-mode]')];
+    function setMode(next: 'list' | 'cards') {
+      mode = next;
+      for (const button of modeButtons) {
+        const on = button.dataset.ivMode === next;
+        button.setAttribute('aria-pressed', String(on));
+        button.classList.toggle('lms-btn--light', !on);
+      }
+      list.hidden = next === 'cards';
+      flash.hidden = next !== 'cards';
+      openButton.hidden = next === 'cards';
+      if (next === 'cards') resetDeck();
+    }
+    modeButtons.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.ivMode as 'list' | 'cards')));
+
+    paintMarks();
+    applyFilters(false);
+
+    if (!sb) return;
+
+    // Questions edited in the admin panel replace the built-in bank.
+    const res = await sb.from('interview_questions').select('*').eq('published', true).order('level').order('sort').order('ref');
+    if (!res.error && res.data && res.data.length) {
+      const rows = res.data as IvRow[];
+      for (const level of ivLevels) {
+        const group = list.querySelector<HTMLElement>(`[data-iv-group="${level}"]`);
+        if (!group) continue;
+        const html = rows.filter((row) => row.level === level).map((row) => cardHtml(row, lang, lessons)).join('');
+        group.innerHTML = `<h2>${levelName(lang, level)}</h2><p class="lms-muted">${levelNote(lang, level)}</p>${html}`;
+      }
+      for (const level of ivLevels) {
+        const box = root.querySelector<HTMLElement>(`[data-iv-level-stat="${level}"]`);
+        if (box) box.hidden = !rows.some((row) => row.level === level);
+      }
+      paintMarks();
+      applyFilters(false);
+    }
+
+    const { data } = await sb.auth.getSession();
+    userId = data.session?.user.id ?? null;
+    if (!userId) return;
+    const mine = await sb.from('interview_progress').select('ref, status');
+    if (mine.error) return;
+    const cloud = new Map((mine.data as { ref: string; status: IvStatus }[]).map((row) => [row.ref, row.status]));
+    // Marks made on this device before signing in go to the account once.
+    const pending = [...marks].filter(([ref]) => !cloud.has(ref)).map(([ref, status]) => ({ user_id: userId!, ref, status }));
+    if (pending.length) await sb.from('interview_progress').upsert(pending);
+    for (const [ref, status] of cloud) marks.set(ref, status);
+    saveLocal();
+    q('[data-iv-saved]').textContent = T.progressCloud;
+    paintMarks();
+    applyFilters(false, false);
+  }
+  start();
+</script>
