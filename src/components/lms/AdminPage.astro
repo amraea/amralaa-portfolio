@@ -43,7 +43,7 @@ const tabs = Object.entries(L.tabs);
 <script>
   import { supabase, el } from '../../lib/comments-client';
   import {
-    lmsText, myRole, missingSetup, pick, wireSignIn, formatDate, downloadCsv, parseCsv, readQuestionRow, csvTemplateHeader, trueFalse,
+    lmsText, myRole, missingSetup, pick, wireSignIn, formatDate, downloadCsv, parseCsv, readQuestionRow, csvTemplateHeader, trueFalse, rightChoices,
     type LmsLang, type Account, type Topic, type Question, type Exam, type Attempt, type Role, type Choice,
   } from '../../lib/lms';
 
@@ -195,6 +195,7 @@ const tabs = Object.entries(L.tabs);
       importRow.append(file, button(L.importBtn, () => runImport(), 'lms-btn lms-btn--light'), button(L.template, () => downloadCsv('question-bank-template.csv', [
         csvTemplateHeader,
         ['GL postings', 'mcq', 'Which transaction posts a G/L document?', 'ما المعاملة التي ترحل مستند دفتر أستاذ؟', 'FB50 || FB50', 'FS00 || FS00', 'OB52 || OB52', '', '', '', 'A', 'FB50 is G/L account document entry.', 'FB50 هي إدخال مستند حساب أستاذ.'],
+        ['GL postings', 'multi', 'Which two items are master data?', 'أي عنصرين من البيانات الرئيسية؟', 'G/L account || حساب الأستاذ', 'Journal entry || قيد يومية', 'Business partner || شريك العمل', 'Posting date || تاريخ الترحيل', '', '', 'A,C', '', ''],
         ['GL postings', 'tf', 'A posting period must be open to post a document.', 'يجب أن تكون فترة الترحيل مفتوحة لترحيل مستند.', '', '', '', '', '', '', 'TRUE', '', ''],
       ])));
       importCard.append(importRow, importStatus);
@@ -231,11 +232,13 @@ const tabs = Object.entries(L.tabs);
       function editor(question: Question | null) {
         const form = el('form', { class: 'lms-card lms-form' });
         const topic = select(topics.map((item) => [String(item.id), pick(lang, item.title_en, item.title_ar)]), String(question?.topic_id ?? (questionTopic || topics[0].id)));
-        const kind = select([['mcq', L.mcq], ['tf', L.tf]], question?.kind ?? 'mcq');
+        const kind = select([['mcq', L.mcq], ['multi', L.multi], ['tf', L.tf]], question?.kind ?? 'mcq');
         const bodyEn = area(question?.body_en ?? '');
         const bodyAr = area(question?.body_ar ?? '');
         const choices = area((question?.choices ?? []).map((choice) => choice.ar ? `${choice.en} || ${choice.ar}` : choice.en).join('\n'), '5');
         const correct = el('select') as HTMLSelectElement;
+        const correctMany = el('div', { class: 'lms-checks' });
+        let manyKeep = new Set<number>(question ? rightChoices(question) : []);
         const expEn = area(question?.explanation_en ?? '', '2');
         const expAr = area(question?.explanation_ar ?? '', '2');
         const active = el('input', { type: 'checkbox' }) as HTMLInputElement;
@@ -247,11 +250,24 @@ const tabs = Object.entries(L.tabs);
         });
         const refreshCorrect = () => {
           const keep = correct.value || String(question?.correct ?? 0);
+          const many = kind.value === 'multi';
           choiceField.hidden = kind.value === 'tf';
-          correct.replaceChildren(...readChoices().map((choice, index) => el('option', { value: String(index) }, `${String.fromCharCode(65 + index)}. ${pick(lang, choice.en, choice.ar)}`)));
+          correctField.hidden = many;
+          manyField.hidden = !many;
+          const labelOf = (choice: Choice, index: number) => `${String.fromCharCode(65 + index)}. ${pick(lang, choice.en, choice.ar)}`;
+          correct.replaceChildren(...readChoices().map((choice, index) => el('option', { value: String(index) }, labelOf(choice, index))));
           correct.value = keep;
           if (!correct.value) correct.value = '0';
+          correctMany.replaceChildren(...readChoices().map((choice, index) => {
+            const box = el('input', { type: 'checkbox', value: String(index) }) as HTMLInputElement;
+            box.checked = manyKeep.has(index);
+            box.addEventListener('change', () => { manyKeep = new Set([...correctMany.querySelectorAll<HTMLInputElement>('input:checked')].map((item) => Number(item.value))); });
+            const label = el('label', { class: 'lms-check', dir: 'auto' }); label.append(box, ` ${labelOf(choice, index)}`);
+            return label;
+          }));
         };
+        const correctField = field(L.correct, correct);
+        const manyField = field(L.correctMany, correctMany);
         kind.addEventListener('change', refreshCorrect);
         choices.addEventListener('input', refreshCorrect);
         refreshCorrect();
@@ -261,12 +277,15 @@ const tabs = Object.entries(L.tabs);
         const grid3 = el('div', { class: 'lms-grid2' }); grid3.append(field(L.explanationEn, expEn), field(L.explanationAr, expAr));
         const actions = el('div', { class: 'lms-row' });
         actions.append(el('button', { type: 'submit', class: 'lms-btn' }, L.saveQuestion), button(L.cancel, () => editorBox.replaceChildren()));
-        form.append(grid, grid2, choiceField, field(L.correct, correct), grid3, activeLabel, actions);
+        form.append(grid, grid2, choiceField, correctField, manyField, grid3, activeLabel, actions);
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
+          const set = [...manyKeep].filter((index) => index < readChoices().length).sort((a, b) => a - b);
+          if (kind.value === 'multi' && set.length < 2) { say(`${L.failedSave} ${L.correctMany}`); return; }
           const row = {
             topic_id: Number(topic.value), kind: kind.value, body_en: bodyEn.value.trim() || bodyAr.value.trim(), body_ar: bodyAr.value.trim(),
-            choices: readChoices(), correct: Number(correct.value), explanation_en: expEn.value.trim(), explanation_ar: expAr.value.trim(), active: active.checked,
+            choices: readChoices(), correct: kind.value === 'multi' ? set[0] : Number(correct.value), correct_set: kind.value === 'multi' ? set : null,
+            explanation_en: expEn.value.trim(), explanation_ar: expAr.value.trim(), active: active.checked,
           };
           const { error } = question ? await sb!.from('questions').update(row).eq('id', question.id) : await sb!.from('questions').insert(row);
           if (error) { say(`${L.failedSave} ${error.message}`); return; }
@@ -278,7 +297,7 @@ const tabs = Object.entries(L.tabs);
       }
 
       const rows = list.map((question) => {
-        const answer = question.choices[question.correct];
+        const answer = rightChoices(question).map((index) => question.choices[index]).filter(Boolean).map((choice) => pick(lang, choice.en, choice.ar)).join(' · ');
         const tools = el('span', { class: 'lms-row' });
         tools.append(button(L.edit, () => editor(question)), button(L.del, async () => {
           if (!window.confirm(L.confirmDelete)) return;
@@ -287,7 +306,7 @@ const tabs = Object.entries(L.tabs);
           questionsPanel();
         }, 'lms-link lms-link--danger'));
         const body = el('span', { dir: 'auto' }, pick(lang, question.body_en, question.body_ar));
-        const tr = cells(topicName(question.topic_id), question.kind === 'tf' ? L.tf : L.mcq, body, answer ? pick(lang, answer.en, answer.ar) : '', question.active ? L.active : L.inactive, tools);
+        const tr = cells(topicName(question.topic_id), question.kind === 'tf' ? L.tf : question.kind === 'multi' ? L.multi : L.mcq, body, answer, question.active ? L.active : L.inactive, tools);
         if (!question.active) tr.classList.add('is-muted');
         return tr;
       });
@@ -304,12 +323,14 @@ const tabs = Object.entries(L.tabs);
       const counts = await sb!.from('questions').select('topic_id').eq('active', true);
       const per = new Map<number, number>();
       for (const row of (counts.data ?? []) as { topic_id: number }[]) per.set(row.topic_id, (per.get(row.topic_id) ?? 0) + 1);
+      const allActive = (counts.data ?? []).length;
       const editorBox = el('div');
       function editor(exam: Exam | null) {
         const form = el('form', { class: 'lms-card lms-form' });
-        const topic = select(topics.map((item) => [String(item.id), pick(lang, item.title_en, item.title_ar)]), String(exam?.topic_id ?? topics[0].id));
+        const topic = select([['', L.wholeCourse], ...topics.map((item) => [String(item.id), pick(lang, item.title_en, item.title_ar)] as [string, string])],
+          exam ? (exam.topic_id === null ? '' : String(exam.topic_id)) : String(topics[0].id));
         const help = el('p', { class: 'lms-muted' });
-        const showHelp = () => { help.textContent = L.activeQ(per.get(Number(topic.value)) ?? 0); };
+        const showHelp = () => { help.textContent = L.activeQ(topic.value ? per.get(Number(topic.value)) ?? 0 : allActive); };
         topic.addEventListener('change', showHelp); showHelp();
         const tEn = input({ required: '', maxlength: '200' }, exam?.title_en ?? '');
         const tAr = input({ maxlength: '200', dir: 'rtl' }, exam?.title_ar ?? '');
@@ -327,7 +348,7 @@ const tabs = Object.entries(L.tabs);
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
           const row = {
-            topic_id: Number(topic.value), title_en: tEn.value.trim(), title_ar: tAr.value.trim(), question_count: Number(count.value),
+            topic_id: topic.value ? Number(topic.value) : null, title_en: tEn.value.trim(), title_ar: tAr.value.trim(), question_count: Number(count.value),
             time_limit_min: Number(minutes.value), pass_percent: Number(pass.value), max_attempts: tries.value ? Number(tries.value) : null, published: published.checked,
           };
           const { error } = exam ? await sb!.from('exams').update(row).eq('id', exam.id) : await sb!.from('exams').insert(row);
@@ -346,8 +367,8 @@ const tabs = Object.entries(L.tabs);
           examsPanel();
         }, 'lms-link lms-link--danger'));
         const state = el('span', { class: `lms-pill ${exam.published ? 'lms-pill--ok' : ''}` }, exam.published ? L.published : L.draft);
-        return cells(pick(lang, exam.title_en, exam.title_ar), topicName(exam.topic_id),
-          `${exam.question_count} / ${per.get(exam.topic_id) ?? 0}`, L.minutes(exam.time_limit_min), `${exam.pass_percent}%`, exam.max_attempts ? String(exam.max_attempts) : '∞', state, tools);
+        return cells(pick(lang, exam.title_en, exam.title_ar), exam.topic_id === null ? L.wholeCourse : topicName(exam.topic_id),
+          `${exam.question_count} / ${exam.topic_id === null ? allActive : per.get(exam.topic_id) ?? 0}`, L.minutes(exam.time_limit_min), `${exam.pass_percent}%`, exam.max_attempts ? String(exam.max_attempts) : '∞', state, tools);
       });
       panel.replaceChildren(button(L.newExam, () => editor(null), 'lms-btn'), editorBox,
         table([L.exam, L.topic, L.qCount, L.timeLimit, L.passPercent, L.maxAttempts.replace(/ \(.*\)/, ''), L.status, L.actions], rows));

@@ -49,8 +49,9 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
   import { supabase, el } from '../../lib/comments-client';
   import { lmsText, myRole, missingSetup, pick, wireSignIn, type LmsLang, type Exam, type Attempt, type Topic, type Choice } from '../../lib/lms';
 
-  interface RunQuestion { id: number; kind: string; body_en: string; body_ar: string; choices: Choice[] }
-  interface Run { attempt_id: number; deadline: string; answers: Record<string, number>; questions: RunQuestion[] }
+  interface RunQuestion { id: number; kind: string; body_en: string; body_ar: string; choices: Choice[]; pick?: number }
+  type Answer = number | number[];
+  interface Run { attempt_id: number; deadline: string; answers: Record<string, Answer>; questions: RunQuestion[] }
   interface Graded { score: number; total: number; percent: number; passed: boolean; review: { id: number; right: boolean }[] }
 
   async function start() {
@@ -94,7 +95,7 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
       const left = exam.max_attempts === null ? null : Math.max(0, exam.max_attempts - tries.length);
       const card = el('article', { class: 'lms-card lms-exam' });
       const meta = el('ul', { class: 'lms-meta' });
-      meta.append(el('li', {}, topicName.get(exam.topic_id) ?? ''), el('li', {}, L.questions(exam.question_count)),
+      meta.append(el('li', {}, exam.topic_id === null ? L.wholeCourse : topicName.get(exam.topic_id) ?? ''), el('li', {}, L.questions(exam.question_count)),
         el('li', {}, L.minutes(exam.time_limit_min)), el('li', {}, L.passMark(exam.pass_percent)));
       if (left !== null) meta.append(el('li', {}, L.attemptsLeft(left)));
       card.append(el('h2', {}, pick(lang, exam.title_en, exam.title_ar)), meta);
@@ -119,16 +120,28 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
       const form = q<HTMLFormElement>('[data-run]');
       form.hidden = false;
       q('[data-run-title]').textContent = exam ? pick(lang, exam.title_en, exam.title_ar) : '';
-      const answers: Record<string, number> = { ...(run.answers ?? {}) };
+      const answers: Record<string, Answer> = { ...(run.answers ?? {}) };
+      const answered = (question: RunQuestion) => {
+        const value = answers[question.id];
+        return Array.isArray(value) ? value.length > 0 : value !== undefined;
+      };
       q('[data-questions]').replaceChildren(...run.questions.map((question, index) => {
         const card = el('div', { class: 'lms-card lms-q', id: `q-${question.id}` });
         const set = el('fieldset');
         set.append(el('legend', { dir: 'auto' }, `${index + 1}. ${pick(lang, question.body_en, question.body_ar)}`));
+        const multi = question.kind === 'multi';
+        if (multi) set.append(el('p', { class: 'lms-muted' }, L.chooseN(question.pick ?? 2)));
         question.choices.forEach((choice, choiceIndex) => {
           const label = el('label', { dir: 'auto' });
-          const input = el('input', { type: 'radio', name: `q${question.id}`, value: String(choiceIndex) }) as HTMLInputElement;
-          input.checked = answers[question.id] === choiceIndex;
-          input.addEventListener('change', () => { answers[question.id] = choiceIndex; queueSave(); });
+          const input = el('input', { type: multi ? 'checkbox' : 'radio', name: `q${question.id}`, value: String(choiceIndex) }) as HTMLInputElement;
+          const current = answers[question.id];
+          input.checked = Array.isArray(current) ? current.includes(choiceIndex) : current === choiceIndex;
+          input.addEventListener('change', () => {
+            if (multi) {
+              answers[question.id] = [...set.querySelectorAll<HTMLInputElement>('input:checked')].map((box) => Number(box.value));
+            } else answers[question.id] = choiceIndex;
+            queueSave();
+          });
           label.append(input, el('span', {}, pick(lang, choice.en, choice.ar)));
           set.append(label);
         });
@@ -172,7 +185,7 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const missing = run.questions.filter((question) => answers[question.id] === undefined).length;
+        const missing = run.questions.filter((question) => !answered(question)).length;
         const ask = missing ? `${L.unanswered(missing)}\n${L.confirmSubmit}` : L.confirmSubmit;
         if (window.confirm(ask)) submit();
       });
@@ -187,9 +200,10 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
         q('[data-review]').replaceChildren(...run.questions.map((question, index) => {
           const ok = right.get(question.id) === true;
           const card = el('div', { class: `lms-card lms-q ${ok ? 'is-right' : 'is-wrong'}` });
-          const chosen = answers[question.id];
+          const given = answers[question.id];
+          const chosen = (Array.isArray(given) ? given : given === undefined ? [] : [given]).filter((choiceIndex) => question.choices[choiceIndex]);
           card.append(el('p', { dir: 'auto' }, `${index + 1}. ${pick(lang, question.body_en, question.body_ar)}`));
-          if (chosen !== undefined) card.append(el('p', { class: 'lms-muted', dir: 'auto' }, pick(lang, question.choices[chosen].en, question.choices[chosen].ar)));
+          if (chosen.length) card.append(el('p', { class: 'lms-muted', dir: 'auto' }, chosen.map((choiceIndex) => pick(lang, question.choices[choiceIndex].en, question.choices[choiceIndex].ar)).join(' · ')));
           card.append(el('p', {}, ''));
           card.lastElementChild!.append(el('span', { class: `lms-pill ${ok ? 'lms-pill--ok' : 'lms-pill--bad'}` }, ok ? L.right : L.wrong));
           return card;

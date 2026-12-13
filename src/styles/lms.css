@@ -33,6 +33,8 @@
 .lms-form { display: grid; gap: 10px; }
 .lms-form label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
 .lms-form .lms-check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.lms-checks { display: grid; gap: 6px; }
+.lms-q fieldset > .lms-muted { margin: -4px 0 2px; font-size: .92em; }
 .lms-grid2 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .lms-exams { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .lms-exam h2 { font-size: 1.1rem; }

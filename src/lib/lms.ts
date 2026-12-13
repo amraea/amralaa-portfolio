@@ -8,11 +8,11 @@ export type Role = 'admin' | 'instructor' | 'student' | 'blocked';
 export interface Choice { en: string; ar?: string }
 export interface Topic { id: number; title_en: string; title_ar: string; sort: number }
 export interface Question {
-  id: number; topic_id: number; kind: 'mcq' | 'tf'; body_en: string; body_ar: string; choices: Choice[];
-  correct: number; explanation_en: string; explanation_ar: string; active: boolean; created_at: string;
+  id: number; topic_id: number; kind: 'mcq' | 'tf' | 'multi'; body_en: string; body_ar: string; choices: Choice[];
+  correct: number; correct_set: number[] | null; explanation_en: string; explanation_ar: string; active: boolean; created_at: string;
 }
 export interface Exam {
-  id: number; topic_id: number; title_en: string; title_ar: string; question_count: number;
+  id: number; topic_id: number | null; title_en: string; title_ar: string; question_count: number;
   time_limit_min: number; pass_percent: number; max_attempts: number | null; published: boolean;
 }
 export interface Attempt {
@@ -67,6 +67,9 @@ export function parseCsv(text: string): string[][] {
   let cell = '';
   let quoted = false;
   const src = text.replace(/^﻿/, '');
+  // Excel in some regions saves with semicolons; decide from the header line.
+  const firstLine = src.split(/\r?\n/, 1)[0] ?? '';
+  const sep = !firstLine.includes(',') && firstLine.includes(';') ? ';' : ',';
   for (let i = 0; i < src.length; i++) {
     const ch = src[i];
     if (quoted) {
@@ -74,7 +77,7 @@ export function parseCsv(text: string): string[][] {
       else if (ch === '"') quoted = false;
       else cell += ch;
     } else if (ch === '"') quoted = true;
-    else if (ch === ',' || ch === ';' && !src.includes(',')) { row.push(cell); cell = ''; }
+    else if (ch === sep) { row.push(cell); cell = ''; }
     else if (ch === '\n' || ch === '\r') {
       if (ch === '\r' && src[i + 1] === '\n') i++;
       row.push(cell); cell = '';
@@ -91,14 +94,19 @@ export const csvTemplateHeader = ['topic', 'type', 'question_en', 'question_ar',
 
 export interface ParsedQuestion { topic: string; row: Omit<Question, 'id' | 'topic_id' | 'created_at'> }
 
+/** The right choices of a question, as indexes. */
+export const rightChoices = (question: Pick<Question, 'kind' | 'correct' | 'correct_set'>) =>
+  question.kind === 'multi' && question.correct_set?.length ? question.correct_set : [question.correct];
+
 /**
  * Reads one CSV row in the template format. A choice cell may hold "English || العربية".
  * correct is a letter (A to F) or a number from 1; for type tf it may be TRUE or FALSE.
+ * Several right answers are written "A,C" (or "1,3") and make the question type multi.
  */
 export function readQuestionRow(cells: string[], header: string[]): ParsedQuestion | string {
   const get = (name: string) => (cells[header.indexOf(name)] ?? '').trim();
   const topic = get('topic');
-  const kind = /^(tf|true ?\/ ?false|true_false)$/i.test(get('type')) ? 'tf' : 'mcq';
+  let kind: Question['kind'] = /^(tf|true ?\/ ?false|true_false)$/i.test(get('type')) ? 'tf' : 'mcq';
   const body_en = get('question_en');
   const body_ar = get('question_ar');
   if (!topic) return 'topic is empty';
@@ -112,17 +120,25 @@ export function readQuestionRow(cells: string[], header: string[]): ParsedQuesti
     });
     if (choices.length < 2) return 'needs at least two choices';
   }
-  const raw = get('correct').toUpperCase();
-  let correct = -1;
-  if (kind === 'tf' && /^(TRUE|T|صح|صحيح)$/.test(raw)) correct = 0;
-  else if (kind === 'tf' && /^(FALSE|F|خطأ|خطا)$/.test(raw)) correct = 1;
-  else if (/^[A-F]$/.test(raw)) correct = raw.charCodeAt(0) - 65;
-  else if (/^\d+$/.test(raw)) correct = Number(raw) - 1;
-  if (correct < 0 || correct >= choices.length) return 'correct answer is missing or out of range';
+  const raw = get('correct').toUpperCase().replace(/\s+/g, '');
+  const parts = raw.split(/[,;+&/]/).filter(Boolean);
+  const indexOf = (part: string) => {
+    if (kind === 'tf' && /^(TRUE|T|صح|صحيح)$/.test(part)) return 0;
+    if (kind === 'tf' && /^(FALSE|F|خطأ|خطا)$/.test(part)) return 1;
+    if (/^[A-F]$/.test(part)) return part.charCodeAt(0) - 65;
+    if (/^\d+$/.test(part)) return Number(part) - 1;
+    return -1;
+  };
+  const set = [...new Set(parts.map(indexOf))];
+  if (!set.length || set.some((index) => index < 0 || index >= choices.length)) return 'correct answer is missing or out of range';
+  if (set.length > 1 && kind === 'tf') return 'a true or false question has one answer';
+  if (set.length > 1) kind = 'multi';
+  else if (kind === 'mcq' && /^multi/i.test(get('type'))) return 'a multi question needs two or more right answers';
+  const correct = set[0];
   return {
     topic,
     row: {
-      kind, body_en: body_en || body_ar, body_ar, choices, correct,
+      kind, body_en: body_en || body_ar, body_ar, choices, correct, correct_set: kind === 'multi' ? set : null,
       explanation_en: get('explanation_en'), explanation_ar: get('explanation_ar'), active: true,
     },
   };
@@ -177,6 +193,8 @@ const en = {
   submit: 'Submit answers',
   confirmSubmit: 'Submit your answers now? You cannot change them after this.',
   unanswered: (n: number) => `${n} questions have no answer yet.`,
+  chooseN: (n: number) => `Choose ${n} answers.`,
+  wholeCourse: 'Whole course',
   timeUp: 'Time is up. Your saved answers were submitted.',
   resultTitle: 'Your result',
   score: (s: number, t: number, p: number) => `${s} of ${t} correct (${p}%)`,
@@ -196,13 +214,13 @@ const en = {
   topicEn: 'Title (English)', topicAr: 'Title (Arabic)', order: 'Order', add: 'Add', edit: 'Edit', del: 'Delete', cancel: 'Cancel',
   confirmDelete: 'Delete this for good?',
   topicFirst: 'Add a topic first.',
-  allTopics: 'All topics', topic: 'Topic', type: 'Type', mcq: 'Multiple choice', tf: 'True or false',
+  allTopics: 'All topics', topic: 'Topic', type: 'Type', mcq: 'Multiple choice', tf: 'True or false', multi: 'More than one answer',
   bodyEn: 'Question (English)', bodyAr: 'Question (Arabic)',
   choicesHelp: 'One choice per line. Add Arabic after two bars: English || العربية',
-  correct: 'Correct answer', explanationEn: 'Explanation (English, shown to staff only)', explanationAr: 'Explanation (Arabic)',
+  correct: 'Correct answer', correctMany: 'Tick every right answer (two or more)', explanationEn: 'Explanation (English, shown to staff only)', explanationAr: 'Explanation (Arabic)',
   newQuestion: 'New question', saveQuestion: 'Save question',
   importTitle: 'Import from Excel (CSV)',
-  importHelp: 'Save your sheet as CSV UTF-8 with the template columns. Unknown topics are created.',
+  importHelp: 'Save your sheet as CSV UTF-8 with the template columns. Unknown topics are created. For more than one right answer write the letters with a comma, for example A,C.',
   template: 'Download the template',
   importBtn: 'Import file',
   imported: (ok: number, bad: number) => `${ok} questions imported${bad ? `, ${bad} rows skipped` : ''}.`,
@@ -260,6 +278,8 @@ const ar: typeof en = {
   submit: 'سلّم الإجابات',
   confirmSubmit: 'هل تريد تسليم إجاباتك الآن؟ لن تستطيع تعديلها بعد ذلك.',
   unanswered: (n) => `يوجد ${n} سؤال بلا إجابة.`,
+  chooseN: (n) => `اختر ${n} إجابات.`,
+  wholeCourse: 'المنهج كاملًا',
   timeUp: 'انتهى الوقت، وتم تسليم إجاباتك المحفوظة.',
   resultTitle: 'نتيجتك',
   score: (s, t, p) => `${s} صحيحة من ${t} (${p}%)`,
@@ -278,13 +298,13 @@ const ar: typeof en = {
   topicEn: 'العنوان (إنجليزي)', topicAr: 'العنوان (عربي)', order: 'الترتيب', add: 'إضافة', edit: 'تعديل', del: 'حذف', cancel: 'إلغاء',
   confirmDelete: 'هل تريد الحذف نهائيًا؟',
   topicFirst: 'أضف موضوعًا أولًا.',
-  allTopics: 'كل الموضوعات', topic: 'الموضوع', type: 'النوع', mcq: 'اختيار من متعدد', tf: 'صح أو خطأ',
+  allTopics: 'كل الموضوعات', topic: 'الموضوع', type: 'النوع', mcq: 'اختيار من متعدد', tf: 'صح أو خطأ', multi: 'أكثر من إجابة',
   bodyEn: 'السؤال (إنجليزي)', bodyAr: 'السؤال (عربي)',
   choicesHelp: 'كل اختيار في سطر. اكتب العربي بعد خطين: English || العربية',
-  correct: 'الإجابة الصحيحة', explanationEn: 'الشرح (إنجليزي، يظهر للإدارة فقط)', explanationAr: 'الشرح (عربي)',
+  correct: 'الإجابة الصحيحة', correctMany: 'علّم كل الإجابات الصحيحة (اثنتان أو أكثر)', explanationEn: 'الشرح (إنجليزي، يظهر للإدارة فقط)', explanationAr: 'الشرح (عربي)',
   newQuestion: 'سؤال جديد', saveQuestion: 'حفظ السؤال',
   importTitle: 'استيراد من Excel (CSV)',
-  importHelp: 'احفظ الشيت بصيغة CSV UTF-8 بنفس أعمدة القالب. الموضوعات غير الموجودة تُنشأ تلقائيًا.',
+  importHelp: 'احفظ الشيت بصيغة CSV UTF-8 بنفس أعمدة القالب. الموضوعات غير الموجودة تُنشأ تلقائيًا. لأكثر من إجابة صحيحة اكتب الحروف بفاصلة، مثل A,C.',
   template: 'تحميل القالب',
   importBtn: 'استيراد الملف',
   imported: (ok, bad) => `تم استيراد ${ok} سؤال${bad ? `، وتم تخطي ${bad} صف` : ''}.`,
