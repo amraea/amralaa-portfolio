@@ -1,0 +1,52 @@
+/* Accounts, exams and admin pages. */
+.lms { display: grid; gap: 24px; padding-block: clamp(32px, 5vw, 56px); }
+.lms h1 { margin: 0; }
+.lms h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.lms-card { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius, 6px); background: var(--white); }
+.lms-card > p, .lms-card > h2 { margin: 0; }
+.lms-signin { max-width: 560px; }
+.lms-muted { color: var(--muted); font-size: 14px; }
+.lms-or { text-align: center; }
+.lms-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lms-row > input, .lms-row > select { flex: 1 1 200px; }
+.lms input, .lms select, .lms textarea { padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px; font: inherit; color: var(--ink); background: var(--white); }
+.lms textarea { width: 100%; resize: vertical; }
+.lms-btn { justify-self: start; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 4px; font: inherit; font-weight: 650; color: var(--white); background: var(--ink); cursor: pointer; }
+.lms-btn--light { color: var(--ink); background: var(--white); }
+.lms-btn:disabled { opacity: .55; cursor: not-allowed; }
+.lms-link { padding: 0; border: 0; font: inherit; font-size: 14px; color: var(--ink-soft); text-decoration: underline; background: none; cursor: pointer; }
+.lms-link--danger { color: #b42318; }
+.lms-status { min-height: 1.4em; margin: 0; color: var(--ink-soft); font-size: 14px; }
+.lms-note { padding: 12px 14px; border-inline-start: 4px solid #f79009; background: #fffaeb; }
+.lms-table-wrap { overflow-x: auto; }
+.lms-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lms-table th, .lms-table td { padding: 8px 10px; border: 1px solid var(--line); text-align: start; vertical-align: top; }
+.lms-table th { background: #f6f7f9; font-weight: 650; }
+.lms-table tr.is-muted { opacity: .6; }
+.lms-pill { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 12px; font-weight: 650; background: #eef2f6; }
+.lms-pill--ok { color: #067647; background: #dcfae6; }
+.lms-pill--bad { color: #b42318; background: #fee4e2; }
+.lms-pill--warn { color: #93370d; background: #fef0c7; }
+.lms-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+.lms-tabs button { padding: 9px 14px; border: 1px solid transparent; border-bottom: 0; font: inherit; color: var(--ink-soft); background: none; cursor: pointer; }
+.lms-tabs button[aria-selected='true'] { border-color: var(--line); border-radius: 4px 4px 0 0; color: var(--ink); font-weight: 650; background: var(--white); }
+.lms-form { display: grid; gap: 10px; }
+.lms-form label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.lms-form .lms-check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.lms-grid2 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.lms-exams { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.lms-exam h2 { font-size: 1.1rem; }
+.lms-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.lms-timer { position: sticky; top: 8px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); box-shadow: 0 2px 8px rgb(0 0 0 / 6%); }
+.lms-timer strong { font-variant-numeric: tabular-nums; font-size: 1.2rem; }
+.lms-timer.is-low strong { color: #b42318; }
+.lms-q { display: grid; gap: 10px; }
+.lms-q fieldset { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.lms-q legend { margin-bottom: 6px; font-weight: 650; line-height: 1.6; white-space: pre-wrap; }
+.lms-q label { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.lms-q label:has(input:checked) { border-color: var(--ink); background: #f6f7f9; }
+.lms-q.is-right { border-inline-start: 4px solid #12b76a; }
+.lms-q.is-wrong { border-inline-start: 4px solid #f04438; }
+.lms-score { font-size: 1.4rem; font-weight: 700; }
+.lms-bar { height: 8px; border-radius: 99px; background: #eef2f6; overflow: hidden; }
+.lms-bar > i { display: block; height: 100%; background: var(--teal, #0e7490); }

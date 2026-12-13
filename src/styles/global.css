@@ -565,3 +565,10 @@ html[lang="ar"] p, html[lang="ar"] li { line-height: 1.8; }
 .desktop-nav .nav-search, .mobile-actions .nav-search { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; background: var(--white); }
 .desktop-nav .nav-search:hover, .mobile-actions .nav-search:hover { border-color: var(--accent); color: var(--accent-deep); }
 .mobile-actions .nav-search--icon { padding: 8px; }
+
+/* Account icon beside search; switch to the mobile menu a little earlier now the nav has more links. */
+.desktop-nav .nav-search--icon { padding: 8px; }
+@media (max-width: 960px) {
+  .desktop-nav { display: none; }
+  .mobile-actions { display: flex; }
+}

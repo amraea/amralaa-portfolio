@@ -4,7 +4,7 @@ import { localePath, t, type Lang } from '../i18n';
 interface Props {
   name?: string;
   base?: string;
-  current?: 'home' | 'blog' | 'learn' | 'build';
+  current?: 'home' | 'blog' | 'learn' | 'build' | 'exams';
   lang?: Lang;
   /** Address of this page in the other language. */
   altHref?: string;
@@ -18,10 +18,13 @@ const links = [
   { href: localePath(lang, '/blog/'), label: text.nav.blog, key: 'blog' },
   { href: localePath(lang, '/learn/'), label: text.nav.learn, key: 'learn' },
   { href: localePath(lang, '/build/'), label: text.nav.build, key: 'build' },
+  { href: localePath(lang, '/exams/'), label: text.nav.exams, key: 'exams' },
 ];
 const switchHref = altHref ?? (lang === 'ar' ? '/' : '/ar/');
 const switchLang = lang === 'ar' ? 'en' : 'ar';
 const searchHref = localePath(lang, '/search/');
+const accountHref = localePath(lang, '/account/');
+const accountIcon = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
 ---
 
 <header class="site-header">
@@ -33,11 +36,13 @@ const searchHref = localePath(lang, '/search/');
     <nav class="desktop-nav" aria-label={text.nav.mainNav}>
       {links.map((link) => <a class="nav-section" href={link.href} aria-current={current === link.key ? 'page' : undefined}>{link.label}</a>)}
       <a class="nav-search" href={searchHref} aria-label={text.nav.searchLabel} title={text.nav.searchLabel}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>{text.nav.search}</span></a>
+      <a class="nav-search nav-search--icon" href={accountHref} aria-label={text.nav.account} title={text.nav.account} set:html={accountIcon} />
       <a class="nav-lang" href={switchHref} hreflang={switchLang} lang={switchLang} aria-label={text.nav.switchLabel}>{text.nav.switchTo}</a>
       <a class="nav-cv" href="/assets/cv.pdf" download>{text.nav.cv} <span aria-hidden="true">↓</span></a>
     </nav>
     <div class="mobile-actions">
       <a class="nav-search nav-search--icon" href={searchHref} aria-label={text.nav.searchLabel} title={text.nav.searchLabel}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="nav-search nav-search--icon" href={accountHref} aria-label={text.nav.account} title={text.nav.account} set:html={accountIcon} />
       <a class="nav-lang" href={switchHref} hreflang={switchLang} lang={switchLang} aria-label={text.nav.switchLabel}>{text.nav.switchTo}</a>
       <details class="mobile-nav">
         <summary aria-label={text.nav.openMenu}><span>{text.nav.menu}</span><span class="mobile-nav__icon" aria-hidden="true"><i></i><i></i></span></summary>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SignInBox from './SignInBox.astro';
+import { lmsText, type LmsLang } from '../../lib/lms';
+import { localePath } from '../../i18n';
+import { project, projectHref, projectSlug } from '../../lib/build';
+import '../../styles/lms.css';
+
+interface Props { lang: LmsLang }
+const { lang } = Astro.props;
+const L = lmsText(lang);
+const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+const alternates = { en: '/account/', ar: '/ar/account/' };
+---
+<BaseLayout title={`${L.accountTitle} | Amr Alaa`} description={L.signInIntro} canonicalURL={null} noindex lang={lang}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} altHref={lang === 'ar' ? alternates.en : alternates.ar} />
+    <main class="page-width lms" data-account data-lang={lang} data-total={project.steps.length} data-project={projectSlug}
+      data-exams={localePath(lang, '/exams/')} data-admin={localePath(lang, '/admin/')}>
+      <h1>{L.accountTitle}</h1>
+      {enabled ? (
+        <>
+          <p class="lms-status" data-note>{L.loading}</p>
+          <SignInBox lang={lang} id="account-email" />
+          <div data-body hidden class="lms">
+            <section class="lms-card">
+              <p><span>{L.signedInAs}</span> <strong data-email dir="ltr"></strong> · <span>{L.role}</span>: <span class="lms-pill" data-role></span></p>
+              <form class="lms-row" data-name-form>
+                <label class="sr-only" for="account-name">{L.displayName}</label>
+                <input id="account-name" maxlength="80" placeholder={L.displayName} />
+                <button type="submit" class="lms-btn lms-btn--light">{L.save}</button>
+              </form>
+              <p class="lms-row"><button type="button" class="lms-link" data-signout>{L.signOut}</button> <a class="lms-link" data-admin-link hidden>{L.goAdmin}</a></p>
+              <p class="lms-status" data-name-status role="status"></p>
+            </section>
+            <section class="lms-card">
+              <h2>{L.progressTitle}</h2>
+              <p data-progress>{L.progressNone}</p>
+              <div class="lms-bar" aria-hidden="true"><i data-progress-bar style="width:0"></i></div>
+              <p><a href={projectHref(lang)}>{L.openPractice}</a></p>
+            </section>
+            <section class="lms-card">
+              <h2>{L.resultsTitle}</h2>
+              <p data-results-empty>{L.resultsNone}</p>
+              <div class="lms-table-wrap"><table class="lms-table" data-results hidden>
+                <thead><tr><th>{L.exam}</th><th>{L.started}</th><th>{L.result}</th></tr></thead>
+                <tbody></tbody>
+              </table></div>
+              <p><a data-exams-link>{L.goExams}</a></p>
+            </section>
+          </div>
+        </>
+      ) : <p>{L.notEnabled}</p>}
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase, el } from '../../lib/comments-client';
+  import { lmsText, myRole, missingSetup, pick, formatDate, wireSignIn, type LmsLang, type Attempt, type Exam } from '../../lib/lms';
+
+  async function start() {
+    const root = document.querySelector<HTMLElement>('[data-account]');
+    const sb = supabase();
+    if (!root || !sb) return;
+    const lang = root.dataset.lang as LmsLang;
+    const L = lmsText(lang);
+    const q = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const note = q('[data-note]');
+    q<HTMLAnchorElement>('[data-exams-link]').href = root.dataset.exams!;
+    wireSignIn(q('[data-signin]'), sb, lang);
+
+    const { data } = await sb.auth.getSession();
+    const user = data.session?.user;
+    if (!user) { note.hidden = true; q('[data-signin]').hidden = false; return; }
+    note.hidden = true;
+    q('[data-body]').hidden = false;
+    q('[data-email]').textContent = user.email ?? '';
+    q('[data-signout]').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+
+    const role = await myRole(sb);
+    const roleBox = q('[data-role]');
+    roleBox.textContent = role ? L.roles[role] : L.roles.student;
+    if (role === 'blocked') { roleBox.classList.add('lms-pill--bad'); note.hidden = false; note.textContent = L.blocked; }
+    if (role === 'admin' || role === 'instructor') {
+      const link = q<HTMLAnchorElement>('[data-admin-link]');
+      link.href = root.dataset.admin!;
+      link.hidden = false;
+    }
+
+    const nameInput = q<HTMLInputElement>('#account-name');
+    const { data: profile } = await sb.from('profiles').select('display_name').eq('id', user.id).maybeSingle();
+    nameInput.value = profile?.display_name ?? '';
+    q<HTMLFormElement>('[data-name-form]').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const value = nameInput.value.trim();
+      if (!value) return;
+      const { error } = await sb.from('profiles').update({ display_name: value }).eq('id', user.id);
+      q('[data-name-status]').textContent = error ? L.failedSave : L.saved;
+    });
+
+    const total = Number(root.dataset.total);
+    const { data: progress } = await sb.from('build_progress').select('data').eq('user_id', user.id).eq('project', root.dataset.project!).maybeSingle();
+    const steps = (progress?.data as { steps?: Record<string, { d?: 1 }> } | null)?.steps ?? {};
+    const done = Object.values(steps).filter((step) => step.d).length;
+    if (done) {
+      q('[data-progress]').textContent = L.progressSteps(done, total);
+      q('[data-progress-bar]').style.width = `${Math.min(100, Math.round((100 * done) / total))}%`;
+    }
+
+    const attempts = await sb.from('attempts').select('id, exam_id, started_at, submitted_at, score, total, percent, passed')
+      .eq('user_id', user.id).order('started_at', { ascending: false }).limit(100);
+    if (attempts.error) {
+      if (missingSetup(attempts.error)) q('[data-results-empty]').textContent = L.needSetup;
+      return;
+    }
+    const rows = (attempts.data ?? []) as Attempt[];
+    if (!rows.length) return;
+    const { data: exams } = await sb.from('exams').select('id, title_en, title_ar').in('id', [...new Set(rows.map((row) => row.exam_id))]);
+    const titles = new Map(((exams ?? []) as Exam[]).map((exam) => [exam.id, pick(lang, exam.title_en, exam.title_ar)]));
+    q('[data-results-empty]').hidden = true;
+    const table = q<HTMLTableElement>('[data-results]');
+    table.hidden = false;
+    table.tBodies[0].replaceChildren(...rows.map((row) => {
+      const result = el('td');
+      if (row.submitted_at === null) result.append(el('span', { class: 'lms-pill lms-pill--warn' }, L.inProgress));
+      else {
+        result.append(`${L.score(row.score ?? 0, row.total ?? 0, row.percent ?? 0)} `,
+          el('span', { class: `lms-pill ${row.passed ? 'lms-pill--ok' : 'lms-pill--bad'}` }, row.passed ? L.passed : L.failed));
+      }
+      const tr = el('tr');
+      tr.append(el('td', {}, titles.get(row.exam_id) ?? `#${row.exam_id}`), el('td', {}, formatDate(row.started_at, lang)), result);
+      return tr;
+    }));
+  }
+  start();
+</script>

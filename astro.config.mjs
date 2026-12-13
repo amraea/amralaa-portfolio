@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://amralaa.site',
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404.html') && !page.includes('/comments-admin') && !page.includes('/auth/callback') })],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/404.html') && !page.includes('/comments-admin') && !page.includes('/auth/callback') && !/\/(ar\/)?(account|exams|admin)\/$/.test(new URL(page).pathname) })],
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
