@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SignInBox from './SignInBox.astro';
+import { lmsText, type LmsLang } from '../../lib/lms';
+import '../../styles/lms.css';
+
+interface Props { lang: LmsLang }
+const { lang } = Astro.props;
+const L = lmsText(lang);
+const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+const alternates = { en: '/exams/', ar: '/ar/exams/' };
+---
+<BaseLayout title={`${L.examsTitle} | Amr Alaa`} description={L.examsIntro} canonicalURL={null} noindex lang={lang}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} current="exams" altHref={lang === "ar" ? alternates.en : alternates.ar} />
+    <main class="page-width lms" data-exams data-lang={lang}>
+      <h1>{L.examsTitle}</h1>
+      <p>{L.examsIntro}</p>
+      {enabled ? (
+        <>
+          <p class="lms-status" data-note role="status">{L.loading}</p>
+          <SignInBox lang={lang} id="exams-email" />
+          <div class="lms-exams" data-list hidden></div>
+          <form class="lms" data-run hidden>
+            <div class="lms-timer"><span data-run-title></span><span>{L.timeLeft}: <strong data-clock>--:--</strong></span></div>
+            <div class="lms" data-questions></div>
+            <p class="lms-status" data-run-status role="status"></p>
+            <button type="submit" class="lms-btn">{L.submit}</button>
+          </form>
+          <section class="lms" data-result hidden>
+            <div class="lms-card">
+              <h2>{L.resultTitle}</h2>
+              <p class="lms-score" data-score></p>
+              <p data-verdict></p>
+            </div>
+            <div class="lms" data-review></div>
+            <p><a data-back>{L.backToExams}</a></p>
+          </section>
+        </>
+      ) : <p>{L.notEnabled}</p>}
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase, el } from '../../lib/comments-client';
+  import { lmsText, myRole, missingSetup, pick, wireSignIn, type LmsLang, type Exam, type Attempt, type Topic, type Choice } from '../../lib/lms';
+
+  interface RunQuestion { id: number; kind: string; body_en: string; body_ar: string; choices: Choice[] }
+  interface Run { attempt_id: number; deadline: string; answers: Record<string, number>; questions: RunQuestion[] }
+  interface Graded { score: number; total: number; percent: number; passed: boolean; review: { id: number; right: boolean }[] }
+
+  async function start() {
+    const root = document.querySelector<HTMLElement>('[data-exams]');
+    const sb = supabase();
+    if (!root || !sb) return;
+    const lang = root.dataset.lang as LmsLang;
+    const L = lmsText(lang);
+    const q = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const note = q('[data-note]');
+    const listUrl = location.pathname;
+    q<HTMLAnchorElement>('[data-back]').href = listUrl;
+    wireSignIn(q('[data-signin]'), sb, lang);
+
+    const { data } = await sb.auth.getSession();
+    const user = data.session?.user;
+    if (!user) { note.hidden = true; q('[data-signin]').hidden = false; return; }
+    const role = await myRole(sb);
+    if (role === 'blocked') { note.textContent = L.blocked; return; }
+
+    const examId = Number(new URLSearchParams(location.search).get('id'));
+    if (examId) return runExam(examId);
+
+    const [exams, topics, attempts] = await Promise.all([
+      sb.from('exams').select('*').eq('published', true).order('id'),
+      sb.from('topics').select('*'),
+      sb.from('attempts').select('exam_id, submitted_at, deadline, percent, passed').eq('user_id', user.id),
+    ]);
+    if (exams.error) { note.textContent = missingSetup(exams.error) ? L.needSetup : L.examError; return; }
+    const list = (exams.data ?? []) as Exam[];
+    if (!list.length) { note.textContent = L.examsNone; return; }
+    note.hidden = true;
+    const topicName = new Map(((topics.data ?? []) as Topic[]).map((topic) => [topic.id, pick(lang, topic.title_en, topic.title_ar)]));
+    const mine = (attempts.data ?? []) as Attempt[];
+    const box = q('[data-list]');
+    box.hidden = false;
+    box.replaceChildren(...list.map((exam) => {
+      const tries = mine.filter((attempt) => attempt.exam_id === exam.id);
+      const open = tries.some((attempt) => !attempt.submitted_at && new Date(attempt.deadline) > new Date());
+      const best = Math.max(-1, ...tries.filter((attempt) => attempt.submitted_at).map((attempt) => attempt.percent ?? 0));
+      const left = exam.max_attempts === null ? null : Math.max(0, exam.max_attempts - tries.length);
+      const card = el('article', { class: 'lms-card lms-exam' });
+      const meta = el('ul', { class: 'lms-meta' });
+      meta.append(el('li', {}, topicName.get(exam.topic_id) ?? ''), el('li', {}, L.questions(exam.question_count)),
+        el('li', {}, L.minutes(exam.time_limit_min)), el('li', {}, L.passMark(exam.pass_percent)));
+      if (left !== null) meta.append(el('li', {}, L.attemptsLeft(left)));
+      card.append(el('h2', {}, pick(lang, exam.title_en, exam.title_ar)), meta);
+      if (best >= 0) {
+        card.append(el('p', {}, `${L.result}: ${best}% `));
+        card.lastElementChild!.append(el('span', { class: `lms-pill ${best >= exam.pass_percent ? 'lms-pill--ok' : 'lms-pill--bad'}` }, best >= exam.pass_percent ? L.passed : L.failed));
+      }
+      if (open || left === null || left > 0) card.append(el('a', { class: 'lms-btn', href: `${listUrl}?id=${exam.id}` }, open ? L.resume : L.start));
+      return card;
+    }));
+
+    async function runExam(id: number) {
+      const started = await sb!.rpc('start_exam', { p_exam: id });
+      if (started.error) {
+        note.textContent = missingSetup(started.error) ? L.needSetup : (started.error.message || L.examError);
+        note.append(' ', el('a', { href: listUrl }, L.backToExams));
+        return;
+      }
+      const run = started.data as Run;
+      const { data: exam } = await sb!.from('exams').select('title_en, title_ar').eq('id', id).maybeSingle();
+      note.hidden = true;
+      const form = q<HTMLFormElement>('[data-run]');
+      form.hidden = false;
+      q('[data-run-title]').textContent = exam ? pick(lang, exam.title_en, exam.title_ar) : '';
+      const answers: Record<string, number> = { ...(run.answers ?? {}) };
+      q('[data-questions]').replaceChildren(...run.questions.map((question, index) => {
+        const card = el('div', { class: 'lms-card lms-q', id: `q-${question.id}` });
+        const set = el('fieldset');
+        set.append(el('legend', { dir: 'auto' }, `${index + 1}. ${pick(lang, question.body_en, question.body_ar)}`));
+        question.choices.forEach((choice, choiceIndex) => {
+          const label = el('label', { dir: 'auto' });
+          const input = el('input', { type: 'radio', name: `q${question.id}`, value: String(choiceIndex) }) as HTMLInputElement;
+          input.checked = answers[question.id] === choiceIndex;
+          input.addEventListener('change', () => { answers[question.id] = choiceIndex; queueSave(); });
+          label.append(input, el('span', {}, pick(lang, choice.en, choice.ar)));
+          set.append(label);
+        });
+        card.append(set);
+        return card;
+      }));
+
+      let saveTimer: number | undefined;
+      function queueSave() {
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(() => sb!.rpc('save_answers', { p_attempt: run.attempt_id, p_answers: answers }), 600);
+      }
+
+      const deadline = new Date(run.deadline).getTime();
+      const clock = q('[data-clock]');
+      let finished = false;
+      const tick = () => {
+        const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+        clock.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+        clock.parentElement!.parentElement!.classList.toggle('is-low', left <= 60);
+        if (left === 0 && !finished) { q('[data-run-status]').textContent = L.timeUp; submit(); }
+      };
+      tick();
+      const timer = window.setInterval(tick, 1000);
+
+      async function submit() {
+        if (finished) return;
+        finished = true;
+        window.clearInterval(timer);
+        window.clearTimeout(saveTimer);
+        form.querySelector('button')!.setAttribute('disabled', '');
+        const graded = await sb!.rpc('submit_exam', { p_attempt: run.attempt_id, p_answers: answers });
+        if (graded.error) {
+          finished = false;
+          form.querySelector('button')!.removeAttribute('disabled');
+          q('[data-run-status]').textContent = graded.error.message || L.examError;
+          return;
+        }
+        showResult(graded.data as Graded);
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const missing = run.questions.filter((question) => answers[question.id] === undefined).length;
+        const ask = missing ? `${L.unanswered(missing)}\n${L.confirmSubmit}` : L.confirmSubmit;
+        if (window.confirm(ask)) submit();
+      });
+
+      function showResult(result: Graded) {
+        form.hidden = true;
+        const box = q('[data-result]');
+        box.hidden = false;
+        q('[data-score]').textContent = L.score(result.score, result.total, result.percent);
+        q('[data-verdict]').replaceChildren(el('span', { class: `lms-pill ${result.passed ? 'lms-pill--ok' : 'lms-pill--bad'}` }, result.passed ? L.passed : L.failed));
+        const right = new Map(result.review.map((item) => [item.id, item.right]));
+        q('[data-review]').replaceChildren(...run.questions.map((question, index) => {
+          const ok = right.get(question.id) === true;
+          const card = el('div', { class: `lms-card lms-q ${ok ? 'is-right' : 'is-wrong'}` });
+          const chosen = answers[question.id];
+          card.append(el('p', { dir: 'auto' }, `${index + 1}. ${pick(lang, question.body_en, question.body_ar)}`));
+          if (chosen !== undefined) card.append(el('p', { class: 'lms-muted', dir: 'auto' }, pick(lang, question.choices[chosen].en, question.choices[chosen].ar)));
+          card.append(el('p', {}, ''));
+          card.lastElementChild!.append(el('span', { class: `lms-pill ${ok ? 'lms-pill--ok' : 'lms-pill--bad'}` }, ok ? L.right : L.wrong));
+          return card;
+        }));
+        window.scrollTo({ top: 0 });
+      }
+    }
+  }
+  start();
+</script>

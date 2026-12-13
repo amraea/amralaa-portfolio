@@ -1,0 +1,408 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SignInBox from './SignInBox.astro';
+import { lmsText, type LmsLang } from '../../lib/lms';
+import '../../styles/lms.css';
+
+interface Props { lang: LmsLang }
+const { lang } = Astro.props;
+const L = lmsText(lang);
+const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+const alternates = { en: '/admin/', ar: '/ar/admin/' };
+const tabs = Object.entries(L.tabs);
+---
+<BaseLayout title={`${L.adminTitle} | Amr Alaa`} description={L.adminTitle} canonicalURL={null} noindex lang={lang}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} altHref={lang === 'ar' ? alternates.en : alternates.ar} />
+    <main class="page-width lms" data-lms-admin data-lang={lang}>
+      <h1>{L.adminTitle}</h1>
+      {enabled ? (
+        <>
+          <p class="lms-status" data-note role="status">{L.loading}</p>
+          <SignInBox lang={lang} id="admin-email" />
+          <div class="lms" data-body hidden>
+            <div class="lms-tabs" role="tablist">
+              {tabs.map(([key, label], i) => <button type="button" role="tab" data-tab={key} aria-selected={i === 0 ? 'true' : 'false'}>{label}</button>)}
+            </div>
+            <p class="lms-status" data-status role="status"></p>
+            <section data-panel="users" class="lms"></section>
+            <section data-panel="topics" class="lms" hidden></section>
+            <section data-panel="questions" class="lms" hidden></section>
+            <section data-panel="exams" class="lms" hidden></section>
+            <section data-panel="results" class="lms" hidden></section>
+          </div>
+        </>
+      ) : <p>{L.notEnabled}</p>}
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase, el } from '../../lib/comments-client';
+  import {
+    lmsText, myRole, missingSetup, pick, wireSignIn, formatDate, downloadCsv, parseCsv, readQuestionRow, csvTemplateHeader, trueFalse,
+    type LmsLang, type Account, type Topic, type Question, type Exam, type Attempt, type Role, type Choice,
+  } from '../../lib/lms';
+
+  async function start() {
+    const root = document.querySelector<HTMLElement>('[data-lms-admin]');
+    const sb = supabase();
+    if (!root || !sb) return;
+    const lang = root.dataset.lang as LmsLang;
+    const L = lmsText(lang);
+    const q = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const note = q('[data-note]');
+    const status = q('[data-status]');
+    const say = (text: string) => { status.textContent = text; };
+    wireSignIn(q('[data-signin]'), sb, lang);
+
+    const { data } = await sb.auth.getSession();
+    const me = data.session?.user;
+    if (!me) { note.hidden = true; q('[data-signin]').hidden = false; return; }
+    const role = await myRole(sb);
+    if (role !== 'admin' && role !== 'instructor') { note.textContent = role === null ? L.needSetup : `${me.email ?? ''}: ${L.notStaff}`; return; }
+    const probe = await sb.from('accounts').select('user_id').limit(1);
+    if (probe.error) { note.textContent = missingSetup(probe.error) ? L.needSetup : probe.error.message; return; }
+    const isAdmin = role === 'admin';
+    note.hidden = true;
+    q('[data-body]').hidden = false;
+
+    let topics: Topic[] = [];
+    let exams: Exam[] = [];
+    const topicName = (id: number) => { const topic = topics.find((item) => item.id === id); return topic ? pick(lang, topic.title_en, topic.title_ar) : `#${id}`; };
+    const examName = (id: number) => { const exam = exams.find((item) => item.id === id); return exam ? pick(lang, exam.title_en, exam.title_ar) : `#${id}`; };
+    async function loadTopics() { const res = await sb!.from('topics').select('*').order('sort').order('id'); topics = (res.data ?? []) as Topic[]; }
+    async function loadExams() { const res = await sb!.from('exams').select('*').order('id'); exams = (res.data ?? []) as Exam[]; }
+
+    const field = (label: string, control: HTMLElement) => { const wrap = el('label', {}, label); wrap.append(control); return wrap; };
+    const input = (attrs: Record<string, string>, value = '') => { const node = el('input', attrs) as HTMLInputElement; node.value = value; return node; };
+    const area = (value = '', rows = '3') => { const node = el('textarea', { rows, dir: 'auto' }) as HTMLTextAreaElement; node.value = value; return node; };
+    const select = (options: [string, string][], value: string) => {
+      const node = el('select') as HTMLSelectElement;
+      node.append(...options.map(([val, label]) => el('option', { value: val }, label)));
+      node.value = value;
+      return node;
+    };
+    const button = (label: string, onClick: () => void, cls = 'lms-link') => { const node = el('button', { type: 'button', class: cls }, label); node.addEventListener('click', onClick); return node; };
+    const table = (head: string[], rows: HTMLElement[]) => {
+      const wrap = el('div', { class: 'lms-table-wrap' });
+      const tbl = el('table', { class: 'lms-table' });
+      const thead = el('thead'); const tr = el('tr'); tr.append(...head.map((h) => el('th', {}, h))); thead.append(tr);
+      const tbody = el('tbody'); tbody.append(...rows);
+      tbl.append(thead, tbody); wrap.append(tbl);
+      return wrap;
+    };
+    const cells = (...values: (string | Node)[]) => { const tr = el('tr'); tr.append(...values.map((value) => { const td = el('td'); td.append(value); return td; })); return tr; };
+
+    // Users
+    async function users() {
+      const panel = q('[data-panel="users"]');
+      const [accounts, profiles] = await Promise.all([
+        sb!.from('accounts').select('*').order('created_at', { ascending: false }),
+        sb!.from('profiles').select('id, display_name'),
+      ]);
+      const names = new Map(((profiles.data ?? []) as { id: string; display_name: string }[]).map((row) => [row.id, row.display_name]));
+      const list = (accounts.data ?? []) as Account[];
+      const rows = list.map((account) => {
+        const isMe = account.user_id === me!.id;
+        let roleCell: Node = el('span', { class: 'lms-pill' }, L.roles[account.role]);
+        if (isAdmin && !isMe) {
+          const pickRole = select((['student', 'instructor', 'admin'] as Role[]).map((r) => [r, L.roles[r]]), account.role);
+          pickRole.addEventListener('change', async () => {
+            const { error } = await sb!.from('accounts').update({ role: pickRole.value }).eq('user_id', account.user_id);
+            say(error ? error.message : L.saved);
+          });
+          roleCell = pickRole;
+        }
+        const state = el('span', { class: `lms-pill ${account.blocked ? 'lms-pill--bad' : 'lms-pill--ok'}` }, account.blocked ? L.roles.blocked : L.active);
+        const tools = isAdmin && !isMe ? button(account.blocked ? L.unblock : L.block, async () => {
+          const { error } = await sb!.from('accounts').update({ blocked: !account.blocked }).eq('user_id', account.user_id);
+          say(error ? error.message : L.saved);
+          users();
+        }, account.blocked ? 'lms-link' : 'lms-link lms-link--danger') : '';
+        const tr = cells(names.get(account.user_id) ?? '', account.email ?? '', roleCell, state, formatDate(account.created_at, lang), tools);
+        if (account.blocked) tr.classList.add('is-muted');
+        return tr;
+      });
+      panel.replaceChildren(...(isAdmin ? [] : [el('p', { class: 'lms-muted' }, L.onlyAdminEdits)]),
+        el('p', { class: 'lms-muted' }, `${list.length}`),
+        table([L.name, L.email, L.role, L.status, L.joined, L.actions], rows));
+    }
+
+    // Topics
+    async function topicsPanel() {
+      await loadTopics();
+      const panel = q('[data-panel="topics"]');
+      const counts = await sb!.from('questions').select('topic_id').eq('active', true);
+      const per = new Map<number, number>();
+      for (const row of (counts.data ?? []) as { topic_id: number }[]) per.set(row.topic_id, (per.get(row.topic_id) ?? 0) + 1);
+      const form = el('form', { class: 'lms-card lms-form' });
+      const en = input({ required: '', maxlength: '200' });
+      const ar = input({ maxlength: '200', dir: 'rtl' });
+      const sort = input({ type: 'number', value: '0' }, '0');
+      form.append(el('div', { class: 'lms-grid2' }));
+      form.firstElementChild!.append(field(L.topicEn, en), field(L.topicAr, ar), field(L.order, sort));
+      form.append(el('button', { type: 'submit', class: 'lms-btn' }, L.add));
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const { error } = await sb!.from('topics').insert({ title_en: en.value.trim(), title_ar: ar.value.trim(), sort: Number(sort.value) || 0 });
+        say(error ? error.message : L.saved);
+        if (!error) topicsPanel();
+      });
+      const rows = topics.map((topic) => {
+        const tEn = input({ maxlength: '200' }, topic.title_en);
+        const tAr = input({ maxlength: '200', dir: 'rtl' }, topic.title_ar);
+        const tSort = input({ type: 'number', style: 'width:70px' }, String(topic.sort));
+        const tools = el('span', { class: 'lms-row' });
+        tools.append(button(L.save, async () => {
+          const { error } = await sb!.from('topics').update({ title_en: tEn.value.trim(), title_ar: tAr.value.trim(), sort: Number(tSort.value) || 0 }).eq('id', topic.id);
+          say(error ? error.message : L.saved);
+        }), button(L.del, async () => {
+          if (!window.confirm(L.confirmDelete)) return;
+          const { error } = await sb!.from('topics').delete().eq('id', topic.id);
+          say(error ? error.message : L.saved);
+          topicsPanel();
+        }, 'lms-link lms-link--danger'));
+        return cells(tEn, tAr, tSort, L.questionCount(per.get(topic.id) ?? 0), tools);
+      });
+      panel.replaceChildren(form, table([L.topicEn, L.topicAr, L.order, L.tabs.questions, L.actions], rows));
+    }
+
+    // Questions
+    let questionTopic = 0;
+    async function questionsPanel() {
+      await loadTopics();
+      const panel = q('[data-panel="questions"]');
+      if (!topics.length) { panel.replaceChildren(el('p', {}, L.topicFirst)); return; }
+      const filter = select([['0', L.allTopics], ...topics.map((topic) => [String(topic.id), pick(lang, topic.title_en, topic.title_ar)] as [string, string])], String(questionTopic));
+      filter.addEventListener('change', () => { questionTopic = Number(filter.value); questionsPanel(); });
+      let query = sb!.from('questions').select('*').order('id', { ascending: false }).limit(1000);
+      if (questionTopic) query = query.eq('topic_id', questionTopic);
+      const { data: rowsData } = await query;
+      const list = (rowsData ?? []) as Question[];
+      const editorBox = el('div');
+      const newBtn = button(L.newQuestion, () => editor(null), 'lms-btn');
+
+      // Import
+      const importCard = el('div', { class: 'lms-card' });
+      const file = el('input', { type: 'file', accept: '.csv,text/csv' }) as HTMLInputElement;
+      const importStatus = el('p', { class: 'lms-status' });
+      importCard.append(el('h2', {}, L.importTitle), el('p', { class: 'lms-muted' }, L.importHelp));
+      const importRow = el('div', { class: 'lms-row' });
+      importRow.append(file, button(L.importBtn, () => runImport(), 'lms-btn lms-btn--light'), button(L.template, () => downloadCsv('question-bank-template.csv', [
+        csvTemplateHeader,
+        ['GL postings', 'mcq', 'Which transaction posts a G/L document?', 'ما المعاملة التي ترحل مستند دفتر أستاذ؟', 'FB50 || FB50', 'FS00 || FS00', 'OB52 || OB52', '', '', '', 'A', 'FB50 is G/L account document entry.', 'FB50 هي إدخال مستند حساب أستاذ.'],
+        ['GL postings', 'tf', 'A posting period must be open to post a document.', 'يجب أن تكون فترة الترحيل مفتوحة لترحيل مستند.', '', '', '', '', '', '', 'TRUE', '', ''],
+      ])));
+      importCard.append(importRow, importStatus);
+
+      async function runImport() {
+        const chosen = file.files?.[0];
+        if (!chosen) return;
+        const grid = parseCsv(await chosen.text());
+        const header = (grid.shift() ?? []).map((cell) => cell.trim().toLowerCase());
+        if (!header.includes('topic') || !header.includes('correct')) { importStatus.textContent = `${L.failedSave} (${csvTemplateHeader.join(', ')})`; return; }
+        let ok = 0; const bad: string[] = [];
+        const batch: Record<string, unknown>[] = [];
+        for (const [index, row] of grid.entries()) {
+          const parsed = readQuestionRow(row, header);
+          if (typeof parsed === 'string') { bad.push(`${index + 2}: ${parsed}`); continue; }
+          let topic = topics.find((item) => item.title_en.toLowerCase() === parsed.topic.toLowerCase() || item.title_ar === parsed.topic);
+          if (!topic) {
+            const created = await sb!.from('topics').insert({ title_en: parsed.topic, title_ar: /[؀-ۿ]/.test(parsed.topic) ? parsed.topic : '' }).select('*').single();
+            if (created.error) { bad.push(`${index + 2}: ${created.error.message}`); continue; }
+            topic = created.data as Topic;
+            topics.push(topic);
+          }
+          batch.push({ ...parsed.row, topic_id: topic.id });
+        }
+        for (let i = 0; i < batch.length; i += 200) {
+          const part = batch.slice(i, i + 200);
+          const { error } = await sb!.from('questions').insert(part);
+          if (error) bad.push(error.message); else ok += part.length;
+        }
+        importStatus.textContent = `${L.imported(ok, bad.length)}${bad.length ? ` ${bad.slice(0, 5).join(' · ')}` : ''}`;
+        if (ok) { questionsPanel().then(() => { q('[data-panel="questions"] .lms-card .lms-status').textContent = importStatus.textContent; }); }
+      }
+
+      function editor(question: Question | null) {
+        const form = el('form', { class: 'lms-card lms-form' });
+        const topic = select(topics.map((item) => [String(item.id), pick(lang, item.title_en, item.title_ar)]), String(question?.topic_id ?? (questionTopic || topics[0].id)));
+        const kind = select([['mcq', L.mcq], ['tf', L.tf]], question?.kind ?? 'mcq');
+        const bodyEn = area(question?.body_en ?? '');
+        const bodyAr = area(question?.body_ar ?? '');
+        const choices = area((question?.choices ?? []).map((choice) => choice.ar ? `${choice.en} || ${choice.ar}` : choice.en).join('\n'), '5');
+        const correct = el('select') as HTMLSelectElement;
+        const expEn = area(question?.explanation_en ?? '', '2');
+        const expAr = area(question?.explanation_ar ?? '', '2');
+        const active = el('input', { type: 'checkbox' }) as HTMLInputElement;
+        active.checked = question?.active ?? true;
+        const choiceField = field(L.choicesHelp, choices);
+        const readChoices = (): Choice[] => kind.value === 'tf' ? trueFalse : choices.value.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+          const [en, ar] = line.split('||').map((part) => part.trim());
+          return ar ? { en: en || ar, ar } : { en };
+        });
+        const refreshCorrect = () => {
+          const keep = correct.value || String(question?.correct ?? 0);
+          choiceField.hidden = kind.value === 'tf';
+          correct.replaceChildren(...readChoices().map((choice, index) => el('option', { value: String(index) }, `${String.fromCharCode(65 + index)}. ${pick(lang, choice.en, choice.ar)}`)));
+          correct.value = keep;
+          if (!correct.value) correct.value = '0';
+        };
+        kind.addEventListener('change', refreshCorrect);
+        choices.addEventListener('input', refreshCorrect);
+        refreshCorrect();
+        const activeLabel = el('label', { class: 'lms-check' }); activeLabel.append(active, ` ${L.active}`);
+        const grid = el('div', { class: 'lms-grid2' }); grid.append(field(L.topic, topic), field(L.type, kind));
+        const grid2 = el('div', { class: 'lms-grid2' }); grid2.append(field(L.bodyEn, bodyEn), field(L.bodyAr, bodyAr));
+        const grid3 = el('div', { class: 'lms-grid2' }); grid3.append(field(L.explanationEn, expEn), field(L.explanationAr, expAr));
+        const actions = el('div', { class: 'lms-row' });
+        actions.append(el('button', { type: 'submit', class: 'lms-btn' }, L.saveQuestion), button(L.cancel, () => editorBox.replaceChildren()));
+        form.append(grid, grid2, choiceField, field(L.correct, correct), grid3, activeLabel, actions);
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const row = {
+            topic_id: Number(topic.value), kind: kind.value, body_en: bodyEn.value.trim() || bodyAr.value.trim(), body_ar: bodyAr.value.trim(),
+            choices: readChoices(), correct: Number(correct.value), explanation_en: expEn.value.trim(), explanation_ar: expAr.value.trim(), active: active.checked,
+          };
+          const { error } = question ? await sb!.from('questions').update(row).eq('id', question.id) : await sb!.from('questions').insert(row);
+          if (error) { say(`${L.failedSave} ${error.message}`); return; }
+          say(L.saved);
+          questionsPanel();
+        });
+        editorBox.replaceChildren(form);
+        form.scrollIntoView({ block: 'start' });
+      }
+
+      const rows = list.map((question) => {
+        const answer = question.choices[question.correct];
+        const tools = el('span', { class: 'lms-row' });
+        tools.append(button(L.edit, () => editor(question)), button(L.del, async () => {
+          if (!window.confirm(L.confirmDelete)) return;
+          const { error } = await sb!.from('questions').delete().eq('id', question.id);
+          say(error ? error.message : L.saved);
+          questionsPanel();
+        }, 'lms-link lms-link--danger'));
+        const body = el('span', { dir: 'auto' }, pick(lang, question.body_en, question.body_ar));
+        const tr = cells(topicName(question.topic_id), question.kind === 'tf' ? L.tf : L.mcq, body, answer ? pick(lang, answer.en, answer.ar) : '', question.active ? L.active : L.inactive, tools);
+        if (!question.active) tr.classList.add('is-muted');
+        return tr;
+      });
+      const head = el('div', { class: 'lms-row' }); head.append(filter, newBtn);
+      panel.replaceChildren(head, editorBox, el('p', { class: 'lms-muted' }, L.questionCount(list.length)),
+        table([L.topic, L.type, L.bodyEn.replace(/ \(.*\)/, ''), L.correct, L.status, L.actions], rows), importCard);
+    }
+
+    // Exams
+    async function examsPanel() {
+      await Promise.all([loadTopics(), loadExams()]);
+      const panel = q('[data-panel="exams"]');
+      if (!topics.length) { panel.replaceChildren(el('p', {}, L.topicFirst)); return; }
+      const counts = await sb!.from('questions').select('topic_id').eq('active', true);
+      const per = new Map<number, number>();
+      for (const row of (counts.data ?? []) as { topic_id: number }[]) per.set(row.topic_id, (per.get(row.topic_id) ?? 0) + 1);
+      const editorBox = el('div');
+      function editor(exam: Exam | null) {
+        const form = el('form', { class: 'lms-card lms-form' });
+        const topic = select(topics.map((item) => [String(item.id), pick(lang, item.title_en, item.title_ar)]), String(exam?.topic_id ?? topics[0].id));
+        const help = el('p', { class: 'lms-muted' });
+        const showHelp = () => { help.textContent = L.activeQ(per.get(Number(topic.value)) ?? 0); };
+        topic.addEventListener('change', showHelp); showHelp();
+        const tEn = input({ required: '', maxlength: '200' }, exam?.title_en ?? '');
+        const tAr = input({ maxlength: '200', dir: 'rtl' }, exam?.title_ar ?? '');
+        const count = input({ type: 'number', min: '1', max: '100', required: '' }, String(exam?.question_count ?? 10));
+        const minutes = input({ type: 'number', min: '1', max: '300', required: '' }, String(exam?.time_limit_min ?? 20));
+        const pass = input({ type: 'number', min: '0', max: '100', required: '' }, String(exam?.pass_percent ?? 60));
+        const tries = input({ type: 'number', min: '1', max: '50' }, exam?.max_attempts ? String(exam.max_attempts) : '');
+        const published = el('input', { type: 'checkbox' }) as HTMLInputElement; published.checked = exam?.published ?? false;
+        const pubLabel = el('label', { class: 'lms-check' }); pubLabel.append(published, ` ${L.published}`);
+        const g1 = el('div', { class: 'lms-grid2' }); g1.append(field(L.topic, topic), field(L.examTitleEn, tEn), field(L.examTitleAr, tAr));
+        const g2 = el('div', { class: 'lms-grid2' }); g2.append(field(L.qCount, count), field(L.timeLimit, minutes), field(L.passPercent, pass), field(L.maxAttempts, tries));
+        const actions = el('div', { class: 'lms-row' });
+        actions.append(el('button', { type: 'submit', class: 'lms-btn' }, L.saveExam), button(L.cancel, () => editorBox.replaceChildren()));
+        form.append(g1, help, g2, pubLabel, actions);
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const row = {
+            topic_id: Number(topic.value), title_en: tEn.value.trim(), title_ar: tAr.value.trim(), question_count: Number(count.value),
+            time_limit_min: Number(minutes.value), pass_percent: Number(pass.value), max_attempts: tries.value ? Number(tries.value) : null, published: published.checked,
+          };
+          const { error } = exam ? await sb!.from('exams').update(row).eq('id', exam.id) : await sb!.from('exams').insert(row);
+          if (error) { say(`${L.failedSave} ${error.message}`); return; }
+          say(L.saved);
+          examsPanel();
+        });
+        editorBox.replaceChildren(form);
+      }
+      const rows = exams.map((exam) => {
+        const tools = el('span', { class: 'lms-row' });
+        tools.append(button(L.edit, () => editor(exam)), button(L.del, async () => {
+          if (!window.confirm(L.confirmDelete)) return;
+          const { error } = await sb!.from('exams').delete().eq('id', exam.id);
+          say(error ? error.message : L.saved);
+          examsPanel();
+        }, 'lms-link lms-link--danger'));
+        const state = el('span', { class: `lms-pill ${exam.published ? 'lms-pill--ok' : ''}` }, exam.published ? L.published : L.draft);
+        return cells(pick(lang, exam.title_en, exam.title_ar), topicName(exam.topic_id),
+          `${exam.question_count} / ${per.get(exam.topic_id) ?? 0}`, L.minutes(exam.time_limit_min), `${exam.pass_percent}%`, exam.max_attempts ? String(exam.max_attempts) : '∞', state, tools);
+      });
+      panel.replaceChildren(button(L.newExam, () => editor(null), 'lms-btn'), editorBox,
+        table([L.exam, L.topic, L.qCount, L.timeLimit, L.passPercent, L.maxAttempts.replace(/ \(.*\)/, ''), L.status, L.actions], rows));
+    }
+
+    // Results
+    let resultExam = 0;
+    async function resultsPanel() {
+      await loadExams();
+      const panel = q('[data-panel="results"]');
+      let query = sb!.from('attempts').select('*').order('started_at', { ascending: false }).limit(2000);
+      if (resultExam) query = query.eq('exam_id', resultExam);
+      const [attempts, accounts, profiles] = await Promise.all([
+        query, sb!.from('accounts').select('user_id, email'), sb!.from('profiles').select('id, display_name'),
+      ]);
+      const emails = new Map(((accounts.data ?? []) as Account[]).map((row) => [row.user_id, row.email ?? '']));
+      const names = new Map(((profiles.data ?? []) as { id: string; display_name: string }[]).map((row) => [row.id, row.display_name]));
+      const list = (attempts.data ?? []) as Attempt[];
+      const filter = select([['0', L.allExams], ...exams.map((exam) => [String(exam.id), pick(lang, exam.title_en, exam.title_ar)] as [string, string])], String(resultExam));
+      filter.addEventListener('change', () => { resultExam = Number(filter.value); resultsPanel(); });
+      const finished = list.filter((row) => row.submitted_at);
+      const avg = finished.length ? Math.round(finished.reduce((sum, row) => sum + (row.percent ?? 0), 0) / finished.length) : 0;
+      const exportBtn = button(L.exportCsv, () => downloadCsv(`exam-results-${new Date().toISOString().slice(0, 10)}.csv`, [
+        [L.student, L.email, L.exam, L.started, L.submitted, 'score', 'total', 'percent', L.result],
+        ...list.map((row) => [names.get(row.user_id) ?? '', emails.get(row.user_id) ?? '', examName(row.exam_id), formatDate(row.started_at, lang), formatDate(row.submitted_at, lang),
+          row.score, row.total, row.percent, row.submitted_at ? (row.passed ? L.passed : L.failed) : L.inProgress]),
+      ]), 'lms-btn lms-btn--light');
+      const rows = list.map((row) => {
+        const result = el('span');
+        if (!row.submitted_at) result.append(el('span', { class: 'lms-pill lms-pill--warn' }, L.inProgress));
+        else result.append(`${row.score}/${row.total} (${row.percent}%) `, el('span', { class: `lms-pill ${row.passed ? 'lms-pill--ok' : 'lms-pill--bad'}` }, row.passed ? L.passed : L.failed));
+        const del = button(L.resetAttempt, async () => {
+          if (!window.confirm(L.confirmDelete)) return;
+          const { error } = await sb!.from('attempts').delete().eq('id', row.id);
+          say(error ? error.message : L.saved);
+          resultsPanel();
+        }, 'lms-link lms-link--danger');
+        return cells(names.get(row.user_id) ?? '', emails.get(row.user_id) ?? '', examName(row.exam_id), formatDate(row.started_at, lang), result, del);
+      });
+      const head = el('div', { class: 'lms-row' }); head.append(filter, exportBtn);
+      panel.replaceChildren(head, el('p', { class: 'lms-muted' }, L.summary(finished.length, finished.filter((row) => row.passed).length, avg)),
+        table([L.student, L.email, L.exam, L.started, L.result, L.actions], rows));
+    }
+
+    const loaders: Record<string, () => Promise<void>> = { users, topics: topicsPanel, questions: questionsPanel, exams: examsPanel, results: resultsPanel };
+    const tabButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    function open(key: string) {
+      say('');
+      for (const tab of tabButtons) tab.setAttribute('aria-selected', String(tab.dataset.tab === key));
+      for (const panel of root!.querySelectorAll<HTMLElement>('[data-panel]')) panel.hidden = panel.dataset.panel !== key;
+      history.replaceState(null, '', `#${key}`);
+      loaders[key]?.();
+    }
+    tabButtons.forEach((tab) => tab.addEventListener('click', () => open(tab.dataset.tab!)));
+    open(loaders[location.hash.slice(1)] ? location.hash.slice(1) : 'users');
+  }
+  start();
+</script>

@@ -1,0 +1,18 @@
+---
+import { lmsText, type LmsLang } from '../../lib/lms';
+interface Props { lang: LmsLang; id: string }
+const { lang, id } = Astro.props;
+const L = lmsText(lang);
+---
+<section class="lms-card lms-signin" data-signin hidden>
+  <h2>{L.signInTitle}</h2>
+  <p>{L.signInIntro}</p>
+  <button type="button" class="lms-btn lms-btn--light" data-google>{L.google}</button>
+  <p class="lms-muted lms-or">{L.or}</p>
+  <form class="lms-row" data-email-form>
+    <label class="sr-only" for={id}>{L.emailLabel}</label>
+    <input id={id} type="email" required autocomplete="email" placeholder={L.emailLabel} />
+    <button type="submit" class="lms-btn">{L.emailSend}</button>
+  </form>
+  <p class="lms-status" data-signin-status role="status"></p>
+</section>
