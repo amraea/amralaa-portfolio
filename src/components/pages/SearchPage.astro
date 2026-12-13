@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+
+interface Props { lang: 'en' | 'ar' }
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+const copy = isAr
+  ? {
+      title: 'البحث في الموقع | عمرو علاء',
+      description: 'ابحث في المقالات ودروس SAP FI وخطوات التطبيق العملي وصفحات الموقع.',
+      eyebrow: 'بحث',
+      heading: 'ابحث في الموقع',
+      lead: 'اكتب أي موضوع، مثل رمز معاملة أو مصطلح محاسبي، لتصل إلى المقالة أو الدرس أو الخطوة المناسبة.',
+      placeholder: 'ابحث عن مقالة أو درس أو خطوة...',
+      other: 'البحث في النسخة الإنجليزية',
+      otherHref: '/search/',
+    }
+  : {
+      title: 'Search | Amr Alaa',
+      description: 'Search blog posts, SAP FI lessons, practice steps and pages across the site.',
+      eyebrow: 'Search',
+      heading: 'Search the site',
+      lead: 'Type any topic, such as a transaction code or an accounting term, to find the post, lesson or practice step.',
+      placeholder: 'Search posts, lessons, steps...',
+      other: 'البحث في النسخة العربية',
+      otherHref: '/ar/search/',
+    };
+const ui = isAr
+  ? { clear_search: 'مسح', load_more: 'عرض المزيد', search_label: 'ابحث في الموقع', filters_label: 'تصفية', zero_results: 'لا توجد نتائج لـ [SEARCH_TERM]', many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]', one_result: 'نتيجة واحدة لـ [SEARCH_TERM]', alt_search: 'لا توجد نتائج لـ [SEARCH_TERM]. نعرض نتائج [DIFFERENT_TERM] بدلا منها', search_suggestion: 'لا توجد نتائج لـ [SEARCH_TERM]. جرّب كلمة أخرى.', searching: 'جار البحث عن [SEARCH_TERM]...' }
+  : {};
+---
+
+<BaseLayout title={copy.title} description={copy.description} lang={lang} alternates={{ en: "/search/", ar: "/ar/search/" }}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} />
+    <main class="page-width search-page" aria-labelledby="search-title">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1 id="search-title">{copy.heading}</h1>
+      <p class="search-page__lead">{copy.lead}</p>
+      <div id="site-search" data-placeholder={copy.placeholder} data-ui={JSON.stringify(ui)}></div>
+      <noscript><p>{isAr ? 'البحث يحتاج تفعيل JavaScript.' : 'Search needs JavaScript.'}</p></noscript>
+      <p class="search-page__other"><a href={copy.otherHref}>{copy.other}</a></p>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  (function () {
+    var el = document.getElementById('site-search');
+    if (!el || !window.PagefindUI) return;
+    var ui = new window.PagefindUI({
+      element: '#site-search',
+      showSubResults: true,
+      showImages: false,
+      resetStyles: false,
+      excerptLength: 22,
+      translations: Object.assign({ placeholder: el.dataset.placeholder }, JSON.parse(el.dataset.ui || '{}')),
+    });
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+    var input = el.querySelector('input');
+    if (input) {
+      input.focus();
+      input.addEventListener('input', function () {
+        var u = new URL(location.href);
+        if (input.value) u.searchParams.set('q', input.value); else u.searchParams.delete('q');
+        history.replaceState(null, '', u);
+      });
+    }
+  })();
+</script>
+
+<style is:global>
+  .search-page { min-height: 60vh; padding-block: 56px 72px; }
+  .search-page .eyebrow { color: var(--blue-deep); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+  .search-page h1 { margin: 0; color: var(--ink); font-size: clamp(32px, 5vw, 52px); font-weight: 620; letter-spacing: -.04em; line-height: 1.1; }
+  .search-page__lead { max-width: 620px; margin: 14px 0 28px; color: var(--ink-soft); font-size: 16px; line-height: 1.65; }
+  .search-page__other { margin-top: 40px; font-size: 14px; }
+  #site-search { --pagefind-ui-primary: var(--accent-deep, #1f4e8c); --pagefind-ui-text: var(--ink, #14213d); --pagefind-ui-border: var(--line, #d9dee7); --pagefind-ui-tag: #eef2f7; --pagefind-ui-border-radius: 10px; --pagefind-ui-font: inherit; max-width: 820px; }
+  [dir='rtl'] #site-search .pagefind-ui__search-input { padding-inline: 54px 16px; }
+  [dir='rtl'] #site-search .pagefind-ui__form::before { left: auto; right: 20px; }
+  [dir='rtl'] #site-search .pagefind-ui__search-clear { right: auto; left: 2px; }
+</style>

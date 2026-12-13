@@ -15,7 +15,7 @@ const c = isAr ? {
 ---
 
 {enabled && (
-  <section class="comments" id="comments" data-comments data-page={page} data-lang={lang} aria-labelledby="comments-title">
+  <section class="comments" id="comments" data-pagefind-ignore="all" data-comments data-page={page} data-lang={lang} aria-labelledby="comments-title">
     <h2 id="comments-title">{c.title} <span class="comments__count" data-count></span></h2>
     <ol class="comments__list" data-list></ol>
     <p class="comments__empty" data-empty hidden></p>

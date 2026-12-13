@@ -49,7 +49,7 @@ const stats = courses.length > 0 ? [
 <BaseLayout title={c.title} description={c.description} lang={lang} alternates={{ en: '/learn/', ar: '/ar/learn/' }}>
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="learn" altHref={isAr ? '/learn/' : '/ar/learn/'} />
-    <main>
+    <main data-pagefind-body>
       <PageHero eyebrow={c.eyebrow} title={c.heading} lead={c.lead} stats={stats}>
         {firstLesson && (
           <div class="page-hero__actions">

@@ -13,7 +13,7 @@ const en = path; const ar = `/ar${path}`;
 <BaseLayout title={title} description={description} lang={lang} alternates={{ en, ar }}>
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="build" altHref={lang === 'ar' ? en : ar} />
-    <main><slot /></main>
+    <main data-pagefind-body><slot /></main>
     <SiteFooter lang={lang} />
   </div>
   {client && <BuildClient lang={lang} />}

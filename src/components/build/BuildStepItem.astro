@@ -19,6 +19,7 @@ const liveRows: [string, string | undefined][] = live ? [
 ] : [];
 ---
 <li class={`build-step build-step--${step.profile}`} data-step={step.id}>
+  <h3 class="sr-only" id={`h-${step.id}`}>{step.id} · {isAr ? step.titleAr : step.title}</h3>
   <details id={step.id}>
     <summary>
       <span class="build-step__check" aria-hidden="true"></span>
@@ -84,7 +85,7 @@ const liveRows: [string, string | undefined][] = live ? [
       )}
     </div>
   </details>
-  <div class="build-step__track">
+  <div class="build-step__track" data-pagefind-ignore="all">
     <label class="build-step__done"><input type="checkbox" data-done /> {c.markDone}</label>
     <label class="build-step__ref"><span class="sr-only">{c.refLabel} {step.id}</span><input type="text" data-ref maxlength="60" placeholder={c.refLabel} dir="ltr" /></label>
   </div>

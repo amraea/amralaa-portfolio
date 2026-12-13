@@ -110,5 +110,11 @@ const strings = { sent: c.sent, resetConfirm: c.resetConfirm, done: c.done, of: 
     if (whoEl) whoEl.textContent = who ?? '';
   });
 
-  if (location.hash) document.getElementById(location.hash.slice(1))?.setAttribute('open', '');
+  if (location.hash) {
+    // Search results link to the hidden step heading (#h-FI-P08-003): open that step and bring it into view.
+    const raw = location.hash.slice(1);
+    const step = document.getElementById(raw.replace(/^h-/, ''));
+    step?.setAttribute('open', '');
+    if (raw.startsWith('h-')) step?.scrollIntoView({ block: 'start' });
+  }
 </script>

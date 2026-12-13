@@ -38,7 +38,7 @@ const c = isAr ? {
 <BaseLayout title={c.title} description={c.description} lang={lang} alternates={{ en: '/blog/', ar: '/ar/blog/' }}>
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="blog" altHref={isAr ? '/blog/' : '/ar/blog/'} />
-    <main>
+    <main data-pagefind-body>
       <PageHero
         eyebrow={c.eyebrow}
         title={c.heading}
