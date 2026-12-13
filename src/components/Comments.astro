@@ -42,7 +42,7 @@ const c = isAr ? {
 )}
 
 <script>
-  import { supabase, isAdmin, selectComments, el, formatWhen, type CommentRow } from '../lib/comments-client';
+  import { supabase, authRedirect, isAdmin, selectComments, el, formatWhen, type CommentRow } from '../lib/comments-client';
 
   const strings = {
     en: {
@@ -189,7 +189,7 @@ const c = isAr ? {
       await load();
     }
 
-    const here = () => `${window.location.origin}${window.location.pathname}#comments`;
+    const here = () => authRedirect('#comments');
 
     q('[data-google]').addEventListener('click', async () => {
       const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } });

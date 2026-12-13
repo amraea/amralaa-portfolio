@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Signing in | Amr Alaa" description="Finishing sign-in." canonicalURL={null} noindex>
+  <main class="page-width auth-callback" data-pagefind-ignore="all">
+    <p data-auth-msg>Signing you in… <span lang="ar" dir="rtl">جار تسجيل الدخول…</span></p>
+    <p data-auth-error hidden></p>
+    <p><a data-auth-back href="/">Back to the site</a> · <a href="/ar/" lang="ar" dir="rtl">العودة للموقع</a></p>
+  </main>
+</BaseLayout>
+
+<script>
+  import { supabase, takeAuthReturn } from '../../lib/comments-client';
+
+  // Supabase appends "#access_token=..." to the return address. Older links were sent
+  // with "#comments" already on them, giving "#comments#access_token=...": keep the last part.
+  const raw = location.hash;
+  const last = raw.lastIndexOf('#');
+  if (last > 0) history.replaceState(null, '', location.pathname + location.search + raw.slice(last));
+
+  const msg = document.querySelector<HTMLElement>('[data-auth-msg]')!;
+  const errorBox = document.querySelector<HTMLElement>('[data-auth-error]')!;
+  const back = document.querySelector<HTMLAnchorElement>('[data-auth-back]')!;
+  const target = takeAuthReturn();
+  back.href = target;
+
+  const params = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+  const fail = (detail: string) => {
+    msg.hidden = true;
+    errorBox.hidden = false;
+    errorBox.innerHTML = '';
+    const en = document.createElement('span');
+    en.textContent = `Sign-in did not finish: ${detail}. Please request a new link and open it in the same browser.`;
+    const ar = document.createElement('span');
+    ar.lang = 'ar'; ar.dir = 'rtl';
+    ar.textContent = ' لم يكتمل تسجيل الدخول. اطلب رابطا جديدا وافتحه في نفس المتصفح.';
+    errorBox.append(en, document.createElement('br'), ar);
+  };
+
+  const sb = supabase();
+  if (!sb) fail('this site was built without the sign-in keys');
+  else if (params.get('error_description')) fail(params.get('error_description')!);
+  else {
+    const { data, error } = await sb.auth.getSession();
+    if (error) fail(error.message);
+    else if (!data.session) fail('the link had no session in it');
+    else location.replace(target);
+  }
+</script>
+
+<style>
+  .auth-callback { min-height: 50vh; padding-block: 72px; font-size: 17px; }
+  .auth-callback [data-auth-error] { color: #9b1c1c; line-height: 1.7; }
+</style>

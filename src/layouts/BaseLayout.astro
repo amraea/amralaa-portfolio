@@ -46,6 +46,15 @@ const emitNoindex = noindex || env.SITE_ENV === 'preview';
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
   <head>
+    <script is:inline>
+      (function () {
+        var h = location.hash, s = location.search;
+        if (location.pathname.indexOf('/auth/callback') === 0) return;
+        if (/(^|[#&])(access_token|error_description)=/.test(h) || /[?&](code|error_description)=/.test(s)) {
+          location.replace('/auth/callback/' + s + h);
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
