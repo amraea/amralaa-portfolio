@@ -1,0 +1,11 @@
+---
+import ResourcePage from '../../../components/pages/ResourcePage.astro';
+import { ownResources } from '../../../lib/resources';
+import { slugOf } from '../../../lib/courses';
+
+export async function getStaticPaths() {
+  return (await ownResources('ar')).map((item) => ({ params: { slug: slugOf(item.id) }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<ResourcePage item={item} lang="ar" />

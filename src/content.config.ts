@@ -217,7 +217,22 @@ const lessons = defineCollection({
   }),
 });
 
+// Free SAP FICO resources: cheat sheets, guides, real-work cases and tips.
+const resources = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/resources' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    kind: z.enum(['cheat-sheet', 'guide', 'cases', 'tips']),
+    order: z.number(),
+    updated: z.coerce.date(),
+    lang: z.enum(['en', 'ar']).default('en'),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
+  resources,
   blog,
   courses,
   lessons,

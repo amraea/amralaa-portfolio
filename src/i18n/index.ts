@@ -13,7 +13,7 @@ export const numberLabel = (lang: Lang, value: number) => new Intl.NumberFormat(
 const en = {
   brandName: 'AMR ALAAELDIN AHMED',
   brandTag: 'Finance × SAP',
-  nav: { home: 'Home', blog: 'Blog', learn: 'Learn SAP FI', build: 'Practice', cv: 'Download CV', switchTo: 'العربية', switchLabel: 'Read this page in Arabic', menu: 'Menu', mainNav: 'Main navigation', mobileNav: 'Mobile navigation', openMenu: 'Open navigation menu', search: 'Search', searchLabel: 'Search the site', exams: 'Exams', interview: 'Interview', account: 'My account' },
+  nav: { home: 'Home', blog: 'Blog', learn: 'Learn SAP FI', build: 'Practice', cv: 'Download CV', switchTo: 'العربية', switchLabel: 'Read this page in Arabic', menu: 'Menu', mainNav: 'Main navigation', mobileNav: 'Mobile navigation', openMenu: 'Open navigation menu', search: 'Search', searchLabel: 'Search the site', exams: 'Exams', interview: 'Interview', resources: 'Resources', account: 'My account' },
   footer: { tagline: 'Finance × SAP × Business Transformation', backToTop: 'Back to top ↑' },
   minRead: (n: number) => `${n} min read`,
   minutes: (m: number) => {
@@ -27,7 +27,7 @@ const en = {
 const ar: typeof en = {
   brandName: 'عمرو علاء الدين أحمد',
   brandTag: 'المالية × SAP',
-  nav: { home: 'الرئيسية', blog: 'المدونة', learn: 'تعلّم SAP FI', build: 'تطبيق عملي', cv: 'تحميل السيرة الذاتية', switchTo: 'English', switchLabel: 'Read this page in English', menu: 'القائمة', mainNav: 'القائمة الرئيسية', mobileNav: 'قائمة الجوال', openMenu: 'افتح القائمة', search: 'بحث', searchLabel: 'ابحث في الموقع', exams: 'الامتحانات', interview: 'المقابلات', account: 'حسابي' },
+  nav: { home: 'الرئيسية', blog: 'المدونة', learn: 'تعلّم SAP FI', build: 'تطبيق عملي', cv: 'تحميل السيرة الذاتية', switchTo: 'English', switchLabel: 'Read this page in English', menu: 'القائمة', mainNav: 'القائمة الرئيسية', mobileNav: 'قائمة الجوال', openMenu: 'افتح القائمة', search: 'بحث', searchLabel: 'ابحث في الموقع', exams: 'الامتحانات', interview: 'المقابلات', resources: 'الموارد', account: 'حسابي' },
   footer: { tagline: 'المالية × SAP × التحول المؤسسي', backToTop: 'العودة للأعلى ↑' },
   minRead: (n: number) => (n <= 1 ? 'قراءة في دقيقة' : n === 2 ? 'قراءة في دقيقتين' : n <= 10 ? `قراءة في ${n} دقائق` : `قراءة في ${n} دقيقة`),
   minutes: (m: number) => {

@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import ShareButtons from '../ShareButtons.astro';
+import { formatDate, isoDate } from '../../lib/publishing';
+import { kindLabel, loadResources, ownResources, resourceHref, type Resource } from '../../lib/resources';
+import { slugOf } from '../../lib/courses';
+import { localePath, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Props { item: Resource; lang: Lang }
+const { item, lang } = Astro.props;
+const isAr = lang === 'ar';
+const { data } = item;
+const slug = slugOf(item.id);
+const { Content } = await render(item);
+const path = resourceHref(lang, slug);
+const shareUrl = new URL(path, Astro.site ?? 'https://amralaa.site').href;
+const hasAr = (await ownResources('ar')).some((r) => slugOf(r.id) === slug);
+const alternates = { en: `/resources/${slug}/`, ar: hasAr ? `/ar/resources/${slug}/` : undefined };
+const others = (await loadResources(lang)).filter((r) => slugOf(r.id) !== slug);
+const c = isAr ? {
+  home: 'الرئيسية', res: 'الموارد المجانية', updated: 'آخر تحديث', print: 'اطبع أو احفظ PDF', share: 'شارك', more: 'موارد أخرى',
+  note: 'محتوى تعليمي مجاني. راجع إعدادات نظامك قبل تطبيق أي خطوة في بيئة التشغيل.',
+} : {
+  home: 'Home', res: 'Free resources', updated: 'Updated', print: 'Print or save as PDF', share: 'Share', more: 'More resources',
+  note: 'Free learning material. Check your own system settings before you apply any step in production.',
+};
+---
+<BaseLayout title={`${data.title} | ${isAr ? 'عمرو علاء' : 'Amr Alaa'}`} description={data.description} noindex={data.draft} lang={data.lang} alternates={alternates}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="resources" altHref={isAr ? alternates.en : alternates.ar ?? '/ar/resources/'} />
+    <main data-pagefind-body class="content-page page-width">
+      <article class="article article--centered resource">
+        <header class="article__header">
+          <ol class="breadcrumb">
+            <li><a href={localePath(lang, '/')}>{c.home}</a></li>
+            <li><a href={localePath(lang, '/resources/')}>{c.res}</a></li>
+            <li>{kindLabel[lang][data.kind]}</li>
+          </ol>
+          <h1>{data.title}</h1>
+          <p class="article__lead">{data.description}</p>
+          <p class="post-meta">
+            <strong>{kindLabel[lang][data.kind]}</strong>
+            <span>{c.updated} <time datetime={isoDate(data.updated)}>{formatDate(data.updated, lang)}</time></span>
+          </p>
+          <div class="resource__actions no-print">
+            <button type="button" class="button button--blue" onclick="window.print()">{c.print}</button>
+            <ShareButtons url={shareUrl} title={data.title} label={c.share} />
+          </div>
+        </header>
+        <div class="prose"><Content /></div>
+        <p class="resource__note">{c.note}</p>
+      </article>
+      <section class="related no-print" aria-labelledby="res-more">
+        <h2 id="res-more">{c.more}</h2>
+        <ul class="post-grid post-grid--three">
+          {others.slice(0, 3).map((r) => (
+            <li class="post-card" lang={r.data.lang} dir={r.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+              <p class="post-meta"><strong>{kindLabel[lang][r.data.kind]}</strong></p>
+              <h3><a href={resourceHref(lang, slugOf(r.id))}>{r.data.title}</a></h3>
+              <p>{r.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+<style is:global>
+  .resource__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+  .resource__note { margin-top: 32px; color: var(--muted); font-size: 14px; }
+  .resource .prose table { font-size: 14px; }
+  .resource .prose td, .resource .prose th { vertical-align: top; }
+  @media print {
+    .site-header, .site-footer, .no-print, .share-buttons { display: none !important; }
+    .resource .prose table { font-size: 11px; }
+    .resource h2 { break-after: avoid; }
+    .resource tr { break-inside: avoid; }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import { bundles, kindLabel, loadResources, resourceHref } from '../../lib/resources';
+import { slugOf } from '../../lib/courses';
+import { localePath, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+const list = await loadResources(lang);
+const bySlug = new Map(list.map((r) => [slugOf(r.id), r]));
+const sitePages: Record<string, { en: string; ar: string }> = {
+  '/interview/': { en: 'Interview questions by level', ar: 'أسئلة المقابلات حسب المستوى' },
+  '/learn/sap-fi-foundations/': { en: 'Course: SAP FI foundations', ar: 'كورس: أساسيات SAP FI' },
+  '/learn/sap-fi-subledgers-and-closing/': { en: 'Course: SAP FI subledgers and closing', ar: 'كورس: الدفاتر الفرعية والإقفال في SAP FI' },
+  '/learn/sap-co-controlling/': { en: 'Course: SAP CO Controlling', ar: 'كورس: المحاسبة الإدارية SAP CO' },
+  '/learn/sap-joule-ai/': { en: 'Course: SAP Joule and AI agents', ar: 'كورس: SAP Joule ووكلاء الذكاء الاصطناعي' },
+};
+const itemOf = (key: string) => {
+  if (key.startsWith('/')) return { href: localePath(lang, key), label: sitePages[key]?.[lang] ?? key };
+  const r = bySlug.get(key);
+  return r ? { href: resourceHref(lang, key), label: r.data.title } : undefined;
+};
+const c = isAr ? {
+  title: 'موارد SAP FICO المجانية', lead: 'أوراق مراجعة وأدلة وحالات من الواقع العملي ونصائح، كلها مجانية وبالعربية والإنجليزية. اقرأها على الموقع أو اطبعها.',
+  home: 'الرئيسية', bundles: 'مجموعات حسب هدفك', all: 'كل الموارد', also: 'وأيضًا على الموقع', free: 'مجاني بالكامل', read: 'اقرأ',
+  stats: [{ value: 'مجاني', label: 'بدون تسجيل' }, { value: 'EN + AR', label: 'لغتان' }],
+} : {
+  title: 'Free SAP FICO resources', lead: 'Cheat sheets, guides, real-work cases and tips. All free, in English and Arabic. Read them on the site or print them.',
+  home: 'Home', bundles: 'Bundles by goal', all: 'All resources', also: 'Also on the site', free: 'Free', read: 'Read',
+  stats: [{ value: 'Free', label: 'No sign-in needed' }, { value: 'EN + AR', label: 'Two languages' }],
+};
+const extras = ['/interview/', '/learn/sap-fi-foundations/', '/learn/sap-fi-subledgers-and-closing/', '/learn/sap-co-controlling/', '/learn/sap-joule-ai/'];
+---
+<BaseLayout title={`${c.title} | ${isAr ? 'عمرو علاء' : 'Amr Alaa'}`} description={c.lead} lang={lang} alternates={{ en: '/resources/', ar: '/ar/resources/' }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="resources" altHref={isAr ? '/resources/' : '/ar/resources/'} />
+    <main data-pagefind-body>
+      <PageHero title={c.title} lead={c.lead} stats={c.stats} crumbs={[{ href: localePath(lang, '/'), label: c.home }, { label: c.title }]} />
+      <div class="content-page page-width res-index">
+        <section aria-labelledby="res-all">
+          <h2 id="res-all">{c.all}</h2>
+          <ul class="post-grid res-grid">
+            {list.map((r) => (
+              <li class="post-card" lang={r.data.lang} dir={r.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+                <p class="post-meta"><strong>{kindLabel[lang][r.data.kind]}</strong><span>{c.free}</span></p>
+                <h2><a href={resourceHref(lang, slugOf(r.id))}>{r.data.title}</a></h2>
+                <p>{r.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="res-bundles">
+          <h2 id="res-bundles">{c.bundles}</h2>
+          <div class="res-bundles">
+            {bundles.map((b) => (
+              <article class="res-bundle">
+                <h3>{b[lang].title}</h3>
+                <p>{b[lang].text}</p>
+                <ol>{b.items.map(itemOf).filter(Boolean).map((it) => <li><a href={it!.href}>{it!.label}</a></li>)}</ol>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section aria-labelledby="res-also">
+          <h2 id="res-also">{c.also}</h2>
+          <ul class="res-links">{extras.map(itemOf).map((it) => <li><a href={it!.href}>{it!.label}</a></li>)}</ul>
+        </section>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+<style is:global>
+  .res-index { display: grid; gap: 48px; padding-block: 48px 72px; }
+  .res-index h2 { margin: 0 0 18px; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .res-bundles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .res-bundle { padding: 22px; border: 1px solid var(--line); background: var(--white); }
+  .res-bundle h3 { margin: 0 0 6px; font-size: 20px; }
+  .res-bundle p { margin: 0 0 12px; color: var(--ink-soft); }
+  .res-bundle ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+  .res-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+</style>
