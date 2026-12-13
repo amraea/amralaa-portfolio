@@ -1,12 +1,14 @@
 ---
-import { profileLabel, shotOf, testsOf, ui, type BuildStep } from '../../lib/build';
+import { profileLabel, shotsOf, testsOf, ui, type BuildStep } from '../../lib/build';
 import type { Lang } from '../../i18n';
 interface Props { step: BuildStep; lang?: Lang }
 const { step, lang = 'en' } = Astro.props;
 const c = ui(lang);
 const isAr = lang === 'ar';
 const tests = testsOf(step.id);
-const shot = shotOf(step.id);
+const shots = shotsOf(step.id, lang);
+const stepShots = shots.filter((s) => !s.fix);
+const fixShots = shots.filter((s) => s.fix);
 const rows: [string, string][] = [
   [c.prereq, step.prereq], [c.tcode, step.tcode], [c.path, step.path], [c.values, step.values], [c.existing, step.existing],
   [c.verify, step.verify], [c.evidence, step.evidence], [c.errors, step.errors], [c.recovery, step.recovery],
@@ -38,11 +40,22 @@ const liveRows: [string, string | undefined][] = live ? [
           <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{label}</dt><dd>{value}</dd></div>
         ))}
       </dl>
-      {shot && (
+      {stepShots.map((shot, i) => (
         <figure class="build-shot">
-          <a href={shot.src} target="_blank" rel="noopener"><img src={shot.src} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${c.shotAlt} ${step.id}`} /></a>
-          <figcaption>{c.shotCaption}</figcaption>
+          <a href={shot.src} target="_blank" rel="noopener"><img src={shot.src} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={shot.caption ?? `${c.shotAlt} ${step.id}`} /></a>
+          <figcaption>{shot.caption && <span class="build-shot__title">{shot.caption}</span>}{i === stepShots.length - 1 && <span>{c.shotCaption}</span>}</figcaption>
         </figure>
+      ))}
+      {fixShots.length > 0 && (
+        <aside class="build-shot-fix">
+          <p class="build-shot-fix__title">{c.shotFixTitle}</p>
+          {fixShots.map((shot) => (
+            <figure class="build-shot">
+              <a href={shot.src} target="_blank" rel="noopener"><img src={shot.src} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={shot.caption ?? `${c.shotAlt} ${step.id}`} /></a>
+              {shot.caption && <figcaption><span class="build-shot__title">{shot.caption}</span></figcaption>}
+            </figure>
+          ))}
+        </aside>
       )}
       {tests.map((test) => (
         <section class="build-test" data-keyable>

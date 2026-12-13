@@ -58,7 +58,7 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
   helpLead: 'إذا ظهر خطأ: اقرأ الرسالة، وابحث عنها هنا، ونفّذ الإصلاح الآمن، وسجّل كود الخطأ. لا تحذف ولا تعمل Reset.',
   symptom: 'الرسالة أو العرض', cause: 'السبب المعتاد', fix: 'الإصلاح الآمن (الخطوة)', escalate: 'التصعيد إلى', situation: 'الموقف', doIt: 'افعل', never: 'لا تفعل أبدًا', envCodes: 'أكواد مشاكل النظام', code: 'الكود', meaning: 'المعنى',
   liveTitle: 'ماذا حدث في تشغيل حقيقي', liveLead: 'من تنفيذ كامل لنفس المشروع على نظام SAP S/4HANA 2023 تدريبي (بمفاتيح ST00 نفسها المستخدمة في الخطوات). افتحه بعد ما تنفذ الخطوة لتقارن نتيجتك.',
-  liveStatus: 'الحالة', liveAction: 'ما تم فعلًا', liveResult: 'النتيجة', liveError: 'رسالة SAP', liveCause: 'السبب', liveFix: 'الإصلاح', liveIssue: 'ملاحظة مفتوحة', liveTip: 'تصحيح للتعليمات', shotCaption: 'لقطة من التشغيل المرجعي (الشركة ST00). أرقامك ستختلف حسب مفاتيحك.', shotAlt: 'لقطة شاشة SAP للخطوة',
+  liveStatus: 'الحالة', liveAction: 'ما تم فعلًا', liveResult: 'النتيجة', liveError: 'رسالة SAP', liveCause: 'السبب', liveFix: 'الإصلاح', liveIssue: 'ملاحظة مفتوحة', liveTip: 'تصحيح للتعليمات', shotCaption: 'لقطة من التشغيل المرجعي (الشركة ST00). أرقامك ستختلف حسب مفاتيحك.', shotAlt: 'لقطة شاشة SAP للخطوة', shotFixTitle: 'إعداد إضافي احتاجه نظام التدريب (ليس جزءا من الدليل)',
   liveRulesTitle: 'دروس من التشغيل الحقيقي', liveRules: [
     'ارجع إلى SAP Easy Access بـ F3 قبل كتابة أي T-code. في شاشات Change View يكون المؤشر في أول خانة، والكتابة بدون تركيز على حقل الأوامر تغيّر البيانات.',
     'بعد أي خطوة عرض فقط، إذا ظهر سؤال Save changes? أجب No.',
@@ -105,7 +105,7 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
   helpLead: 'If an error appears: read the message, find it here, apply the safe fix and record the error code. Never delete or reset.',
   symptom: 'Message / symptom', cause: 'Typical cause', fix: 'Safe fix (step)', escalate: 'Escalate to', situation: 'Situation', doIt: 'Do', never: 'Never', envCodes: 'Environment codes', code: 'Code', meaning: 'Meaning',
   liveTitle: 'What happened in a live run', liveLead: 'From a full run of this same project on an SAP S/4HANA 2023 training system (the same ST00 keys used in the steps). Open it after you do the step and compare your result.',
-  liveStatus: 'Status', liveAction: 'What was actually done', liveResult: 'Result', liveError: 'SAP message', liveCause: 'Cause', liveFix: 'Fix', liveIssue: 'Open note', liveTip: 'Correction to the instructions', shotCaption: 'Screenshot from the reference run (company ST00). Your numbers will differ with your keys.', shotAlt: 'SAP screenshot for step',
+  liveStatus: 'Status', liveAction: 'What was actually done', liveResult: 'Result', liveError: 'SAP message', liveCause: 'Cause', liveFix: 'Fix', liveIssue: 'Open note', liveTip: 'Correction to the instructions', shotCaption: 'Screenshot from the reference run (company ST00). Your numbers will differ with your keys.', shotAlt: 'SAP screenshot for step', shotFixTitle: 'Extra setting the practice system needed (not part of the guide)',
   liveRulesTitle: 'Lessons from the live run', liveRules: [
     'Press F3 back to SAP Easy Access before typing any T-code. In change views the cursor sits in the first editable cell, and typing without command-field focus overwrites data.',
     'After any display-only check, if SAP asks "Save changes?", answer No.',
@@ -135,4 +135,22 @@ export function shotOf(id: string): StepShot | undefined {
     }
   }
   return undefined;
+}
+
+import extraShots from '../data/build-fi-shots-extra.json';
+
+export interface StepShotItem extends StepShot { caption?: string; fix: boolean }
+type ExtraShot = { file: string; w: number; h: number; kind: 'step' | 'fix'; en: string; ar: string };
+/**
+ * All screenshots for a step: the per-step captions list (src/data/build-fi-shots-extra.json)
+ * when it has the step, otherwise the single <STEP-ID> file. "fix" shots are extra settings
+ * the practice system needed that are not part of the guide.
+ */
+export function shotsOf(id: string, lang: 'en' | 'ar'): StepShotItem[] {
+  const list = (extraShots as Record<string, ExtraShot[]>)[id];
+  if (list?.length) {
+    return list.map((x) => ({ src: `/build/fi/shots/${x.file}`, width: x.w, height: x.h, caption: lang === 'ar' ? x.ar : x.en, fix: x.kind === 'fix' }));
+  }
+  const one = shotOf(id);
+  return one ? [{ ...one, fix: false }] : [];
 }
