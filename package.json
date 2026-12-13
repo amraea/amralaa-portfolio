@@ -6,7 +6,7 @@
   "packageManager": "pnpm@11.19.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist --quiet",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
+    "pagefind": "^1.6.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0"
   }

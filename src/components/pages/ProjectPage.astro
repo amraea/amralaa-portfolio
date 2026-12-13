@@ -74,7 +74,7 @@ const name = isAr ? text.brandName : profile.name;
 <BaseLayout title={`${pageTitle} | ${name}`} description={description} lang={lang} alternates={{ en: `/projects/${project.id}/`, ar: `/ar/projects/${project.id}/` }}>
   <div id="top" class="case-study-shell">
     <SiteHeader lang={lang} altHref={altHref} />
-    <main class="case-study page-width" aria-labelledby="case-study-title">
+    <main data-pagefind-body class="case-study page-width" aria-labelledby="case-study-title">
       <nav class="case-breadcrumb" aria-label={c.breadcrumb}>
         <ol>
           <li><a href={`${home}#top`}>{c.home}</a></li>

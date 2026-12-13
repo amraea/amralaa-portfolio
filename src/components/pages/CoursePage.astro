@@ -28,7 +28,7 @@ const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseI
 <BaseLayout title={`${data.title} | ${c.learn}`} description={data.description} noindex={data.draft} lang={lang} alternates={{ en: courseHref('en', course.id), ar: courseHref('ar', course.id) }}>
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="learn" altHref={courseHref(isAr ? 'en' : 'ar', course.id)} />
-    <main>
+    <main data-pagefind-body>
       <PageHero
         crumbs={[{ href: localePath(lang, '/'), label: c.home }, { href: localePath(lang, '/learn/'), label: c.learn }, { label: `${c.part} ${part}` }]}
         eyebrow={`${c.part} ${part} · ${levels[data.level]}`}
