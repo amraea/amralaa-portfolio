@@ -32,6 +32,7 @@ const tabs = Object.entries(L.tabs);
             <section data-panel="questions" class="lms" hidden></section>
             <section data-panel="exams" class="lms" hidden></section>
             <section data-panel="results" class="lms" hidden></section>
+            <section data-panel="interview" class="lms" hidden></section>
           </div>
         </>
       ) : <p>{L.notEnabled}</p>}
@@ -46,6 +47,7 @@ const tabs = Object.entries(L.tabs);
     lmsText, myRole, missingSetup, pick, wireSignIn, formatDate, downloadCsv, parseCsv, readQuestionRow, csvTemplateHeader, trueFalse, rightChoices, difficulties,
     type LmsLang, type Account, type Topic, type Question, type Exam, type Attempt, type Role, type Choice,
   } from '../../lib/lms';
+  import { ivAdminText, ivCsvHeader, ivKinds, ivLevels, ivRowFromCsv, ivRowToCsv, ivTopics, kindName, levelName, topicName, type IvRow } from '../../lib/interview';
 
   async function start() {
     const root = document.querySelector<HTMLElement>('[data-lms-admin]');
@@ -423,7 +425,133 @@ const tabs = Object.entries(L.tabs);
         table([L.student, L.email, L.exam, L.started, L.result, L.actions], rows));
     }
 
-    const loaders: Record<string, () => Promise<void>> = { users, topics: topicsPanel, questions: questionsPanel, exams: examsPanel, results: resultsPanel };
+    // Interview questions
+    async function interviewPanel() {
+      const panel = q('[data-panel="interview"]');
+      const A = ivAdminText(lang);
+      const res = await sb!.from('interview_questions').select('*').order('level').order('sort').order('ref');
+      if (res.error) { panel.replaceChildren(el('p', { class: 'lms-note' }, missingSetup(res.error) ? A.needTable : res.error.message)); return; }
+      const all = (res.data ?? []) as IvRow[];
+      const head = el('div', { class: 'lms-card' });
+      const headStatus = el('p', { class: 'lms-status', role: 'status' });
+
+      if (!all.length) {
+        head.append(el('p', { class: 'lms-note' }, A.empty));
+        const { interviewRows } = await import('../../data/interview');
+        head.append(button(A.seed(interviewRows.length), async () => {
+          headStatus.textContent = L.loading;
+          const { error } = await sb!.from('interview_questions').upsert(interviewRows, { onConflict: 'ref', ignoreDuplicates: true });
+          if (error) { headStatus.textContent = error.message; return; }
+          await interviewPanel();
+          say(A.seeded(interviewRows.length));
+        }, 'lms-btn'));
+      }
+
+      const file = el('input', { type: 'file', accept: '.csv,text/csv' }) as HTMLInputElement;
+      const importRow = el('div', { class: 'lms-row' });
+      importRow.append(file, button(L.importBtn, () => runImport(), 'lms-btn lms-btn--light'),
+        button(L.template, () => downloadCsv('interview-template.csv', [[...ivCsvHeader], ['IV-L1-999', 1, 'gl', 'technical', 'What is a G/L account?', 'ما هو حساب الأستاذ العام؟', '', '', '', '', '', '', '', 999, 'yes']]), 'lms-link'),
+        button(L.exportCsv, () => downloadCsv(`${A.exportName}-${new Date().toISOString().slice(0, 10)}.csv`, [[...ivCsvHeader], ...all.map(ivRowToCsv)]), 'lms-link'));
+      async function runImport() {
+        const chosen = file.files?.[0];
+        if (!chosen) return;
+        const grid = parseCsv(await chosen.text());
+        const header = (grid.shift() ?? []).map((cell) => cell.trim().toLowerCase());
+        const rows: IvRow[] = [];
+        const skipped: string[] = [];
+        grid.forEach((cells, index) => {
+          if (!cells.some((cell) => cell.trim())) return;
+          const row = ivRowFromCsv(header, cells);
+          if (typeof row === 'string') skipped.push(`${index + 2}: ${row}`); else rows.push({ ...row, updated_at: new Date().toISOString() } as IvRow);
+        });
+        headStatus.textContent = L.loading;
+        const { error } = rows.length ? await sb!.from('interview_questions').upsert(rows, { onConflict: 'ref' }) : { error: null };
+        if (error) { headStatus.textContent = error.message; return; }
+        await interviewPanel();
+        say(`${A.importDone(rows.length)}${skipped.length ? ` ${A.importErrors} ${skipped.join(' | ')}` : ''}`);
+      }
+
+      const levelPick = select([['', '—'], ...ivLevels.map((lv): [string, string] => [String(lv), levelName(lang, lv)])], '');
+      const topicPick = select([['', '—'], ...ivTopics.map((tp): [string, string] => [tp, topicName(lang, tp)])], '');
+      const text = input({ type: 'search', placeholder: A.filterText });
+      const filters = el('div', { class: 'lms-row' });
+      filters.append(levelPick, topicPick, text, button(A.newQ, () => editor(null), 'lms-btn'));
+      head.append(importRow, filters, headStatus);
+
+      const editorBox = el('div');
+      const countLine = el('p', { class: 'lms-muted' });
+      const tableBox = el('div');
+
+      function editor(row: IvRow | null) {
+        const form = el('form', { class: 'lms-card lms-form' });
+        const ref = input({ required: '', maxlength: '40' }, row?.ref ?? `IV-L1-${String(Date.now()).slice(-5)}`);
+        if (row) ref.readOnly = true;
+        const level = select(ivLevels.map((lv): [string, string] => [String(lv), levelName(lang, lv)]), String(row?.level ?? 1));
+        const topic = select(ivTopics.map((tp): [string, string] => [tp, topicName(lang, tp)]), row?.topic ?? 'gl');
+        const kind = select(ivKinds.map((kd): [string, string] => [kd, kindName(lang, kd)]), row?.kind ?? 'technical');
+        const qEn = area(row?.question_en, '2'); const qAr = area(row?.question_ar, '2');
+        const aEn = area(row?.answer_en, '6'); const aAr = area(row?.answer_ar, '6');
+        const wEn = area(row?.wants_en, '2'); const wAr = area(row?.wants_ar, '2');
+        const mEn = area(row?.mistake_en, '2'); const mAr = area(row?.mistake_ar, '2');
+        const lesson = input({}, row?.lesson ?? '');
+        const sort = input({ type: 'number' }, String(row?.sort ?? 0));
+        const published = el('input', { type: 'checkbox' }) as HTMLInputElement;
+        published.checked = row?.published ?? true;
+        const pubLabel = el('label', { class: 'lms-check' }); pubLabel.append(published, A.publishedBox);
+        const grid = (...nodes: HTMLElement[]) => { const box = el('div', { class: 'lms-grid2' }); box.append(...nodes); return box; };
+        const formStatus = el('p', { class: 'lms-status', role: 'status' });
+        const actions = el('div', { class: 'lms-row' });
+        actions.append(el('button', { type: 'submit', class: 'lms-btn' }, L.save), button(L.cancel, () => editorBox.replaceChildren()));
+        if (row) actions.append(button(L.del, async () => {
+          if (!confirm(L.confirmDelete)) return;
+          const { error } = await sb!.from('interview_questions').delete().eq('ref', row.ref);
+          if (error) { formStatus.textContent = error.message; return; }
+          editorBox.replaceChildren(); await interviewPanel(); say(L.saved);
+        }, 'lms-link lms-link--danger'));
+        form.append(
+          grid(field(A.ref, ref), field(A.level, level), field(A.topic, topic), field(A.kind, kind)),
+          grid(field(A.qEn, qEn), field(A.qAr, qAr)), grid(field(A.aEn, aEn), field(A.aAr, aAr)),
+          grid(field(A.wEn, wEn), field(A.wAr, wAr)), grid(field(A.mEn, mEn), field(A.mAr, mAr)),
+          grid(field(A.lesson, lesson), field(A.sort, sort)), pubLabel, actions, formStatus);
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const payload = {
+            ref: ref.value.trim(), level: Number(level.value), topic: topic.value, kind: kind.value,
+            question_en: qEn.value.trim(), question_ar: qAr.value.trim(), answer_en: aEn.value.trim(), answer_ar: aAr.value.trim(),
+            wants_en: wEn.value.trim(), wants_ar: wAr.value.trim(), mistake_en: mEn.value.trim(), mistake_ar: mAr.value.trim(),
+            lesson: lesson.value.trim() || null, sort: Number(sort.value) || 0, published: published.checked, updated_at: new Date().toISOString(),
+          };
+          if (!payload.ref || (!payload.question_en && !payload.question_ar)) { formStatus.textContent = A.question; return; }
+          const { error } = await sb!.from('interview_questions').upsert(payload, { onConflict: 'ref' });
+          if (error) { formStatus.textContent = error.message; return; }
+          editorBox.replaceChildren(); await interviewPanel(); say(L.saved);
+        });
+        editorBox.replaceChildren(form);
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function draw() {
+        const needle = text.value.trim().toLowerCase();
+        const shown = all.filter((row) => (!levelPick.value || String(row.level) === levelPick.value)
+          && (!topicPick.value || row.topic === topicPick.value)
+          && (!needle || `${row.ref} ${row.question_en} ${row.question_ar}`.toLowerCase().includes(needle)));
+        countLine.textContent = A.count(shown.length, all.length);
+        const rows = shown.slice(0, 300).map((row) => {
+          const tr = cells(row.ref, levelName(lang, row.level), topicName(lang, row.topic), kindName(lang, row.kind),
+            pick(lang, row.question_en, row.question_ar),
+            el('span', { class: `lms-pill ${row.published ? 'lms-pill--ok' : ''}` }, row.published ? A.published : A.hidden),
+            button(L.edit, () => editor(row)));
+          if (!row.published) tr.classList.add('is-muted');
+          return tr;
+        });
+        tableBox.replaceChildren(table([A.ref, A.level, A.topic, A.kind, A.question, L.status, L.actions], rows));
+      }
+      for (const control of [levelPick, topicPick, text]) control.addEventListener('input', draw);
+      draw();
+      panel.replaceChildren(head, editorBox, countLine, tableBox);
+    }
+
+    const loaders: Record<string, () => Promise<void>> = { users, topics: topicsPanel, questions: questionsPanel, exams: examsPanel, results: resultsPanel, interview: interviewPanel };
     const tabButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
     function open(key: string) {
       say('');

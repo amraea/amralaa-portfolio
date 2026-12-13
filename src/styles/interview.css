@@ -1,0 +1,44 @@
+/* FICO interview questions. */
+.iv-intro { margin: 0; max-width: 70ch; color: var(--ink-soft); }
+.iv-levels { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.iv-level { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; color: inherit; text-decoration: none; }
+.iv-level:hover { border-color: var(--ink); }
+.iv-level strong { font-size: 14px; }
+.iv-search { grid-column: 1 / -1; }
+.iv-mode { display: inline-flex; gap: 0; }
+.iv-mode .lms-btn { border-radius: 0; }
+.iv-mode .lms-btn:first-child { border-start-start-radius: 4px; border-end-start-radius: 4px; }
+.iv-mode .lms-btn:last-child { border-start-end-radius: 4px; border-end-end-radius: 4px; }
+.iv-list { display: grid; gap: 28px; }
+.iv-group { display: grid; gap: 10px; scroll-margin-top: 80px; }
+.iv-group > h2 { margin: 0; font-size: 1.35rem; }
+.iv-group > p { margin: 0 0 4px; }
+.iv-card details { border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+.iv-card details[open] { border-color: var(--ink-soft); }
+.iv-card summary { display: grid; gap: 8px; padding: 14px 16px; cursor: pointer; list-style: none; }
+.iv-card summary::-webkit-details-marker { display: none; }
+.iv-card summary::after { content: '+'; position: absolute; inset-inline-end: 16px; top: 12px; font-size: 20px; color: var(--muted); }
+.iv-card details { position: relative; }
+.iv-card details[open] summary::after { content: '−'; }
+.iv-q { padding-inline-end: 24px; font-weight: 650; line-height: 1.6; }
+.iv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.iv-tag { padding: 1px 9px; border-radius: 99px; font-size: 12px; color: var(--ink-soft); background: #eef2f6; }
+.iv-tag--scenario { color: #175cd3; background: #eff8ff; }
+.iv-tag--behavioral { color: #6941c6; background: #f4f3ff; }
+.iv-mark:empty { display: none; }
+.iv-mark { padding: 1px 9px; border-radius: 99px; font-size: 12px; font-weight: 650; }
+.iv-mark--known { color: #067647; background: #dcfae6; }
+.iv-mark--review { color: #93370d; background: #fef0c7; }
+.iv-body { display: grid; gap: 10px; padding: 0 16px 16px; line-height: 1.75; }
+.iv-body h3 { margin: 4px 0 0; font-size: 15px; }
+.iv-body p { margin: 0; }
+.iv-box { display: grid; gap: 4px; padding: 10px 14px; border-radius: 4px; }
+.iv-box--wants { border-inline-start: 4px solid #12b76a; background: #f6fef9; }
+.iv-box--mistake { border-inline-start: 4px solid #f79009; background: #fffaeb; }
+.iv-lesson { font-size: 14px; }
+.iv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; }
+.iv-flash__q summary, .iv-flash__q > * { display: grid; gap: 8px; list-style: none; }
+.iv-flash__q .iv-q { font-size: 1.15rem; }
+.iv-flash [data-iv-flash-card] { display: grid; gap: 14px; min-height: 140px; padding: 18px; border: 1px solid var(--line); border-radius: 6px; }
+.iv-flash [data-iv-flash-card] .iv-body { padding: 0; }
+.iv-flash__top { justify-content: space-between; color: var(--muted); font-size: 14px; }

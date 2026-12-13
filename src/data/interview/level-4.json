@@ -1,0 +1,697 @@
+[
+ {
+  "ref": "IV-L4-001",
+  "level": 4,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "What is the Universal Journal, and what does it change for a FICO consultant?",
+   "ar": "ما هو الـ Universal Journal، وما الذي يغيره لاستشاري FICO؟"
+  },
+  "a": {
+   "en": "The Universal Journal is table ACDOCA, one line item table that holds FI, CO, Asset Accounting, Material Ledger and Margin Analysis data together. There is one source of truth, so the classic FI to CO reconciliation is no longer needed, and reports read line items directly. The old totals and index tables such as GLT0, BSIS and BSAS are replaced by compatibility views, so custom programs still read them but cannot write to them.\n\nFor the consultant this means simpler period close, real-time reporting on any dimension, and design decisions such as which fields to add to the coding block once for both FI and CO.",
+   "ar": "الـ Universal Journal هو الجدول ACDOCA، جدول سطور واحد يجمع بيانات FI وCO ومحاسبة الأصول والـ Material Ledger والـ Margin Analysis معًا. فهناك مصدر واحد للحقيقة، ولم تعد هناك حاجة للمطابقة التقليدية بين FI وCO، والتقارير تقرأ السطور مباشرة. والجداول القديمة للمجاميع والفهارس مثل GLT0 وBSIS وBSAS استُبدلت بـ Compatibility Views، فالبرامج المخصصة ما زالت تقرأ منها لكن لا تكتب فيها.\n\nوبالنسبة للاستشاري يعني هذا إقفالًا أبسط، وتقارير لحظية بأي بُعد، وقرارات تصميم مثل الحقول التي تُضاف للـ Coding Block مرة واحدة لـ FI وCO معًا."
+  },
+  "wants": {
+   "en": "ACDOCA, single source of truth, compatibility views and the practical impact.",
+   "ar": "ACDOCA، والمصدر الواحد، والـ Compatibility Views، والأثر العملي."
+  },
+  "mistake": {
+   "en": "Saying the old tables were deleted, which breaks the explanation of custom code.",
+   "ar": "القول بأن الجداول القديمة حُذفت، وهذا يفسد شرح أثرها على البرامج المخصصة."
+  },
+  "lesson": "ledgers-and-universal-journal"
+ },
+ {
+  "ref": "IV-L4-002",
+  "level": 4,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "What are the main differences between ECC and S/4HANA Finance?",
+   "ar": "ما أهم الفروق بين ECC وS/4HANA Finance؟"
+  },
+  "a": {
+   "en": "Universal Journal (ACDOCA); cost elements are G/L accounts; Business Partner replaces separate customer and vendor maintenance; New Asset Accounting is mandatory; Material Ledger is mandatory for valuation; Margin Analysis is the default profitability approach; profit center accounting is in the ledger; new credit management; Fiori apps with real-time analytics; and a faster, simpler close. Mention the impact on a project: data model changes, custom code adjustment, and new processes users must learn.",
+   "ar": "الـ Universal Journal (ACDOCA)، وعناصر التكلفة أصبحت حسابات أستاذ عام، والـ Business Partner بدل الصيانة المنفصلة للعملاء والموردين، وNew Asset Accounting إلزامي، والـ Material Ledger إلزامي للتقييم، والـ Margin Analysis هو نهج الربحية الافتراضي، ومحاسبة مراكز الربح داخل الـ Ledger، وإدارة ائتمان جديدة، وتطبيقات Fiori بتحليلات لحظية، وإقفال أسرع وأبسط. واذكر الأثر على المشروع: تغيير نموذج البيانات، وتعديل البرامج المخصصة، والعمليات الجديدة التي يتعلمها المستخدمون."
+  },
+  "wants": {
+   "en": "A complete, structured list and the project impact, not just features.",
+   "ar": "قائمة كاملة ومنظمة، والأثر على المشروع وليس المزايا فقط."
+  },
+  "mistake": {
+   "en": "Answering only \"it's faster because of HANA\".",
+   "ar": "الاكتفاء بقول \"أسرع بسبب HANA\"."
+  }
+ },
+ {
+  "ref": "IV-L4-003",
+  "level": 4,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "How do ledgers work in S/4HANA, and how would you design parallel accounting for IFRS and local GAAP?",
+   "ar": "كيف تعمل الـ Ledgers في S/4HANA، وكيف تصمم المحاسبة الموازية لـ IFRS والمعيار المحلي؟"
+  },
+  "a": {
+   "en": "The leading ledger 0L carries the group accounting principle, usually IFRS, and is the only ledger that updates CO in real time. Non-leading ledgers carry other principles such as local GAAP or tax, each with its own currencies and fiscal year variant if needed. Extension ledgers store only delta postings on top of a base ledger, useful for management adjustments without duplicating data.\n\nDesign: assign accounting principles to ledger groups, link depreciation areas to the right ledgers, and post principle-specific entries to the ledger group, while common entries post to all ledgers. The alternative is the accounts approach, which uses separate G/L accounts in one ledger and is simpler but less clean for reporting.",
+   "ar": "الـ Leading Ledger 0L يحمل المبدأ المحاسبي للمجموعة، غالبًا IFRS، وهو الوحيد الذي يحدّث CO لحظيًا. والـ Non-leading Ledgers تحمل مبادئ أخرى مثل المعيار المحلي أو الضريبي، ولكل منها عملات وFiscal Year Variant خاص عند الحاجة. والـ Extension Ledgers تحفظ ترحيلات الفروق فقط فوق Ledger أساسي، وتفيد في تسويات الإدارة دون تكرار البيانات.\n\nالتصميم: ربط المبادئ المحاسبية بالـ Ledger Groups، وربط مناطق الإهلاك بالـ Ledgers الصحيحة، وترحيل القيود الخاصة بمبدأ معين على الـ Ledger Group المناسبة بينما القيود المشتركة تُرحَّل على كل الـ Ledgers. والبديل هو نهج الحسابات (Accounts Approach) الذي يستخدم حسابات منفصلة في Ledger واحد، وهو أبسط لكنه أقل وضوحًا في التقارير."
+  },
+  "wants": {
+   "en": "Leading, non-leading and extension ledgers, and a design with its alternative.",
+   "ar": "الأنواع الثلاثة للـ Ledgers، وتصميم مع البديل."
+  },
+  "mistake": {
+   "en": "Not knowing that only the leading ledger feeds CO.",
+   "ar": "عدم معرفة أن الـ Leading Ledger وحده يغذي CO."
+  },
+  "lesson": "ledgers-and-universal-journal"
+ },
+ {
+  "ref": "IV-L4-004",
+  "level": 4,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "What is the Business Partner and Customer/Vendor Integration (CVI)?",
+   "ar": "ما هو الـ Business Partner وتكامل العملاء والموردين (CVI)؟"
+  },
+  "a": {
+   "en": "In S/4HANA the Business Partner is the single object to maintain customers and vendors, using roles such as FI customer (FLCU00), customer (FLCU01), FI vendor (FLVN00) and vendor (FLVN01). CVI keeps the BP synchronized with the classic customer and vendor tables, which still exist and are used by processes. In a system conversion, CVI must be set up and every customer and vendor converted to a BP before the move to S/4HANA, which is a big data cleansing task.",
+   "ar": "في S/4HANA يكون الـ Business Partner هو الكائن الوحيد لصيانة العملاء والموردين، باستخدام أدوار مثل FLCU00 للعميل المالي وFLCU01 للعميل وFLVN00 للمورد المالي وFLVN01 للمورد. والـ CVI يحافظ على تزامن الـ BP مع جداول العملاء والموردين التقليدية، وهي ما زالت موجودة وتستخدمها العمليات. وفي التحويل من ECC يجب إعداد الـ CVI وتحويل كل عميل ومورد إلى BP قبل الانتقال إلى S/4HANA، وهذه مهمة تنقية بيانات كبيرة."
+  },
+  "wants": {
+   "en": "Roles, synchronization and the conversion prerequisite.",
+   "ar": "الأدوار، والتزامن، وشرط ما قبل التحويل."
+  },
+  "mistake": {
+   "en": "Saying the customer and vendor tables no longer exist.",
+   "ar": "القول بأن جداول العملاء والموردين لم تعد موجودة."
+  },
+  "lesson": "business-partner"
+ },
+ {
+  "ref": "IV-L4-005",
+  "level": 4,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "Which Fiori apps do you use in finance, and how do you find the right one?",
+   "ar": "ما تطبيقات Fiori التي تستخدمها في المالية، وكيف تجد التطبيق المناسب؟"
+  },
+  "a": {
+   "en": "Common ones: Manage Journal Entries, Post General Journal Entries, Display Line Items in General Ledger, Trial Balance, Display Financial Statement, Manage Fixed Assets, Manage Supplier Line Items, Manage Customer Line Items, Manage Bank Accounts, Manage Automatic Payments, and the closing apps. To find apps and their required roles and catalogs, use the SAP Fiori Apps Reference Library, searching by app name, transaction code it replaces, or line of business.",
+   "ar": "الشائعة: Manage Journal Entries وPost General Journal Entries وDisplay Line Items in General Ledger وTrial Balance وDisplay Financial Statement وManage Fixed Assets وManage Supplier Line Items وManage Customer Line Items وManage Bank Accounts وManage Automatic Payments وتطبيقات الإقفال. ولإيجاد التطبيقات وأدوارها وكتالوجاتها المطلوبة تُستخدم SAP Fiori Apps Reference Library، بالبحث باسم التطبيق أو المعاملة التي يحل محلها أو خط العمل."
+  },
+  "wants": {
+   "en": "Real usage and knowing the Fiori Apps Reference Library.",
+   "ar": "الاستخدام الحقيقي، ومعرفة الـ Fiori Apps Reference Library."
+  },
+  "mistake": {
+   "en": "Saying Fiori is only a new look for the same transactions.",
+   "ar": "القول بأن Fiori مجرد شكل جديد لنفس المعاملات."
+  },
+  "lesson": "navigating-s4hana"
+ },
+ {
+  "ref": "IV-L4-006",
+  "level": 4,
+  "topic": "migration",
+  "kind": "technical",
+  "q": {
+   "en": "How do you migrate financial data to S/4HANA?",
+   "ar": "كيف تنقل البيانات المالية إلى S/4HANA؟"
+  },
+  "a": {
+   "en": "Use the S/4HANA Migration Cockpit with file templates or staging tables. Load master data first: G/L accounts, cost centers, profit centers, business partners, assets, banks. Then transaction data at cut-off: AP and AR open items, G/L balances, asset values with accumulated depreciation, and inventory. Each load is tested in mock runs, reconciled against the legacy trial balance and subledgers, and signed off by the business. Balances are loaded against a migration clearing account that must be zero at the end.",
+   "ar": "يُستخدم الـ S/4HANA Migration Cockpit بقوالب الملفات أو جداول الـ Staging. تُحمّل البيانات الأساسية أولًا: الحسابات ومراكز التكلفة ومراكز الربح والـ Business Partners والأصول والبنوك. ثم البيانات المالية في تاريخ القطع: البنود المفتوحة للموردين والعملاء، وأرصدة الأستاذ العام، وقيم الأصول مع مجمع الإهلاك، والمخزون. وكل تحميل يُختبر في تجارب (Mock Runs)، ويُطابق مع ميزان المراجعة والدفاتر المساعدة في النظام القديم، ويعتمده العمل. وتُحمَّل الأرصدة مقابل حساب نقل وسيط يجب أن يصبح صفرًا في النهاية."
+  },
+  "wants": {
+   "en": "Tool, sequence, mock runs, reconciliation, sign-off and the clearing account.",
+   "ar": "الأداة والتسلسل والتجارب والمطابقة والاعتماد والحساب الوسيط."
+  },
+  "mistake": {
+   "en": "Loading G/L balances for reconciliation accounts directly, which double counts open items.",
+   "ar": "تحميل أرصدة حسابات الربط مباشرة، فتتكرر البنود المفتوحة."
+  },
+  "lesson": "opening-balances"
+ },
+ {
+  "ref": "IV-L4-007",
+  "level": 4,
+  "topic": "migration",
+  "kind": "scenario",
+  "q": {
+   "en": "After the trial migration, the AR subledger does not match the legacy balance. How do you investigate?",
+   "ar": "بعد تجربة النقل، رصيد العملاء لا يطابق رصيد النظام القديم. كيف تبحث؟"
+  },
+  "a": {
+   "en": "Compare totals by company code, currency and reconciliation account, then by customer. Check for items rejected in the load log, items loaded twice, wrong posting dates outside the cut-off, foreign currency items converted with the wrong rate, down payments or special G/L items mapped to the normal account, and customers merged during cleansing. Fix the mapping or source file, reload in the next mock, and document the reconciliation for sign-off.",
+   "ar": "قارن المجاميع حسب الـ Company Code والعملة وحساب الربط، ثم حسب العميل. وابحث عن البنود المرفوضة في سجل التحميل، أو المحمّلة مرتين، أو بتواريخ ترحيل خارج تاريخ القطع، أو بنود بعملة أجنبية حُوّلت بسعر خاطئ، أو دفعات مقدمة وبنود Special G/L رُبطت بالحساب العادي، أو عملاء دُمجوا أثناء التنقية. صحح الـ Mapping أو الملف المصدر، وأعد التحميل في التجربة التالية، ووثّق المطابقة للاعتماد."
+  },
+  "wants": {
+   "en": "Top-down reconciliation and the typical root causes.",
+   "ar": "المطابقة من الأعلى للأسفل، والأسباب المعتادة."
+  },
+  "mistake": {
+   "en": "Posting a manual adjustment to make the totals match.",
+   "ar": "ترحيل تسوية يدوية لتتطابق المجاميع."
+  },
+  "lesson": "opening-balances"
+ },
+ {
+  "ref": "IV-L4-008",
+  "level": 4,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "Why would you choose one controlling area for several company codes, and what does it require?",
+   "ar": "لماذا تختار Controlling Area واحدة لعدة Company Codes، وما متطلبات ذلك؟"
+  },
+  "a": {
+   "en": "One controlling area allows cross-company cost allocations, internal orders and cost centers used across companies, and group-wide management reporting. It requires the same operational chart of accounts and the same fiscal year variant in all company codes. The controlling area currency is often set to the group currency so CO reports in one currency. The trade-off: cross-company CO postings need intercompany reconciliation in FI.",
+   "ar": "الـ Controlling Area الواحدة تسمح بتوزيع التكاليف بين الشركات، واستخدام الأوامر الداخلية ومراكز التكلفة عبر الشركات، وتقارير إدارية على مستوى المجموعة. ويتطلب ذلك نفس دليل الحسابات التشغيلي ونفس الـ Fiscal Year Variant في كل الشركات. وغالبًا تُضبط عملة الـ Controlling Area على عملة المجموعة ليعرض CO بعملة واحدة. والمقابل: الترحيلات بين الشركات في CO تحتاج مطابقة بين الشركات في FI."
+  },
+  "wants": {
+   "en": "Benefits, prerequisites, currency choice and the trade-off.",
+   "ar": "المزايا، والمتطلبات، واختيار العملة، والمقابل."
+  },
+  "mistake": {
+   "en": "Ignoring the intercompany side effect.",
+   "ar": "تجاهل الأثر الجانبي على العمليات بين الشركات."
+  }
+ },
+ {
+  "ref": "IV-L4-009",
+  "level": 4,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How would you design currencies for a group with companies in different countries?",
+   "ar": "كيف تصمم العملات لمجموعة شركاتها في دول مختلفة؟"
+  },
+  "a": {
+   "en": "Each company code keeps its local currency (for example EGP and AED). Add the group currency as a parallel currency in the ledger so every line carries it, and in S/4HANA you can add more freely defined currencies if needed. Maintain exchange rate types (M for postings, others for valuation or group translation) and rate updates, possibly automatic from a market data provider. Define the valuation and translation rules for period end, and make sure the controlling area currency fits reporting.",
+   "ar": "كل Company Code تحتفظ بعملتها المحلية (مثل الجنيه المصري والدرهم الإماراتي). وتُضاف عملة المجموعة كعملة موازية في الـ Ledger ليحملها كل سطر، وفي S/4HANA يمكن إضافة عملات أخرى حرة التعريف عند الحاجة. وتُدار أنواع أسعار الصرف (M للترحيل وأخرى للتقييم أو التحويل للمجموعة) وتحديث الأسعار، ربما تلقائيًا من مزود بيانات. وتُحدد قواعد التقييم والتحويل في نهاية الفترة، مع التأكد أن عملة الـ Controlling Area تناسب التقارير."
+  },
+  "wants": {
+   "en": "Local, group and freely defined currencies, rate maintenance and period-end rules.",
+   "ar": "العملات المحلية وعملة المجموعة والحرة، وصيانة الأسعار، وقواعد نهاية الفترة."
+  },
+  "mistake": {
+   "en": "Adding a parallel currency in a live system without a conversion plan.",
+   "ar": "إضافة عملة موازية في نظام عامل دون خطة تحويل."
+  },
+  "lesson": "currencies-and-exchange-rates"
+ },
+ {
+  "ref": "IV-L4-010",
+  "level": 4,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How do intercompany transactions work in SAP FI?",
+   "ar": "كيف تعمل العمليات بين الشركات في SAP FI؟"
+  },
+  "a": {
+   "en": "When one company code pays or posts on behalf of another, SAP creates one document per company code and posts automatic intercompany receivable and payable lines using the clearing accounts defined in OBYA. For goods, intercompany sales and stock transfers go through SD and MM with intercompany billing. At period end intercompany balances are reconciled (for example with the Intercompany Reconciliation apps) and eliminated in consolidation.",
+   "ar": "عندما تدفع Company Code أو ترحّل نيابة عن أخرى، ينشئ SAP مستندًا لكل شركة ويرحّل سطور مديونية ودائنية بين الشركات تلقائيًا باستخدام حسابات التسوية المعرّفة في OBYA. وللبضائع تمر المبيعات والتحويلات بين الشركات عبر SD وMM بفوترة بين الشركات. وفي نهاية الفترة تُطابق الأرصدة بين الشركات (مثلًا بتطبيقات Intercompany Reconciliation) وتُستبعد في التجميع."
+  },
+  "wants": {
+   "en": "Cross-company postings, OBYA, logistics flows, reconciliation and elimination.",
+   "ar": "الترحيل بين الشركات، وOBYA، وتدفقات اللوجستيات، والمطابقة، والاستبعاد."
+  },
+  "mistake": {
+   "en": "Not knowing where the clearing accounts come from.",
+   "ar": "عدم معرفة مصدر حسابات التسوية."
+  }
+ },
+ {
+  "ref": "IV-L4-011",
+  "level": 4,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "What are validations and substitutions in FI?",
+   "ar": "ما هي الـ Validations والـ Substitutions في FI؟"
+  },
+  "a": {
+   "en": "Validations check a posting against a rule and give a message (information, warning or error), for example \"document type SA requires a reference\". Substitutions replace or fill a field value automatically when a condition is met, for example deriving a profit center for certain balance sheet accounts. Both are defined with prerequisites and rules (GGB0 and GGB1 in SAP GUI, or the Fiori apps in newer releases), and assigned to the company code and call-up point (header, line item, complete document).",
+   "ar": "الـ Validations تفحص الترحيل مقابل قاعدة وتعطي رسالة (معلومة أو تحذير أو خطأ)، مثل \"نوع المستند SA يتطلب مرجعًا\". والـ Substitutions تستبدل قيمة حقل أو تملؤها تلقائيًا عند تحقق شرط، مثل اشتقاق مركز ربح لحسابات ميزانية معينة. وكلاهما يُعرّف بشروط وقواعد (GGB0 وGGB1 في SAP GUI أو تطبيقات Fiori في الإصدارات الأحدث)، ويُربط بالـ Company Code ونقطة الاستدعاء (الرأس أو السطر أو المستند الكامل)."
+  },
+  "wants": {
+   "en": "The difference, examples and call-up points.",
+   "ar": "الفرق، والأمثلة، ونقاط الاستدعاء."
+  },
+  "mistake": {
+   "en": "Using substitution exits with hard-coded values that nobody can maintain.",
+   "ar": "استخدام Exits في الـ Substitution بقيم ثابتة في الكود لا يستطيع أحد صيانتها."
+  }
+ },
+ {
+  "ref": "IV-L4-012",
+  "level": 4,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "How is FI-CA different from FI-AR?",
+   "ar": "ما الفرق بين FI-CA وFI-AR؟"
+  },
+  "a": {
+   "en": "FI-CA (Contract Accounts Receivable and Payable) is built for very high volumes of business partners and documents, such as utilities, telecom, insurance and public sector. It uses business partners, contract accounts and contract objects instead of only customer accounts. Postings use main and sub-transactions instead of posting keys, and account determination is done through posting areas. Payment runs, dunning, interest and correspondence run as mass activities with parallel processing. FI-CA documents are summarized and transferred to the general ledger through reconciliation keys.",
+   "ar": "FI-CA (Contract Accounts Receivable and Payable) مصمم لأحجام كبيرة جدًا من الـ Business Partners والمستندات، مثل المرافق والاتصالات والتأمين والقطاع الحكومي. ويستخدم الـ Business Partners والـ Contract Accounts والـ Contract Objects بدل حسابات العملاء فقط. والترحيلات تستخدم Main وSub Transactions بدل مفاتيح الترحيل، وتحديد الحسابات يتم عبر الـ Posting Areas. وتشغيل الدفع والتذكير والفوائد والمراسلات تعمل كـ Mass Activities بمعالجة متوازية. ومستندات FI-CA تُلخّص وتُنقل للأستاذ العام من خلال الـ Reconciliation Keys."
+  },
+  "wants": {
+   "en": "Volume, contract accounts, transactions, posting areas, mass activities and GL transfer.",
+   "ar": "الحجم، والـ Contract Accounts، والـ Transactions، والـ Posting Areas، والـ Mass Activities، والنقل للأستاذ العام."
+  },
+  "mistake": {
+   "en": "Saying FI-CA is just AR with a different name.",
+   "ar": "القول بأن FI-CA مجرد AR باسم مختلف."
+  },
+  "lesson": "customer-invoices"
+ },
+ {
+  "ref": "IV-L4-013",
+  "level": 4,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "How are FI-CA postings transferred to the general ledger?",
+   "ar": "كيف تُنقل ترحيلات FI-CA إلى الأستاذ العام؟"
+  },
+  "a": {
+   "en": "Every FI-CA document is posted with a reconciliation key. When the key is closed, the system summarizes its documents into totals records and transfers them to the general ledger (FPG1 or the equivalent mass activity). The G/L holds summarized totals, FI-CA holds the detail, and you reconcile the two using the reconciliation key reports.",
+   "ar": "كل مستند في FI-CA يُرحَّل بـ Reconciliation Key. وعند إغلاق المفتاح يلخص النظام مستنداته في سجلات مجاميع وينقلها إلى الأستاذ العام (FPG1 أو الـ Mass Activity المقابلة). فيحتفظ الأستاذ العام بالمجاميع الملخصة وFI-CA بالتفاصيل، وتُطابق الاثنان بتقارير الـ Reconciliation Key."
+  },
+  "wants": {
+   "en": "Reconciliation key lifecycle and the summary versus detail split.",
+   "ar": "دورة حياة الـ Reconciliation Key، والفرق بين الملخص والتفاصيل."
+  },
+  "mistake": {
+   "en": "Expecting each FI-CA line to appear one to one in the G/L.",
+   "ar": "توقع أن يظهر كل سطر من FI-CA سطرًا بسطر في الأستاذ العام."
+  },
+  "lesson": "reconciliation-and-open-items"
+ },
+ {
+  "ref": "IV-L4-014",
+  "level": 4,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What happens at period end for production orders in CO?",
+   "ar": "ماذا يحدث في نهاية الفترة لأوامر الإنتاج في CO؟"
+  },
+  "a": {
+   "en": "Overhead is applied with costing sheets (KGI2 or collective), work in process is calculated for orders not yet delivered (KKAX or collective KKAO), variances are calculated for delivered or technically completed orders (KKS2 or KKS1), and then the orders are settled (KO88 or CO88): WIP to the balance sheet and variances to the P&L and Margin Analysis. With Actual Costing active, the Material Ledger closing then revalues inventory and COGS.",
+   "ar": "تُحمّل التكاليف غير المباشرة بالـ Costing Sheets (KGI2 أو الجماعي)، ويُحسب الإنتاج تحت التشغيل للأوامر التي لم تُسلّم (KKAX أو الجماعي KKAO)، وتُحسب الانحرافات للأوامر المسلّمة أو المكتملة فنيًا (KKS2 أو KKS1)، ثم تُسوّى الأوامر (KO88 أو CO88): الإنتاج تحت التشغيل إلى الميزانية والانحرافات إلى الأرباح والخسائر والـ Margin Analysis. ومع تفعيل الـ Actual Costing يعيد إقفال الـ Material Ledger بعدها تقييم المخزون وتكلفة المبيعات."
+  },
+  "wants": {
+   "en": "The sequence: overhead, WIP, variances, settlement, then Material Ledger.",
+   "ar": "التسلسل: التكاليف غير المباشرة، ثم تحت التشغيل، ثم الانحرافات، ثم التسوية، ثم الـ Material Ledger."
+  },
+  "mistake": {
+   "en": "Settling before calculating WIP and variances.",
+   "ar": "التسوية قبل حساب الإنتاج تحت التشغيل والانحرافات."
+  }
+ },
+ {
+  "ref": "IV-L4-015",
+  "level": 4,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "What variance categories does SAP calculate on production orders?",
+   "ar": "ما فئات الانحرافات التي يحسبها SAP على أوامر الإنتاج؟"
+  },
+  "a": {
+   "en": "On the input side: price variance, quantity variance, resource-usage variance and input variance. On the output side: lot size variance, output price variance and mixed price variance. Remaining variance holds what cannot be assigned. They are calculated by comparing target costs (from the standard cost estimate adjusted to actual quantity) with actual costs, and they can be passed to Margin Analysis for analysis by category.",
+   "ar": "في جانب المدخلات: انحراف السعر، وانحراف الكمية، وانحراف استخدام الموارد، وانحراف المدخلات. وفي جانب المخرجات: انحراف حجم الدفعة، وانحراف سعر المخرجات، وانحراف السعر المختلط. والانحراف المتبقي يحمل ما لا يمكن تخصيصه. وتُحسب بمقارنة التكاليف المستهدفة (من التقدير القياسي معدّلًا بالكمية الفعلية) مع التكاليف الفعلية، ويمكن إرسالها إلى Margin Analysis لتحليلها حسب الفئة."
+  },
+  "wants": {
+   "en": "Input and output categories and the target cost concept.",
+   "ar": "فئات المدخلات والمخرجات، ومفهوم التكلفة المستهدفة."
+  },
+  "mistake": {
+   "en": "Explaining variance only as \"actual minus plan\" with no categories.",
+   "ar": "شرح الانحراف فقط بأنه \"الفعلي ناقص المخطط\" دون فئات."
+  }
+ },
+ {
+  "ref": "IV-L4-016",
+  "level": 4,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "What are the main year-end activities in FI?",
+   "ar": "ما أهم أنشطة نهاية السنة في FI؟"
+  },
+  "a": {
+   "en": "Open the new fiscal year's number ranges and posting periods; carry forward balances (FAGLGVTR for G/L, F.07 for customers and vendors); run asset fiscal year change and year-end closing (or the Fiori apps); post audit adjustments in special periods 13 to 16; run final valuations and reclassifications; and close the old year. In S/4HANA the balance carryforward can also be triggered from the closing apps, and retained earnings are posted automatically to the account defined in OB53.",
+   "ar": "فتح نطاقات الترقيم وفترات الترحيل للسنة الجديدة، وترحيل الأرصدة (FAGLGVTR للأستاذ العام وF.07 للعملاء والموردين)، وتغيير السنة المالية للأصول وإقفال سنتها (أو تطبيقات Fiori)، وترحيل تسويات المراجعة في الفترات الخاصة 13 إلى 16، وتشغيل التقييمات وإعادة التبويب النهائية، وإغلاق السنة القديمة. وفي S/4HANA يمكن تشغيل ترحيل الأرصدة من تطبيقات الإقفال، وتُرحّل الأرباح المحتجزة تلقائيًا على الحساب المعرف في OB53."
+  },
+  "wants": {
+   "en": "Carryforward, assets, special periods and retained earnings.",
+   "ar": "ترحيل الأرصدة، والأصول، والفترات الخاصة، والأرباح المحتجزة."
+  },
+  "mistake": {
+   "en": "Thinking P&L accounts are closed with a manual journal entry.",
+   "ar": "الاعتقاد بأن حسابات الأرباح والخسائر تُقفل بقيد يدوي."
+  },
+  "lesson": "year-end-close"
+ },
+ {
+  "ref": "IV-L4-017",
+  "level": 4,
+  "topic": "reporting",
+  "kind": "technical",
+  "q": {
+   "en": "How do you build or extend financial reports in S/4HANA?",
+   "ar": "كيف تبني أو توسع التقارير المالية في S/4HANA؟"
+  },
+  "a": {
+   "en": "Start with standard Fiori analytical apps and financial statement versions (OB58 or \"Manage Global Hierarchies\"). For new reports, use CDS-based analytical queries with the Custom Analytical Queries app, or analysis tools such as SAP Analytics Cloud and Analysis for Office on top of the released CDS views. Report Painter and Report Writer still exist on-premise for some cases. Prefer released standard views over custom tables so upgrades are safe.",
+   "ar": "ابدأ بتطبيقات Fiori التحليلية القياسية ونسخ القوائم المالية (OB58 أو \"Manage Global Hierarchies\"). وللتقارير الجديدة استخدم الـ Analytical Queries المبنية على CDS بتطبيق Custom Analytical Queries، أو أدوات مثل SAP Analytics Cloud وAnalysis for Office فوق الـ CDS Views المعتمدة. وما زال Report Painter وReport Writer موجودين في On-premise لبعض الحالات. وفضّل الـ Views القياسية المعتمدة على الجداول المخصصة لتكون الترقيات آمنة."
+  },
+  "wants": {
+   "en": "Standard first, then CDS, Analytics Cloud, and upgrade safety.",
+   "ar": "القياسي أولًا، ثم CDS وAnalytics Cloud، والأمان عند الترقية."
+  },
+  "mistake": {
+   "en": "Asking for an ABAP report for every requirement.",
+   "ar": "طلب تقرير ABAP لكل متطلب."
+  }
+ },
+ {
+  "ref": "IV-L4-018",
+  "level": 4,
+  "topic": "reporting",
+  "kind": "technical",
+  "q": {
+   "en": "What is a financial statement version?",
+   "ar": "ما هي نسخة القوائم المالية (Financial Statement Version)؟"
+  },
+  "a": {
+   "en": "A financial statement version is a hierarchy of nodes that groups G/L accounts into balance sheet and P&L lines, with rules for accounts that change side depending on the balance (debit or credit indicator, for example bank accounts in overdraft). It is used by the balance sheet and P&L reports and can be maintained per country or for group reporting. In S/4HANA it can be maintained as a global hierarchy in Fiori.",
+   "ar": "نسخة القوائم المالية تسلسل هرمي من العقد يجمع حسابات الأستاذ العام في بنود الميزانية وقائمة الدخل، مع قواعد للحسابات التي تغيّر جانبها حسب الرصيد (مؤشر المدين أو الدائن، مثل حسابات البنك عند السحب على المكشوف). وتستخدمها تقارير الميزانية وقائمة الدخل، ويمكن إعدادها لكل دولة أو لتقارير المجموعة. وفي S/4HANA يمكن صيانتها كـ Global Hierarchy في Fiori."
+  },
+  "wants": {
+   "en": "Hierarchy, debit/credit shift and its use in reports.",
+   "ar": "التسلسل الهرمي، وتغيير الجانب حسب الرصيد، والاستخدام في التقارير."
+  },
+  "mistake": {
+   "en": "Not knowing how an overdraft bank account moves to liabilities.",
+   "ar": "عدم معرفة كيف ينتقل حساب البنك المكشوف إلى الالتزامات."
+  }
+ },
+ {
+  "ref": "IV-L4-019",
+  "level": 4,
+  "topic": "tax",
+  "kind": "technical",
+  "q": {
+   "en": "How do you handle electronic invoicing or e-document requirements in S/4HANA?",
+   "ar": "كيف تتعامل مع متطلبات الفوترة الإلكترونية في S/4HANA؟"
+  },
+  "a": {
+   "en": "SAP Document and Reporting Compliance (DRC), with its eDocument framework, generates electronic documents from billing and FI documents in the format each country requires, sends them to the authority or network through SAP integration services, and tracks their status in the eDocument Cockpit. The consultant analyzes the legal requirement for each country, activates the right scenario, maps master data such as tax numbers and codes, and designs the process when an e-document is rejected.",
+   "ar": "SAP Document and Reporting Compliance (DRC) بإطار الـ eDocument ينشئ مستندات إلكترونية من الفواتير ومستندات FI بالصيغة التي تطلبها كل دولة، ويرسلها للجهة أو الشبكة عبر خدمات تكامل SAP، ويتابع حالتها في الـ eDocument Cockpit. والاستشاري يحلل المتطلب القانوني لكل دولة، ويفعّل السيناريو المناسب، ويربط البيانات الأساسية مثل الأرقام الضريبية والأكواد، ويصمم العملية عند رفض المستند."
+  },
+  "wants": {
+   "en": "DRC, the cockpit, and the consultant's role in requirements and rejection handling.",
+   "ar": "DRC، والـ Cockpit، ودور الاستشاري في المتطلبات ومعالجة الرفض."
+  },
+  "mistake": {
+   "en": "Planning a custom interface first without checking the standard country scenario.",
+   "ar": "التخطيط لواجهة مخصصة أولًا دون مراجعة السيناريو القياسي للدولة."
+  }
+ },
+ {
+  "ref": "IV-L4-020",
+  "level": 4,
+  "topic": "tax",
+  "kind": "scenario",
+  "q": {
+   "en": "The tax report and the tax G/L account balance do not match. What do you check?",
+   "ar": "تقرير الضرائب لا يطابق رصيد حساب الضريبة. ماذا تراجع؟"
+  },
+  "a": {
+   "en": "Check for manual postings directly to the tax account without a tax code, postings with tax codes that are not in the report selection, documents posted in a different period from the report period, reversals, and tax adjustments posted in other ledgers. Also check whether some tax codes are set as non-deductible, which posts to expense instead of the tax account. Then block direct postings to tax accounts by setting them as \"post automatically only\".",
+   "ar": "ابحث عن ترحيلات يدوية مباشرة على حساب الضريبة دون Tax Code، أو ترحيلات بـ Tax Codes غير موجودة في اختيار التقرير، أو مستندات في فترة مختلفة عن فترة التقرير، أو عكوس، أو تسويات ضريبية في Ledgers أخرى. وراجع أيضًا هل بعض الـ Tax Codes غير قابلة للخصم فترحّل على المصروف بدل حساب الضريبة. ثم امنع الترحيل المباشر على حسابات الضريبة بجعلها \"Post Automatically Only\"."
+  },
+  "wants": {
+   "en": "Root causes and a preventive control.",
+   "ar": "الأسباب الجذرية، وضابط وقائي."
+  },
+  "mistake": {
+   "en": "Adjusting the account balance to the report without finding the cause.",
+   "ar": "تسوية رصيد الحساب ليطابق التقرير دون معرفة السبب."
+  }
+ },
+ {
+  "ref": "IV-L4-021",
+  "level": 4,
+  "topic": "aa",
+  "kind": "scenario",
+  "q": {
+   "en": "The asset subledger does not match the G/L fixed asset account. How do you find the difference?",
+   "ar": "الدفتر المساعد للأصول لا يطابق حساب الأصول في الأستاذ العام. كيف تجد الفرق؟"
+  },
+  "a": {
+   "en": "Compare the asset history sheet by asset class and account with the G/L balance. Look for manual postings to the asset reconciliation account (it should be a reconciliation account that blocks direct posting), depreciation not yet posted, account determination changes on an asset class, legacy data transfer differences, and postings in other ledgers or depreciation areas. In S/4HANA the reconciliation is simpler because both read the Universal Journal, but data errors from migration can still appear.",
+   "ar": "قارن تقرير حركة الأصول حسب فئة الأصل والحساب مع رصيد الأستاذ العام. وابحث عن ترحيلات يدوية على حساب الربط للأصول (يجب أن يكون حساب ربط يمنع الترحيل المباشر)، أو إهلاك لم يُرحَّل بعد، أو تغييرات في تحديد الحسابات لفئة أصول، أو فروق من نقل البيانات القديمة، أو ترحيلات في Ledgers أو مناطق إهلاك أخرى. وفي S/4HANA تكون المطابقة أبسط لأن الاثنين يقرآن من الـ Universal Journal، لكن أخطاء البيانات من النقل قد تظهر."
+  },
+  "wants": {
+   "en": "Structured comparison and the common causes.",
+   "ar": "مقارنة منظمة، والأسباب الشائعة."
+  },
+  "mistake": {
+   "en": "Fixing the difference with a G/L journal entry.",
+   "ar": "علاج الفرق بقيد أستاذ عام."
+  },
+  "lesson": "depreciation-and-asset-year-end"
+ },
+ {
+  "ref": "IV-L4-022",
+  "level": 4,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "How do you integrate FI with a third-party system, such as a payroll or billing system?",
+   "ar": "كيف تربط FI بنظام خارجي مثل الرواتب أو الفوترة؟"
+  },
+  "a": {
+   "en": "Agree on the interface design: what data, how often, summary or detail, and which system owns master data. In S/4HANA prefer released APIs (for example the journal entry SOAP API or OData services) through an integration platform such as SAP Integration Suite, or file upload with the Upload General Journal Entries app for simple cases. Define mapping of legacy codes to G/L accounts and cost objects, error handling and reprocessing, and a daily reconciliation report between the two systems.",
+   "ar": "اتفق على تصميم الواجهة: ما البيانات، وكم مرة، وملخصة أم تفصيلية، وأي نظام يملك البيانات الأساسية. وفي S/4HANA فضّل الـ APIs المعتمدة (مثل Journal Entry SOAP API أو خدمات OData) عبر منصة تكامل مثل SAP Integration Suite، أو رفع ملف بتطبيق Upload General Journal Entries للحالات البسيطة. وحدد ربط أكواد النظام الخارجي بالحسابات وكائنات التكلفة، ومعالجة الأخطاء وإعادة المعالجة، وتقرير مطابقة يومي بين النظامين."
+  },
+  "wants": {
+   "en": "Design questions, released APIs, mapping, error handling and reconciliation.",
+   "ar": "أسئلة التصميم، والـ APIs المعتمدة، والربط، ومعالجة الأخطاء، والمطابقة."
+  },
+  "mistake": {
+   "en": "Building a custom table and program when a standard API exists.",
+   "ar": "بناء جدول وبرنامج مخصصين مع وجود API قياسي."
+  }
+ },
+ {
+  "ref": "IV-L4-023",
+  "level": 4,
+  "topic": "ar",
+  "kind": "technical",
+  "q": {
+   "en": "How does Revenue Accounting and Reporting (RAR) relate to IFRS 15?",
+   "ar": "ما علاقة Revenue Accounting and Reporting (RAR) بـ IFRS 15؟"
+  },
+  "a": {
+   "en": "IFRS 15 requires revenue to be recognized when performance obligations are satisfied, with the transaction price allocated by standalone selling price. SAP RAR takes data from SD or other sources, creates revenue accounting contracts and performance obligations, allocates the price, and posts revenue and contract assets or liabilities in the right periods. It is used for bundles, multi-element contracts and long-term services, where simple billing-based revenue is not enough.",
+   "ar": "يتطلب IFRS 15 الاعتراف بالإيراد عند الوفاء بالتزامات الأداء، مع توزيع سعر المعاملة حسب سعر البيع المستقل. ويأخذ SAP RAR البيانات من SD أو مصادر أخرى، وينشئ عقود محاسبة الإيراد والتزامات الأداء، ويوزع السعر، ويرحّل الإيراد وأصول أو التزامات العقد في الفترات الصحيحة. ويُستخدم في الحزم والعقود متعددة العناصر والخدمات طويلة الأجل، حيث لا يكفي الإيراد المعتمد على الفوترة."
+  },
+  "wants": {
+   "en": "The five-step logic of IFRS 15 and where RAR fits.",
+   "ar": "منطق IFRS 15، وموقع RAR منه."
+  },
+  "mistake": {
+   "en": "Saying revenue is always recognized at billing.",
+   "ar": "القول بأن الإيراد يُعترف به دائمًا عند الفوترة."
+  },
+  "lesson": "customer-invoices"
+ },
+ {
+  "ref": "IV-L4-024",
+  "level": 4,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "How would you shorten a client's month-end close?",
+   "ar": "كيف تقصر مدة الإقفال الشهري لعميل؟"
+  },
+  "a": {
+   "en": "Map the current close calendar and its critical path, then remove waiting time: automate recurring entries, accruals and allocations; schedule jobs such as depreciation and valuation; reconcile daily with bank statement automation and intercompany reconciliation tools instead of at month end; use real-time Universal Journal reporting instead of manual spreadsheets; and organize tasks with SAP Advanced Financial Closing or a closing cockpit with owners and dependencies. Measure days to close before and after.",
+   "ar": "ارسم جدول الإقفال الحالي ومساره الحرج، ثم أزل وقت الانتظار: أتمتة القيود المتكررة والمستحقات والتوزيعات، وجدولة مهام مثل الإهلاك والتقييم، والمطابقة يوميًا بأتمتة كشوف البنوك وأدوات مطابقة العمليات بين الشركات بدل نهاية الشهر، واستخدام تقارير الـ Universal Journal اللحظية بدل ملفات Excel اليدوية، وتنظيم المهام بـ SAP Advanced Financial Closing أو Closing Cockpit بمسؤولين وتبعيات. وقِس عدد أيام الإقفال قبل وبعد."
+  },
+  "wants": {
+   "en": "A process view with automation and a measurable result.",
+   "ar": "نظرة على العملية مع الأتمتة ونتيجة قابلة للقياس."
+  },
+  "mistake": {
+   "en": "Only listing transactions without addressing the process bottleneck.",
+   "ar": "سرد المعاملات فقط دون معالجة عنق الزجاجة في العملية."
+  },
+  "lesson": "month-end-close"
+ },
+ {
+  "ref": "IV-L4-025",
+  "level": 4,
+  "topic": "project",
+  "kind": "scenario",
+  "q": {
+   "en": "A key user asks for a change one week before go-live. How do you handle it?",
+   "ar": "مستخدم رئيسي يطلب تغييرًا قبل الإطلاق بأسبوع. كيف تتعامل معه؟"
+  },
+  "a": {
+   "en": "Understand the requirement and whether it blocks go-live (legal, financial accuracy, or a showstopper) or is a nice to have. Assess impact and risk: configuration or development, test effort, regression risk. Raise it through change control to the project manager and business owner with a recommendation. If it is critical, plan, test and transport it under change control; otherwise log it for after go-live (hypercare or a later release) and agree a workaround.",
+   "ar": "افهم المتطلب، وهل يمنع الإطلاق (قانوني أو يؤثر على دقة الأرقام أو مشكلة حرجة) أم أنه تحسين. قيّم الأثر والمخاطر: إعدادات أم تطوير، وجهد الاختبار، وخطر الانحدار. وارفعه عبر إدارة التغيير لمدير المشروع ومالك العمل مع توصية. وإذا كان حرجًا فخطط له واختبره وانقله تحت إدارة التغيير، وإلا فسجله لما بعد الإطلاق (فترة الدعم أو إصدار لاحق) واتفق على حل مؤقت."
+  },
+  "wants": {
+   "en": "Impact analysis, change control and a clear recommendation.",
+   "ar": "تحليل الأثر، وإدارة التغيير، وتوصية واضحة."
+  },
+  "mistake": {
+   "en": "Making the change directly in production to keep the user happy.",
+   "ar": "تنفيذ التغيير مباشرة في الإنتاج لإرضاء المستخدم."
+  }
+ },
+ {
+  "ref": "IV-L4-026",
+  "level": 4,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "How do transports work, and what is your responsibility as a consultant?",
+   "ar": "كيف تعمل الـ Transports، وما مسؤوليتك كاستشاري؟"
+  },
+  "a": {
+   "en": "Configuration is done in the development client and recorded in customizing transport requests. After unit testing, requests are released and imported to quality for integration and user tests, then to production after approval. The consultant keeps transports small and well described, knows dependencies between requests, never configures directly in production, and checks the import logs. Some settings, such as exchange rates or posting periods, are current settings maintained directly in production by design.",
+   "ar": "تتم الإعدادات في نظام التطوير وتُسجل في طلبات نقل (Customizing Transport Requests). وبعد اختبار الوحدة تُطلق الطلبات وتُستورد إلى نظام الجودة لاختبارات التكامل والمستخدمين، ثم إلى الإنتاج بعد الموافقة. والاستشاري يجعل طلبات النقل صغيرة وواضحة الوصف، ويعرف الاعتماديات بينها، ولا يُعد شيئًا مباشرة في الإنتاج، ويراجع سجلات الاستيراد. وبعض الإعدادات مثل أسعار الصرف وفترات الترحيل تُعد مباشرة في الإنتاج بطبيعتها (Current Settings)."
+  },
+  "wants": {
+   "en": "The landscape, discipline, and knowing current settings.",
+   "ar": "بيئة الأنظمة، والانضباط، ومعرفة الـ Current Settings."
+  },
+  "mistake": {
+   "en": "Not knowing why posting periods are opened in production.",
+   "ar": "عدم معرفة لماذا تُفتح فترات الترحيل في الإنتاج."
+  }
+ },
+ {
+  "ref": "IV-L4-027",
+  "level": 4,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "What is your approach in a fit-to-standard workshop?",
+   "ar": "ما أسلوبك في ورشة Fit-to-Standard؟"
+  },
+  "a": {
+   "en": "Prepare by studying the client's processes and the SAP Best Practices scope items. In the workshop, demonstrate the standard process in a preconfigured system, let the business compare it with their way of working, and capture each difference as a fit, a configuration value, or a gap (delta requirement) with its business reason. Push back politely on gaps that only copy the old system, and document decisions and owners. The goal is to stay as close to standard as possible.",
+   "ar": "استعد بدراسة عمليات العميل والـ Scope Items في SAP Best Practices. وفي الورشة اعرض العملية القياسية على نظام مُعد مسبقًا، ودع العمل يقارنها بطريقته، وسجل كل اختلاف كتطابق أو قيمة إعداد أو فجوة (Delta Requirement) مع سببها التجاري. واعترض بأدب على الفجوات التي تنسخ النظام القديم فقط، ووثّق القرارات ومسؤوليها. والهدف هو البقاء أقرب ما يمكن للقياسي."
+  },
+  "wants": {
+   "en": "Preparation, demonstration, classification of gaps and keeping to standard.",
+   "ar": "التحضير، والعرض، وتصنيف الفجوات، والالتزام بالقياسي."
+  },
+  "mistake": {
+   "en": "Asking \"how do you do it today?\" and designing a copy of the legacy system.",
+   "ar": "سؤال \"كيف تعملون اليوم؟\" ثم تصميم نسخة من النظام القديم."
+  }
+ },
+ {
+  "ref": "IV-L4-028",
+  "level": 4,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "Tell me about a disagreement with a colleague or client and how you resolved it.",
+   "ar": "احكِ عن خلاف مع زميل أو عميل وكيف حللته."
+  },
+  "a": {
+   "en": "Use STAR. Pick a real technical or process disagreement, for example about the root cause of a defect or a design choice. Show that you listened to their view, gathered evidence (test results, documents, SAP notes), discussed it calmly, and reached a decision based on facts, then describe the outcome and what the relationship looked like afterwards.",
+   "ar": "استخدم STAR. اختر خلافًا حقيقيًا تقنيًا أو في عملية، مثل سبب خطأ أو اختيار تصميم. وأظهر أنك استمعت لوجهة نظرهم، وجمعت الأدلة (نتائج اختبار ومستندات وSAP Notes)، وناقشت بهدوء، ووصلتم لقرار مبني على الحقائق، ثم صف النتيجة وكيف أصبحت العلاقة بعدها."
+  },
+  "wants": {
+   "en": "Evidence-based resolution and a good working relationship.",
+   "ar": "حل مبني على الأدلة، وعلاقة عمل جيدة."
+  },
+  "mistake": {
+   "en": "Choosing a story where you only prove the other person wrong.",
+   "ar": "اختيار قصة هدفها إثبات خطأ الطرف الآخر فقط."
+  }
+ },
+ {
+  "ref": "IV-L4-029",
+  "level": 4,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "Tell me about a time you worked under pressure or a tight deadline.",
+   "ar": "احكِ عن وقت عملت فيه تحت ضغط أو موعد نهائي ضيق."
+  },
+  "a": {
+   "en": "Use STAR with a real example such as a go-live weekend, a close with a system issue or a day with many urgent tickets. Show how you prioritized by business impact, communicated status and risks early, asked for help where needed, and delivered. End with the result and one thing you would do differently.",
+   "ar": "استخدم STAR بمثال حقيقي مثل أسبوع إطلاق أو إقفال مع مشكلة في النظام أو يوم فيه طلبات عاجلة كثيرة. وأظهر كيف رتبت الأولويات حسب الأثر على العمل، وأبلغت بالحالة والمخاطر مبكرًا، وطلبت المساعدة عند الحاجة، وسلمت العمل. واختم بالنتيجة وشيء واحد كنت ستفعله بشكل مختلف."
+  },
+  "wants": {
+   "en": "Prioritization, communication and reflection.",
+   "ar": "ترتيب الأولويات، والتواصل، والتعلم من التجربة."
+  },
+  "mistake": {
+   "en": "Saying \"I never feel pressure\".",
+   "ar": "قول \"لا أشعر بالضغط أبدًا\"."
+  }
+ },
+ {
+  "ref": "IV-L4-030",
+  "level": 4,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "Why do you want to work in SAP consulting rather than in-house support?",
+   "ar": "لماذا تريد العمل في استشارات SAP بدل الدعم الداخلي في شركة؟"
+  },
+  "a": {
+   "en": "A good answer links your background to what consulting offers: exposure to many clients, industries and full implementations in a short time, working with experienced practitioners and global standards, and the chance to apply finance knowledge to design, not only support. Be specific about what you bring, such as production support and testing discipline, and what you want to learn next.",
+   "ar": "الإجابة الجيدة تربط خلفيتك بما تقدمه الاستشارات: التعرف على عملاء وقطاعات ومشاريع تنفيذ كاملة في وقت قصير، والعمل مع خبراء ومعايير عالمية، وفرصة تطبيق المعرفة المالية في التصميم وليس الدعم فقط. وكن محددًا فيما تقدمه، مثل خبرة الدعم والانضباط في الاختبار، وما تريد تعلمه بعد ذلك."
+  },
+  "wants": {
+   "en": "Motivation tied to the role and to what you bring.",
+   "ar": "دافع مرتبط بالدور وبما تقدمه."
+  },
+  "mistake": {
+   "en": "A generic answer about \"growth\" that fits any job.",
+   "ar": "إجابة عامة عن \"التطور\" تصلح لأي وظيفة."
+  }
+ },
+ {
+  "ref": "IV-L4-031",
+  "level": 4,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you keep your SAP knowledge up to date?",
+   "ar": "كيف تحافظ على تحديث معرفتك بـ SAP؟"
+  },
+  "a": {
+   "en": "Mention concrete habits: SAP Learning Hub or learning.sap.com, release highlights and \"What's New\" documents for each S/4HANA release, SAP Community blogs, certifications and their delta exams, practice in a sandbox or trial system, and sharing knowledge with colleagues. Give one recent example of something new you learned and used.",
+   "ar": "اذكر عادات محددة: SAP Learning Hub أو learning.sap.com، وملخصات الإصدارات ووثائق \"What's New\" لكل إصدار من S/4HANA، ومدونات SAP Community، والشهادات وتحديثاتها، والتطبيق على نظام تجريبي، ومشاركة المعرفة مع الزملاء. وأعط مثالًا حديثًا لشيء جديد تعلمته واستخدمته."
+  },
+  "wants": {
+   "en": "Concrete sources and a recent example.",
+   "ar": "مصادر محددة ومثال حديث."
+  },
+  "mistake": {
+   "en": "Saying \"I watch YouTube videos\" with no structure.",
+   "ar": "قول \"أشاهد فيديوهات يوتيوب\" دون منهج."
+  }
+ }
+]

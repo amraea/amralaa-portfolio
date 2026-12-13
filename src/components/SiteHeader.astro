@@ -4,7 +4,7 @@ import { localePath, t, type Lang } from '../i18n';
 interface Props {
   name?: string;
   base?: string;
-  current?: 'home' | 'blog' | 'learn' | 'build' | 'exams';
+  current?: 'home' | 'blog' | 'learn' | 'build' | 'exams' | 'interview';
   lang?: Lang;
   /** Address of this page in the other language. */
   altHref?: string;
@@ -19,6 +19,7 @@ const links = [
   { href: localePath(lang, '/learn/'), label: text.nav.learn, key: 'learn' },
   { href: localePath(lang, '/build/'), label: text.nav.build, key: 'build' },
   { href: localePath(lang, '/exams/'), label: text.nav.exams, key: 'exams' },
+  { href: localePath(lang, '/interview/'), label: text.nav.interview, key: 'interview' },
 ];
 const switchHref = altHref ?? (lang === 'ar' ? '/' : '/ar/');
 const switchLang = lang === 'ar' ? 'en' : 'ar';

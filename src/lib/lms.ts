@@ -233,7 +233,7 @@ const en = {
   // Admin
   adminTitle: 'Admin',
   notStaff: 'This account is not an admin or instructor.',
-  tabs: { users: 'Users', topics: 'Topics', questions: 'Question bank', exams: 'Exams', results: 'Results' },
+  tabs: { users: 'Users', topics: 'Topics', questions: 'Question bank', exams: 'Exams', results: 'Results', interview: 'Interview questions' },
   name: 'Name', email: 'Email', joined: 'Joined', status: 'Status', actions: '',
   active: 'Active', block: 'Block', unblock: 'Unblock',
   onlyAdminEdits: 'Only an admin can change roles or block accounts.',
@@ -323,7 +323,7 @@ const ar: typeof en = {
   examError: 'حدث خطأ. حاول مرة أخرى.',
   adminTitle: 'لوحة الإدارة',
   notStaff: 'هذا الحساب ليس مديرًا ولا محاضرًا.',
-  tabs: { users: 'المستخدمون', topics: 'الموضوعات', questions: 'بنك الأسئلة', exams: 'الامتحانات', results: 'النتائج' },
+  tabs: { users: 'المستخدمون', topics: 'الموضوعات', questions: 'بنك الأسئلة', exams: 'الامتحانات', results: 'النتائج', interview: 'أسئلة المقابلات' },
   name: 'الاسم', email: 'البريد', joined: 'تاريخ التسجيل', status: 'الحالة', actions: '',
   active: 'نشط', block: 'إيقاف', unblock: 'إلغاء الإيقاف',
   onlyAdminEdits: 'المدير وحده يغيّر الصلاحيات أو يوقف الحسابات.',

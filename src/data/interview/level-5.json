@@ -1,0 +1,511 @@
+[
+ {
+  "ref": "IV-L5-001",
+  "level": 5,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "Explain the SAP Activate phases and what finance does in each.",
+   "ar": "اشرح مراحل SAP Activate وما تقوم به المالية في كل مرحلة."
+  },
+  "a": {
+   "en": "Discover: value case and scope. Prepare: project setup, team, system access, initial plan. Explore: fit-to-standard workshops, delta requirements, design decisions and the configuration backlog. Realize: configuration in sprints, developments, data migration rounds, unit and integration testing, and user acceptance testing. Deploy: cutover, final migration, go-live and hypercare. Run: continuous improvement and new releases. For finance, the key outputs are the finance design decisions in Explore, migration reconciliation in Realize, and the first close after go-live.",
+   "ar": "Discover: دراسة القيمة والنطاق. Prepare: إعداد المشروع والفريق والصلاحيات والخطة الأولية. Explore: ورش Fit-to-Standard، والمتطلبات الإضافية، وقرارات التصميم، وقائمة الإعدادات. Realize: الإعداد على دفعات (Sprints)، والتطويرات، وجولات نقل البيانات، واختبارات الوحدة والتكامل وقبول المستخدم. Deploy: الانتقال، والنقل النهائي، والإطلاق، والدعم بعده (Hypercare). Run: التحسين المستمر والإصدارات الجديدة. وبالنسبة للمالية فأهم المخرجات قرارات التصميم المالي في Explore، ومطابقة النقل في Realize، وأول إقفال بعد الإطلاق."
+  },
+  "wants": {
+   "en": "The six phases and finance's concrete deliverables.",
+   "ar": "المراحل الست، ومخرجات المالية العملية."
+  },
+  "mistake": {
+   "en": "Describing the old ASAP phases (Blueprint, Realization) as Activate.",
+   "ar": "وصف مراحل ASAP القديمة (Blueprint وRealization) على أنها Activate."
+  }
+ },
+ {
+  "ref": "IV-L5-002",
+  "level": 5,
+  "topic": "migration",
+  "kind": "technical",
+  "q": {
+   "en": "Greenfield, brownfield or selective data transition: how do you choose?",
+   "ar": "Greenfield أو Brownfield أو Selective Data Transition: كيف تختار؟"
+  },
+  "a": {
+   "en": "Greenfield is a new implementation with a fresh design and migration of open items and balances; it fits when processes need redesign or the old system is heavily customized. Brownfield is a system conversion that keeps configuration, history and custom code; it is faster to reach S/4HANA but carries old design forward. Selective data transition moves chosen company codes, years or objects into a new or shell system; it fits mergers, carve-outs or a redesign with partial history. Decide based on business goals, process quality, history needs, custom code, timeline, cost and risk.",
+   "ar": "Greenfield تنفيذ جديد بتصميم جديد ونقل البنود المفتوحة والأرصدة، ويناسب عندما تحتاج العمليات إعادة تصميم أو كان النظام القديم مليئًا بالتخصيص. وBrownfield تحويل للنظام يحتفظ بالإعدادات والتاريخ والبرامج المخصصة، وهو أسرع للوصول إلى S/4HANA لكنه ينقل التصميم القديم معه. وSelective Data Transition ينقل شركات أو سنوات أو كائنات مختارة إلى نظام جديد أو نظام هيكلي، ويناسب الاندماجات والفصل أو إعادة التصميم مع جزء من التاريخ. ويُتخذ القرار حسب أهداف العمل وجودة العمليات والحاجة للتاريخ والبرامج المخصصة والجدول الزمني والتكلفة والمخاطر."
+  },
+  "wants": {
+   "en": "Clear definitions and decision criteria, not a favorite.",
+   "ar": "تعريفات واضحة ومعايير قرار، وليس تفضيلًا شخصيًا."
+  },
+  "mistake": {
+   "en": "Saying one approach is always best.",
+   "ar": "القول بأن نهجًا واحدًا هو الأفضل دائمًا."
+  }
+ },
+ {
+  "ref": "IV-L5-003",
+  "level": 5,
+  "topic": "migration",
+  "kind": "technical",
+  "q": {
+   "en": "What are the finance-specific steps of a brownfield conversion?",
+   "ar": "ما الخطوات الخاصة بالمالية في التحويل من ECC (Brownfield)؟"
+  },
+  "a": {
+   "en": "Before the technical conversion: run the simplification item checks, complete CVI for business partners, activate or prepare New Asset Accounting and the Material Ledger impacts, check consistency of FI and CO data, close and reconcile periods, and decide on the new G/L and currency setup. After the conversion: the finance data migration steps in the IMG (enrichment of documents, migration of balances and line items into the Universal Journal, asset data migration), reconciliation reports, and then period closing and validation before users return.",
+   "ar": "قبل التحويل التقني: تشغيل فحوص الـ Simplification Items، وإكمال الـ CVI للـ Business Partners، وتجهيز New Asset Accounting وأثر الـ Material Ledger، وفحص اتساق بيانات FI وCO، وإقفال الفترات ومطابقتها، وتحديد إعداد الأستاذ العام والعملات الجديد. وبعد التحويل: خطوات نقل البيانات المالية في الـ IMG (إثراء المستندات، ونقل الأرصدة والسطور إلى الـ Universal Journal، ونقل بيانات الأصول)، وتقارير المطابقة، ثم الإقفال والتحقق قبل عودة المستخدمين."
+  },
+  "wants": {
+   "en": "Pre-checks, CVI, migration steps and reconciliation.",
+   "ar": "الفحوص المسبقة، والـ CVI، وخطوات النقل، والمطابقة."
+  },
+  "mistake": {
+   "en": "Treating the conversion as a pure technical upgrade.",
+   "ar": "التعامل مع التحويل كترقية تقنية فقط."
+  }
+ },
+ {
+  "ref": "IV-L5-004",
+  "level": 5,
+  "topic": "org",
+  "kind": "technical",
+  "q": {
+   "en": "How would you design the enterprise structure for a group entering three new countries?",
+   "ar": "كيف تصمم الهيكل التنظيمي لمجموعة تدخل ثلاث دول جديدة؟"
+  },
+  "a": {
+   "en": "Start from legal entities: one company code per legal entity, with local currency and the country's chart of accounts needs. Use one operational chart and fiscal year variant across the group if possible, so one controlling area can serve management reporting. Define profit centers and segments from the management and IFRS 8 view, not from the legal view. Plan plants, sales organizations and purchasing organizations with logistics. Check local requirements per country (tax, e-invoicing, statutory reports, localization availability) and prefer a global template with local extensions.",
+   "ar": "ابدأ من الكيانات القانونية: Company Code لكل كيان قانوني، بعملته المحلية واحتياجات دليل حسابات الدولة. واستخدم دليلًا تشغيليًا وFiscal Year Variant واحدًا للمجموعة إن أمكن، لتخدم Controlling Area واحدة التقارير الإدارية. وحدد مراكز الربح والـ Segments من منظور الإدارة وIFRS 8 وليس المنظور القانوني. وخطط للمصانع ومنظمات البيع والشراء مع فريق اللوجستيات. وراجع المتطلبات المحلية لكل دولة (الضرائب والفوترة الإلكترونية والتقارير القانونية وتوفر الـ Localization)، وفضّل قالبًا عالميًا مع امتدادات محلية."
+  },
+  "wants": {
+   "en": "Legal versus management view, global template and localization checks.",
+   "ar": "المنظور القانوني مقابل الإداري، والقالب العالمي، وفحص الـ Localization."
+  },
+  "mistake": {
+   "en": "Designing profit centers to mirror company codes only.",
+   "ar": "تصميم مراكز الربح لتكون نسخة من الـ Company Codes فقط."
+  },
+  "lesson": "fi-enterprise-structure"
+ },
+ {
+  "ref": "IV-L5-005",
+  "level": 5,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "What is a global template, and how do you manage rollouts?",
+   "ar": "ما هو القالب العالمي (Global Template)، وكيف تدير الـ Rollouts؟"
+  },
+  "a": {
+   "en": "A global template is the common design for all countries: enterprise structure rules, chart of accounts, processes, reports and controls. Each rollout adds only local requirements such as tax, legal reports, language and bank formats. Govern it with a design authority that approves changes, keep the template configuration separate from local configuration, and test every change against all live countries. Track deviations in a register so the template stays clean.",
+   "ar": "القالب العالمي هو التصميم المشترك لكل الدول: قواعد الهيكل التنظيمي ودليل الحسابات والعمليات والتقارير والضوابط. وكل Rollout يضيف المتطلبات المحلية فقط مثل الضرائب والتقارير القانونية واللغة وصيغ البنوك. وتُدار بسلطة تصميم (Design Authority) تعتمد التغييرات، مع فصل إعدادات القالب عن الإعدادات المحلية، واختبار أي تغيير على كل الدول العاملة. وتُسجل الانحرافات في سجل ليبقى القالب نظيفًا."
+  },
+  "wants": {
+   "en": "Template versus local, governance and regression testing.",
+   "ar": "القالب مقابل المحلي، والحوكمة، واختبار الانحدار."
+  },
+  "mistake": {
+   "en": "Letting each country change the template freely.",
+   "ar": "ترك كل دولة تغير القالب بحرية."
+  }
+ },
+ {
+  "ref": "IV-L5-006",
+  "level": 5,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "S/4HANA Cloud Public Edition, Private Edition (RISE) or on-premise: what changes for finance?",
+   "ar": "S/4HANA Cloud Public Edition أو Private Edition (RISE) أو On-premise: ما الذي يتغير للمالية؟"
+  },
+  "a": {
+   "en": "Public Edition uses SAP's predefined best practice content with configuration through self-service tools, regular quarterly upgrades and limited extensions, so finance must fit to standard and extend only with released APIs and key user tools. Private Edition and on-premise keep the full IMG and more flexibility, including classic extensions, with upgrades on the customer's schedule (Private Edition is hosted and run with SAP under RISE). The choice affects scope, custom development, upgrade rhythm and some functionality.",
+   "ar": "الـ Public Edition تستخدم محتوى Best Practices المعرّف مسبقًا من SAP مع إعدادات عبر أدوات الخدمة الذاتية، وترقيات ربع سنوية منتظمة، وامتدادات محدودة، فيجب على المالية التوافق مع القياسي والتوسع فقط بالـ APIs المعتمدة وأدوات المستخدم الرئيسي. أما الـ Private Edition والـ On-premise فتحتفظان بالـ IMG الكامل ومرونة أكبر، بما في ذلك الامتدادات التقليدية، مع ترقيات حسب جدول العميل (الـ Private Edition مستضافة وتُدار مع SAP ضمن RISE). ويؤثر الاختيار على النطاق والتطوير المخصص وإيقاع الترقيات وبعض الوظائف."
+  },
+  "wants": {
+   "en": "Fit-to-standard, extensibility and upgrade differences.",
+   "ar": "التوافق مع القياسي، والقابلية للتوسع، وفروق الترقية."
+  },
+  "mistake": {
+   "en": "Saying the editions are identical except for hosting.",
+   "ar": "القول بأن النسخ متطابقة عدا الاستضافة."
+  }
+ },
+ {
+  "ref": "IV-L5-007",
+  "level": 5,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "What is a clean core, and why does it matter for finance design?",
+   "ar": "ما هو الـ Clean Core، ولماذا يهم في التصميم المالي؟"
+  },
+  "a": {
+   "en": "Clean core means keeping the S/4HANA system close to standard: no modifications to SAP code, extensions built with released APIs, key user tools or side-by-side on SAP BTP, and clean, well-governed data and processes. For finance it means preferring standard configuration and Fiori apps, avoiding custom tables for postings, and pushing complex calculations or interfaces to extension platforms. The benefit is easier upgrades and faster adoption of new features.",
+   "ar": "الـ Clean Core يعني إبقاء نظام S/4HANA قريبًا من القياسي: لا تعديلات على كود SAP، والامتدادات تُبنى بالـ APIs المعتمدة أو أدوات المستخدم الرئيسي أو بجانب النظام على SAP BTP، مع بيانات وعمليات نظيفة ومحكومة. وفي المالية يعني تفضيل الإعدادات القياسية وتطبيقات Fiori، وتجنب الجداول المخصصة للترحيلات، ونقل الحسابات أو الواجهات المعقدة إلى منصات الامتداد. والفائدة ترقيات أسهل واستخدام أسرع للمزايا الجديدة."
+  },
+  "wants": {
+   "en": "The definition, extension options and the upgrade benefit.",
+   "ar": "التعريف، وخيارات الامتداد، وفائدة الترقية."
+  },
+  "mistake": {
+   "en": "Thinking clean core means no extensions at all.",
+   "ar": "الاعتقاد بأن الـ Clean Core يعني عدم وجود أي امتدادات."
+  }
+ },
+ {
+  "ref": "IV-L5-008",
+  "level": 5,
+  "topic": "reporting",
+  "kind": "technical",
+  "q": {
+   "en": "What is SAP S/4HANA Group Reporting, and when would you recommend it?",
+   "ar": "ما هو SAP S/4HANA Group Reporting، ومتى توصي به؟"
+  },
+  "a": {
+   "en": "Group Reporting is SAP's consolidation solution inside S/4HANA. It collects reported financial data from company codes (often directly from the Universal Journal), performs currency translation, intercompany reconciliation and elimination, consolidation of investments, and produces group statements. Recommend it when the group wants consolidation close to the ERP data with drill-down to line items, especially when most entities are on S/4HANA; groups with very complex legal structures may compare it with dedicated tools.",
+   "ar": "الـ Group Reporting هو حل التجميع من SAP داخل S/4HANA. يجمع البيانات المالية من الـ Company Codes (غالبًا مباشرة من الـ Universal Journal)، ويقوم بتحويل العملات، ومطابقة واستبعاد العمليات بين الشركات، وتجميع الاستثمارات، وإعداد قوائم المجموعة. ويُوصى به عندما تريد المجموعة تجميعًا قريبًا من بيانات الـ ERP مع الوصول للسطور، خاصة عندما تكون معظم الكيانات على S/4HANA، وقد تقارنه المجموعات ذات الهياكل القانونية المعقدة جدًا بأدوات متخصصة."
+  },
+  "wants": {
+   "en": "Main functions and an honest recommendation.",
+   "ar": "الوظائف الأساسية، وتوصية متوازنة."
+  },
+  "mistake": {
+   "en": "Confusing consolidation with simple intercompany reconciliation.",
+   "ar": "الخلط بين التجميع ومطابقة العمليات بين الشركات فقط."
+  }
+ },
+ {
+  "ref": "IV-L5-009",
+  "level": 5,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "Which non-finance design decisions most affect finance, and how do you stay involved?",
+   "ar": "ما قرارات التصميم غير المالية الأكثر تأثيرًا على المالية، وكيف تبقى مشاركًا فيها؟"
+  },
+  "a": {
+   "en": "Material types and valuation classes, price control, movement types, purchasing account assignment categories, sales pricing procedures and account keys, intercompany flows, production order types and settlement, project structures, and master data ownership. Stay involved through integration design sessions, a shared design decision log, joint end-to-end test scripts, and a finance sign-off on cross-module changes.",
+   "ar": "أنواع المواد والـ Valuation Classes، ونوع السعر، وأنواع الحركات، وفئات تخصيص الحسابات في الشراء، وإجراءات التسعير ومفاتيح الحسابات في المبيعات، والتدفقات بين الشركات، وأنواع أوامر الإنتاج وتسويتها، وهياكل المشاريع، وملكية البيانات الأساسية. وتبقى مشاركًا من خلال جلسات تصميم التكامل، وسجل مشترك لقرارات التصميم، وسيناريوهات اختبار مشتركة من البداية للنهاية، واعتماد مالي للتغييرات بين الموديولات."
+  },
+  "wants": {
+   "en": "Awareness of integration points and a governance mechanism.",
+   "ar": "الوعي بنقاط التكامل، وآلية حوكمة."
+  },
+  "mistake": {
+   "en": "Designing FI in isolation and finding issues in integration testing.",
+   "ar": "تصميم FI بمعزل عن الباقي واكتشاف المشاكل في اختبار التكامل."
+  }
+ },
+ {
+  "ref": "IV-L5-010",
+  "level": 5,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "When would you recommend Actual Costing with the Material Ledger?",
+   "ar": "متى توصي بالـ Actual Costing مع الـ Material Ledger؟"
+  },
+  "a": {
+   "en": "When the business needs inventory and cost of goods sold at actual cost, for example because of legal requirements in some countries, volatile raw material prices, transfer pricing between group companies, or multi-level production where variances must roll up to finished goods. It adds period-end steps and data volume, so for stable standard costs and simple manufacturing, standard costing with variance analysis may be enough.",
+   "ar": "عندما يحتاج العمل المخزون وتكلفة المبيعات بالتكلفة الفعلية، مثلًا بسبب متطلبات قانونية في بعض الدول، أو تقلب أسعار المواد الخام، أو أسعار التحويل بين شركات المجموعة، أو الإنتاج متعدد المستويات حيث يجب أن تنتقل الانحرافات إلى المنتجات التامة. وهو يضيف خطوات في نهاية الفترة وحجم بيانات، لذلك مع التكاليف القياسية المستقرة والتصنيع البسيط قد تكفي التكلفة القياسية مع تحليل الانحرافات."
+  },
+  "wants": {
+   "en": "Business reasons and an honest trade-off.",
+   "ar": "الأسباب التجارية، والمقابل بوضوح."
+  },
+  "mistake": {
+   "en": "Activating it by default without a business case.",
+   "ar": "تفعيله افتراضيًا دون مبرر تجاري."
+  }
+ },
+ {
+  "ref": "IV-L5-011",
+  "level": 5,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "How do you design profitability reporting for a company with several sales channels?",
+   "ar": "كيف تصمم تقارير الربحية لشركة لها عدة قنوات بيع؟"
+  },
+  "a": {
+   "en": "Agree the management questions first: margin by channel, customer group, product line and region. Define the characteristics in Margin Analysis and how each is derived (customer master, material master, sales org, derivation rules). Design the P&L structure with revenue, sales deductions, COGS split by component, and allocated costs. Decide how overheads reach the channels (allocations with statistical key figures or top-down distribution). Test that reported margins reconcile with the financial P&L.",
+   "ar": "اتفق على أسئلة الإدارة أولًا: الهامش حسب القناة ومجموعة العملاء وخط المنتج والمنطقة. وحدد الخصائص في Margin Analysis وطريقة اشتقاق كل منها (بيانات العميل والمادة ومنظمة البيع وقواعد الاشتقاق). وصمم هيكل قائمة الدخل بالإيراد وخصومات المبيعات وتكلفة المبيعات مقسمة حسب المكونات والتكاليف الموزعة. وقرر كيف تصل التكاليف غير المباشرة إلى القنوات (توزيع بالـ Statistical Key Figures أو Top-down Distribution). واختبر أن الهوامش تتطابق مع قائمة الدخل المالية."
+  },
+  "wants": {
+   "en": "Starting from management questions, derivation and reconciliation.",
+   "ar": "البدء من أسئلة الإدارة، والاشتقاق، والمطابقة."
+  },
+  "mistake": {
+   "en": "Creating dozens of characteristics no one reports on.",
+   "ar": "إنشاء عشرات الخصائص لا يستخدمها أحد في التقارير."
+  }
+ },
+ {
+  "ref": "IV-L5-012",
+  "level": 5,
+  "topic": "close",
+  "kind": "technical",
+  "q": {
+   "en": "How does SAP Advanced Financial Closing help, and how would you set it up?",
+   "ar": "كيف يساعد SAP Advanced Financial Closing، وكيف تعده؟"
+  },
+  "a": {
+   "en": "It is a cloud service that plans, schedules and monitors closing tasks across systems and entities: jobs such as depreciation or valuation, manual tasks with owners, dependencies, approvals and an audit trail. Setup: connect the S/4HANA systems, build a task list template from the current close calendar, define dependencies and responsible people, automate the jobs, and generate task lists per period. It gives management a live view of the close status.",
+   "ar": "هو خدمة سحابية تخطط مهام الإقفال وتجدولها وتتابعها عبر الأنظمة والكيانات: مهام آلية مثل الإهلاك أو التقييم، ومهام يدوية بمسؤولين، وتبعيات واعتمادات وسجل مراجعة. الإعداد: ربط أنظمة S/4HANA، وبناء قالب قائمة مهام من جدول الإقفال الحالي، وتحديد التبعيات والمسؤولين، وأتمتة المهام، وإنشاء قوائم المهام لكل فترة. ويعطي الإدارة رؤية لحظية لحالة الإقفال."
+  },
+  "wants": {
+   "en": "Purpose, setup steps and the management benefit.",
+   "ar": "الهدف، وخطوات الإعداد، والفائدة للإدارة."
+  },
+  "mistake": {
+   "en": "Thinking it replaces the closing transactions themselves.",
+   "ar": "الاعتقاد بأنه يحل محل معاملات الإقفال نفسها."
+  },
+  "lesson": "month-end-close"
+ },
+ {
+  "ref": "IV-L5-013",
+  "level": 5,
+  "topic": "project",
+  "kind": "scenario",
+  "q": {
+   "en": "Two business units want different charts of accounts. As solution architect, what do you do?",
+   "ar": "وحدتا أعمال تريدان دليلي حسابات مختلفين. كمصمم حلول، ماذا تفعل؟"
+  },
+  "a": {
+   "en": "Understand why: local statutory needs, different reporting habits, or real business differences. Show the cost of two operational charts (no shared controlling area, harder consolidation and reporting). Propose one operational chart with a shared account structure, using the country chart for statutory needs and hierarchies or financial statement versions for different views. Bring the decision to the design authority with options and impacts, and document it.",
+   "ar": "افهم السبب: متطلبات قانونية محلية، أو عادات تقارير مختلفة، أو اختلافات تجارية حقيقية. ووضح تكلفة دليلين تشغيليين (لا Controlling Area مشتركة، وتجميع وتقارير أصعب). واقترح دليلًا تشغيليًا واحدًا بهيكل حسابات مشترك، مع دليل الدولة للمتطلبات القانونية، والتسلسلات الهرمية أو نسخ القوائم المالية للرؤى المختلفة. واعرض القرار على سلطة التصميم بالخيارات والآثار، ووثّقه."
+  },
+  "wants": {
+   "en": "Root need, cost of divergence, alternatives and governance.",
+   "ar": "الحاجة الحقيقية، وتكلفة الاختلاف، والبدائل، والحوكمة."
+  },
+  "mistake": {
+   "en": "Accepting both charts to avoid conflict.",
+   "ar": "قبول الدليلين لتجنب الخلاف."
+  }
+ },
+ {
+  "ref": "IV-L5-014",
+  "level": 5,
+  "topic": "project",
+  "kind": "scenario",
+  "q": {
+   "en": "During UAT, finance users say the system is too slow for invoice posting. How do you handle it?",
+   "ar": "أثناء اختبار قبول المستخدم، يقول مستخدمو المالية إن النظام بطيء جدًا في ترحيل الفواتير. كيف تتعامل؟"
+  },
+  "a": {
+   "en": "Separate technical performance from process effort. For performance: measure response times, check with Basis for system sizing, traces and custom code such as validations or BAdIs. For process: observe users, count clicks and screens, and consider better tools such as Fiori apps with defaults, invoice scanning with SAP Document AI, upload apps, or parking and workflow changes. Agree measurable targets and retest before go-live.",
+   "ar": "افصل بين أداء النظام التقني وجهد العملية. للأداء: قِس زمن الاستجابة، وراجع مع فريق Basis حجم النظام والتتبعات والبرامج المخصصة مثل الـ Validations أو الـ BAdIs. وللعملية: راقب المستخدمين، واحسب النقرات والشاشات، وفكر في أدوات أفضل مثل تطبيقات Fiori بقيم افتراضية، أو مسح الفواتير بـ SAP Document AI، أو تطبيقات الرفع، أو تغيير خطوات الحفظ المؤقت والموافقات. واتفق على أهداف قابلة للقياس وأعد الاختبار قبل الإطلاق."
+  },
+  "wants": {
+   "en": "Diagnosis on both technical and process sides, with measurable targets.",
+   "ar": "التشخيص من الجانبين التقني والعملي، مع أهداف قابلة للقياس."
+  },
+  "mistake": {
+   "en": "Dismissing it as \"users need training\".",
+   "ar": "تجاهله بقول \"المستخدمون يحتاجون تدريبًا\"."
+  }
+ },
+ {
+  "ref": "IV-L5-015",
+  "level": 5,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "What does a good cutover plan for finance contain?",
+   "ar": "ما محتوى خطة الانتقال (Cutover) الجيدة للمالية؟"
+  },
+  "a": {
+   "en": "A timed sequence with owners: freeze of legacy postings, last legacy close and reconciliations, extraction and loads (master data, open items, balances, assets, inventory), reconciliation and business sign-off after each load, opening posting periods, setting up current settings such as exchange rates and number ranges, first transactions smoke test, and a go or no-go checkpoint. It also needs a rollback plan, communication to users and banks, and support for the first close.",
+   "ar": "تسلسل زمني بمسؤولين: تجميد الترحيل في النظام القديم، وآخر إقفال ومطابقات فيه، والاستخراج والتحميل (البيانات الأساسية والبنود المفتوحة والأرصدة والأصول والمخزون)، والمطابقة واعتماد العمل بعد كل تحميل، وفتح فترات الترحيل، وإعداد الـ Current Settings مثل أسعار الصرف ونطاقات الترقيم، واختبار أولي لأول العمليات، ونقطة قرار Go أو No-go. وتحتاج أيضًا خطة تراجع، وتواصلًا مع المستخدمين والبنوك، ودعمًا لأول إقفال."
+  },
+  "wants": {
+   "en": "Sequence, sign-offs, go/no-go and rollback.",
+   "ar": "التسلسل، والاعتمادات، ونقطة القرار، وخطة التراجع."
+  },
+  "mistake": {
+   "en": "No reconciliation sign-off between loads.",
+   "ar": "غياب اعتماد المطابقة بين جولات التحميل."
+  }
+ },
+ {
+  "ref": "IV-L5-016",
+  "level": 5,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you lead a team of consultants with different experience levels?",
+   "ar": "كيف تقود فريقًا من الاستشاريين بمستويات خبرة مختلفة؟"
+  },
+  "a": {
+   "en": "Match tasks to experience and give juniors stretch tasks with a reviewer. Set clear standards for configuration documentation, transports and test evidence. Hold short daily check-ins focused on blockers, review key designs together, and share knowledge through walkthroughs. Protect the team from scope chaos by routing changes through the right process, and give specific, timely feedback.",
+   "ar": "وزّع المهام حسب الخبرة، وأعطِ المبتدئين مهام تحدٍ مع مراجع. وضع معايير واضحة لتوثيق الإعدادات والـ Transports وأدلة الاختبار. وعقد متابعات يومية قصيرة تركز على العوائق، وراجع التصميمات المهمة معًا، وشارك المعرفة بجلسات شرح. واحمِ الفريق من فوضى النطاق بتمرير التغييرات عبر العملية الصحيحة، وأعطِ ملاحظات محددة وفي وقتها."
+  },
+  "wants": {
+   "en": "Delegation, standards, coaching and protecting the team.",
+   "ar": "التفويض، والمعايير، والتوجيه، وحماية الفريق."
+  },
+  "mistake": {
+   "en": "Doing all the hard work yourself to keep quality.",
+   "ar": "القيام بكل العمل الصعب بنفسك للحفاظ على الجودة."
+  }
+ },
+ {
+  "ref": "IV-L5-017",
+  "level": 5,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you present a design decision to a CFO?",
+   "ar": "كيف تعرض قرار تصميم على المدير المالي (CFO)؟"
+  },
+  "a": {
+   "en": "Start with the business question and the recommendation in one sentence. Show two or three options with their impact on reporting, controls, cost, timeline and risk, in finance language rather than transaction codes. Explain what changes for the finance team and what you need from the CFO (a decision, an owner, a date). Keep detail in an appendix.",
+   "ar": "ابدأ بالسؤال التجاري والتوصية في جملة واحدة. واعرض خيارين أو ثلاثة بأثرها على التقارير والضوابط والتكلفة والجدول الزمني والمخاطر، بلغة مالية وليس بأكواد المعاملات. ووضح ما الذي يتغير لفريق المالية وما تحتاجه من المدير المالي (قرار أو مسؤول أو موعد). واحتفظ بالتفاصيل في ملحق."
+  },
+  "wants": {
+   "en": "Executive communication with options and a clear ask.",
+   "ar": "تواصل تنفيذي بخيارات وطلب واضح."
+  },
+  "mistake": {
+   "en": "Walking a CFO through IMG screens.",
+   "ar": "شرح شاشات الـ IMG للمدير المالي."
+  }
+ },
+ {
+  "ref": "IV-L5-018",
+  "level": 5,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "How do you estimate the effort for the finance workstream of an implementation?",
+   "ar": "كيف تقدر الجهد لمسار المالية في مشروع تنفيذ؟"
+  },
+  "a": {
+   "en": "Break scope into scope items and objects: number of company codes and countries, ledgers and currencies, processes (GL, AP, AR, AA, bank, CO, costing), integrations, reports, interfaces, conversions, enhancements and forms (RICEFW), migration objects, and test cycles. Estimate each with reference values from similar projects, add effort for workshops, documentation, training and hypercare, and a contingency for unknowns. State the assumptions clearly.",
+   "ar": "قسّم النطاق إلى Scope Items وكائنات: عدد الشركات والدول، والـ Ledgers والعملات، والعمليات (الأستاذ العام والموردين والعملاء والأصول والبنوك وCO والتكاليف)، والتكاملات والتقارير والواجهات والتحويلات والتحسينات والنماذج (RICEFW)، وكائنات النقل، ودورات الاختبار. وقدّر كل منها بقيم مرجعية من مشاريع مشابهة، وأضف جهد الورش والتوثيق والتدريب والدعم بعد الإطلاق، واحتياطيًا للمجهول. واذكر الافتراضات بوضوح."
+  },
+  "wants": {
+   "en": "Structured breakdown, reference values, contingency and assumptions.",
+   "ar": "تقسيم منظم، وقيم مرجعية، واحتياطي، وافتراضات."
+  },
+  "mistake": {
+   "en": "Giving a single number with no breakdown.",
+   "ar": "إعطاء رقم واحد دون تفصيل."
+  }
+ },
+ {
+  "ref": "IV-L5-019",
+  "level": 5,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "What is SAP Business Technology Platform (BTP) used for in finance projects?",
+   "ar": "فيمَ تُستخدم SAP Business Technology Platform (BTP) في مشاريع المالية؟"
+  },
+  "a": {
+   "en": "BTP hosts side-by-side extensions and services around S/4HANA: custom apps and workflows (for example approval processes), integration through SAP Integration Suite, analytics through SAP Analytics Cloud and Datasphere, document processing with SAP Document AI, and AI services including Joule and AI agents. It lets you extend finance processes without modifying the core.",
+   "ar": "تستضيف BTP الامتدادات والخدمات حول S/4HANA: تطبيقات وسير عمل مخصصة (مثل مسارات الموافقة)، والتكامل عبر SAP Integration Suite، والتحليلات عبر SAP Analytics Cloud وDatasphere، ومعالجة المستندات بـ SAP Document AI، وخدمات الذكاء الاصطناعي بما فيها Joule ووكلاء الذكاء الاصطناعي. وتتيح توسيع العمليات المالية دون تعديل النظام الأساسي."
+  },
+  "wants": {
+   "en": "Main BTP services and the clean core link.",
+   "ar": "أهم خدمات BTP، وعلاقتها بالـ Clean Core."
+  },
+  "mistake": {
+   "en": "Thinking BTP is only for developers and unrelated to finance.",
+   "ar": "الاعتقاد بأن BTP للمطورين فقط ولا علاقة لها بالمالية."
+  }
+ },
+ {
+  "ref": "IV-L5-020",
+  "level": 5,
+  "topic": "s4",
+  "kind": "technical",
+  "q": {
+   "en": "How would you evaluate AI features such as Joule or finance AI agents for a client?",
+   "ar": "كيف تقيّم مزايا الذكاء الاصطناعي مثل Joule أو وكلاء المالية لعميل؟"
+  },
+  "a": {
+   "en": "Start from the process pain point, such as manual accrual work or dispute handling, not from the feature. Check what is generally available versus beta for the client's edition and release, the licensing (for example AI units), data and role requirements, and governance: who reviews and approves what the agent proposes, audit trail, and data privacy. Run a pilot on one process with clear success measures before scaling.",
+   "ar": "ابدأ من مشكلة في العملية، مثل العمل اليدوي في المستحقات أو معالجة النزاعات، وليس من الميزة. وراجع ما هو متاح عمومًا (GA) مقابل تجريبي (Beta) لنسخة العميل وإصداره، والترخيص (مثل الـ AI Units)، ومتطلبات البيانات والأدوار، والحوكمة: من يراجع ويعتمد ما يقترحه الوكيل، وسجل المراجعة، وخصوصية البيانات. وجرّب على عملية واحدة بمقاييس نجاح واضحة قبل التوسع."
+  },
+  "wants": {
+   "en": "Process first, availability, licensing, governance and a measured pilot.",
+   "ar": "العملية أولًا، والتوفر، والترخيص، والحوكمة، وتجربة قابلة للقياس."
+  },
+  "mistake": {
+   "en": "Promising that AI will close the books automatically.",
+   "ar": "الوعد بأن الذكاء الاصطناعي سيقفل الدفاتر تلقائيًا."
+  }
+ },
+ {
+  "ref": "IV-L5-021",
+  "level": 5,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "How do you design authorizations and segregation of duties in finance?",
+   "ar": "كيف تصمم الصلاحيات والفصل بين المهام في المالية؟"
+  },
+  "a": {
+   "en": "Build roles from business tasks (for example AP clerk, AP approver, GL accountant, controller), with restrictions by company code, account type, document type and authorization groups. Define segregation of duties rules such as creating a vendor and paying it, or posting and approving journal entries, and check roles against them with SAP Access Control or a similar tool. Use workflow for approvals and review critical access regularly.",
+   "ar": "ابنِ الأدوار من مهام العمل (مثل محاسب الموردين ومعتمد الموردين ومحاسب الأستاذ العام والمراقب المالي)، مع قيود حسب الـ Company Code ونوع الحساب ونوع المستند ومجموعات الصلاحيات. وحدد قواعد الفصل بين المهام مثل إنشاء مورد والدفع له، أو ترحيل القيود واعتمادها، وافحص الأدوار مقابلها بـ SAP Access Control أو أداة مشابهة. واستخدم سير العمل للموافقات، وراجع الصلاحيات الحرجة بانتظام."
+  },
+  "wants": {
+   "en": "Task-based roles, SoD rules and periodic review.",
+   "ar": "أدوار مبنية على المهام، وقواعد الفصل، والمراجعة الدورية."
+  },
+  "mistake": {
+   "en": "Giving key users broad access \"until go-live\" and never removing it.",
+   "ar": "منح المستخدمين الرئيسيين صلاحيات واسعة \"حتى الإطلاق\" ثم عدم سحبها."
+  }
+ },
+ {
+  "ref": "IV-L5-022",
+  "level": 5,
+  "topic": "bank",
+  "kind": "technical",
+  "q": {
+   "en": "How would you design bank integration for a group with many banks and countries?",
+   "ar": "كيف تصمم التكامل البنكي لمجموعة لها بنوك ودول كثيرة؟"
+  },
+  "a": {
+   "en": "Centralize bank master data in Bank Account Management (Manage Bank Accounts) with approval workflow. Standardize payment formats on ISO 20022 (pain.001 for payments, camt.053 for statements) through the Payment Medium Workbench, with country variants. Connect to banks through a channel such as SAP Multi-Bank Connectivity or a host-to-host link. Design payment approvals (Bank Communication Management), daily statement processing and cash position reporting, and consider a payment factory or in-house cash for larger groups.",
+   "ar": "ركّز بيانات الحسابات البنكية في Bank Account Management (Manage Bank Accounts) مع سير عمل للموافقة. ووحّد صيغ الدفع على ISO 20022 (pain.001 للمدفوعات وcamt.053 للكشوف) من خلال Payment Medium Workbench مع اختلافات الدول. واربط البنوك بقناة مثل SAP Multi-Bank Connectivity أو ربط مباشر Host-to-host. وصمم موافقات الدفع (Bank Communication Management)، ومعالجة الكشوف اليومية، وتقارير المركز النقدي، وفكر في Payment Factory أو In-house Cash للمجموعات الكبيرة."
+  },
+  "wants": {
+   "en": "Bank account management, standards, connectivity, approvals and treasury view.",
+   "ar": "إدارة الحسابات البنكية، والمعايير، والاتصال، والموافقات، والرؤية النقدية."
+  },
+  "mistake": {
+   "en": "Building a different custom file format for every bank.",
+   "ar": "بناء صيغة ملف مخصصة مختلفة لكل بنك."
+  },
+  "lesson": "house-banks"
+ },
+ {
+  "ref": "IV-L5-023",
+  "level": 5,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "Tell me about a design you got wrong and how you corrected it.",
+   "ar": "احكِ عن تصميم أخطأت فيه وكيف صححته."
+  },
+  "a": {
+   "en": "Use STAR and choose a real, moderate example. Explain the original reasoning, how the problem was discovered (testing, users, audit), how you assessed impact, the correction and how you communicated it, and the safeguard you added afterward, such as a design review checklist or an extra test case. Showing ownership matters more than the mistake.",
+   "ar": "استخدم STAR واختر مثالًا حقيقيًا متوسط الحجم. واشرح التفكير الأصلي، وكيف اكتُشفت المشكلة (اختبار أو مستخدمون أو مراجعة)، وكيف قيّمت الأثر، والتصحيح وكيف أبلغت به، والضابط الذي أضفته بعدها مثل قائمة مراجعة للتصميم أو حالة اختبار إضافية. وإظهار تحمل المسؤولية أهم من الخطأ نفسه."
+  },
+  "wants": {
+   "en": "Ownership, learning and a preventive change.",
+   "ar": "تحمل المسؤولية، والتعلم، والتغيير الوقائي."
+  },
+  "mistake": {
+   "en": "Choosing a \"mistake\" that is really a strength, or blaming others.",
+   "ar": "اختيار \"خطأ\" هو في الحقيقة ميزة، أو لوم الآخرين."
+  }
+ }
+]
