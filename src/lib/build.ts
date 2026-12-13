@@ -27,7 +27,7 @@ export const profileLabel = (lang: Lang, profile: string) => {
 export const ui = (lang: Lang) => lang === 'ar' ? {
   section: 'تطبيق عملي', hubTitle: 'ابنِ شركة على SAP خطوة بخطوة',
   hubLead: 'مشروعات عملية كاملة تنفذها بنفسك على نظام SAP تدريبي، من إنشاء الشركة حتى إقفال السنة. يتابع الموقع تقدمك خطوة بخطوة حتى تنتهي.',
-  projectName: 'مشروع SAP FI الكامل: Nile Valve Industries',
+  projectName: 'مشروع SAP FI الكامل: NTI Instructor Reference Company',
   projectLead: 'أنشئ شركة صناعية وهمية على SAP S/4HANA، وسجّل أحداث سنة 2026 كاملة، ثم طابق الأرصدة. كل خطوة فيها المسار والقيم بالضبط وطريقة التحقق والأخطاء الشائعة.',
   start: 'ابدأ المشروع', continue: 'تابع من حيث توقفت', open: 'افتح المرحلة', phases: 'المراحل', steps: 'خطوات', step: 'خطوة', tests: 'اختبارات', hours: 'ساعة تقريبًا للمسار الأساسي',
   progress: 'تقدمك', of: 'من', done: 'تمت', coreOnly: 'الأساسي فقط', showAll: 'كل الخطوات',
@@ -52,12 +52,12 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
     ['علّم كل خطوة تنهيها.', 'اكتب رقم المستند أو الكائن بجوارها، كما في Execution Tracker.'],
     ['ارجع في أي وقت.', 'زر "تابع من حيث توقفت" يأخذك لأول خطوة لم تنتهِ منها.'],
   ],
-  keysLead: 'هذه مفاتيح الشركة التدريبية ST01. إذا أعطاك المدرب مفاتيح أخرى، اكتبها هنا وستظهر بدلًا منها في كل الخطوات.',
+  keysLead: 'هذه مفاتيح الشركة التدريبية ST00. إذا أعطاك المدرب مفاتيح أخرى، اكتبها هنا وستظهر بدلًا منها في كل الخطوات.',
   keyDefault: 'المفتاح في الدليل', keyYours: 'مفتاحك', area: 'المجال', object: 'الكائن', resetKeys: 'إرجاع المفاتيح الأصلية',
   dataLead: 'البيانات الأساسية التي ستدخلها: الحسابات، والشركاء، والبنوك، والأصول، وتحديد الحسابات. كلها بيانات تدريبية وهمية.',
   helpLead: 'إذا ظهر خطأ: اقرأ الرسالة، وابحث عنها هنا، ونفّذ الإصلاح الآمن، وسجّل كود الخطأ. لا تحذف ولا تعمل Reset.',
   symptom: 'الرسالة أو العرض', cause: 'السبب المعتاد', fix: 'الإصلاح الآمن (الخطوة)', escalate: 'التصعيد إلى', situation: 'الموقف', doIt: 'افعل', never: 'لا تفعل أبدًا', envCodes: 'أكواد مشاكل النظام', code: 'الكود', meaning: 'المعنى',
-  liveTitle: 'ماذا حدث في تشغيل حقيقي', liveLead: 'من تنفيذ كامل لنفس المشروع على نظام SAP S/4HANA 2023 تدريبي (مكتوب بمفاتيح ST01). افتحه بعد ما تنفذ الخطوة لتقارن نتيجتك.',
+  liveTitle: 'ماذا حدث في تشغيل حقيقي', liveLead: 'من تنفيذ كامل لنفس المشروع على نظام SAP S/4HANA 2023 تدريبي (بمفاتيح ST00 نفسها المستخدمة في الخطوات). افتحه بعد ما تنفذ الخطوة لتقارن نتيجتك.',
   liveStatus: 'الحالة', liveAction: 'ما تم فعلًا', liveResult: 'النتيجة', liveError: 'رسالة SAP', liveCause: 'السبب', liveFix: 'الإصلاح', liveIssue: 'ملاحظة مفتوحة', liveTip: 'تصحيح للتعليمات', shotCaption: 'لقطة من التشغيل المرجعي (الشركة ST00). أرقامك ستختلف حسب مفاتيحك.', shotAlt: 'لقطة شاشة SAP للخطوة',
   liveRulesTitle: 'دروس من التشغيل الحقيقي', liveRules: [
     'ارجع إلى SAP Easy Access بـ F3 قبل كتابة أي T-code. في شاشات Change View يكون المؤشر في أول خانة، والكتابة بدون تركيز على حقل الأوامر تغيّر البيانات.',
@@ -70,11 +70,11 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
   ],
   commonTitle: 'أخطاء شائعة وحلها',
   fictional: 'كل الأسماء والبنوك والأرقام في هذا المشروع وهمية لأغراض التدريب.',
-  companyTitle: 'الشركة', companyFacts: [['الشركة', 'Nile Valve Industries (STC01)'], ['Company Code', 'ST01 · القاهرة · EGP'], ['دليل الحسابات', 'SA01'], ['السنة المالية', '2026 · YA (12 + 4 فترات خاصة)'], ['Controlling Area', 'ST01'], ['Chart of Depreciation', 'CD01']],
+  companyTitle: 'الشركة', companyFacts: [['الشركة', 'NTI Instructor Reference Company (STC00)'], ['Company Code', 'ST00 · القاهرة · EGP'], ['دليل الحسابات', 'SA00'], ['السنة المالية', '2026 · YZ (12 + 4 فترات خاصة)'], ['Controlling Area', 'ST00'], ['Chart of Depreciation', 'CD00']],
 } : {
   section: 'Practice', hubTitle: 'Build a company in SAP, step by step',
   hubLead: 'Complete hands-on projects you run yourself in an SAP training system, from creating the company to closing the year. The site tracks your progress step by step until you finish.',
-  projectName: 'Full SAP FI project: Nile Valve Industries',
+  projectName: 'Full SAP FI project: NTI Instructor Reference Company',
   projectLead: 'Set up a fictional manufacturing company in SAP S/4HANA, record a full year of 2026 business events, then reconcile the balances. Every step gives the path, the exact values, how to verify and the common errors.',
   start: 'Start the project', continue: 'Continue where you left off', open: 'Open phase', phases: 'Phases', steps: 'steps', step: 'step', tests: 'tests', hours: 'hours for the core path, roughly',
   progress: 'Your progress', of: 'of', done: 'done', coreOnly: 'Core only', showAll: 'All steps',
@@ -99,12 +99,12 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
     ['Tick every step you finish.', 'Write the document or object number next to it, just like the Execution Tracker.'],
     ['Come back any time.', 'The "Continue where you left off" button takes you to the first step you have not finished.'],
   ],
-  keysLead: 'These are the keys of the training company ST01. If your instructor gave you different keys, type them here and they replace the originals in every step.',
+  keysLead: 'These are the keys of the training company ST00. If your instructor gave you different keys, type them here and they replace the originals in every step.',
   keyDefault: 'Key in the guide', keyYours: 'Your key', area: 'Area', object: 'Object', resetKeys: 'Restore the original keys',
   dataLead: 'The master data you will enter: G/L accounts, partners, banks, assets and account determination. All of it is fictional training data.',
   helpLead: 'If an error appears: read the message, find it here, apply the safe fix and record the error code. Never delete or reset.',
   symptom: 'Message / symptom', cause: 'Typical cause', fix: 'Safe fix (step)', escalate: 'Escalate to', situation: 'Situation', doIt: 'Do', never: 'Never', envCodes: 'Environment codes', code: 'Code', meaning: 'Meaning',
-  liveTitle: 'What happened in a live run', liveLead: 'From a full run of this same project on an SAP S/4HANA 2023 training system (written with the ST01 keys). Open it after you do the step and compare your result.',
+  liveTitle: 'What happened in a live run', liveLead: 'From a full run of this same project on an SAP S/4HANA 2023 training system (the same ST00 keys used in the steps). Open it after you do the step and compare your result.',
   liveStatus: 'Status', liveAction: 'What was actually done', liveResult: 'Result', liveError: 'SAP message', liveCause: 'Cause', liveFix: 'Fix', liveIssue: 'Open note', liveTip: 'Correction to the instructions', shotCaption: 'Screenshot from the reference run (company ST00). Your numbers will differ with your keys.', shotAlt: 'SAP screenshot for step',
   liveRulesTitle: 'Lessons from the live run', liveRules: [
     'Press F3 back to SAP Easy Access before typing any T-code. In change views the cursor sits in the first editable cell, and typing without command-field focus overwrites data.',
@@ -117,7 +117,7 @@ export const ui = (lang: Lang) => lang === 'ar' ? {
   ],
   commonTitle: 'Common errors and fixes',
   fictional: 'All names, banks and numbers in this project are fictional and for training only.',
-  companyTitle: 'The company', companyFacts: [['Company', 'Nile Valve Industries (STC01)'], ['Company code', 'ST01 · Cairo · EGP'], ['Chart of accounts', 'SA01'], ['Fiscal year', '2026 · YA (12 + 4 special periods)'], ['Controlling area', 'ST01'], ['Chart of depreciation', 'CD01']],
+  companyTitle: 'The company', companyFacts: [['Company', 'NTI Instructor Reference Company (STC00)'], ['Company code', 'ST00 · Cairo · EGP'], ['Chart of accounts', 'SA00'], ['Fiscal year', '2026 · YZ (12 + 4 special periods)'], ['Controlling area', 'ST00'], ['Chart of depreciation', 'CD00']],
 };
 
 import { existsSync } from 'node:fs';
