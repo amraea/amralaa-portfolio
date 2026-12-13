@@ -373,5 +373,51 @@
    "en": "Approving every request to keep users happy.",
    "ar": "اعتماد كل طلب لإرضاء المستخدمين."
   }
+ },
+ {
+  "ref": "IV-L6-018",
+  "level": 6,
+  "topic": "ai",
+  "kind": "scenario",
+  "q": {
+   "en": "The CFO asks you for an AI roadmap for the finance function. What does it look like?",
+   "ar": "المدير المالي يطلب منك خارطة طريق للذكاء الاصطناعي في المالية. كيف تبدو؟"
+  },
+  "a": {
+   "en": "I start from the finance pain points and targets, such as close days, cost per invoice or DSO, not from the tools. Step one is foundations: clean master data, standard processes, roles and an AI governance model with an agent inventory. Step two uses what is included: Joule Base and embedded AI features, to build trust. Step three pilots one or two delivered agents with clear measures, for example accruals or disputes, confirming status and AI Unit cost first. Step four scales what works and considers custom agents only where value is proven. Each step has owners, a budget and a review with the audit committee or internal audit.",
+   "ar": "أبدأ من نقاط الألم والأهداف المالية، مثل أيام الإقفال وتكلفة الفاتورة ومدة التحصيل، لا من الأدوات. الخطوة الأولى الأساسيات: بيانات رئيسية نظيفة وإجراءات قياسية وRoles ونموذج حوكمة للذكاء الاصطناعي مع سجل للـ Agents. والثانية استخدام المشمول: Joule Base والميزات المدمجة لبناء الثقة. والثالثة تجربة Agent أو اثنين من المسلّمين بمقاييس واضحة، مثل الاستحقاقات أو النزاعات، بعد التأكد من الحالة وتكلفة الـ AI Units. والرابعة تعميم ما ينجح، والنظر في Agents مخصصة فقط حيث تثبت القيمة. ولكل خطوة ملاك وميزانية ومراجعة مع لجنة المراجعة أو المراجعة الداخلية."
+  },
+  "wants": {
+   "en": "Business outcomes first, staged adoption, governance and measurement.",
+   "ar": "النتائج المالية أولًا، والتبني المرحلي، والحوكمة والقياس."
+  },
+  "mistake": {
+   "en": "A roadmap that is a list of SAP products.",
+   "ar": "خارطة طريق عبارة عن قائمة منتجات SAP."
+  },
+  "lesson": "joule-consultant-role-and-interview"
+ },
+ {
+  "ref": "IV-L6-019",
+  "level": 6,
+  "topic": "co",
+  "kind": "behavioral",
+  "q": {
+   "en": "Business managers say they do not trust the CO reports. How do you handle it as the finance systems lead?",
+   "ar": "مديرو الأعمال يقولون إنهم لا يثقون في تقارير CO. كيف تتعامل مع ذلك كقائد أنظمة مالية؟"
+  },
+  "a": {
+   "en": "I listen first and collect concrete examples: which report, which number, what they expected. Usually the causes are a mix of design, data and understanding: allocations nobody explained, wrong cost center assignments, or plan data that is out of date. I fix quick data issues, explain allocation logic in a short session with each manager, and agree a small set of reports with clear definitions and owners. Then I set a monthly review so issues are raised early. Trust comes back when managers see their own questions answered on time.",
+   "ar": "أستمع أولًا وأجمع أمثلة محددة: أي تقرير وأي رقم وماذا توقعوا. وغالبًا تكون الأسباب مزيجًا من التصميم والبيانات والفهم: توزيعات لم يشرحها أحد، أو تعيين خاطئ لمراكز التكلفة، أو بيانات خطة قديمة. أصلح مشكلات البيانات السريعة، وأشرح منطق التوزيع في جلسة قصيرة مع كل مدير، ونتفق على مجموعة صغيرة من التقارير بتعريفات واضحة وملاك. ثم أضع مراجعة شهرية لتظهر المشكلات مبكرًا. وتعود الثقة حين يرى المديرون أسئلتهم تُجاب في وقتها."
+  },
+  "wants": {
+   "en": "Listening, root causes, communication and a lasting routine.",
+   "ar": "الاستماع والأسباب الجذرية والتواصل وروتين دائم."
+  },
+  "mistake": {
+   "en": "Defending the system without looking at their examples.",
+   "ar": "الدفاع عن النظام دون النظر في أمثلتهم."
+  },
+  "lesson": "co-month-end-and-reports"
  }
 ]

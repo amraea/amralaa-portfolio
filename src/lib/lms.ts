@@ -201,7 +201,7 @@ const en = {
   goAdmin: 'Open the admin area',
   // Exams
   examsTitle: 'Exams',
-  examsIntro: 'Short timed exams on SAP FI topics. Questions are picked at random, and your answers are graded on the server.',
+  examsIntro: 'Short timed exams on SAP FI, CO and Joule topics. Questions are picked at random, and your answers are graded on the server.',
   examsNone: 'No exams are open yet.',
   questions: (n: number) => `${n} questions`,
   minutes: (n: number) => `${n} min`,
@@ -292,7 +292,7 @@ const ar: typeof en = {
   goExams: 'اذهب إلى الامتحانات',
   goAdmin: 'افتح لوحة الإدارة',
   examsTitle: 'الامتحانات',
-  examsIntro: 'امتحانات قصيرة بوقت محدد في موضوعات SAP FI. الأسئلة تُختار عشوائيًا، والتصحيح يتم على الخادم.',
+  examsIntro: 'امتحانات قصيرة بوقت محدد في موضوعات SAP FI وCO وJoule. الأسئلة تُختار عشوائيًا، والتصحيح يتم على الخادم.',
   examsNone: 'لا توجد امتحانات متاحة بعد.',
   questions: (n) => `${n} سؤال`,
   minutes: (n) => `${n} دقيقة`,

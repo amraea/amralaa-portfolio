@@ -840,5 +840,120 @@
    "en": "Repeating the technical message or fixing it silently every time.",
    "ar": "تكرار الرسالة التقنية أو حلها بصمت كل مرة."
   }
+ },
+ {
+  "ref": "IV-L2-038",
+  "level": 2,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What is the difference between a cost center and a profit center?",
+   "ar": "ما الفرق بين مركز التكلفة ومركز الربح؟"
+  },
+  "a": {
+   "en": "A cost center collects costs for a unit that a manager controls, such as IT or a production line. It answers \"what did this unit spend against its plan\". A profit center measures profit for a part of the business, such as a product line or region, so it carries revenue and costs, and in S/4HANA it can also carry balance sheet items. In S/4HANA the profit center is usually derived from the cost center master, so one expense posting updates both views.",
+   "ar": "مركز التكلفة يجمع تكاليف وحدة يتحكم فيها مدير، مثل تقنية المعلومات أو خط إنتاج، ويجيب عن سؤال \"كم أنفقت هذه الوحدة مقارنة بخطتها\". أما مركز الربح فيقيس ربح جزء من النشاط، مثل خط منتج أو منطقة، فيحمل الإيرادات والتكاليف، ويمكن في S/4HANA أن يحمل بنود الميزانية أيضًا. وفي S/4HANA يُشتق مركز الربح عادة من بيانات مركز التكلفة، فيحدّث ترحيل المصروف الواحد الرؤيتين معًا."
+  },
+  "wants": {
+   "en": "Cost control versus profit measurement, and the derivation link between them.",
+   "ar": "الفرق بين رقابة التكلفة وقياس الربح، وعلاقة الاشتقاق بينهما."
+  },
+  "mistake": {
+   "en": "Saying a profit center is just a bigger cost center.",
+   "ar": "القول بأن مركز الربح مجرد مركز تكلفة أكبر."
+  },
+  "lesson": "co-cost-elements-and-cost-centers"
+ },
+ {
+  "ref": "IV-L2-039",
+  "level": 2,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What are primary and secondary cost elements, and how are they kept in S/4HANA?",
+   "ar": "ما عناصر التكلفة الأولية والثانوية، وكيف تُحفظ في S/4HANA؟"
+  },
+  "a": {
+   "en": "Primary cost elements carry costs that come from outside CO, such as salaries, materials and services posted in FI. Secondary cost elements exist only inside CO, for allocations, activity charges and settlements. In S/4HANA both are G/L accounts maintained in FS00: primary ones with the account type for primary costs or revenue, secondary ones with the secondary costs type. The old separate cost element master (KA01) is gone.",
+   "ar": "عناصر التكلفة الأولية تحمل تكاليف تأتي من خارج CO، مثل الرواتب والمواد والخدمات المرحلة في FI. والثانوية موجودة داخل CO فقط، للتوزيعات وتحميل الأنشطة والتسويات. وفي S/4HANA كلاهما حساب أستاذ عام في FS00: الأولية بنوع Primary Costs or Revenue، والثانوية بنوع Secondary Costs. وانتهت شاشة عناصر التكلفة المنفصلة القديمة (KA01)."
+  },
+  "wants": {
+   "en": "The source of each type and the S/4HANA change.",
+   "ar": "مصدر كل نوع والتغيير في S/4HANA."
+  },
+  "mistake": {
+   "en": "Still describing KA01 as the way to create cost elements in S/4HANA.",
+   "ar": "الاستمرار في وصف KA01 كطريقة لإنشاء عناصر التكلفة في S/4HANA."
+  },
+  "lesson": "co-cost-elements-and-cost-centers"
+ },
+ {
+  "ref": "IV-L2-040",
+  "level": 2,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "When would you use an internal order instead of a cost center?",
+   "ar": "متى تستخدم أمرًا داخليًا بدلًا من مركز تكلفة؟"
+  },
+  "a": {
+   "en": "A cost center is permanent and tied to the organization. An internal order tracks a specific job with a start and an end, such as a marketing campaign, a trade fair, a repair or an internal project. The order collects the costs, can have a budget with availability control, and at period end it is settled to a cost center, an asset under construction or a G/L account through its settlement rule.",
+   "ar": "مركز التكلفة دائم ومرتبط بالهيكل التنظيمي. أما الأمر الداخلي فيتابع عملًا محددًا له بداية ونهاية، مثل حملة تسويقية أو معرض أو إصلاح أو مشروع داخلي. يجمع الأمر التكاليف، ويمكن أن تكون له ميزانية مع Availability Control، وفي نهاية الفترة يُسوى إلى مركز تكلفة أو أصل تحت الإنشاء أو حساب أستاذ عام عبر قاعدة التسوية."
+  },
+  "wants": {
+   "en": "Temporary versus permanent, budget control, and settlement.",
+   "ar": "المؤقت مقابل الدائم، ورقابة الميزانية، والتسوية."
+  },
+  "mistake": {
+   "en": "Forgetting that a real internal order must be settled.",
+   "ar": "نسيان أن الأمر الداخلي الحقيقي يجب أن يُسوى."
+  },
+  "lesson": "co-internal-orders"
+ },
+ {
+  "ref": "IV-L2-041",
+  "level": 2,
+  "topic": "co",
+  "kind": "scenario",
+  "q": {
+   "en": "A manager says the cost center report and the G/L show different totals for the same expense account. How do you investigate?",
+   "ar": "مدير يقول إن تقرير مراكز التكلفة ودفتر الأستاذ يظهران إجماليات مختلفة لنفس حساب المصروف. كيف تبحث؟"
+  },
+  "a": {
+   "en": "First I make sure both reports use the same period, ledger, company codes and currency. Then I look for postings to that account without a real cost object, for example to a statistical order or posted before the cost element existed, and for allocations that moved cost out of the cost center. In S/4HANA both reports read ACDOCA, so the difference is almost always a selection or assignment issue, not two sets of data.",
+   "ar": "أولًا أتأكد أن التقريرين بنفس الفترة والـ Ledger والـ Company Codes والعملة. ثم أبحث عن ترحيلات على الحساب بدون كائن تكلفة حقيقي، مثلًا على أمر إحصائي أو قبل وجود عنصر التكلفة، وعن توزيعات نقلت التكلفة خارج المركز. وفي S/4HANA يقرأ التقريران من ACDOCA، فالفرق غالبًا مشكلة اختيار أو تعيين لا بيانات مختلفة."
+  },
+  "wants": {
+   "en": "A calm, ordered check list, and knowing both read the same table.",
+   "ar": "قائمة فحص هادئة ومرتبة، ومعرفة أن التقريرين يقرآن من نفس الجدول."
+  },
+  "mistake": {
+   "en": "Jumping to \"the system is wrong\" or posting a manual adjustment.",
+   "ar": "القفز إلى \"النظام خطأ\" أو ترحيل تسوية يدوية."
+  },
+  "lesson": "co-month-end-and-reports"
+ },
+ {
+  "ref": "IV-L2-042",
+  "level": 2,
+  "topic": "ai",
+  "kind": "technical",
+  "q": {
+   "en": "What is SAP Joule, in simple words?",
+   "ar": "ما هو SAP Joule بكلمات بسيطة؟"
+  },
+  "a": {
+   "en": "Joule is SAP's AI copilot in its cloud applications. Through a chat, it finds information, opens the right app, explains what is on the screen and can start tasks. SAP includes this conversational layer, Joule Base, with cloud subscriptions. On top of it SAP delivers agents that do multi-step work, such as preparing accrual proposals, and those are paid in AI Units. In finance the person still reviews and approves.",
+   "ar": "Joule هو المساعد الذكي من SAP داخل تطبيقاتها السحابية. من خلال المحادثة يبحث عن المعلومة ويفتح التطبيق المناسب ويشرح ما على الشاشة ويمكنه بدء مهام. وتضم SAP هذه الطبقة الحوارية، Joule Base، مع الاشتراكات السحابية. وفوقها تقدم SAP وكلاء (Agents) ينفذون عملًا من عدة خطوات، مثل إعداد مقترحات الاستحقاق، وتُدفع بـ AI Units. وفي المالية يبقى الشخص هو من يراجع ويعتمد."
+  },
+  "wants": {
+   "en": "A plain definition, the line between the copilot and agents, and that people stay accountable.",
+   "ar": "تعريف بسيط، والحد بين المساعد والـ Agents، وأن الأشخاص يبقون مسؤولين."
+  },
+  "mistake": {
+   "en": "Saying Joule posts journal entries on its own.",
+   "ar": "القول بأن Joule يرحل القيود وحده."
+  },
+  "lesson": "joule-what-is-joule"
  }
 ]

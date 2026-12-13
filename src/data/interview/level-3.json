@@ -875,5 +875,166 @@
    "en": "Saying \"no questions\" or starting with salary in a technical interview.",
    "ar": "قول \"لا أسئلة\" أو البدء بالراتب في مقابلة تقنية."
   }
+ },
+ {
+  "ref": "IV-L3-040",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "Explain the difference between assessment and distribution.",
+   "ar": "اشرح الفرق بين الـ Assessment والـ Distribution."
+  },
+  "a": {
+   "en": "Both move costs from sender cost centers to receivers through a cycle with segments, sender and receiver rules and tracing factors. Distribution keeps the original primary cost element, so the receiver still sees salaries as salaries. Assessment uses one secondary assessment cost element, so the detail is summarized. Distribution only moves primary costs; assessment can move primary and secondary costs. You choose distribution when the receiver needs the cost detail and assessment when a summary is enough.",
+   "ar": "كلاهما ينقل التكاليف من مراكز مرسلة إلى مستقبلة عبر دورة بها شرائح وقواعد للمرسل والمستقبل وأساس توزيع. الـ Distribution يحافظ على عنصر التكلفة الأولي الأصلي، فيرى المستقبل الرواتب كرواتب. أما الـ Assessment فيستخدم عنصر تكلفة ثانويًا واحدًا، فتُجمع التفاصيل. والـ Distribution ينقل التكاليف الأولية فقط، بينما ينقل الـ Assessment الأولية والثانوية. تختار الـ Distribution عندما يحتاج المستقبل تفاصيل التكلفة، والـ Assessment عندما يكفي الإجمالي."
+  },
+  "wants": {
+   "en": "The cost element difference and when to choose which.",
+   "ar": "الفرق في عنصر التكلفة ومتى تختار كلًا منهما."
+  },
+  "mistake": {
+   "en": "Mixing them up or saying they give the same report on the receiver.",
+   "ar": "الخلط بينهما أو القول بأنهما يعطيان نفس التقرير عند المستقبل."
+  },
+  "lesson": "co-allocations"
+ },
+ {
+  "ref": "IV-L3-041",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "How is an activity price calculated, and how is it used?",
+   "ar": "كيف يُحسب سعر النشاط، وكيف يُستخدم؟"
+  },
+  "a": {
+   "en": "You plan costs on the cost center (for example KP06) and the planned activity quantity for each activity type, such as machine hours. Plan price calculation (KSPI) divides planned cost by planned quantity, for example 400,000 over 8,000 hours gives 50 per hour. That price is used in cost estimates and when production orders confirm hours, so the producing cost center is credited and the order is debited. At period end, the actual price can be calculated and the difference revalued if the company wants it.",
+   "ar": "تخطط التكاليف على مركز التكلفة (مثلًا KP06) والكمية المخططة لكل نوع نشاط مثل ساعات الماكينة. ويقسم حساب سعر الخطة (KSPI) التكلفة المخططة على الكمية المخططة، فمثلًا 400,000 على 8,000 ساعة يعطي 50 للساعة. ويُستخدم هذا السعر في تقديرات التكلفة وعند تأكيد الساعات على أوامر الإنتاج، فيُقيد الأمر مدينًا ويُقيد مركز التكلفة المنتج دائنًا. وفي نهاية الفترة يمكن حساب السعر الفعلي وإعادة تقييم الفرق إذا أرادت الشركة."
+  },
+  "wants": {
+   "en": "The formula, the transactions, and where the price is consumed.",
+   "ar": "المعادلة والمعاملات وأين يُستهلك السعر."
+  },
+  "mistake": {
+   "en": "Forgetting that the planned quantity drives the price.",
+   "ar": "نسيان أن الكمية المخططة هي التي تحدد السعر."
+  },
+  "lesson": "co-activity-types-and-planning"
+ },
+ {
+  "ref": "IV-L3-042",
+  "level": 3,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "What is Margin Analysis in S/4HANA, and how does it differ from costing-based CO-PA?",
+   "ar": "ما هو Margin Analysis في S/4HANA، وكيف يختلف عن CO-PA القائم على التكلفة؟"
+  },
+  "a": {
+   "en": "Margin Analysis is account-based profitability analysis. Characteristics such as customer, product, region and sales organization are written on the same Universal Journal line items that FI uses, so profitability always reconciles with the G/L. Costing-based CO-PA kept its own value fields and tables and could show values at different times, for example at billing, which made reconciliation hard. In S/4HANA Margin Analysis is the recommended approach, and features like COGS split help show margins in detail.",
+   "ar": "Margin Analysis هو تحليل الربحية القائم على الحسابات. تُكتب الخصائص مثل العميل والمنتج والمنطقة ومنظمة المبيعات على نفس بنود الـ Universal Journal التي يستخدمها FI، فتتطابق الربحية دائمًا مع الأستاذ العام. أما CO-PA القائم على التكلفة فكان له Value Fields وجداول خاصة، وقد يظهر القيم في أوقات مختلفة مثل وقت الفوترة، مما صعّب المطابقة. وفي S/4HANA يُوصى بـ Margin Analysis، وتساعد ميزات مثل COGS split على عرض الهوامش بالتفصيل."
+  },
+  "wants": {
+   "en": "Account-based versus costing-based, and the reconciliation benefit.",
+   "ar": "القائم على الحسابات مقابل القائم على التكلفة، وميزة المطابقة."
+  },
+  "mistake": {
+   "en": "Saying CO-PA does not exist in S/4HANA.",
+   "ar": "القول بأن CO-PA غير موجود في S/4HANA."
+  },
+  "lesson": "co-margin-analysis"
+ },
+ {
+  "ref": "IV-L3-043",
+  "level": 3,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "Walk me through creating and releasing a standard cost for a finished product.",
+   "ar": "اشرح خطوات إنشاء وإصدار تكلفة قياسية لمنتج تام."
+  },
+  "a": {
+   "en": "The cost estimate reads the BOM for materials and the routing for activities, values them with material prices and activity prices, and adds overhead through the costing sheet. For one material you can use CK11N; for many, a costing run in CK40N. You review the result, then mark and release it (CK24), which writes the standard price into the material master for the period. From then on inventory is valued at that standard, and differences go to price difference accounts.",
+   "ar": "يقرأ تقدير التكلفة الـ BOM للمواد والـ Routing للأنشطة، ويقيّمها بأسعار المواد وأسعار الأنشطة، ويضيف الأعباء عبر الـ Costing Sheet. لمادة واحدة تستخدم CK11N، ولمواد كثيرة Costing Run في CK40N. تراجع النتيجة ثم تعلّمها وتصدرها (CK24)، فيُكتب السعر القياسي في بيانات المادة للفترة. ومن بعدها يُقيّم المخزون بهذا السعر، وتذهب الفروق إلى حسابات فروق الأسعار."
+  },
+  "wants": {
+   "en": "BOM and routing, costing sheet, mark and release, and the effect on valuation.",
+   "ar": "الـ BOM والـ Routing والـ Costing Sheet والتعليم والإصدار وأثرها على التقييم."
+  },
+  "mistake": {
+   "en": "Releasing without reviewing, or forgetting the release step.",
+   "ar": "الإصدار بدون مراجعة، أو نسيان خطوة الإصدار."
+  },
+  "lesson": "co-product-costing"
+ },
+ {
+  "ref": "IV-L3-044",
+  "level": 3,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "What happens on a production order at month end?",
+   "ar": "ماذا يحدث على أمر الإنتاج في نهاية الشهر؟"
+  },
+  "a": {
+   "en": "Overhead is applied first. For orders still open, WIP is calculated (KKAO) so the unfinished cost goes to the balance sheet. For orders delivered or technically complete, variances between target and actual cost are calculated (KKS1). Settlement (CO88) then posts WIP to FI and variances to FI and profitability. The order matters: overhead before WIP and variances, and both before settlement.",
+   "ar": "تُحمّل الأعباء أولًا. وللأوامر المفتوحة يُحسب الـ WIP (KKAO) حتى تذهب التكلفة غير المكتملة إلى الميزانية. وللأوامر المسلمة أو المكتملة فنيًا تُحسب الانحرافات بين التكلفة المستهدفة والفعلية (KKS1). ثم ترحل التسوية (CO88) الـ WIP إلى FI والانحرافات إلى FI والربحية. والترتيب مهم: الأعباء قبل الـ WIP والانحرافات، وكلاهما قبل التسوية."
+  },
+  "wants": {
+   "en": "The sequence and the purpose of each step.",
+   "ar": "التسلسل والغرض من كل خطوة."
+  },
+  "mistake": {
+   "en": "Settling before calculating WIP or variances.",
+   "ar": "التسوية قبل حساب الـ WIP أو الانحرافات."
+  },
+  "lesson": "co-production-orders-and-ml"
+ },
+ {
+  "ref": "IV-L3-045",
+  "level": 3,
+  "topic": "ai",
+  "kind": "technical",
+  "q": {
+   "en": "A client asks whether they can use an SAP finance agent at go-live. How do you answer?",
+   "ar": "عميل يسأل هل يمكنه استخدام Agent مالي من SAP عند التشغيل. كيف تجيب؟"
+  },
+  "a": {
+   "en": "I check three things on a dated SAP source before I answer: the status (GA, beta or early adopter), the edition it is listed for (Public or Private Edition), and what the customer needs, such as AI Units and roles. For example SAP listed the Dispute Resolution Agent as beta for Public Edition in April 2026, and in October 2026 it reported phased GA for the Accounts Receivable Assistant that contains it. So I answer with the status and the date, and plan a pilot rather than a promise.",
+   "ar": "أراجع ثلاثة أشياء في مصدر SAP مؤرخ قبل الإجابة: الحالة (GA أو Beta أو Early Adopter)، والإصدار المذكور له (Public أو Private Edition)، وما يحتاجه العميل مثل AI Units والـ Roles. فمثلًا ذكرت SAP أن Dispute Resolution Agent في مرحلة Beta لـ Public Edition في أبريل 2026، وفي أكتوبر 2026 ذكرت إتاحة عامة على مراحل لـ Accounts Receivable Assistant الذي يضمه. فأجيب بالحالة والتاريخ، وأخطط لتجربة بدلًا من وعد."
+  },
+  "wants": {
+   "en": "Checking status, edition and date before promising.",
+   "ar": "مراجعة الحالة والإصدار والتاريخ قبل الوعد."
+  },
+  "mistake": {
+   "en": "Promising a beta capability as standard.",
+   "ar": "الوعد بقدرة في مرحلة Beta كأنها قياسية."
+  },
+  "lesson": "joule-finance-features-ga-vs-beta"
+ },
+ {
+  "ref": "IV-L3-046",
+  "level": 3,
+  "topic": "ai",
+  "kind": "technical",
+  "q": {
+   "en": "How does a Joule agent work, in business terms?",
+   "ar": "كيف يعمل Joule Agent بلغة الأعمال؟"
+  },
+  "a": {
+   "en": "It starts from a goal, for example preparing this month's accrual proposals. It breaks the goal into steps and calls system services through APIs, using business context and your configuration. The output is a proposal or worklist for a person to review, approve and post. SAP prices agents per action, an action being one step such as calling a service. So as a consultant I look at the trigger, the data it reads, the services it calls, the output and who approves.",
+   "ar": "يبدأ من هدف، مثل إعداد مقترحات الاستحقاق لهذا الشهر. يقسم الهدف إلى خطوات ويستدعي خدمات النظام عبر الـ APIs مستخدمًا سياق الأعمال وإعداداتك. والناتج مقترح أو قائمة عمل يراجعها شخص ويعتمدها ويرحلها. وتسعّر SAP الـ Agents لكل إجراء، والإجراء خطوة واحدة مثل استدعاء خدمة. لذلك أنظر كاستشاري إلى المُشغّل، والبيانات التي يقرأها، والخدمات التي يستدعيها، والناتج، ومن يعتمد."
+  },
+  "wants": {
+   "en": "Goal, steps, tools, output and human approval.",
+   "ar": "الهدف والخطوات والأدوات والناتج والاعتماد البشري."
+  },
+  "mistake": {
+   "en": "Calling it a black box.",
+   "ar": "وصفه كصندوق أسود."
+  },
+  "lesson": "joule-how-an-agent-works"
  }
 ]

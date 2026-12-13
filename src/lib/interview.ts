@@ -9,7 +9,7 @@ export type IvLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type IvKind = 'technical' | 'scenario' | 'behavioral';
 export type IvTopic =
   | 'basics' | 'org' | 'gl' | 'ap' | 'ar' | 'aa' | 'bank' | 'tax' | 'co' | 'costing'
-  | 'integration' | 's4' | 'migration' | 'close' | 'reporting' | 'project' | 'soft';
+  | 'integration' | 's4' | 'migration' | 'close' | 'reporting' | 'project' | 'soft' | 'ai';
 export type IvStatus = 'known' | 'review';
 
 interface Pair { en: string; ar: string }
@@ -45,7 +45,7 @@ export interface IvRow {
 }
 
 export const ivLevels: IvLevel[] = [1, 2, 3, 4, 5, 6];
-export const ivTopics: IvTopic[] = ['basics', 'org', 'gl', 'ap', 'ar', 'aa', 'bank', 'tax', 'co', 'costing', 'integration', 's4', 'migration', 'close', 'reporting', 'project', 'soft'];
+export const ivTopics: IvTopic[] = ['basics', 'org', 'gl', 'ap', 'ar', 'aa', 'bank', 'tax', 'co', 'costing', 'integration', 's4', 'migration', 'close', 'reporting', 'project', 'soft', 'ai'];
 export const ivKinds: IvKind[] = ['technical', 'scenario', 'behavioral'];
 
 const levelNames: Record<IvLang, Record<IvLevel, string>> = {
@@ -75,13 +75,13 @@ const topicNames: Record<IvLang, Record<IvTopic, string>> = {
     basics: 'Accounting and SAP basics', org: 'Enterprise structure', gl: 'General Ledger', ap: 'Accounts Payable', ar: 'Accounts Receivable',
     aa: 'Asset Accounting', bank: 'Bank and cash', tax: 'Tax', co: 'Controlling', costing: 'Product costing and CO-PA',
     integration: 'Integration with MM, SD and PP', s4: 'S/4HANA Finance', migration: 'Data migration', close: 'Period-end close',
-    reporting: 'Reporting and consolidation', project: 'Projects and methodology', soft: 'Soft skills and leadership',
+    reporting: 'Reporting and consolidation', project: 'Projects and methodology', soft: 'Soft skills and leadership', ai: 'AI and Joule',
   },
   ar: {
     basics: 'أساسيات المحاسبة وSAP', org: 'الهيكل التنظيمي', gl: 'الأستاذ العام (GL)', ap: 'الموردون (AP)', ar: 'العملاء (AR)',
     aa: 'الأصول الثابتة (AA)', bank: 'البنوك والنقدية', tax: 'الضرائب', co: 'محاسبة التكاليف (CO)', costing: 'تكلفة المنتج وCO-PA',
     integration: 'التكامل مع MM وSD وPP', s4: 'S/4HANA Finance', migration: 'نقل البيانات', close: 'الإقفال الشهري والسنوي',
-    reporting: 'التقارير والتجميع', project: 'المشاريع والمنهجية', soft: 'المهارات الشخصية والقيادة',
+    reporting: 'التقارير والتجميع', project: 'المشاريع والمنهجية', soft: 'المهارات الشخصية والقيادة', ai: 'الذكاء الاصطناعي وJoule',
   },
 };
 const kindNames: Record<IvLang, Record<IvKind, string>> = {
