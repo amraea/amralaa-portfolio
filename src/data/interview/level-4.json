@@ -693,5 +693,120 @@
    "en": "Saying \"I watch YouTube videos\" with no structure.",
    "ar": "قول \"أشاهد فيديوهات يوتيوب\" دون منهج."
   }
+ },
+ {
+  "ref": "IV-L4-032",
+  "level": 4,
+  "topic": "costing",
+  "kind": "technical",
+  "q": {
+   "en": "What does the Material Ledger with actual costing add, and when would you recommend it?",
+   "ar": "ماذا يضيف الـ Material Ledger مع Actual Costing، ومتى توصي به؟"
+  },
+  "a": {
+   "en": "In S/4HANA the Material Ledger is active for inventory valuation and keeps values in several currencies and valuations. Actual costing is the optional part: at period end the costing run (CKMLCP) collects price and production variances and rolls them up through multi-level production, so inventory and cost of goods sold are revalued to actual cost. I recommend it where actual cost matters for statutory or transfer pricing reasons, or where standards drift a lot. It adds a monthly closing step and needs a team that understands the results.",
+   "ar": "في S/4HANA يكون الـ Material Ledger مفعلًا لتقييم المخزون ويحفظ القيم بعدة عملات وطرق تقييم. أما Actual Costing فهو الجزء الاختياري: في نهاية الفترة يجمع الـ Costing Run (CKMLCP) فروق الأسعار والإنتاج ويرفعها عبر مستويات الإنتاج، فيُعاد تقييم المخزون وتكلفة المبيعات بالتكلفة الفعلية. وأوصي به حين تهم التكلفة الفعلية لأسباب قانونية أو لأسعار التحويل، أو حين تنحرف الأسعار القياسية كثيرًا. لكنه يضيف خطوة إقفال شهرية ويحتاج فريقًا يفهم نتائجه."
+  },
+  "wants": {
+   "en": "ML is standard in S/4HANA, actual costing is optional, and a reasoned recommendation.",
+   "ar": "الـ ML قياسي في S/4HANA، والـ Actual Costing اختياري، مع توصية مبررة."
+  },
+  "mistake": {
+   "en": "Saying the Material Ledger is optional in S/4HANA.",
+   "ar": "القول بأن الـ Material Ledger اختياري في S/4HANA."
+  },
+  "lesson": "co-production-orders-and-ml"
+ },
+ {
+  "ref": "IV-L4-033",
+  "level": 4,
+  "topic": "close",
+  "kind": "scenario",
+  "q": {
+   "en": "Design the CO part of a month-end close calendar for a manufacturing company.",
+   "ar": "صمم جزء CO في جدول الإقفال الشهري لشركة صناعية."
+  },
+  "a": {
+   "en": "I sequence it so each step uses finished results: close FI postings for the period, then run periodic reposting and distribution, accruals and overhead calculation on cost centers, then activity price revaluation if used. Next comes production: overhead on orders, WIP, variances and settlement. Then internal orders are settled, assessments to final receivers are run, the Material Ledger closing if actual costing is used, and finally top-down distribution and Margin Analysis checks before reporting. Each step has an owner, a check report and a time slot.",
+   "ar": "أرتبه بحيث تستخدم كل خطوة نتائج مكتملة: إقفال ترحيلات FI للفترة، ثم إعادة الترحيل الدوري والـ Distribution والاستحقاقات وحساب الأعباء على مراكز التكلفة، ثم إعادة تقييم أسعار الأنشطة إن وُجدت. بعدها الإنتاج: الأعباء على الأوامر والـ WIP والانحرافات والتسوية. ثم تسوية الأوامر الداخلية، وتشغيل الـ Assessments إلى المستقبلين النهائيين، وإقفال الـ Material Ledger إذا استُخدم Actual Costing، وأخيرًا Top-down Distribution ومراجعات Margin Analysis قبل التقارير. ولكل خطوة مالك وتقرير مراجعة ووقت محدد."
+  },
+  "wants": {
+   "en": "A logical dependency order and ownership.",
+   "ar": "ترتيب منطقي حسب الاعتماد بين الخطوات، وتحديد المالك."
+  },
+  "mistake": {
+   "en": "A list of transactions with no reason for the order.",
+   "ar": "قائمة معاملات بدون سبب للترتيب."
+  },
+  "lesson": "co-month-end-and-reports"
+ },
+ {
+  "ref": "IV-L4-034",
+  "level": 4,
+  "topic": "co",
+  "kind": "technical",
+  "q": {
+   "en": "How would you design profit centers and segments for a group that needs segment reporting?",
+   "ar": "كيف تصمم مراكز الربح والقطاعات لمجموعة تحتاج تقارير قطاعية؟"
+  },
+  "a": {
+   "en": "I start from how management and the annual report talk about the business: product lines, regions or both. Profit centers follow the management view, and each profit center is assigned to one segment for external reporting. I make sure the profit center is derived on every line, from cost centers, materials and sales orders, with a dummy profit center as a safety net that is checked every month. Document splitting with profit center and segment as balancing characteristics gives a full balance sheet per segment.",
+   "ar": "أبدأ من الطريقة التي تتحدث بها الإدارة والتقرير السنوي عن النشاط: خطوط منتجات أو مناطق أو الاثنين. تتبع مراكز الربح رؤية الإدارة، ويُربط كل مركز ربح بقطاع واحد للتقارير الخارجية. وأتأكد أن مركز الربح يُشتق في كل بند، من مراكز التكلفة والمواد وأوامر البيع، مع Dummy Profit Center كشبكة أمان تُراجع كل شهر. ويعطي الـ Document Splitting بمركز الربح والقطاع كخصائص موازنة ميزانية كاملة لكل قطاع."
+  },
+  "wants": {
+   "en": "Business-led design, derivation, and document splitting.",
+   "ar": "تصميم يقوده النشاط، والاشتقاق، والـ Document Splitting."
+  },
+  "mistake": {
+   "en": "Designing profit centers from the chart of accounts instead of the business.",
+   "ar": "تصميم مراكز الربح من دليل الحسابات بدل النشاط."
+  },
+  "lesson": "co-profit-centers-and-segments"
+ },
+ {
+  "ref": "IV-L4-035",
+  "level": 4,
+  "topic": "ai",
+  "kind": "technical",
+  "q": {
+   "en": "A CFO asks what SAP Joule and its agents will cost. How do you explain the model?",
+   "ar": "مدير مالي يسأل كم سيكلف SAP Joule ووكلاؤه. كيف تشرح النموذج؟"
+  },
+  "a": {
+   "en": "I separate three layers, using SAP's own pricing page. Base AI, meaning Joule Base and embedded AI features, is included with the cloud subscription. Premium AI, meaning agents and services like Document AI, is paid in AI Units: one shared pool bought yearly, unused units expire after 12 months, and SAP listed 0.02 AI Units per agent action for its delivered agents in 2026. Custom agents are free to build, and running them in production is billed on consumption through the BTP Enterprise Agreement. Then I suggest a pilot to measure actions per task before sizing a budget.",
+   "ar": "أفصل ثلاث طبقات من صفحة التسعير الرسمية من SAP. Base AI، أي Joule Base والميزات المدمجة، مشمول مع الاشتراك السحابي. وPremium AI، أي الـ Agents وخدمات مثل Document AI، يُدفع بـ AI Units: رصيد مشترك يُشترى سنويًا، والوحدات غير المستخدمة تنتهي بعد 12 شهرًا، وذكرت SAP سعر 0.02 AI Unit لكل إجراء لوكلائها في 2026. والـ Agents المخصصة بناؤها مجاني، وتشغيلها في الإنتاج يُحاسب بالاستهلاك عبر BTP Enterprise Agreement. ثم أقترح تجربة لقياس عدد الإجراءات لكل مهمة قبل تقدير الميزانية."
+  },
+  "wants": {
+   "en": "Included versus consumed, and a measured approach.",
+   "ar": "المشمول مقابل المستهلك، ونهج قائم على القياس."
+  },
+  "mistake": {
+   "en": "Saying \"Joule is free\" with no qualification.",
+   "ar": "القول بأن \"Joule مجاني\" بدون توضيح."
+  },
+  "lesson": "joule-requirements-and-licensing"
+ },
+ {
+  "ref": "IV-L4-036",
+  "level": 4,
+  "topic": "ai",
+  "kind": "scenario",
+  "q": {
+   "en": "How would you introduce the Accounting Accruals Agent at a client?",
+   "ar": "كيف تقدم Accounting Accruals Agent لعميل؟"
+  },
+  "a": {
+   "en": "I start with the current accrual process: sources (open purchase orders, contracts, service entries), policy, thresholds and who approves. Then I confirm on a dated SAP source the agent's status for the client's edition, and the AI Units and roles needed. I run a pilot on one company code, compare the agent's proposals with what the team would have booked, and agree tolerances. Approvals stay with the accountant and controller, the reversal logic is tested, and we measure accuracy and time saved before rolling out.",
+   "ar": "أبدأ من إجراء الاستحقاقات الحالي: المصادر (أوامر الشراء المفتوحة والعقود وإدخالات الخدمات)، والسياسة، والحدود، ومن يعتمد. ثم أتأكد من مصدر SAP مؤرخ من حالة الـ Agent لإصدار العميل، ومن الـ AI Units والـ Roles المطلوبة. وأنفذ تجربة على Company Code واحدة، وأقارن مقترحات الـ Agent بما كان الفريق سيرحله، ونتفق على السماحيات. ويبقى الاعتماد مع المحاسب والمراقب المالي، ويُختبر منطق العكس، ونقيس الدقة والوقت الموفر قبل التعميم."
+  },
+  "wants": {
+   "en": "Process first, verified status, a measured pilot and controls.",
+   "ar": "الإجراء أولًا، وحالة متحقق منها، وتجربة مقيسة، وضوابط."
+  },
+  "mistake": {
+   "en": "Starting with the technology and never mentioning the accrual policy.",
+   "ar": "البدء بالتقنية وعدم ذكر سياسة الاستحقاقات."
+  },
+  "lesson": "joule-finance-agents"
  }
 ]

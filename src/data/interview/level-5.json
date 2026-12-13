@@ -507,5 +507,74 @@
    "en": "Choosing a \"mistake\" that is really a strength, or blaming others.",
    "ar": "اختيار \"خطأ\" هو في الحقيقة ميزة، أو لوم الآخرين."
   }
+ },
+ {
+  "ref": "IV-L5-024",
+  "level": 5,
+  "topic": "co",
+  "kind": "scenario",
+  "q": {
+   "en": "A group with companies in three countries wants one view of costs. How do you decide the controlling area design?",
+   "ar": "مجموعة لها شركات في ثلاث دول تريد رؤية واحدة للتكاليف. كيف تقرر تصميم الـ Controlling Area؟"
+  },
+  "a": {
+   "en": "One controlling area lets you allocate and report across companies in one currency, but every company code in it must share the operational chart of accounts and the fiscal year variant. So I check whether the companies can agree on one chart and one fiscal year, what the cross-company cost flows are, and whether legal or tax rules need separate local views. If they can share, one controlling area with the group currency is usually best; if a country must keep a different fiscal year, it needs its own controlling area and group reporting happens in consolidation.",
+   "ar": "تتيح Controlling Area واحدة التوزيع والتقارير عبر الشركات بعملة واحدة، لكن كل Company Code فيها يجب أن تشترك في دليل الحسابات التشغيلي والـ Fiscal Year Variant. لذلك أراجع هل تتفق الشركات على دليل واحد وسنة مالية واحدة، وما تدفقات التكلفة بين الشركات، وهل تتطلب القواعد القانونية أو الضريبية رؤى محلية منفصلة. فإذا أمكن الاشتراك، فـ Controlling Area واحدة بعملة المجموعة عادة الأفضل، وإذا اضطرت دولة للاحتفاظ بسنة مالية مختلفة احتاجت Controlling Area خاصة، وتتم تقارير المجموعة في التجميع."
+  },
+  "wants": {
+   "en": "The constraints, the business drivers, and a clear decision rule.",
+   "ar": "القيود ودوافع النشاط وقاعدة قرار واضحة."
+  },
+  "mistake": {
+   "en": "Choosing one controlling area without checking the chart and fiscal year conditions.",
+   "ar": "اختيار Controlling Area واحدة دون مراجعة شروط الدليل والسنة المالية."
+  },
+  "lesson": "co-controlling-basics"
+ },
+ {
+  "ref": "IV-L5-025",
+  "level": 5,
+  "topic": "ai",
+  "kind": "technical",
+  "q": {
+   "en": "How would you govern AI agents that touch the general ledger?",
+   "ar": "كيف تحوكم Agents الذكاء الاصطناعي التي تمس الأستاذ العام؟"
+  },
+  "a": {
+   "en": "Finance keeps accountability: an agent prepares, a person approves. I would register every agent in an inventory with an owner, scope and risk rating; SAP offers AI Agent Hub for this. Roles limit what each agent can read and propose, segregation of duties stays as for a human preparer, and postings above agreed tolerances need approval. I also ask for an audit trail of each proposal and decision, monitoring of behavior and cost, and retesting after every release. SAP described a similar approach at TechEd 2026: inventory, runtime policy enforcement and human review of drafts.",
+   "ar": "تبقى المسؤولية على المالية: الـ Agent يعد والشخص يعتمد. وأسجل كل Agent في سجل له مالك ونطاق وتقييم مخاطر، وتقدم SAP لذلك AI Agent Hub. وتحدد الـ Roles ما يقرأه كل Agent وما يقترحه، ويبقى فصل المهام كما مع المُعد البشري، وتحتاج الترحيلات فوق السماحيات المتفق عليها إلى اعتماد. وأطلب أيضًا سجل تدقيق لكل مقترح وقرار، ومراقبة السلوك والتكلفة، وإعادة الاختبار بعد كل إصدار. ووصفت SAP نهجًا مشابهًا في TechEd 2026: الحصر وفرض السياسات وقت التشغيل والمراجعة البشرية للمسودات."
+  },
+  "wants": {
+   "en": "Accountability, inventory, roles, audit trail and ongoing testing.",
+   "ar": "المسؤولية والحصر والـ Roles وسجل التدقيق والاختبار المستمر."
+  },
+  "mistake": {
+   "en": "Treating governance as an IT task only.",
+   "ar": "معاملة الحوكمة كمهمة تقنية فقط."
+  },
+  "lesson": "joule-governance"
+ },
+ {
+  "ref": "IV-L5-026",
+  "level": 5,
+  "topic": "ai",
+  "kind": "scenario",
+  "q": {
+   "en": "A client wants an AI agent for a finance task SAP does not deliver. How do you decide whether to build it in Joule Studio?",
+   "ar": "عميل يريد Agent لمهمة مالية لا تقدمها SAP. كيف تقرر بناءه في Joule Studio؟"
+  },
+  "a": {
+   "en": "First I check that no delivered agent, standard app or simple report already solves it, and that the process is stable and well defined. Then I weigh value against cost: volume, time saved, risk of wrong output, the data and APIs available, and running cost. SAP noted that the agent builder is free until December 2026 and then becomes a premium feature, and production runtime is billed through BTP, so I plan the cost beyond the pilot. If we build it, it gets an owner, a registry entry, roles, an approval step and a test plan like any other control.",
+   "ar": "أولًا أتأكد أنه لا يوجد Agent مسلّم أو تطبيق قياسي أو تقرير بسيط يحل المشكلة، وأن الإجراء مستقر ومحدد جيدًا. ثم أوازن القيمة مقابل التكلفة: الحجم والوقت الموفر وخطر الناتج الخاطئ والبيانات والـ APIs المتاحة وتكلفة التشغيل. وذكرت SAP أن الـ agent builder مجاني حتى ديسمبر 2026 ثم يصبح ميزة Premium، وأن التشغيل الإنتاجي يُحاسب عبر BTP، فأخطط للتكلفة بعد التجربة. وإذا بنيناه يكون له مالك وتسجيل في السجل وRoles وخطوة اعتماد وخطة اختبار مثل أي ضابط آخر."
+  },
+  "wants": {
+   "en": "Build-versus-reuse thinking, cost beyond the pilot, and controls.",
+   "ar": "التفكير في البناء مقابل إعادة الاستخدام، والتكلفة بعد التجربة، والضوابط."
+  },
+  "mistake": {
+   "en": "Building a custom agent because it is exciting, not because it is needed.",
+   "ar": "بناء Agent مخصص لأنه مثير لا لأنه مطلوب."
+  },
+  "lesson": "joule-studio-and-agent-hub"
  }
 ]
