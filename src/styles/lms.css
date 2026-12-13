@@ -1,6 +1,6 @@
 /* Accounts, exams and admin pages. */
 .lms { display: grid; gap: 24px; padding-block: clamp(32px, 5vw, 56px); }
-.lms h1 { margin: 0; }
+.lms h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); font-weight: 800; line-height: 1.15; }
 .lms h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .lms-card { display: grid; gap: 12px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius, 6px); background: var(--white); }
 .lms-card > p, .lms-card > h2 { margin: 0; }

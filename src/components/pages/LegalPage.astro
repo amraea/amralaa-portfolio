@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import profile from '../../content/profile/profile.json';
+import '../../styles/content.css';
 
 interface Props { lang: 'en' | 'ar'; kind: 'privacy' | 'terms' }
 const { lang, kind } = Astro.props;
@@ -116,5 +117,8 @@ const mailParts = (text: string) => text.split(email);
 
 <style is:global>
   .legal-page { max-width: 760px; padding-block: 56px 72px; }
-  .legal-page__date { color: var(--muted); font-size: 14px; }
+  .legal-page h1 { margin: 0 0 6px; font-size: clamp(30px, 4vw, 42px); font-weight: 800; line-height: 1.15; }
+  .legal-page__date { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+  .legal-page .prose h2 { margin-top: 1.6em; font-size: 22px; }
+  .legal-page .prose ul { list-style: disc; }
 </style>
