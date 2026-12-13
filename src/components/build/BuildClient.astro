@@ -10,7 +10,7 @@ const strings = { sent: c.sent, resetConfirm: c.resetConfirm, done: c.done, of: 
 <script type="application/json" id="build-index" set:html={JSON.stringify({ project: project.id, lang, steps: index, strings })} />
 <script>
   import { createStore, applyKeys } from '../../lib/build-progress';
-  import { supabase } from '../../lib/comments-client';
+  import { supabase, authRedirect } from '../../lib/comments-client';
 
   interface Entry { id: string; phase: string; profile: string; href: string }
   const meta = JSON.parse(document.getElementById('build-index')!.textContent!) as { project: string; lang: string; steps: Entry[]; strings: Record<string, string> };
@@ -89,13 +89,13 @@ const strings = { sent: c.sent, resetConfirm: c.resetConfirm, done: c.done, of: 
     const q = <T extends Element>(sel: string) => account.querySelector<T>(sel);
     const status = q<HTMLElement>('[data-account-status]')!;
     q('[data-account-google]')?.addEventListener('click', async () => {
-      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href.split('#')[0] } });
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: authRedirect() } });
       if (error) status.textContent = error.message;
     });
     q<HTMLFormElement>('[data-account-email]')?.addEventListener('submit', async (event) => {
       event.preventDefault();
       const email = account.querySelector<HTMLInputElement>('#build-email')!.value.trim();
-      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href.split('#')[0] } });
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: authRedirect() } });
       status.textContent = error ? error.message : meta.strings.sent;
     });
     q('[data-account-signout]')?.addEventListener('click', () => sb.auth.signOut());

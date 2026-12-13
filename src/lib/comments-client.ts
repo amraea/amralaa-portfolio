@@ -5,6 +5,26 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
 
 let client: SupabaseClient | null = null;
 
+const RETURN_KEY = 'amr.auth.return';
+
+/**
+ * Where Supabase sends people back after an email link or Google sign-in.
+ * Always the bare callback page: Supabase appends the session as "#access_token=...",
+ * so a return address that already has a "#fragment" breaks the sign-in.
+ * The page to come back to is kept in localStorage and read by /auth/callback/.
+ */
+export function authRedirect(returnHash = ''): string {
+  try { localStorage.setItem(RETURN_KEY, `${location.pathname}${location.search}${returnHash}`); } catch { /* private mode */ }
+  return `${location.origin}/auth/callback/`;
+}
+
+/** The page saved by authRedirect, limited to this site. */
+export function takeAuthReturn(): string {
+  let path = '/';
+  try { path = localStorage.getItem(RETURN_KEY) || '/'; localStorage.removeItem(RETURN_KEY); } catch { /* ignore */ }
+  return path.startsWith('/') && !path.startsWith('//') ? path : '/';
+}
+
 /** Browser Supabase client, or null when the site was built without the keys. */
 export function supabase(): SupabaseClient | null {
   if (!url || !key) return null;
