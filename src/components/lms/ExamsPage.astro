@@ -21,13 +21,17 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
       {enabled ? (
         <>
           <p class="lms-status" data-note role="status">{L.loading}</p>
+          <div class="lms-card quiz-cta">
+            <p>{L.practiceCta}</p>
+            <p><a class="lms-btn lms-btn--light" href={lang === 'ar' ? '/ar/practice/' : '/practice/'}>{L.openPracticeMode}</a></p>
+          </div>
           <SignInBox lang={lang} id="exams-email" />
           <div class="lms-exams" data-list hidden></div>
           <form class="lms" data-run hidden>
             <div class="lms-timer"><span data-run-title></span><span>{L.timeLeft}: <strong data-clock>--:--</strong></span></div>
             <div class="lms" data-questions></div>
             <p class="lms-status" data-run-status role="status"></p>
-            <button type="submit" class="lms-btn">{L.submit}</button>
+            <p><button type="submit" class="lms-btn">{L.submitNow}</button></p>
           </form>
           <section class="lms" data-result hidden>
             <div class="lms-card">
@@ -35,6 +39,7 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
               <p class="lms-score" data-score></p>
               <p data-verdict></p>
             </div>
+            <h2 data-review-title hidden>{L.reviewTitle}</h2>
             <div class="lms" data-review></div>
             <p><a data-back>{L.backToExams}</a></p>
           </section>
@@ -47,12 +52,12 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
 
 <script>
   import { supabase, el } from '../../lib/comments-client';
-  import { lmsText, myRole, missingSetup, pick, wireSignIn, type LmsLang, type Exam, type Attempt, type Topic, type Choice } from '../../lib/lms';
+  import { lmsText, myRole, missingSetup, pick, wireSignIn, type LmsLang, type Exam, type Attempt, type Topic } from '../../lib/lms';
+  import { createPlayer, reviewList, type Answer, type PlayQuestion, type ReviewQuestion } from '../../lib/quiz-ui';
 
-  interface RunQuestion { id: number; kind: string; body_en: string; body_ar: string; choices: Choice[]; pick?: number }
-  type Answer = number | number[];
-  interface Run { attempt_id: number; deadline: string; answers: Record<string, Answer>; questions: RunQuestion[] }
-  interface Graded { score: number; total: number; percent: number; passed: boolean; review: { id: number; right: boolean }[] }
+  interface Run { attempt_id: number; deadline: string; answers: Record<string, Answer>; questions: PlayQuestion[] }
+  interface Graded { score: number; total: number; percent: number; passed: boolean; show_review?: boolean }
+  interface Review extends Graded { questions: ReviewQuestion[] }
 
   async function start() {
     const root = document.querySelector<HTMLElement>('[data-exams]');
@@ -72,19 +77,24 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
     const role = await myRole(sb);
     if (role === 'blocked') { note.textContent = L.blocked; return; }
 
-    const examId = Number(new URLSearchParams(location.search).get('id'));
+    const topicsRes = await sb.from('topics').select('*');
+    const topicName = new Map(((topicsRes.data ?? []) as Topic[]).map((topic) => [topic.id, pick(lang, topic.title_en, topic.title_ar)]));
+    const nameOf = (id: number) => topicName.get(id) ?? '';
+
+    const params = new URLSearchParams(location.search);
+    const reviewId = Number(params.get('review'));
+    if (reviewId) return showReview(reviewId);
+    const examId = Number(params.get('id'));
     if (examId) return runExam(examId);
 
-    const [exams, topics, attempts] = await Promise.all([
+    const [exams, attempts] = await Promise.all([
       sb.from('exams').select('*').eq('published', true).order('id'),
-      sb.from('topics').select('*'),
-      sb.from('attempts').select('exam_id, submitted_at, deadline, percent, passed').eq('user_id', user.id),
+      sb.from('attempts').select('id, exam_id, submitted_at, deadline, percent, passed').eq('user_id', user.id).order('id', { ascending: false }),
     ]);
     if (exams.error) { note.textContent = missingSetup(exams.error) ? L.needSetup : L.examError; return; }
     const list = (exams.data ?? []) as Exam[];
     if (!list.length) { note.textContent = L.examsNone; return; }
     note.hidden = true;
-    const topicName = new Map(((topics.data ?? []) as Topic[]).map((topic) => [topic.id, pick(lang, topic.title_en, topic.title_ar)]));
     const mine = (attempts.data ?? []) as Attempt[];
     const box = q('[data-list]');
     box.hidden = false;
@@ -92,10 +102,11 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
       const tries = mine.filter((attempt) => attempt.exam_id === exam.id);
       const open = tries.some((attempt) => !attempt.submitted_at && new Date(attempt.deadline) > new Date());
       const best = Math.max(-1, ...tries.filter((attempt) => attempt.submitted_at).map((attempt) => attempt.percent ?? 0));
+      const last = tries.find((attempt) => attempt.submitted_at);
       const left = exam.max_attempts === null ? null : Math.max(0, exam.max_attempts - tries.length);
       const card = el('article', { class: 'lms-card lms-exam' });
       const meta = el('ul', { class: 'lms-meta' });
-      meta.append(el('li', {}, exam.topic_id === null ? L.wholeCourse : topicName.get(exam.topic_id) ?? ''), el('li', {}, L.questions(exam.question_count)),
+      meta.append(el('li', {}, exam.topic_id === null ? L.wholeCourse : nameOf(exam.topic_id)), el('li', {}, L.questions(exam.question_count)),
         el('li', {}, L.minutes(exam.time_limit_min)), el('li', {}, L.passMark(exam.pass_percent)));
       if (left !== null) meta.append(el('li', {}, L.attemptsLeft(left)));
       card.append(el('h2', {}, pick(lang, exam.title_en, exam.title_ar)), meta);
@@ -103,9 +114,35 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
         card.append(el('p', {}, `${L.result}: ${best}% `));
         card.lastElementChild!.append(el('span', { class: `lms-pill ${best >= exam.pass_percent ? 'lms-pill--ok' : 'lms-pill--bad'}` }, best >= exam.pass_percent ? L.passed : L.failed));
       }
-      if (open || left === null || left > 0) card.append(el('a', { class: 'lms-btn', href: `${listUrl}?id=${exam.id}` }, open ? L.resume : L.start));
+      const actions = el('div', { class: 'lms-row' });
+      if (open || left === null || left > 0) actions.append(el('a', { class: 'lms-btn', href: `${listUrl}?id=${exam.id}` }, open ? L.resume : L.start));
+      if (last && exam.show_review !== false) actions.append(el('a', { class: 'lms-btn lms-btn--light', href: `${listUrl}?review=${last.id}` }, L.reviewTitle));
+      card.append(actions);
       return card;
     }));
+
+    function scoreCard(result: Graded) {
+      q('[data-result]').hidden = false;
+      q('[data-score]').textContent = L.score(result.score, result.total, result.percent);
+      q('[data-verdict]').replaceChildren(el('span', { class: `lms-pill ${result.passed ? 'lms-pill--ok' : 'lms-pill--bad'}` }, result.passed ? L.passed : L.failed));
+    }
+
+    async function showReview(attemptId: number, fallback?: Graded) {
+      const res = await sb!.rpc('attempt_review', { p_attempt: attemptId });
+      note.hidden = true;
+      if (res.error) {
+        if (fallback) { scoreCard(fallback); q('[data-review]').replaceChildren(el('p', { class: 'lms-muted' }, L.reviewHidden)); return; }
+        note.hidden = false;
+        note.textContent = /not open/i.test(res.error.message) ? L.reviewHidden : (res.error.message || L.examError);
+        note.append(' ', el('a', { href: listUrl }, L.backToExams));
+        return;
+      }
+      const review = res.data as Review;
+      scoreCard(review);
+      q('[data-review-title]').hidden = false;
+      q('[data-review]').replaceChildren(...reviewList(review.questions, lang, nameOf));
+      window.scrollTo({ top: 0 });
+    }
 
     async function runExam(id: number) {
       const started = await sb!.rpc('start_exam', { p_exam: id });
@@ -117,43 +154,19 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
       const run = started.data as Run;
       const { data: exam } = await sb!.from('exams').select('title_en, title_ar').eq('id', id).maybeSingle();
       note.hidden = true;
+      document.querySelector('.quiz-cta')?.setAttribute('hidden', '');
       const form = q<HTMLFormElement>('[data-run]');
       form.hidden = false;
       q('[data-run-title]').textContent = exam ? pick(lang, exam.title_en, exam.title_ar) : '';
-      const answers: Record<string, Answer> = { ...(run.answers ?? {}) };
-      const answered = (question: RunQuestion) => {
-        const value = answers[question.id];
-        return Array.isArray(value) ? value.length > 0 : value !== undefined;
-      };
-      q('[data-questions]').replaceChildren(...run.questions.map((question, index) => {
-        const card = el('div', { class: 'lms-card lms-q', id: `q-${question.id}` });
-        const set = el('fieldset');
-        set.append(el('legend', { dir: 'auto' }, `${index + 1}. ${pick(lang, question.body_en, question.body_ar)}`));
-        const multi = question.kind === 'multi';
-        if (multi) set.append(el('p', { class: 'lms-muted' }, L.chooseN(question.pick ?? 2)));
-        question.choices.forEach((choice, choiceIndex) => {
-          const label = el('label', { dir: 'auto' });
-          const input = el('input', { type: multi ? 'checkbox' : 'radio', name: `q${question.id}`, value: String(choiceIndex) }) as HTMLInputElement;
-          const current = answers[question.id];
-          input.checked = Array.isArray(current) ? current.includes(choiceIndex) : current === choiceIndex;
-          input.addEventListener('change', () => {
-            if (multi) {
-              answers[question.id] = [...set.querySelectorAll<HTMLInputElement>('input:checked')].map((box) => Number(box.value));
-            } else answers[question.id] = choiceIndex;
-            queueSave();
-          });
-          label.append(input, el('span', {}, pick(lang, choice.en, choice.ar)));
-          set.append(label);
-        });
-        card.append(set);
-        return card;
-      }));
 
       let saveTimer: number | undefined;
-      function queueSave() {
-        window.clearTimeout(saveTimer);
-        saveTimer = window.setTimeout(() => sb!.rpc('save_answers', { p_attempt: run.attempt_id, p_answers: answers }), 600);
-      }
+      const player = createPlayer(q('[data-questions]'), {
+        lang, mode: 'exam', questions: run.questions, answers: run.answers ?? {}, topicName: nameOf,
+        onAnswer: () => {
+          window.clearTimeout(saveTimer);
+          saveTimer = window.setTimeout(() => sb!.rpc('save_answers', { p_attempt: run.attempt_id, p_answers: player.answers }), 600);
+        },
+      });
 
       const deadline = new Date(run.deadline).getTime();
       const clock = q('[data-clock]');
@@ -172,44 +185,28 @@ const alternates = { en: '/exams/', ar: '/ar/exams/' };
         finished = true;
         window.clearInterval(timer);
         window.clearTimeout(saveTimer);
-        form.querySelector('button')!.setAttribute('disabled', '');
-        const graded = await sb!.rpc('submit_exam', { p_attempt: run.attempt_id, p_answers: answers });
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+        button.disabled = true;
+        const graded = await sb!.rpc('submit_exam', { p_attempt: run.attempt_id, p_answers: player.answers });
         if (graded.error) {
           finished = false;
-          form.querySelector('button')!.removeAttribute('disabled');
+          button.disabled = false;
           q('[data-run-status]').textContent = graded.error.message || L.examError;
           return;
         }
-        showResult(graded.data as Graded);
+        player.destroy();
+        form.hidden = true;
+        const result = graded.data as Graded;
+        if (result.show_review === false) { scoreCard(result); q('[data-review]').replaceChildren(el('p', { class: 'lms-muted' }, L.reviewHidden)); window.scrollTo({ top: 0 }); return; }
+        showReview(run.attempt_id, result);
       }
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const missing = run.questions.filter((question) => !answered(question)).length;
+        const missing = player.unanswered();
         const ask = missing ? `${L.unanswered(missing)}\n${L.confirmSubmit}` : L.confirmSubmit;
         if (window.confirm(ask)) submit();
       });
-
-      function showResult(result: Graded) {
-        form.hidden = true;
-        const box = q('[data-result]');
-        box.hidden = false;
-        q('[data-score]').textContent = L.score(result.score, result.total, result.percent);
-        q('[data-verdict]').replaceChildren(el('span', { class: `lms-pill ${result.passed ? 'lms-pill--ok' : 'lms-pill--bad'}` }, result.passed ? L.passed : L.failed));
-        const right = new Map(result.review.map((item) => [item.id, item.right]));
-        q('[data-review]').replaceChildren(...run.questions.map((question, index) => {
-          const ok = right.get(question.id) === true;
-          const card = el('div', { class: `lms-card lms-q ${ok ? 'is-right' : 'is-wrong'}` });
-          const given = answers[question.id];
-          const chosen = (Array.isArray(given) ? given : given === undefined ? [] : [given]).filter((choiceIndex) => question.choices[choiceIndex]);
-          card.append(el('p', { dir: 'auto' }, `${index + 1}. ${pick(lang, question.body_en, question.body_ar)}`));
-          if (chosen.length) card.append(el('p', { class: 'lms-muted', dir: 'auto' }, chosen.map((choiceIndex) => pick(lang, question.choices[choiceIndex].en, question.choices[choiceIndex].ar)).join(' · ')));
-          card.append(el('p', {}, ''));
-          card.lastElementChild!.append(el('span', { class: `lms-pill ${ok ? 'lms-pill--ok' : 'lms-pill--bad'}` }, ok ? L.right : L.wrong));
-          return card;
-        }));
-        window.scrollTo({ top: 0 });
-      }
     }
   }
   start();
