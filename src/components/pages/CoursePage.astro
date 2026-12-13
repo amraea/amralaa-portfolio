@@ -16,10 +16,10 @@ const numbers = lessonNumbers(modules);
 const { data } = course;
 const levels = isAr ? levelLabelAr : levelLabel;
 const c = isAr ? {
-  home: 'الرئيسية', learn: 'تعلّم SAP FI', part: 'الجزء', modules: 'وحدات', lessons: 'دروس', reading: 'وقت القراءة', start: 'ابدأ الدرس 1.1', arrow: '←',
+  home: 'الرئيسية', learn: 'الكورسات', part: 'الجزء', modules: 'وحدات', lessons: 'دروس', reading: 'وقت القراءة', start: 'ابدأ الدرس 1.1', arrow: '←',
   draft: 'مسودة، تظهر على preview فقط', module: 'الوحدة', lessonsWord: 'دروس', draftShort: 'مسودة', english: 'بالإنجليزية', next: 'أنهيت هذا الجزء؟ تابع مع',
 } : {
-  home: 'Home', learn: 'Learn SAP FI', part: 'Part', modules: 'Modules', lessons: 'Lessons', reading: 'Reading time', start: 'Start lesson 1.1', arrow: '→',
+  home: 'Home', learn: 'Courses', part: 'Part', modules: 'Modules', lessons: 'Lessons', reading: 'Reading time', start: 'Start lesson 1.1', arrow: '→',
   draft: 'Draft, visible on preview only', module: 'Module', lessonsWord: 'lessons', draftShort: 'Draft', english: 'In English', next: 'Finished this part? Continue with',
 };
 const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseInt(value, 10) || 0) : value);
