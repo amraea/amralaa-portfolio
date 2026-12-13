@@ -176,7 +176,8 @@ jobs:
               --upload-file "$file" \
               "$ftp_root/$relative_path"
             uploaded_count=$((uploaded_count + 1))
-          done < <(find dist -type f -print0)
+          # Assets first, pages last, so a page never points at a stylesheet or script that is not uploaded yet.
+          done < <(find dist -type f ! -name '*.html' -print0; find dist -type f -name '*.html' -print0)
           (( uploaded_count > 0 ))
           printf 'Production deployment uploaded %s files.\n' "$uploaded_count"
 
