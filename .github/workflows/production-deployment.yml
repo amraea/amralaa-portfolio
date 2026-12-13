@@ -77,8 +77,9 @@ jobs:
             test -f "$file"
           done
 
-          # A live page must never carry noindex (the 404 page is the only exception).
-          if grep -rl --include='*.html' 'noindex' dist | grep -v '^dist/404.html$'; then
+          # A live page must never carry noindex. The 404 page and the private
+          # comments moderation page are the only exceptions.
+          if grep -rl --include='*.html' 'noindex' dist | grep -v -e '^dist/404.html$' -e '^dist/comments-admin/index.html$'; then
             echo 'Found noindex on a page that should be public. Stopping.' >&2
             exit 1
           fi
