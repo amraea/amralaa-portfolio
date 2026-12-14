@@ -47,7 +47,7 @@ const tabs = Object.entries(L.tabs);
     lmsText, myRole, missingSetup, pick, wireSignIn, formatDate, downloadCsv, parseCsv, readQuestionRow, csvTemplateHeader, trueFalse, rightChoices, difficulties,
     type LmsLang, type Account, type Topic, type Question, type Exam, type Attempt, type Role, type Choice,
   } from '../../lib/lms';
-  import { ivAdminText, ivCsvHeader, ivKinds, ivLevels, ivRowFromCsv, ivRowToCsv, ivTopics, kindName, levelName, topicName, type IvRow } from '../../lib/interview';
+  import { ivAdminText, ivCsvHeader, ivKinds, ivLevels, ivRowFromCsv, ivRowToCsv, ivTopics, kindName, levelName, topicName as ivTopicName, type IvRow } from '../../lib/interview';
 
   async function start() {
     const root = document.querySelector<HTMLElement>('[data-lms-admin]');
@@ -472,7 +472,7 @@ const tabs = Object.entries(L.tabs);
       }
 
       const levelPick = select([['', '—'], ...ivLevels.map((lv): [string, string] => [String(lv), levelName(lang, lv)])], '');
-      const topicPick = select([['', '—'], ...ivTopics.map((tp): [string, string] => [tp, topicName(lang, tp)])], '');
+      const topicPick = select([['', '—'], ...ivTopics.map((tp): [string, string] => [tp, ivTopicName(lang, tp)])], '');
       const text = input({ type: 'search', placeholder: A.filterText });
       const filters = el('div', { class: 'lms-row' });
       filters.append(levelPick, topicPick, text, button(A.newQ, () => editor(null), 'lms-btn'));
@@ -487,7 +487,7 @@ const tabs = Object.entries(L.tabs);
         const ref = input({ required: '', maxlength: '40' }, row?.ref ?? `IV-L1-${String(Date.now()).slice(-5)}`);
         if (row) ref.readOnly = true;
         const level = select(ivLevels.map((lv): [string, string] => [String(lv), levelName(lang, lv)]), String(row?.level ?? 1));
-        const topic = select(ivTopics.map((tp): [string, string] => [tp, topicName(lang, tp)]), row?.topic ?? 'gl');
+        const topic = select(ivTopics.map((tp): [string, string] => [tp, ivTopicName(lang, tp)]), row?.topic ?? 'gl');
         const kind = select(ivKinds.map((kd): [string, string] => [kd, kindName(lang, kd)]), row?.kind ?? 'technical');
         const qEn = area(row?.question_en, '2'); const qAr = area(row?.question_ar, '2');
         const aEn = area(row?.answer_en, '6'); const aAr = area(row?.answer_ar, '6');
@@ -537,7 +537,7 @@ const tabs = Object.entries(L.tabs);
           && (!needle || `${row.ref} ${row.question_en} ${row.question_ar}`.toLowerCase().includes(needle)));
         countLine.textContent = A.count(shown.length, all.length);
         const rows = shown.slice(0, 300).map((row) => {
-          const tr = cells(row.ref, levelName(lang, row.level), topicName(lang, row.topic), kindName(lang, row.kind),
+          const tr = cells(row.ref, levelName(lang, row.level), ivTopicName(lang, row.topic), kindName(lang, row.kind),
             pick(lang, row.question_en, row.question_ar),
             el('span', { class: `lms-pill ${row.published ? 'lms-pill--ok' : ''}` }, row.published ? A.published : A.hidden),
             button(L.edit, () => editor(row)));
