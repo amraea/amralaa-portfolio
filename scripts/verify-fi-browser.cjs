@@ -45,6 +45,18 @@ const serve=async root=>{
   }
   await fs.writeFile(path.join(out,'workshop-viewports.json'),JSON.stringify(rows,null,2));
   console.log('PASS',rows.length,'workshop and course observations; keyboard accounting panels in both languages.');
+  for(const loc of ['', 'ar/']){
+   await page.goto(next[1]+'/'+loc+'search/');
+   const matches=await page.evaluate(async()=>{
+     const pf=await import('/pagefind/pagefind.js');await pf.init();
+     const r=await pf.search('AuC');
+     return (await Promise.all(r.results.slice(0,60).map(row=>row.data()))).map(row=>row.url);
+   });
+   assert.ok(matches.some(u=>u.includes('/fi-study-path/19/')), loc+' Pagefind can find integrated asset workshop');
+   assert.ok(matches.every(u=>!u.includes('/search/')), loc+' utilities not indexed');
+  }
+  console.log('PASS new asset workshop indexed in English and Arabic Pagefind.');
+  if(process.env.SKIP_PERFORMANCE==='1')return;
   const metrics=[];
   for(const loc of ['', 'ar/'])for(const width of [390,1440])for(let run=1;run<=3;run++)for(const index of run%2?[0,1]:[1,0]){
    const url=[prior,next][index][1]+'/'+loc+'learn/sap-fi-foundations/creating-gl-accounts/';
