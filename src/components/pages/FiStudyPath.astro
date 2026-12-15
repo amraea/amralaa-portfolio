@@ -7,11 +7,12 @@ const { lang } = Astro.props;
 const ar = lang === 'ar';
 const base = ar ? '/ar' : '';
 const title = ar ? 'المحاسبة المالية في SAP S/4HANA: من إجراءات الأعمال إلى الإعداد' : 'SAP S/4HANA Financial Accounting: From Business Process to Configuration';
-const intro = ar ? 'ابدأ بثلاث جلسات تربط إجراءات الأعمال بالقيود والهيكل التنظيمي وضوابط الترحيل. هذه بداية خطة من ٢٠ يومًا (١٦ للتدريس و٤ للمراجعة)، وليست شهادة إتمام.' : 'Start with three sessions on business processes, organizational design, and posting controls. This is the published start of a 20-day plan (16 teaching days and four revision days), not evidence of completion.';
+const intro = ar ? 'ابدأ بأربع جلسات تربط إجراءات الأعمال بالقيود والهيكل التنظيمي وضوابط الترحيل ودليل الحسابات. هذه بداية خطة من ٢٠ يومًا (١٦ للتدريس و٤ للمراجعة)، وليست شهادة إتمام.' : 'Start with four sessions on business processes, organizational design, posting controls and G/L master data. This is the published start of a 20-day plan (16 teaching days and four revision days), not evidence of completion.';
 const days = [
  { n: '01', en: 'From business process to financial entry', ar: 'من إجراء الأعمال إلى القيد المالي', slugs: ['what-is-sap-fi','navigating-s4hana','accounting-refresher'], enLinks: ['SAP FI and business processes','Navigating SAP S/4HANA','Accounting refresher'], arLinks: ['المحاسبة المالية وإجراءات الأعمال','التنقّل في SAP S/4HANA','مراجعة مبادئ المحاسبة'], lab: '00' },
  { n: '02', en: 'Enterprise structure and accountability', ar: 'الهيكل التنظيمي والمسؤوليات', slugs: ['fi-enterprise-structure'], enLinks: ['Enterprise structure'], arLinks: ['الهيكل التنظيمي'], lab: '01' },
  { n: '03', en: 'Global settings and posting controls', ar: 'الإعدادات العامة وضوابط الترحيل', slugs: ['fiscal-year-and-posting-periods','ledgers-and-universal-journal','field-status','document-types-and-number-ranges','posting-keys','tolerance-groups','currencies-and-exchange-rates','reversals'], enLinks: ['Fiscal years and periods','Ledgers','Field status','Document types and ranges','Posting keys','Tolerances','Currencies','Reversals'], arLinks: ['السنة المالية والفترات','دفاتر الأستاذ','حالة الحقول','أنواع المستندات ونطاقات الترقيم','مفاتيح الترحيل','حدود السماح','العملات','عمليات العكس'], lab: '02' },
+ { n: '04', en: 'G/L master data and account controls', ar: 'البيانات الرئيسية للأستاذ العام وضوابط الحسابات', slugs: ['chart-of-accounts','gl-account-groups','creating-gl-accounts','reconciliation-and-open-items'], enLinks: ['Chart of accounts','Account groups','G/L account design workshop','Reconciliation and open items'], arLinks: ['دليل الحسابات','مجموعات الحسابات','ورشة تصميم حسابات الأستاذ العام','حسابات التسوية والبنود المفتوحة'], lab: '04' },
 ];
 ---
 <BaseLayout title={title} description={intro} lang={lang} alternates={{en:'/learn/fi-study-path/', ar:'/ar/learn/fi-study-path/'}}>
@@ -23,7 +24,7 @@ const days = [
       {days.map(d => <section>
         <h2>{ar ? 'اليوم' : 'Day'} <bdi dir="ltr">{d.n}</bdi>: {ar ? d.ar : d.en}</h2>
         <ul>{d.slugs.map((slug,i) => <li><a href={`${base}/learn/sap-fi-foundations/${slug}/`}>{(ar ? d.arLinks : d.enLinks)[i]}</a></li>)}</ul>
-        <p><a href={`${base}/build/fi/p${d.lab}/`}>{ar ? 'التطبيق المرجعي' : 'Reference practice'} <bdi dir="ltr">P{d.lab}</bdi></a>{d.n==='03' && <> · <a href={`${base}/build/fi/p03/`}>P03</a></>}</p>
+        <p><a href={`${base}/build/fi/p${d.lab}/`}>{ar ? 'التطبيق المرجعي' : 'Reference practice'} <bdi dir="ltr">P{d.lab}</bdi></a>{d.n==='03' && <> · <a href={`${base}/build/fi/p03/`}>P03</a></>}{d.n==='04' && <> · <a href={`${base}/build/fi/p05/`}>P05</a> · <a href={`${base}/build/fi/p06/`}>P06</a></>}</p>
       </section>)}
     </div></article>
   </main>
