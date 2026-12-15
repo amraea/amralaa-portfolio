@@ -2,15 +2,18 @@
 """Check only the targeted change against a built copy of c23fcc8."""
 import csv, hashlib, html.parser, json, re, sys, xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import urlsplit, unquote
 base, dist = map(Path,sys.argv[1:3])
 class Page(html.parser.HTMLParser):
     def __init__(self,path):
         super().__init__()
-        self.fig=[]; self.figure=None; self.links={}; self.oldsteps=[]; self.images={}; self.lang=None
+        self.fig=[]; self.figure=None; self.links={}; self.oldsteps=[]; self.images={}; self.lang=None; self.hrefs=[]; self.ids=set()
         self.feed(path.read_text())
     def handle_starttag(self, tag, attrs):
         d=dict(attrs)
         if tag=='html':self.lang=d.get('lang')
+        if tag=='a' and d.get('href','').startswith('/') and not d['href'].startswith('//'):self.hrefs.append(d['href'])
+        if 'id' in d:self.ids.add(d['id'])
         if tag=='link' and (d.get('rel')=='canonical' or d.get('hreflang')): self.links[d.get('hreflang','canonical')]=d.get('href')
         if tag=='figure': self.figure={'caption':False,'asset':None,'label':None,'slug':d.get('data-diagram')}
         if tag=='figcaption' and self.figure is not None:self.figure['caption']=True
@@ -38,6 +41,13 @@ for p in sorted(names(dist)):
     a,b=Page(base/p),Page(dist/p)
     assert a.links==b.links and a.oldsteps==b.oldsteps,p
     practice+=len(b.oldsteps)
+    if b.fig:
+        for href in b.hrefs:
+            u=urlsplit(href); q=unquote(u.path.lstrip('/'))
+            if not q or q.endswith('/'):q+='index.html'
+            assert (dist/q).exists(),(p,href)
+            if u.fragment and q.endswith('.html'):
+                assert unquote(u.fragment) in Page(dist/q).ids,(p,href)
     for f in b.fig:
         assert f['label'] and f['caption'],(p,f)
         if f['asset']!='inline SVG':assert (dist/f['asset'].lstrip('/')).is_file(),f
@@ -64,6 +74,18 @@ for r in edition:
     assert len(raw)==int(r['new_bytes']) and hashlib.sha256(raw).hexdigest()==r['new_sha256'],r
 assert len(rows)==len(svg_paths)+14,(len(rows),len(svg_paths))
 assert not (dist/'tools').exists()
+numeric = {
+ 'split-amounts': ['700','300','1,000'],
+ 'vat-bridge': ['1,000','100','1,100'],
+ 'review-proof': ['11,880','220','12,100'],
+ 'depreciation-gap': ['12,000','6,000'],
+ 'fx-adjustment': ['48,000','50,000','2,000']
+}
+for slug, amounts in numeric.items():
+    for lang in ['en','ar']:
+        value=(dist/f'images/fi-diagrams/{slug}-{lang}.svg').read_text()
+        assert all(x in value for x in amounts),(slug,lang)
+assert 700+300==1000 and 1000+100==1100 and 11880+220==12100 and 12000-6000==6000 and 50000-48000==2000
 for p in names(dist):
     assert not re.search(r'googletagmanager\.com|G-TST68H0DNK|Instructor_Answer_Key|\b(?:CGST|IGST|SGST|GSTIN)\b',(dist/p).read_text()),p
 w=csv.writer(sys.stdout);w.writerow(['route','locale','diagram','rendered asset']);w.writerows(rows)
