@@ -10,6 +10,23 @@ lang: en
 draft: false
 ---
 
+## OBYC: explain the account before changing the rule
+
+<figure class="learning-flow" style="margin:1.5rem 0">
+<svg viewBox="0 0 495 183" role="img" aria-labelledby="fi-mm-integration-en-flowtitle" width="495" height="183" style="display:block;width:min(100%, 495px);height:auto;font-family:system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><title id="fi-mm-integration-en-flowtitle">OBYC: explain the account before changing the rule: PO item context، Movement and value، Transaction key، G/L destination</title><defs><marker id="fi-mm-integration-en-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7z" fill="#28596a"/></marker></defs><path d="M232 45H260" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-mm-integration-en-arrow)"/><path d="M370 77V105" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-mm-integration-en-arrow)"/><path d="M260 138H235" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-mm-integration-en-arrow)"/><g><rect x="15" y="15" width="217" height="60" rx="12" fill="#d9f3ee" stroke="#28596a" stroke-width="1.4"/><text x="123.5" y="51" fill="#123548" font-size="16" text-anchor="middle" >PO item context</text><circle cx="31" cy="27" r="8" fill="#28596a"/><text x="31" y="31" fill="#fff" font-size="10" text-anchor="middle">1</text></g><g><rect x="263" y="15" width="217" height="60" rx="12" fill="#dceef8" stroke="#28596a" stroke-width="1.4"/><text x="371.5" y="51" fill="#123548" font-size="16" text-anchor="middle" >Movement and value</text><circle cx="279" cy="27" r="8" fill="#28596a"/><text x="279" y="31" fill="#fff" font-size="10" text-anchor="middle">2</text></g><g><rect x="263" y="108" width="217" height="60" rx="12" fill="#d9f3ee" stroke="#28596a" stroke-width="1.4"/><text x="371.5" y="144" fill="#123548" font-size="16" text-anchor="middle" >Transaction key</text><circle cx="279" cy="120" r="8" fill="#28596a"/><text x="279" y="124" fill="#fff" font-size="10" text-anchor="middle">3</text></g><g><rect x="15" y="108" width="217" height="60" rx="12" fill="#dceef8" stroke="#28596a" stroke-width="1.4"/><text x="123.5" y="144" fill="#123548" font-size="16" text-anchor="middle" >G/L destination</text><circle cx="31" cy="120" r="8" fill="#28596a"/><text x="31" y="124" fill="#fff" font-size="10" text-anchor="middle">4</text></g></svg>
+<figcaption>1. PO item context · 2. Movement and value · 3. Transaction key · 4. G/L destination</figcaption>
+</figure>
+
+Use the purchase-order item to establish the material, plant and account assignment. The movement determines the event, then the chart, valuation grouping and other criteria relevant to that key narrow down the account. BSX inventory and WRX GR/IR may appear in one receipt; GBB is an offsetting key for selected movements, not a synonym for COGS, and PRD appears only when the valuation scenario produces a price difference. Compare expected and actual keys in a training simulation, not by changing a shared row.
+
+| Symptom | Evidence to inspect first |
+| --- | --- |
+| Quantity arrived, no FI document | Check whether the receipt is valuated; inspect movement and account assignment. |
+| Wrong consumption account | Compare the movement modifier and account determination criteria before changing the G/L. |
+| GR/IR remains after invoice | Match receipts and invoices by PO item, quantity and value; document timing versus mismatch. |
+
+**Interview checkpoint:** Why can two receipts of the same material post differently? The PO account assignment and valuation/movement context can differ; the material alone does not determine all entries.
+
 ## Trace the business event, not just the journal
 
 **Outcome:** Trace one purchase order item through valuated receipt and invoice, distinguish stock from consumption, and explain which configuration selected each account. Prerequisites: [G/L account design](/learn/sap-fi-foundations/creating-gl-accounts/) and the [supplier invoice](/learn/sap-fi-subledgers-and-closing/vendor-invoices/) lesson.

@@ -10,6 +10,23 @@ lang: ar
 draft: false
 ---
 
+## VKOA وفرع تقارير FI وCO
+
+<figure class="learning-flow" style="margin:1.5rem 0">
+<svg viewBox="0 0 495 183" role="img" aria-labelledby="fi-sd-integration-ar-flowtitle" width="495" height="183" style="display:block;width:min(100%, 495px);height:auto;font-family:system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><title id="fi-sd-integration-ar-flowtitle">VKOA وفرع تقارير FI وCO: شرط الفوترة، مفتاح الحساب، حساب الإيراد، قيد FI ← بعد CO</title><defs><marker id="fi-sd-integration-ar-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7z" fill="#28596a"/></marker></defs><path d="M260 45H235" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-sd-integration-ar-arrow)"/><path d="M122 77V105" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-sd-integration-ar-arrow)"/><path d="M232 138H260" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-sd-integration-ar-arrow)"/><g><rect x="263" y="15" width="217" height="60" rx="12" fill="#d9f3ee" stroke="#28596a" stroke-width="1.4"/><text x="371.5" y="51" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">شرط الفوترة</text><circle cx="279" cy="27" r="8" fill="#28596a"/><text x="279" y="31" fill="#fff" font-size="10" text-anchor="middle">1</text></g><g><rect x="15" y="15" width="217" height="60" rx="12" fill="#dceef8" stroke="#28596a" stroke-width="1.4"/><text x="123.5" y="51" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">مفتاح الحساب</text><circle cx="31" cy="27" r="8" fill="#28596a"/><text x="31" y="31" fill="#fff" font-size="10" text-anchor="middle">2</text></g><g><rect x="15" y="108" width="217" height="60" rx="12" fill="#d9f3ee" stroke="#28596a" stroke-width="1.4"/><text x="123.5" y="144" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">حساب الإيراد</text><circle cx="31" cy="120" r="8" fill="#28596a"/><text x="31" y="124" fill="#fff" font-size="10" text-anchor="middle">3</text></g><g><rect x="263" y="108" width="217" height="60" rx="12" fill="#dceef8" stroke="#28596a" stroke-width="1.4"/><text x="371.5" y="144" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">قيد FI ← بعد CO</text><circle cx="279" cy="120" r="8" fill="#28596a"/><text x="279" y="124" fill="#fff" font-size="10" text-anchor="middle">4</text></g></svg>
+<figcaption>1. شرط الفوترة · 2. مفتاح الحساب · 3. حساب الإيراد · 4. قيد FI ← بعد CO</figcaption>
+</figure>
+
+اقرأ شرط الفوترة ومفتاح حسابه. في تحديد حساب الإيراد الكلاسيكي، مسار البحث المناسب بيراجع عوامل زي الدليل ومنظمة المبيعات ومجموعات تخصيص حساب العميل والمادة. حساب تسوية العميل مصدره مختلف، وقيد المخزون وتكلفة المبيعات جه من خروج البضاعة مش VKOA. تقرير الهامش بيجمع النتائج بس بعد توحيد الـledger والفترة والعملة والأبعاد المناسبة.
+
+| مكان العطل | أول اختبار |
+| --- | --- |
+| الفاتورة موجودة ومش منقولة للمحاسبة | راجع حالة النقل وتحليل الشرط والحساب؛ ما تكررش الفاتورة على طول. |
+| تكلفة المبيعات على حساب أستاذ غلط | ابدأ بخروج البضاعة وتحديد حسابات حركة المواد، مش إعداد الإيراد. |
+| FI متطابق بس الهامش حسب المنتج مختلف | قارن اشتقاق الأبعاد على سطور الإيراد والتكلفة وطابق القيم غير المخصصة أو المختلفة في التوقيت. |
+
+**تمرين:** إيراد 48,000 جنيه اترحّل اليوم وتكلفة الخروج 31,000 اترحّلت الشهر اللي فات. فسّر ليه التقرير الشهري ممكن يظهر الإيراد من غير تكلفة وازاي التحصيل مش بيحل فرق التوقيت. **سؤال مقابلة:** قبل تصعيد حساب الإيراد الناقص اطلب بند الفاتورة والشرط ومفتاح الحساب وتحليل التحديد والحساب المطلوب.
+
 ## فرّق بين خروج البضاعة والفوترة والتحصيل
 
 **الهدف:** تتبع بيع من المخزون، وتفرق بين تحديد حساب الإيراد وحساب المخزون، وتطابق هامش الربح وأبعاد CO. راجع [تكامل FI وMM](/ar/learn/sap-fi-subledgers-and-closing/fi-mm-integration/) و[فواتير العملاء](/ar/learn/sap-fi-subledgers-and-closing/customer-invoices/).

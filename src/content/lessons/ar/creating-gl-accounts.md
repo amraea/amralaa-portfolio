@@ -51,6 +51,9 @@ draft: false
 
 **الهدف:** تفرّق بين بيانات الحساب المشتركة في دليل الحسابات وضوابطه على مستوى كود الشركة. بعدين تتوقع أثر قيد واحد في الأستاذ العام والأستاذ المساعد. ابدأ بـ[ورشة التقويم وفترات الترحيل](/ar/learn/sap-fi-foundations/fiscal-year-and-posting-periods/).
 
+<figure class="fi-teaching-diagram" data-diagram="gl-two-segments"><a href="/images/fi-diagrams/gl-two-segments-ar.svg" aria-label="افتح الرسم بالحجم الكامل"><img src="/images/fi-diagrams/gl-two-segments-ar.svg" width="520" height="318" alt="رقم الحساب ونوعه ووصفه ممكن يتشاركوا على مستوى الدليل، لكن كل شركة محتاجة امتداد وضوابط خاصة قبل الترحيل." loading="lazy" decoding="async"></a><figcaption>رقم الحساب ونوعه ووصفه ممكن يتشاركوا على مستوى الدليل، لكن كل شركة محتاجة امتداد وضوابط خاصة قبل الترحيل.</figcaption></figure>
+
+
 في شركة Nile Industrial Solutions الوهمية، حدّد دور مصروف الإيجار وحساب تسوية الموردين ضمن دليل الحسابات التشغيلي المقترح NICA. على مستوى NIS1، راجع هل تصميم الحساب محتاج Cost Center للمصروف وهل حساب الرقابة متعرّف كـ Reconciliation Account للموردين. الـ Account Group بتنظّم بيانات إنشاء الحساب، أما الـ Field Status Group فبتأثر على إدخال سطور القيد. ممكن تشوف الحساب في الدليل قبل ما يبقى متاح للترحيل على NIS1.
 
 | مثال NIS من غير ضريبة أو خصم | مدين | دائن |

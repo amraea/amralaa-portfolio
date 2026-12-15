@@ -10,6 +10,23 @@ lang: ar
 draft: false
 ---
 
+## OBYC: فسّر الحساب قبل تغيير القاعدة
+
+<figure class="learning-flow" style="margin:1.5rem 0">
+<svg viewBox="0 0 495 183" role="img" aria-labelledby="fi-mm-integration-ar-flowtitle" width="495" height="183" style="display:block;width:min(100%, 495px);height:auto;font-family:system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><title id="fi-mm-integration-ar-flowtitle">OBYC: فسّر الحساب قبل تغيير القاعدة: سياق بند الشراء، الحركة والتقييم، مفتاح العملية، حساب الأستاذ</title><defs><marker id="fi-mm-integration-ar-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7z" fill="#28596a"/></marker></defs><path d="M260 45H235" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-mm-integration-ar-arrow)"/><path d="M122 77V105" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-mm-integration-ar-arrow)"/><path d="M232 138H260" stroke="#28596a" stroke-width="2" fill="none" marker-end="url(#fi-mm-integration-ar-arrow)"/><g><rect x="263" y="15" width="217" height="60" rx="12" fill="#d9f3ee" stroke="#28596a" stroke-width="1.4"/><text x="371.5" y="51" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">سياق بند الشراء</text><circle cx="279" cy="27" r="8" fill="#28596a"/><text x="279" y="31" fill="#fff" font-size="10" text-anchor="middle">1</text></g><g><rect x="15" y="15" width="217" height="60" rx="12" fill="#dceef8" stroke="#28596a" stroke-width="1.4"/><text x="123.5" y="51" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">الحركة والتقييم</text><circle cx="31" cy="27" r="8" fill="#28596a"/><text x="31" y="31" fill="#fff" font-size="10" text-anchor="middle">2</text></g><g><rect x="15" y="108" width="217" height="60" rx="12" fill="#d9f3ee" stroke="#28596a" stroke-width="1.4"/><text x="123.5" y="144" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">مفتاح العملية</text><circle cx="31" cy="120" r="8" fill="#28596a"/><text x="31" y="124" fill="#fff" font-size="10" text-anchor="middle">3</text></g><g><rect x="263" y="108" width="217" height="60" rx="12" fill="#dceef8" stroke="#28596a" stroke-width="1.4"/><text x="371.5" y="144" fill="#123548" font-size="16" text-anchor="middle" direction="rtl">حساب الأستاذ</text><circle cx="279" cy="120" r="8" fill="#28596a"/><text x="279" y="124" fill="#fff" font-size="10" text-anchor="middle">4</text></g></svg>
+<figcaption>1. سياق بند الشراء · 2. الحركة والتقييم · 3. مفتاح العملية · 4. حساب الأستاذ</figcaption>
+</figure>
+
+ابدأ من بند أمر الشراء عشان تعرف المادة والمصنع وتخصيص الحساب. نوع الحركة بيحدد الحدث، وبعد كده دليل الحسابات وتجميع التقييم وباقي المعايير حسب المفتاح بتضيّق الاختيار. ممكن BSX للمخزون وWRX لـGR/IR يظهروا في نفس الاستلام؛ GBB حساب مقابل لحركات معينة مش اسم تاني لتكلفة المبيعات، وPRD بيظهر لو السيناريو فعلاً نتج عنه فرق سعر. قارن المتوقع بالفعلّي في محاكاة تدريبية بدل تعديل صف مشترك.
+
+| العرض | الدليل اللي تراجعه الأول |
+| --- | --- |
+| استلام كمية من غير قيد FI | اتأكد هل الاستلام مُقيّم؛ راجع نوع الحركة وتخصيص الحساب. |
+| حساب استهلاك غير متوقع | قارن مُعدّل الحركة ومعايير تحديد الحساب قبل تغيير حساب الأستاذ. |
+| رصيد GR/IR باقي بعد الفاتورة | طابق الاستلامات والفواتير على مستوى بند الأمر والكمية والقيمة؛ فرّق بين التوقيت وعدم المطابقة. |
+
+**سؤال مقابلة:** ليه استلامين لنفس المادة ممكن يطلع لهم قيود مختلفة؟ تخصيص بند أمر الشراء وسياق التقييم والحركة ممكن يختلفوا؛ المادة لوحدها مش بتحدد كل السطور.
+
 ## اتتبّع حدث الشراء قبل ما تحكم على القيد
 
 **الهدف:** تتبع بند أمر الشراء من استلام مُقيّم لفاتورة المورد، وتفرّق بين التخزين والاستهلاك، وتفسر اختيار الحسابات. راجع [تصميم حسابات الأستاذ](/ar/learn/sap-fi-foundations/creating-gl-accounts/) و[فواتير الموردين](/ar/learn/sap-fi-subledgers-and-closing/vendor-invoices/).

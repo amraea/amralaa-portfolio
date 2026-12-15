@@ -49,6 +49,9 @@ Write down three business events from any company you know (a purchase, a sale, 
 
 **Objectives:** Explain why one business event can affect several teams, distinguish operational and accounting documents, and independently check whether a proposed journal balances.
 
+<figure class="fi-teaching-diagram" data-diagram="posting-events"><a href="/images/fi-diagrams/posting-events-en.svg" aria-label="Open full-size diagram"><img src="/images/fi-diagrams/posting-events-en.svg" width="520" height="389" alt="In typical inventory scenarios, purchase and sales orders do not themselves create FI entries. A valuated receipt or goods issue can post inventory and offset accounts; the invoice or billing moves to the supplier or customer. Closing depends on reconciliation and approved adjustments." loading="lazy" decoding="async"></a><figcaption>In typical inventory scenarios, purchase and sales orders do not themselves create FI entries. A valuated receipt or goods issue can post inventory and offset accounts; the invoice or billing moves to the supplier or customer. Closing depends on reconciliation and approved adjustments.</figcaption></figure>
+
+
 An ERP links process documents and shared master data. Finance still validates company code, dates, account assignments and amounts; integration does not make an incorrect supplier, account or date correct. ECC and S/4HANA are different software generations. SAP GUI and SAP Fiori are ways of working with the system; available apps and transactions depend on edition, release and authorization.
 
 | Business lane | Events in simplified order | Accounting checkpoint |

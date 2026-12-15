@@ -364,3 +364,24 @@
 .build-callout { display: grid; gap: 10px; justify-items: start; margin-top: clamp(28px, 4vw, 44px); padding: 22px 24px; border: 1px solid var(--line); border-inline-start: 4px solid var(--teal); border-radius: var(--radius); background: var(--white); }
 .build-callout .eyebrow { margin: 0; }
 .build-callout__title { margin: 0; font-size: 19px; font-weight: 650; }
+
+/* Inline training figures are distinct from decorative covers. */
+.prose .fi-teaching-diagram {
+  max-inline-size: 520px;
+  margin: 1.55rem auto;
+}
+.prose .fi-teaching-diagram a {
+  display: block;
+  border-radius: 1rem;
+}
+.prose .fi-teaching-diagram a:focus-visible {
+  outline: 3px solid #176e62;
+  outline-offset: 4px;
+}
+.prose .fi-teaching-diagram img { display: block; width: 100%; height: auto; }
+.prose .fi-teaching-diagram figcaption {
+  margin-block-start: .5rem;
+  font-size: .95em;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}

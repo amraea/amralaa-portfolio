@@ -54,6 +54,9 @@ Create a training company code with your own key, assign it to a company, and op
 
 **Objectives:** Distinguish a legal accounting boundary from operational and management assignments, then read those relationships back in the training case.
 
+<figure class="fi-teaching-diagram" data-diagram="organization"><a href="/images/fi-diagrams/organization-en.svg" aria-label="Open full-size diagram"><img src="/images/fi-diagrams/organization-en.svg" width="520" height="320" alt="NIS company is assigned through the NIS1 company code. The chart of accounts and controlling area are separate assignments; plant NP01 is linked to the company code." loading="lazy" decoding="async"></a><figcaption>NIS company is assigned through the NIS1 company code. The chart of accounts and controlling area are separate assignments; plant NP01 is linked to the company code.</figcaption></figure>
+
+
 | Object | Teaching example | Dependency to verify |
 | --- | --- | --- |
 | Client | Authorized training client | Shared configuration must not be changed from a learner exercise. |
