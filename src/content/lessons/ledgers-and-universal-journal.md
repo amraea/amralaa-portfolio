@@ -23,7 +23,7 @@ ACDOCA integrates actual FI and CO line items with relevant actuals from Asset A
 - **ACDOCA.** Actual journal line items hold currency amounts and account assignments. A transaction may generate multiple lines and ledger-specific records. `BKPF` holds document headers; `BSEG` remains for operational entry-view items where applicable.
 - **Leading ledger (0L).** The ledger that holds the books for the group accounting principle, often IFRS. Every company code is assigned to it automatically.
 - **Non-leading standard ledgers.** These support parallel accounting. Shared postings normally reach assigned standard ledgers; postings for a specific accounting principle can target a ledger group.
-- **Extension ledgers.** Lightweight ledgers that store only the adjustment lines on top of a base ledger. Useful for management adjustments.
+- **Extension ledgers.** They store their own adjustment lines on top of an underlying ledger. Reports for an extension ledger include the underlying ledger’s data and the extension’s own lines. The GUI/IMG configuration steps below apply to the relevant on-premises or Private Edition training setup.
 - **Currencies per ledger.** Each ledger and company code combination defines its currencies, such as company code currency and group currency.
 
 ## In the system

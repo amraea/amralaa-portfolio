@@ -30,7 +30,7 @@ Behind BP, SAP still keeps the classic customer and vendor tables. Customer-vend
 
 ## Where finance teams get stuck
 
-- **Number ranges.** The BP grouping and the vendor or customer account group must line up, otherwise numbers differ between BP and the vendor record.
+- **Number ranges.** The BP grouping sets the BP number range. In the BP-to-customer or BP-to-supplier direction, CVI maps it to the receiving account group. The IDs match only when Same Number is selected and that account group accepts external assignment of the BP number in its interval. Without this setting the receiving record follows its own numbering configuration. See the [Business Partner and CVI lesson](/learn/sap-fi-subledgers-and-closing/business-partner/).
 - **Company code data.** A partner without the company code view cannot be posted to. The reconciliation account, payment terms and payment methods live there.
 - **Ownership.** BP data is shared by purchasing, sales and finance. Without clear ownership of each field, quality drops quickly, and finance is where it shows up first, in duplicate payments and unmatched receipts.
 
