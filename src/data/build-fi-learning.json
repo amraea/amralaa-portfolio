@@ -587,6 +587,594 @@
       "لو مركز التكلفة مرفوض، راجع تاريخ الصلاحية والنطاق وربط الـ Profit Center قبل الترحيل."
     ]
   },
+  "FI-P06-001": {
+    "en": [
+      "Set up a small set of accounts before committing to the whole chart.",
+      "The pilot isolates chart-level from company-code-level mistakes.",
+      "If a pilot account is unavailable, inspect both FS00 views and the company-code extension."
+    ],
+    "ar": [
+      "ابدأ بعدد صغير من الحسابات قبل تعميم الإعداد.",
+      "الـ Pilot بيفصل أخطاء دليل الحسابات عن أخطاء بيانات الشركة.",
+      "لو حساب الـ Pilot مش متاح، راجع العرض على مستوى الدليل والشركة في FS00."
+    ]
+  },
+  "FI-P06-002": {
+    "en": [
+      "Use the opening-capital journal to demonstrate that core posting controls work together.",
+      "The pilot checks numbering, period, ledger and account readiness in one controlled posting.",
+      "If no posted evidence exists, confirm the prerequisites and search the reference before any posting."
+    ],
+    "ar": [
+      "استخدم قيد رأس المال عشان تختبر الضوابط الأساسية مع بعض.",
+      "التمرين بيفحص جاهزية الحسابات والفترة والترقيم والـ Ledger في قيد واحد.",
+      "لو مفيش دليل ترحيل، راجع المتطلبات وابحث بالمرجع قبل أي ترحيل."
+    ]
+  },
+  "FI-P06-003": {
+    "en": [
+      "Create the accounts required by the core end-to-end scenario.",
+      "The account roles determine where later journals, reconciliation and automated postings land.",
+      "If an expected account exists, compare its company and chart fields with the approved workbook; do not replace it blindly."
+    ],
+    "ar": [
+      "جهّز الحسابات المطلوبة للسيناريو الأساسي.",
+      "دور كل حساب بيحدد مكان القيود والمطابقات والترحيل التلقائي.",
+      "لو الحساب موجود، قارن حقول الدليل والشركة بالـ Workbook المعتمد قبل أي تغيير."
+    ]
+  },
+  "FI-P06-004": {
+    "en": [
+      "Inspect the created account population for design errors before transactions.",
+      "The review catches incorrect reconciliation classification and missing accounts.",
+      "If a posting or subledger looks wrong, compare account role in display before changing data."
+    ],
+    "ar": [
+      "راجع الحسابات بعد الإنشاء عشان تكتشف أخطاء التصميم قبل المعاملات.",
+      "المراجعة بتكشف نوع حساب التسوية الغلط أو الحسابات الناقصة.",
+      "لو قيد أو Subledger شكله غلط، راجع دور الحساب من العرض قبل التعديل."
+    ]
+  },
+  "FI-P06-005": {
+    "en": [
+      "Check default CO objects for relevant automatically derived lines.",
+      "Relevant expense lines may need a valid profitability or cost assignment for the case.",
+      "If the object is missing or wrong, compare the account, validity and source derivation rather than forcing a universal default."
+    ],
+    "ar": [
+      "راجع كائنات CO الافتراضية للسطور اللي بتتولد تلقائيًا.",
+      "بعض سطور المصروفات محتاجة Cost Assignment صالح خاص بالحالة.",
+      "لو الكائن غلط أو ناقص، راجع الحساب والصلاحية ومصدر الاشتقاق، مش Default عام."
+    ]
+  },
+  "FI-P06-006": {
+    "en": [
+      "Classify case-owned accounts only if the splitting scenario calls for it.",
+      "Classification supports the intended dimensions in applicable split postings.",
+      "If P02 shows splitting is out of scope, record not applicable. If active, inspect missing classification on your chart."
+    ],
+    "ar": [
+      "صنّف حساباتك بس لو السيناريو محتاج Document Splitting.",
+      "التصنيف بيدعم الأبعاد المطلوبة في القيود اللي ينطبق عليها التقسيم.",
+      "لو P02 وضّحت إن التقسيم خارج النطاق، سجّل غير منطبق. لو شغال، راجع التصنيف الناقص في دليلك."
+    ]
+  },
+  "FI-P06-007": {
+    "en": [
+      "Extend the chart only for the full-challenge transactions selected.",
+      "The extra accounts keep optional cases out of the core scope.",
+      "If on the core path, skip the extra block. On the full path, compare missing account keys before optional postings."
+    ],
+    "ar": [
+      "وسّع دليل الحسابات للمعاملات المختارة في التحدي الكامل بس.",
+      "الحسابات الإضافية بتفصل التمارين الاختيارية عن المسار الأساسي.",
+      "لو في المسار الأساسي، تخطّى المجموعة الإضافية. في الكامل راجع الحسابات الناقصة قبل الترحيل."
+    ]
+  },
+  "FI-P07-001": {
+    "en": [
+      "Record available approved tax configuration for the training country.",
+      "A code needs to belong to the case’s procedure; a training code is not a statement of statutory law.",
+      "If no suitable code is available, record the environment blocker rather than changing a shared procedure."
+    ],
+    "ar": [
+      "سجّل إعدادات الضريبة المعتمدة المتاحة لدولة التدريب.",
+      "الكود لازم يكون ضمن إجراء الحالة، والكود التدريبي مش إثبات لقانون الضريبة.",
+      "لو مفيش كود مناسب، سجّل عائق البيئة بدل تعديل إجراء مشترك."
+    ]
+  },
+  "FI-P07-002": {
+    "en": [
+      "Check how the optional VAT account keys derive the intended G/L.",
+      "The simulated journal should land on the intended input or output tax account.",
+      "If tax lands elsewhere, check procedure and determination in display; do not edit shared settings or apply a legal rate assumption."
+    ],
+    "ar": [
+      "راجع إزاي مفاتيح ضريبة القيمة المضافة الاختيارية بتحدد حساب الـ G/L.",
+      "القيد في المحاكاة لازم يوجّه الضريبة للحساب الصحيح للمدخلات أو المخرجات.",
+      "لو الضريبة رايحة لحساب تاني، اعرض الإجراء والـ Determination من غير تعديل مشترك أو افتراض سعر قانوني."
+    ]
+  },
+  "FI-P07-003": {
+    "en": [
+      "Prepare eligible G/L accounts for the optional VAT exercise.",
+      "Tax category controls must align with the intended account usage in the scenario.",
+      "If excluded, record not applicable. If in scope, check the account’s control fields before testing determination."
+    ],
+    "ar": [
+      "جهّز حسابات G/L المناسبة لتمرين VAT الاختياري.",
+      "تصنيف الضريبة لازم يناسب استخدام الحساب المقصود.",
+      "لو خارج النطاق، سجّله. ولو مطلوب، راجع حقول التحكم قبل اختبار الـ Determination."
+    ]
+  },
+  "FI-P08-001": {
+    "en": [
+      "Reopen the pilot journal without creating a second entry.",
+      "The check protects the opening balance from duplicate capital entries.",
+      "If not found, compare reference, company, year and posting status before concluding it was never posted."
+    ],
+    "ar": [
+      "افتح قيد الـ Pilot للتحقق من غير إنشاء قيد تاني.",
+      "التحقق بيحمي الرصيد الافتتاحي من تكرار رأس المال.",
+      "لو مش موجود، راجع المرجع والشركة والسنة وحالة الترحيل قبل ما تستنتج إنه ما اتعملش."
+    ]
+  },
+  "FI-P08-002": {
+    "en": [
+      "Demonstrate a traceable correction using the approved reversal flow.",
+      "The audit trail needs both the original document and its reversal.",
+      "If correction is unverified, reopen both records and check the relationship and dates before considering another posting."
+    ],
+    "ar": [
+      "اتعلم التصحيح القابل للتتبع عن طريق العكس المعتمد.",
+      "المراجعة بتحتاج المستند الأصلي ومستند العكس.",
+      "لو التصحيح مش موثق، افتح المستندين واتأكد من الربط والتواريخ قبل أي ترحيل تاني."
+    ]
+  },
+  "FI-P08-003": {
+    "en": [
+      "Trace a direct expense to its responsible cost center.",
+      "The FI expense can be correct in amount while its management assignment is wrong.",
+      "If the derived dimension differs, inspect the selected cost center and its profit-center assignment."
+    ],
+    "ar": [
+      "تتبّع مصروف مباشر لمركز التكلفة المسؤول.",
+      "المصروف ممكن يكون صحيح في FI لكن متسجل على قسم غلط.",
+      "لو البُعد المشتق مختلف، راجع مركز التكلفة وربطه بمركز الربحية."
+    ]
+  },
+  "FI-P08-004": {
+    "en": [
+      "Distinguish a recurring entry template from the periodic journals it creates.",
+      "Recurring-process evidence includes the posted periods, not the template alone.",
+      "On the full path, inspect previous generation and posted references before any rerun; core learners may skip."
+    ],
+    "ar": [
+      "فرّق بين نموذج القيد الدوري والقيود اللي بتنتج عنه.",
+      "الإثبات بيشمل الفترات اللي اترحّلت، مش النموذج لوحده.",
+      "في المسار الكامل راجع التشغيل والمراجع قبل إعادة التنفيذ، وفي الأساسي ممكن تتخطّى."
+    ]
+  },
+  "FI-P08-005": {
+    "en": [
+      "Plan the expense recognition and reversal separately from posting the accrual.",
+      "The schedule connects the G/L lesson to the later closing-period exercise.",
+      "Do not post in this planning step. If the period or amount lacks support, record the assumption for P19."
+    ],
+    "ar": [
+      "خطط للاعتراف بالمصروف وعكسه بشكل منفصل عن ترحيل الاستحقاق.",
+      "التوقيت بيربط درس الـ G/L بتمرين الإقفال.",
+      "ما ترحّلش في خطوة التخطيط. لو الفترة أو القيمة مش مدعومة، سجّل الافتراض للمرحلة P19."
+    ]
+  },
+  "FI-P08-006": {
+    "en": [
+      "Reconcile the case’s journal lines to reported balances.",
+      "A difference can reflect period selection, scope or duplicate documents rather than bad configuration.",
+      "If totals differ, compare date and ledger filters and drill down to references before posting adjustments."
+    ],
+    "ar": [
+      "طابق سطور القيود مع الأرصدة الظاهرة بالتقرير.",
+      "الفرق ممكن يكون من الفترة أو نطاق التقرير أو قيد مكرر، مش إعداد خاطئ بالضرورة.",
+      "لو الإجماليات مختلفة، راجع الفترة والـ Ledger وانزل على مراجع القيود قبل أي تعديل."
+    ]
+  },
+  "FI-P09-001": {
+    "en": [
+      "Reserve the ranges that supply identities to Business Partners.",
+      "BP creation depends on an available interval in the selected grouping.",
+      "If number assignment fails, check interval and internal or external mode before altering integration mapping."
+    ],
+    "ar": [
+      "جهّز نطاقات الأرقام اللي هتدي هوية للـ Business Partners.",
+      "إنشاء الـ BP بيعتمد على نطاق متاح للمجموعة.",
+      "لو الترقيم فشل، راجع النطاق وطريقة الترقيم قبل تعديل تكامل CVI."
+    ]
+  },
+  "FI-P09-002": {
+    "en": [
+      "Associate BP groupings with their intended assignment rules.",
+      "The grouping supplies numbering scope and is used by CVI mapping.",
+      "If the wrong interval is selected, review the grouping, not just the number you typed."
+    ],
+    "ar": [
+      "اربط BP Groupings بضوابط الترقيم المطلوبة.",
+      "المجموعة بتحدد ترقيم الشريك وبتدخل في ربط CVI.",
+      "لو اتحدد نطاق غلط، راجع المجموعة مش بس الرقم اللي اتكتب."
+    ]
+  },
+  "FI-P09-003": {
+    "en": [
+      "Define customer account-group controls behind Business Partner integration.",
+      "The account group affects customer master behavior and its numbering link.",
+      "If a customer field behaves unexpectedly, compare the account group and role before changing BP configuration."
+    ],
+    "ar": [
+      "حدّد ضوابط Customer Account Group وراء تكامل الـ BP.",
+      "مجموعة حساب العميل بتأثر على بياناته وربطه بالترقيم.",
+      "لو حقل عميل تصرف بشكل مختلف، راجع الـ Account Group والـ Role قبل أي تعديل."
+    ]
+  },
+  "FI-P09-004": {
+    "en": [
+      "Prepare customer intervals for this reference scenario’s same-number design.",
+      "Same-number alignment is a case choice, not a universal CVI rule.",
+      "If a number is outside range, compare customer interval and assignment mode against the intended BP number."
+    ],
+    "ar": [
+      "جهّز نطاقات العميل لتصميم الرقم الواحد في الحالة المرجعية.",
+      "تطابق الرقم اختيار في الحالة، مش قاعدة CVI عامة.",
+      "لو الرقم خارج النطاق، قارن نطاق العميل وطريقة التعيين برقم الـ BP المقصود."
+    ]
+  },
+  "FI-P09-005": {
+    "en": [
+      "Connect approved customer groups to the intended number intervals.",
+      "An existing interval provides no usable assignment if the group points elsewhere.",
+      "If customer creation selects the wrong range, inspect the group link before changing intervals."
+    ],
+    "ar": [
+      "اربط مجموعات العملاء بنطاقات الترقيم المعتمدة.",
+      "وجود النطاق مش كفاية لو المجموعة مربوطة بنطاق تاني.",
+      "لو العميل بياخد نطاق غلط، راجع ربط المجموعة قبل تغيير النطاق."
+    ]
+  },
+  "FI-P09-006": {
+    "en": [
+      "Define supplier account-group controls behind Business Partner creation.",
+      "Supplier fields and number ranges can differ from customers by design.",
+      "If supplier data stops at a mandatory field, inspect the supplier group and BP role before changing the shared screen controls."
+    ],
+    "ar": [
+      "حدّد ضوابط Supplier Account Group عند إنشاء الشريك.",
+      "حقول وترقيم المورد ممكن يختلفوا عن العميل حسب التصميم.",
+      "لو حقل إلزامي وقف إنشاء المورد، راجع المجموعة والـ Role قبل تعديل ضوابط الشاشة المشتركة."
+    ]
+  },
+  "FI-P09-007": {
+    "en": [
+      "Prepare supplier intervals for the training case’s same-number alignment.",
+      "The supplier-side interval must accept the number used by the selected CVI mapping.",
+      "If the number is rejected, check supplier interval and external mode before assigning an unrelated number."
+    ],
+    "ar": [
+      "جهّز نطاق المورد لتطابق الأرقام في الحالة دي.",
+      "نطاق المورد لازم يستوعب الرقم اللي الربط اختاره.",
+      "لو الرقم اترفض، راجع نطاق المورد ووضع الترقيم قبل اختيار رقم غير مرتبط."
+    ]
+  },
+  "FI-P09-008": {
+    "en": [
+      "Associate the supplier account group with its intended number range.",
+      "The group-to-range link determines the usable supplier numbering path.",
+      "If intervals exist but creation fails, check the specific group row instead of duplicating a range."
+    ],
+    "ar": [
+      "اربط مجموعة المورد بنطاق الترقيم المطلوب.",
+      "الربط بيحدد مسار ترقيم المورد الفعلي.",
+      "لو النطاق موجود والإنشاء بيفشل، راجع صف المجموعة بدل تكرار النطاق."
+    ]
+  },
+  "FI-P09-009": {
+    "en": [
+      "Map BP grouping to the customer account group for the intended direction.",
+      "Customer creation depends on compatible grouping, field and number controls.",
+      "If no customer record is produced, inspect mapping and number mode and capture the synchronization detail."
+    ],
+    "ar": [
+      "اربط BP Grouping مع Customer Account Group في اتجاه الربط المقصود.",
+      "إنشاء العميل بيعتمد على توافق المجموعة والحقول والترقيم.",
+      "لو سجل العميل مش ظاهر، راجع الربط وطريقة الترقيم وسجّل تفاصيل الـ Synchronization."
+    ]
+  },
+  "FI-P09-010": {
+    "en": [
+      "Map BP grouping to the supplier account group for the intended direction.",
+      "The supplier view requires its own mapping; a working customer mapping is not enough.",
+      "If supplier integration fails, check supplier group and field or interval compatibility rather than changing customer mappings."
+    ],
+    "ar": [
+      "اربط BP Grouping مع Supplier Account Group في الاتجاه المقصود.",
+      "عرض المورد محتاج ربطه الخاص؛ نجاح ربط العميل مش كفاية.",
+      "لو تكامل المورد فشل، راجع مجموعة المورد والحقول والنطاق بدل تعديل ربط العميل."
+    ]
+  },
+  "FI-P09-011": {
+    "en": [
+      "Use the available consistency check to find CVI setup gaps before creating partners.",
+      "A clean setup check does not replace opening the resulting customer or supplier record later.",
+      "If errors appear, record the actual finding and recheck the precise mapping rather than using a global workaround."
+    ],
+    "ar": [
+      "استخدم فحص التوافق عشان تكتشف نقص CVI قبل إنشاء الشركاء.",
+      "نجاح الفحص مش بديل للتحقق من سجل العميل أو المورد بعد الإنشاء.",
+      "لو ظهر خطأ، سجّل التفاصيل وراجع الربط المحدد بدل حل عام."
+    ]
+  },
+  "FI-P09-012": {
+    "en": [
+      "Define when invoices become due and when discounts apply.",
+      "Payment terms feed aging, discount calculations and payment selection.",
+      "If timing differs, compare baseline date and document terms against the master default."
+    ],
+    "ar": [
+      "حدّد ميعاد استحقاق الفواتير وإمكانية الخصم النقدي.",
+      "شروط الدفع بتأثر على الـ Aging والخصم واختيار الدفعات.",
+      "لو المواعيد مختلفة، قارن تاريخ البداية وشروط المستند بالـ Default."
+    ]
+  },
+  "FI-P09-013": {
+    "en": [
+      "Check the G/L posting destination for a granted cash discount.",
+      "The customer receipt exercise needs discount and receivable amounts to reconcile.",
+      "If simulation uses an unexpected account, check the proposed posting and determination display before posting."
+    ],
+    "ar": [
+      "راجع حساب G/L اللي هيتحمل الخصم النقدي الممنوح.",
+      "تمرين تحصيل العميل محتاج مطابقة الخصم مع رصيد العملاء.",
+      "لو المحاكاة جابت حساب مختلف، اعرض القيد المقترح والـ Determination قبل الترحيل."
+    ]
+  },
+  "FI-P09-014": {
+    "en": [
+      "Check the G/L posting destination for a received cash discount.",
+      "A supplier clearing can settle the payable at a different cash amount because of the discount.",
+      "If the cash and invoice differ, verify eligible terms and the generated discount line separately."
+    ],
+    "ar": [
+      "راجع حساب G/L للخصم النقدي المكتسب.",
+      "تسوية المورد ممكن تقفل الاستحقاق بمبلغ نقدي أقل بسبب الخصم.",
+      "لو النقدية والفاتورة مختلفين، راجع أهلية الخصم والسطر الناتج بشكل مستقل."
+    ]
+  },
+  "FI-P09-015": {
+    "en": [
+      "Keep supplier advances separate from ordinary payable items in the training case.",
+      "The Special G/L design supports distinct reporting and later application.",
+      "If the advance appears as an ordinary item, inspect the indicator and alternative mapping before posting again."
+    ],
+    "ar": [
+      "افصل دفعات المورد المقدمة عن البنود العادية في التدريب.",
+      "تصميم Special G/L بيدعم عرض منفصل وتسوية لما الفاتورة تيجي.",
+      "لو الدفعة ظهرت كبند عادي، راجع الـ Indicator والربط البديل قبل أي تكرار."
+    ]
+  },
+  "FI-P09-016": {
+    "en": [
+      "Support separate reporting of customer advances in the full challenge.",
+      "The optional training design distinguishes advances from standard receivables.",
+      "If in scope and classified incorrectly, check the indicator and relevant account mapping; otherwise note not applicable."
+    ],
+    "ar": [
+      "افصل دفعات العملاء المقدمة في مسار التحدي الكامل.",
+      "التصميم الاختياري بيفرّق بين الدفعة المقدمة والذمة العادية.",
+      "لو ضمن النطاق والتصنيف غلط، راجع الـ Indicator وربط الحساب؛ غير كده سجّل غير منطبق."
+    ]
+  },
+  "FI-P09-017": {
+    "en": [
+      "Define the test procedure for reminders on eligible overdue receivables.",
+      "The dunning proposal depends on due dates, levels and exclusions.",
+      "If no items qualify, check baseline date, overdue days and assigned procedure; do not send a real reminder."
+    ],
+    "ar": [
+      "جهّز الإجراء التدريبي لتذكير العملاء بالبند المتأخر المؤهل.",
+      "اقتراح الـ Dunning بيعتمد على الاستحقاق والمستويات والاستثناءات.",
+      "لو مفيش بنود مؤهلة، راجع تاريخ البداية والتأخير والإجراء، وما تبعتش تذكير فعلي."
+    ]
+  },
+  "FI-P10-001": {
+    "en": [
+      "Create the case supplier with the accounting view needed for invoices.",
+      "The supplier’s company-code data supplies reconciliation and payment behavior.",
+      "If the BP exists but cannot be used in an invoice, display its company-code role and accounting details first."
+    ],
+    "ar": [
+      "جهّز مورد الحالة بالعرض المحاسبي المطلوب للفواتير.",
+      "بيانات المورد على مستوى الشركة بتحدد حساب التسوية وسلوك السداد.",
+      "لو الـ BP موجود لكن مش متاح للفاتورة، اعرض الـ Role وبيانات الشركة الأول."
+    ]
+  },
+  "FI-P10-002": {
+    "en": [
+      "Create the case customer with the accounting view needed for receivables.",
+      "A customer identity alone does not provide company-code receivable controls.",
+      "If the customer is unavailable at posting, verify its relevant role and company-code extension."
+    ],
+    "ar": [
+      "جهّز العميل بالعرض المحاسبي المطلوب للذمم.",
+      "هوية العميل لوحدها مش بتوفر ضوابط الذمم على مستوى الشركة.",
+      "لو العميل مش متاح للترحيل، راجع الـ Role والامتداد لكود الشركة."
+    ]
+  },
+  "FI-P10-003": {
+    "en": [
+      "Complete the partner population needed by later training transactions.",
+      "The remaining suppliers and customers let the scenarios use distinct roles instead of reusing an unrelated partner.",
+      "If a key appears occupied, compare its case ownership and role rather than creating a duplicate identity."
+    ],
+    "ar": [
+      "كمّل بيانات الشركاء المطلوبين للمعاملات الجاية.",
+      "الشركاء الباقيين بيسمحوا لكل حالة تستخدم الطرف المناسب من غير خلط.",
+      "لو المفتاح مستخدم، راجع الملكية والـ Role بدل إنشاء هوية مكررة."
+    ]
+  },
+  "FI-P10-004": {
+    "en": [
+      "Use fictional bank directory entries approved for the practice case.",
+      "The bank master provides bank identification, not the company’s house-bank account.",
+      "If an entry is missing or foreign-owned, ask for an approved fictional key and never enter real bank data."
+    ],
+    "ar": [
+      "استخدم بنوك وهمية معتمدة للحالة التدريبية.",
+      "الـ Bank Master بيحدد البنك، مش حساب الشركة عند البنك.",
+      "لو السجل مفقود أو مش بتاع التمرين، اطلب مفتاح وهمي معتمد وما تدخلش بيانات بنكية حقيقية."
+    ]
+  },
+  "FI-P10-005": {
+    "en": [
+      "Link a fictional beneficiary account to the supplier for payment examples.",
+      "The payment proposal can reject or choose a different route when eligible details are absent.",
+      "If details are not picked, check the supplier and approved training bank reference; never test with actual account details."
+    ],
+    "ar": [
+      "اربط حساب مستفيد وهمي بالمورد لأمثلة الدفع.",
+      "اقتراح الدفع ممكن يرفض المورد أو يختار مسار مختلف لو التفاصيل غير متاحة.",
+      "لو بيانات البنك مش مستخدمة، راجع المورد ومرجع البنك التدريبي، مش بيانات حساب فعلي."
+    ]
+  },
+  "FI-P10-006": {
+    "en": [
+      "Confirm both sides of customer or supplier synchronization after creating the BP.",
+      "The downstream company-code record, not the BP number alone, enables the intended FI process.",
+      "If one side is missing, inspect the role and sync evidence before creating another partner."
+    ],
+    "ar": [
+      "اتأكد من نتيجتي التكامل بعد إنشاء الـ BP.",
+      "سجل الشركة المرتبط هو اللي بيمكّن العملية، مش رقم الـ BP لوحده.",
+      "لو طرف مش ظاهر، راجع الـ Role ودليل المزامنة قبل إنشاء شريك تاني."
+    ]
+  },
+  "FI-P11-001": {
+    "en": [
+      "Identify the fictional bank relationship under the practice company code.",
+      "A house bank provides the company-side context for account selection.",
+      "If banking transactions show no house bank, inspect the bank key and company-code link before adding another bank."
+    ],
+    "ar": [
+      "عرّف علاقة الشركة التدريبية بالبنك الوهمي.",
+      "الـ House Bank بيحدد السياق الخاص بالشركة لاختيار الحساب.",
+      "لو الـ House Bank مش ظاهر، راجع مفتاح البنك وربطه بكود الشركة قبل إضافة بنك تاني."
+    ]
+  },
+  "FI-P11-002": {
+    "en": [
+      "Distinguish an actual company account in the case from its house-bank grouping.",
+      "The account ID identifies which account is used under the bank relationship.",
+      "If an account is missing from selection, compare the account ID, currency and house-bank assignment."
+    ],
+    "ar": [
+      "فرّق بين حساب الشركة في الحالة ومجموعة الـ House Bank.",
+      "الـ Account ID بيميز أنهي حساب هيتستخدم تحت علاقة الشركة بالبنك.",
+      "لو الحساب مش متاح للاختيار، قارن الـ Account ID والعملة والـ House Bank."
+    ]
+  },
+  "FI-P11-003": {
+    "en": [
+      "Connect the house-bank account to its main G/L representation.",
+      "The main account and clearing accounts have distinct reconciliation roles.",
+      "If settlement hits the wrong account, compare the linked main G/L with the clearing account before editing."
+    ],
+    "ar": [
+      "اربط حساب الـ House Bank بحساب الـ G/L الرئيسي الممثل له.",
+      "الحساب الرئيسي وحسابات التسوية لكل واحد دور مختلف في المطابقة.",
+      "لو التسوية راحت لحساب غلط، قارن الربط للحساب الرئيسي بحساب التسوية قبل تعديل أي حاجة."
+    ]
+  },
+  "FI-P11-004": {
+    "en": [
+      "Reserve a controlled range for the case’s check exercise.",
+      "Check numbers need traceability so training instruments are not confused or duplicated.",
+      "If the lot is missing or exhausted, check its house-bank/account combination and existing use before changing it."
+    ],
+    "ar": [
+      "حدّد نطاق شيكات مضبوط لتمرين الحالة.",
+      "أرقام الشيكات لازم تتتبع عشان ما يحصلش خلط أو تكرار.",
+      "لو الـ Check Lot مش موجود أو خلص، راجع البنك والحساب والاستخدام السابق قبل أي تغيير."
+    ]
+  },
+  "FI-P11-005": {
+    "en": [
+      "Review payment-program settings for the company codes participating in the case.",
+      "Participating and paying company codes are distinct settings in the payment setup.",
+      "If the case is not picked up, display the participating-company settings before editing downstream bank rules."
+    ],
+    "ar": [
+      "راجع إعداد برنامج الدفع للشركات المشاركة في الحالة.",
+      "الشركة المشاركة والشركة الدافعة إعدادين مختلفين في برنامج الدفع.",
+      "لو الحالة مش داخلة في الاقتراح، اعرض إعداد الشركة المشاركة قبل قواعد اختيار البنك."
+    ]
+  },
+  "FI-P11-006": {
+    "en": [
+      "Confirm which company code is configured to execute payments.",
+      "The paying-company configuration affects processing and available options for the case.",
+      "If the proposal refers to a different payer, verify the relationship rather than changing supplier master data."
+    ],
+    "ar": [
+      "اتأكد مين كود الشركة المسؤول عن تنفيذ الدفع.",
+      "إعداد الشركة الدافعة بيأثر على التنفيذ والاختيارات المتاحة.",
+      "لو الاقتراح بيشير لشركة دافعة مختلفة، راجع الربط بدل تغيير بيانات المورد."
+    ]
+  },
+  "FI-P11-007": {
+    "en": [
+      "Check whether the payment method is defined at the training country level.",
+      "Country-level payment method rules provide the baseline for company-specific settings.",
+      "If unavailable, inspect country settings and approved reuse; do not enable shared methods for unrelated companies."
+    ],
+    "ar": [
+      "اتأكد إن طريقة الدفع معرفة على مستوى دولة التدريب.",
+      "قواعد طريقة الدفع للدولة أساس إعداد الشركة.",
+      "لو مش متاحة، راجع إعداد الدولة وإعادة الاستخدام المعتمدة من غير فتح طرق مشتركة لشركات تانية."
+    ]
+  },
+  "FI-P11-008": {
+    "en": [
+      "Enable or verify the case’s method at company-code level.",
+      "A country method can exist without being usable by this code or amount.",
+      "If proposal selection skips an item, compare method, company constraints and eligibility before changing the document."
+    ],
+    "ar": [
+      "راجع تفعيل طريقة الدفع للـ Company Code الخاص بالحالة.",
+      "الطريقة ممكن تكون موجودة للدولة لكنها مش مسموحة للشركة أو للمبلغ.",
+      "لو الـ Proposal تخطّى بند، قارن الطريقة وضوابط الشركة والأهلية قبل تعديل المستند."
+    ]
+  },
+  "FI-P11-009": {
+    "en": [
+      "Define which approved bank and account can serve the proposed payment.",
+      "Ranking and payment method, currency and account eligibility guide bank determination.",
+      "If the proposal finds no bank, read its log and compare applicable method, currency, ranking and account."
+    ],
+    "ar": [
+      "حدّد البنك والحساب المعتمدين للدفع المقترح.",
+      "الترتيب وطريقة الدفع والعملة وأهلية الحساب بتوجّه اختيار البنك.",
+      "لو الاقتراح ملاقاش بنك، اقرأ اللوج وقارن الطريقة والعملة والترتيب والحساب."
+    ]
+  },
+  "FI-P11-010": {
+    "en": [
+      "Set up a petty-cash journal only for the selected full-challenge scope.",
+      "Petty-cash transactions need their own journal control and account assignments.",
+      "If out of scope, mark not applicable. Otherwise compare the journal and approved cash G/L before recording transactions."
+    ],
+    "ar": [
+      "جهّز Cash Journal للمصروفات النثرية لو التحدي الكامل مطلوب.",
+      "معاملات العهدة النقدية محتاجة ضوابط يومية وربط حسابات منفصل.",
+      "لو خارج النطاق، سجّل ده. لو مطلوب، راجع الـ Journal وحساب النقدية المعتمد قبل التسجيل."
+    ]
+  },
   "FI-P17-010": {
     "en": [
       "Connect inventory and invoice events to their G/L accounts.",
@@ -1161,6 +1749,582 @@
       "قارن تاريخ الحركات بالقيم المخططة والمرحّلة للأصل.",
       "التحليل بيفصل قيمة الاقتناء والإنتاج ومجمع الإهلاك وصافي القيمة الدفترية.",
       "لو القيم مختلفة راجع رقم الأصل والمنطقة والسنة المالية قبل تتبّع سطور المستند."
+    ]
+  },
+  "FI-P14-001": {
+    "en": [
+      "Fund the account used for the separate payment-run exercise.",
+      "The transfer separates available funds from payment-clearing activity.",
+      "If funding already exists, check both sides and the reference before posting again."
+    ],
+    "ar": [
+      "موّل الحساب المستخدم في تمرين تشغيل الدفع المنفصل.",
+      "التحويل بيفصل التمويل المتاح عن حركة تسوية المدفوعات.",
+      "لو التمويل موجود راجع الناحيتين والمرجع قبل أي تكرار."
+    ]
+  },
+  "FI-P14-002": {
+    "en": [
+      "Record small cash transactions in the cash journal.",
+      "The running balance provides a control distinct from bank statement reconciliation.",
+      "If this optional run is in scope, compare cash journal entries and actual FI documents before retrying."
+    ],
+    "ar": [
+      "سجّل المعاملات النقدية الصغيرة في دفتر النقدية.",
+      "الرصيد المتحرك رقابة مختلفة عن مطابقة كشف البنك.",
+      "لو التمرين الاختياري ضمن النطاق، قارن قيود الدفتر بمستندات FI قبل إعادة المحاولة."
+    ]
+  },
+  "FI-P14-004": {
+    "en": [
+      "Match core outgoing payments to the debit side of the bank statement.",
+      "The clearing account should retain only unrelated or unresolved items.",
+      "If a core item remains, inspect its reference; do not clear pre-existing or Full-scenario items."
+    ],
+    "ar": [
+      "طابق المدفوعات الأساسية مع الخصومات الظاهرة في كشف البنك.",
+      "حساب التسوية المفروض يفضل فيه بس البنود غير التابعة أو المعلّقة.",
+      "لو بند أساسي فضل مفتوح، راجع مرجعه وما تسوّيش بنود قديمة أو تابعة للتحدي الكامل."
+    ]
+  },
+  "FI-P14-005": {
+    "en": [
+      "Match core receipts to credits appearing on the bank statement.",
+      "Receipt reconciliation confirms bank recognition independently of customer clearing.",
+      "If a receipt stays open, compare statement and original references, leaving unrelated entries untouched."
+    ],
+    "ar": [
+      "طابق التحصيلات الأساسية مع الإيداعات الظاهرة في كشف البنك.",
+      "مطابقة التحصيل بتأكد إثبات البنك بشكل منفصل عن تسوية العميل.",
+      "لو تحصيل فضل مفتوح، قارن مرجع الكشف بالأصلي وسيب البنود غير التابعة."
+    ]
+  },
+  "FI-P14-006": {
+    "en": [
+      "Close the bank-clearing items produced by the automatic payment exercise.",
+      "A successfully posted F110 run does not alone establish statement settlement.",
+      "If clearing remains, check the relevant house bank and payment-run documents rather than rerunning F110."
+    ],
+    "ar": [
+      "سوّي بنود البنك الناتجة من تمرين الدفع الآلي.",
+      "نجاح ترحيل F110 لوحده مش دليل إن كشف البنك اتطابق.",
+      "لو التسوية معلّقة راجع بنك الشركة ومستندات تشغيل الدفع المعنية بدل إعادة F110."
+    ]
+  },
+  "FI-P14-007": {
+    "en": [
+      "Reconcile both actual bank balances and project clearing items.",
+      "The prior baseline prevents mistaking an older account balance for a capstone variance.",
+      "If working in an existing company code, reconcile movements to the baseline instead of assuming an absolute zero."
+    ],
+    "ar": [
+      "طابق أرصدة البنوك الفعلية وبنود التسوية الخاصة بالمشروع.",
+      "الـbaseline القديم بيمنع اعتبار رصيد سابق فرق ناتج عن المشروع.",
+      "لو على رمز شركة موجود، طابق الحركات مع الـbaseline بدل افتراض إن الرصيد كله صفر."
+    ]
+  },
+  "FI-P14-008": {
+    "en": [
+      "Match supplementary Full-challenge supplier payments.",
+      "The supplementary statement extends the Core reconciliation without reopening it.",
+      "Skip in Core; otherwise verify the named supplier references and don't clear unrelated items."
+    ],
+    "ar": [
+      "طابق مدفوعات الموردين الإضافية الخاصة بالتحدي الكامل.",
+      "الكشف الإضافي بيكمّل مطابقة المسار الأساسي من غير ما يفتحها تاني.",
+      "تجاوز في المسار الأساسي؛ وإلا راجع مراجع المورد المحددة وما تسوّيش بنود تانية."
+    ]
+  },
+  "FI-P14-009": {
+    "en": [
+      "Match supplementary Full-challenge customer receipts.",
+      "The check accounts for additional receipts without treating them as Core exceptions.",
+      "Skip in Core; otherwise trace each receipt to its supplementary statement entry."
+    ],
+    "ar": [
+      "طابق التحصيلات الإضافية للعملاء في التحدي الكامل.",
+      "المراجعة بتحسب التحصيلات الإضافية من غير اعتبارها استثناءات في المسار الأساسي.",
+      "تجاوز في المسار الأساسي؛ وإلا تتبّع كل تحصيل لبنده في الكشف الإضافي."
+    ]
+  },
+  "FI-P15-001": {
+    "en": [
+      "Prepare separate G/L accounts for asset costs, depreciation and disposal.",
+      "Later account determination needs valid destination accounts for each movement.",
+      "If accounts exist already, compare their control attributes rather than duplicating them."
+    ],
+    "ar": [
+      "جهّز حسابات أستاذ منفصلة لتكلفة الأصول والإهلاك والتصرف فيها.",
+      "تحديد الحسابات بعدين بيحتاج حساب وجهة صالح لكل نوع حركة.",
+      "لو الحسابات موجودة، قارن خصائص الرقابة بدل ما تكررها."
+    ]
+  },
+  "FI-P15-002": {
+    "en": [
+      "Use a validated depreciation-chart model instead of designing one blindly.",
+      "The chart supplies the structure for area and class-level settings.",
+      "If the approved chart exists, inspect its lineage and settings; never alter the reference."
+    ],
+    "ar": [
+      "استخدم نموذج Chart of Depreciation متراجع بدل ما تصممه من غير أساس.",
+      "الدليل بيوفر هيكل إعدادات المناطق وفئات الأصول.",
+      "لو الدليل المعتمد موجود، راجع مصدره وإعداداته وما تغيّرش المرجع."
+    ]
+  },
+  "FI-P15-003": {
+    "en": [
+      "Define which asset valuation views belong in the training case.",
+      "Separate areas can serve different valuation purposes, not all with identical posting behavior.",
+      "If an area is missing, verify intended valuation and posting behavior before entering any values."
+    ],
+    "ar": [
+      "حدد طرق تقييم الأصل المطلوبة في سيناريو التدريب.",
+      "المناطق المنفصلة ممكن تخدم أغراض تقييم مختلفة ومش لازم كلها ترحّل بنفس الطريقة.",
+      "لو منطقة ناقصة راجع هدف التقييم وسلوك الترحيل قبل إدخال القيم."
+    ]
+  },
+  "FI-P15-004": {
+    "en": [
+      "Define the source of acquisition and production cost values between areas.",
+      "Incorrect APC transfer can make a dependent valuation inherit unintended amounts.",
+      "If transfer is unnecessary or already valid, confirm the actual source area rather than inventing a relationship."
+    ],
+    "ar": [
+      "حدد مصدر قيم تكلفة الاقتناء والإنتاج بين المناطق.",
+      "نقل APC بطريقة غلط ممكن يخلّي تقييم تابع يرث مبالغ مش مقصودة.",
+      "لو النقل مش مطلوب أو مضبوط بالفعل، اتأكد من المنطقة المصدر الفعلية من غير اختراع علاقة."
+    ]
+  },
+  "FI-P15-005": {
+    "en": [
+      "Distinguish inheritance of depreciation terms from transfer of acquisition values.",
+      "An area may share terms, while still serving a distinct valuation or posting purpose.",
+      "If expected terms are absent, verify source area and defaults before editing asset-specific terms."
+    ],
+    "ar": [
+      "فرّق بين توريث شروط الإهلاك ونقل قيم الاقتناء.",
+      "منطقة ممكن تشارك الشروط لكن تفضل ليها وظيفة تقييم أو ترحيل مختلفة.",
+      "لو الشروط المتوقعة غايبة، راجع المنطقة المصدر والقيم الافتراضية قبل تعديل شروط أصل بعينه."
+    ]
+  },
+  "FI-P15-006": {
+    "en": [
+      "Identify approved tax-code treatment for non-taxable asset postings.",
+      "This supports the specified scenario without implying a legal tax rate.",
+      "If the code is invalid, display the country procedure and approved code; do not edit shared tax settings."
+    ],
+    "ar": [
+      "حدد معاملة أكواد الضريبة المعتمدة لترحيل أصول غير خاضعة.",
+      "الإعداد بيدعم السيناريو المحدد من غير ما يثبت نسبة ضريبية قانونية.",
+      "لو الكود غير صالح، اعرض الإجراء والكود المعتمد للبلد وما تعدّلش إعدادات ضريبة مشتركة."
+    ]
+  },
+  "FI-P15-007": {
+    "en": [
+      "Connect the company code to its approved depreciation chart.",
+      "Asset accounting looks to this assignment for the company's area settings.",
+      "If assignment is missing or points elsewhere, inspect the saved row and raise the conflict instead of reassigning shared objects."
+    ],
+    "ar": [
+      "اربط رمز الشركة بدليل الإهلاك المعتمد.",
+      "محاسبة الأصول بترجع للربط ده عشان إعدادات مناطق الشركة.",
+      "لو الربط ناقص أو رايح لمكان مختلف، راجع السطر المحفوظ وصعّد التعارض بدل تغيير كائنات مشتركة."
+    ]
+  },
+  "FI-P15-008": {
+    "en": [
+      "Check the company's asset settings and legacy-transfer prerequisites.",
+      "Legacy transfer and ongoing posting are different lifecycle states.",
+      "If the current status differs from the case, document it and ask the instructor before changing transfer settings."
+    ],
+    "ar": [
+      "راجع إعدادات أصول الشركة ومتطلبات نقل البيانات القديمة.",
+      "نقل البيانات القديمة والترحيل العادي مرحلتين مختلفتين.",
+      "لو الحالة مختلفة عن السيناريو، سجّلها وارجع للمدرب قبل تغيير إعدادات النقل."
+    ]
+  },
+  "FI-P15-021": {
+    "en": [
+      "Confirm the fiscal year is ready for the first asset posting.",
+      "Carryforward status and the open AA year provide evidence beyond the regular FI period check.",
+      "If evidence already shows readiness, do not repeat the run; inspect the job result and AA year status."
+    ],
+    "ar": [
+      "اتأكد إن السنة المالية جاهزة لأول ترحيل على الأصول.",
+      "حالة ترحيل الأرصدة وفتح سنة AA دليل إضافي غير مراجعة فترة FI العادية.",
+      "لو الدليل بيأكد الجاهزية ما تكررش التشغيل؛ راجع نتيجته وحالة سنة الأصول."
+    ]
+  },
+  "FI-P15-009": {
+    "en": [
+      "Prepare approved identifiers for different asset classes.",
+      "The class's interval determines whether new asset numbers can be allocated in scope.",
+      "If an interval already exists, verify ownership and range assignment rather than overwriting it."
+    ],
+    "ar": [
+      "جهّز نطاقات أرقام معتمدة لفئات الأصول المختلفة.",
+      "نطاق الفئة بيحدد هل ممكن تخصيص أرقام أصول جديدة في النطاق.",
+      "لو النطاق موجود، راجع ملكيته وربطه بدل الكتابة عليه."
+    ]
+  },
+  "FI-P15-010": {
+    "en": [
+      "Introduce the rules that connect asset categories to G/L account groups.",
+      "Account determination keys make postings depend on the asset classification.",
+      "If a key matches an existing one, verify intended use before reusing it."
+    ],
+    "ar": [
+      "جهّز قواعد الربط بين تصنيفات الأصول ومجموعات حسابات الأستاذ.",
+      "مفاتيح تحديد الحساب بتخلي الترحيل مرتبط بتصنيف الأصل.",
+      "لو المفتاح مطابق لمفتاح موجود، راجع استخدامه المقصود قبل إعادة استخدامه."
+    ]
+  },
+  "FI-P15-011": {
+    "en": [
+      "Map asset account-determination keys to the actual G/L destinations.",
+      "Both acquisition and depreciation need the correct destinations for the relevant area and event.",
+      "If a posting cannot be derived, inspect the key, area and missing account rather than changing class defaults first."
+    ],
+    "ar": [
+      "اربط مفاتيح تحديد حسابات الأصول بحسابات الأستاذ الفعلية.",
+      "الاقتناء والإهلاك محتاجين الحسابات الصحيحة للمنطقة ونوع الحركة.",
+      "لو الحساب مش بيتحدد، راجع المفتاح والمنطقة والحساب الناقص قبل تغيير افتراضيات الفئة."
+    ]
+  },
+  "FI-P15-013": {
+    "en": [
+      "Group assets that share common settings and numbering.",
+      "Asset classes are client-wide, so namespace ownership matters.",
+      "If the class already exists outside your namespace, stop and confirm whether display/reuse is permitted."
+    ],
+    "ar": [
+      "جمّع الأصول اللي بتشارك إعدادات وترقيم مشترك.",
+      "فئات الأصول على مستوى الـclient، فلازم تتأكد إنها ضمن مفاتيحك المعتمدة.",
+      "لو الفئة موجودة بره مفاتيحك، وقف واتأكد هل مسموح تعرضها أو تعيد استخدامها."
+    ]
+  },
+  "FI-P15-014": {
+    "en": [
+      "Check which asset-class defaults apply for this depreciation chart.",
+      "Chart-dependent data can change behavior without changing the general asset class.",
+      "If values differ, inspect chart-level settings before assuming the general class is wrong."
+    ],
+    "ar": [
+      "راجع أي قيم افتراضية للفئة تنطبق على دليل الإهلاك ده.",
+      "بيانات الدليل ممكن تغيّر السلوك من غير ما تغيّر الفئة العامة.",
+      "لو القيم مختلفة، راجع إعدادات الدليل قبل ما تفترض إن إعدادات الفئة العامة غلط."
+    ]
+  },
+  "FI-P15-015": {
+    "en": [
+      "Verify the specified depreciation key is available as configured.",
+      "The key is a prerequisite for the planned depreciation calculation.",
+      "If it is absent or different, stop and reconcile with the reference rather than substituting an arbitrary key."
+    ],
+    "ar": [
+      "اتأكد إن مفتاح الإهلاك المحدد متاح بالإعداد المقصود.",
+      "المفتاح متطلب لحساب الإهلاك المخطط.",
+      "لو مش موجود أو مختلف، وقف وطابقه مع المرجع بدل اختيار مفتاح عشوائي."
+    ]
+  },
+  "FI-P15-016": {
+    "en": [
+      "Record how the key assigns starts and stops to depreciation periods.",
+      "Period control helps explain why a posting date does not necessarily mean a full month's depreciation.",
+      "If a period pattern is unexpected, recheck configured rules in display mode and do not save."
+    ],
+    "ar": [
+      "سجّل إزاي المفتاح بيحدد بداية ونهاية الإهلاك حسب الفترة.",
+      "الـPeriod Control بيفسّر ليه تاريخ الترحيل مش بالضرورة يعني إهلاك شهر كامل.",
+      "لو نمط الفترات مش متوقع، راجع القرار بالإعدادات في وضع العرض وما تحفظش."
+    ]
+  },
+  "FI-P15-017": {
+    "en": [
+      "Set or verify the class's initial depreciation parameters.",
+      "A newly created asset may inherit the key and useful life from this class.",
+      "If defaults look wrong, compare the class, chart and area before modifying the asset master."
+    ],
+    "ar": [
+      "اضبط أو راجع معلمات الإهلاك الأولية للفئة.",
+      "الأصل الجديد ممكن يرث مفتاح الإهلاك والعمر الإنتاجي من فئته.",
+      "لو القيم الافتراضية غلط، قارن الفئة والدليل والمنطقة قبل تعديل بيانات الأصل."
+    ]
+  },
+  "FI-P15-018": {
+    "en": [
+      "Check how planned depreciation reaches posted period results.",
+      "Posting rules affect when and how the periodic process can update FI.",
+      "If no entry is generated, check rules, authorization and run log without blindly rerunning."
+    ],
+    "ar": [
+      "راجع إزاي الإهلاك المخطط بيتحول لنتائج مرحّلة في الفترة.",
+      "قواعد الترحيل بتأثر على توقيت وطريقة تحديث FI في التشغيل الدوري.",
+      "لو مفيش قيد، راجع القواعد والصلاحية وسجل التشغيل بدل التكرار العشوائي."
+    ]
+  },
+  "FI-P15-019": {
+    "en": [
+      "Verify that approved account-assignment objects can be reused.",
+      "Active assignments support consistent cost attribution for asset postings.",
+      "If an object is inactive for the date, inspect validity and request guidance rather than adjusting shared objects."
+    ],
+    "ar": [
+      "اتأكد إن كائنات التخصيص المحاسبي المعتمدة قابلة لإعادة الاستخدام.",
+      "التخصيصات النشطة بتدعم تحميل تكلفة حركات الأصول بشكل متسق.",
+      "لو الكائن مش نشط في التاريخ، راجع الصلاحية الزمنية واطلب توجيه بدل تغيير كائن مشترك."
+    ]
+  },
+  "FI-P15-020": {
+    "en": [
+      "Confirm the approved settlement profile for assets under construction.",
+      "The profile constrains which receivers can accept costs at settlement.",
+      "If the proposed receiver is rejected, check the profile and distribution rule in your scope."
+    ],
+    "ar": [
+      "راجع الـSettlement Profile المعتمد للأصول تحت الإنشاء.",
+      "البروفايل بيحدد أنواع المستقبِل اللي ممكن تتحمل التكلفة عند التسوية.",
+      "لو المستقبِل اترفض، راجع البروفايل وقاعدة التوزيع في نطاقك."
+    ]
+  },
+  "FI-P16-001": {
+    "en": [
+      "Create or verify the individual master records that receive asset movements.",
+      "Asset class, company code and time-dependent data set the context for every later posting.",
+      "If already present, compare the master record to the workbook before creating another asset."
+    ],
+    "ar": [
+      "أنشئ أو راجع السجلات الأساسية للأصول اللي هتستقبل الحركات.",
+      "فئة الأصل ورمز الشركة والبيانات الزمنية بيحددوا سياق كل حركة بعد كده.",
+      "لو موجود بالفعل، قارن السجل بجدول التدريب قبل إنشاء أصل تاني."
+    ]
+  },
+  "FI-P16-002": {
+    "en": [
+      "Practice capitalization without recording the supplier liability in that same transaction.",
+      "The balancing account demonstrates how non-integrated acquisition differs from a direct vendor acquisition.",
+      "If the expected clearing balance is not zero in the case, trace both documents before posting again."
+    ],
+    "ar": [
+      "اتدرّب على الرسملة من غير إثبات التزام المورد في نفس الحركة.",
+      "حساب المقابلة بيوضح فرق الاقتناء غير المتكامل عن الشراء المباشر من المورد.",
+      "لو حساب التسوية مش صفر زي المتوقع في السيناريو، تتبّع المستندين قبل إعادة الترحيل."
+    ]
+  },
+  "FI-P16-003": {
+    "en": [
+      "Move part of the asset value to another asset in the same company code.",
+      "The source and target histories should explain the redistribution without treating it as a purchase.",
+      "If values differ, inspect both assets with the same area and date before attempting any correction."
+    ],
+    "ar": [
+      "انقل جزء من قيمة أصل لأصل تاني داخل نفس رمز الشركة.",
+      "تاريخ الأصلين لازم يفسّر إعادة توزيع القيمة من غير اعتبارها شراء جديد.",
+      "لو القيم مختلفة، راجع الأصلين بنفس المنطقة والتاريخ قبل أي تصحيح."
+    ]
+  },
+  "FI-P16-004": {
+    "en": [
+      "Connect capitalization to the supplier liability in one integrated acquisition.",
+      "The FI and asset document views show different pieces of the same business event.",
+      "If the asset or payable line is missing, inspect document links and account determination before retrying."
+    ],
+    "ar": [
+      "اربط الرسملة بالتزام المورد في عملية اقتناء متكاملة.",
+      "عروض مستند FI ومستند الأصل بتوضح جوانب مختلفة لنفس العملية.",
+      "لو سطر الأصل أو الالتزام ناقص، راجع روابط المستندات وتحديد الحساب قبل إعادة المحاولة."
+    ]
+  },
+  "FI-P16-005": {
+    "en": [
+      "Accumulate project costs while the asset is still under construction.",
+      "Keeping costs on the AuC separates construction spending from ready-for-use capitalization.",
+      "If a cost already posted, locate its reference and verify the AuC without repeating the posting."
+    ],
+    "ar": [
+      "جمّع تكلفة المشروع طول ما الأصل لسه تحت الإنشاء.",
+      "تجميع التكاليف على AuC بيفصل الإنفاق أثناء الإنشاء عن رسملة الأصل الجاهز للاستخدام.",
+      "لو التكلفة اترحّلت، دور على مرجعها وراجع AuC من غير تكرار القيد."
+    ]
+  },
+  "FI-P16-006": {
+    "en": [
+      "Apply the approved distribution rule to settle construction costs to the target asset.",
+      "The receiver's capitalization and the sender's remaining balance are complementary controls.",
+      "If expected settlement is incomplete, inspect the receiver, rule and run log before repeating."
+    ],
+    "ar": [
+      "استخدم قاعدة التوزيع المعتمدة لتسوية تكاليف الإنشاء للأصل المستهدف.",
+      "رسملة الأصل المستقبِل ورصيد الأصل المرسِل المتبقي رقابتين بيكملوا بعض.",
+      "لو التسوية ما اكتملتش، راجع المستقبِل والقاعدة وسجل التشغيل قبل أي تكرار."
+    ]
+  },
+  "FI-P16-007": {
+    "en": [
+      "Retire an asset without proceeds in the optional scrapping case.",
+      "The remaining book value can affect a disposal loss depending on the asset's values and design.",
+      "Skip outside Full scope; otherwise verify retirement and book values without issuing another retirement document."
+    ],
+    "ar": [
+      "استبعد أصل من غير حصيلة بيع في حالة التخريد الاختيارية.",
+      "القيمة الدفترية المتبقية ممكن تأثر على خسارة الاستبعاد حسب بيانات الأصل وتصميمه.",
+      "تجاوز خارج التحدي الكامل؛ وإلا راجع الاستبعاد والقيم الدفترية من غير إعادة إصدار المستند."
+    ]
+  },
+  "FI-P16-008": {
+    "en": [
+      "Record disposal with proceeds and compare it with scrapping.",
+      "The example distinguishes proceeds, asset retirement and the resulting gain or loss.",
+      "If the result differs, trace the proceeds and carrying amount to their source lines rather than editing the sale."
+    ],
+    "ar": [
+      "سجّل استبعاد بحصيلة بيع وقارنه بالتخريد.",
+      "المثال بيفصل حصيلة البيع عن استبعاد الأصل والمكسب أو الخسارة الناتجة.",
+      "لو النتيجة مختلفة، تتبّع حصيلة البيع والقيمة الدفترية لسطورها بدل تعديل البيع."
+    ]
+  },
+  "FI-P17-001": {
+    "en": [
+      "Prepare inventory, clearing and consumption accounts for MM–FI integration.",
+      "The posting rules need valid accounts as their destinations for relevant movements.",
+      "If accounts already exist, compare settings and ownership before creating new entries."
+    ],
+    "ar": [
+      "جهّز حسابات المخزون والتسوية والاستهلاك لتكامل MM مع FI.",
+      "قواعد الترحيل محتاجة حسابات صالحة كوجهات لحركات المواد المعنية.",
+      "لو الحسابات موجودة، راجع الإعدادات والملكية قبل إنشاء حسابات جديدة."
+    ]
+  },
+  "FI-P17-002": {
+    "en": [
+      "Create or reuse the plant required by the procurement exercise.",
+      "The plant anchors organizational, logistics and relevant valuation assignments.",
+      "If a plant exists, confirm its scope and copied settings without changing the reference plant."
+    ],
+    "ar": [
+      "أنشئ أو أعد استخدام المصنع المطلوب لتمرين الشراء.",
+      "المصنع نقطة الربط لتخصيصات الهيكل واللوجستيات والتقييم المعني.",
+      "لو المصنع موجود راجع نطاقه والإعدادات المنسوخة من غير تغيير المصنع المرجعي."
+    ]
+  },
+  "FI-P17-003": {
+    "en": [
+      "Link the plant to the company code responsible for its accounting.",
+      "This assignment connects the logistics event with its financial organizational context.",
+      "If the assignment differs, redisplay it and resolve ownership before attempting goods movements."
+    ],
+    "ar": [
+      "اربط المصنع برمز الشركة المسؤول عن محاسبته.",
+      "الربط ده بيوصل حركة اللوجستيات بسياقها التنظيمي المالي.",
+      "لو الربط مختلف، اعرضه وراجع الملكية قبل تجربة حركات المواد."
+    ]
+  },
+  "FI-P17-004": {
+    "en": [
+      "Create or validate the organizational location used to hold stock within the plant.",
+      "The location helps interpret where receipts and issues affect stock balances.",
+      "If stock appears elsewhere, check the movement document and plant/location combination before changing anything."
+    ],
+    "ar": [
+      "أنشئ أو راجع موقع التخزين المستخدم للمخزون جوه المصنع.",
+      "الموقع بيساعدك تفهم الاستلام والصرف بيأثروا على رصيد مخزون فين.",
+      "لو المخزون ظهر في مكان غير متوقع، راجع مستند الحركة وربط المصنع والموقع قبل التعديل."
+    ]
+  },
+  "FI-P17-005": {
+    "en": [
+      "Connect purchasing responsibilities to the required organizational units.",
+      "The purchasing organization and its assignments govern whether the case can buy for the selected plant.",
+      "If a PO cannot use the intended organization, display the relevant assignments rather than expanding scope."
+    ],
+    "ar": [
+      "اربط مسؤوليات الشراء بالوحدات التنظيمية المطلوبة.",
+      "منظمة الشراء وتخصيصاتها بتحدد هل السيناريو يقدر يشتري للمصنع المختار.",
+      "لو أمر الشراء مش قادر يستخدم المنظمة المقصودة، اعرض التخصيصات المعنية من غير توسيع النطاق."
+    ]
+  },
+  "FI-P17-006": {
+    "en": [
+      "Identify the buyer group used by the training purchase documents.",
+      "The purchasing group supports responsibility and selection, not legal company accounting.",
+      "If a group already exists, confirm it is the approved case identifier rather than duplicating it."
+    ],
+    "ar": [
+      "حدد مجموعة المشترين المستخدمة في مستندات الشراء التدريبية.",
+      "مجموعة الشراء بتحدد المسؤولية والاختيار، مش الشركة القانونية المحاسبية.",
+      "لو المجموعة موجودة، اتأكد إنها معرّف الحالة المعتمد بدل تكرارها."
+    ]
+  },
+  "FI-P17-007": {
+    "en": [
+      "Extend the existing suppliers for use by the training purchasing organization.",
+      "A supplier may be valid for FI invoices but lack purchasing data for a PO.",
+      "If the supplier is unavailable in a PO, inspect its purchasing view without creating a second BP."
+    ],
+    "ar": [
+      "وسّع بيانات الموردين الموجودين لاستخدامهم في منظمة الشراء التدريبية.",
+      "المورد ممكن يكون صالح لفواتير FI لكن معندوش بيانات شراء لأمر شراء.",
+      "لو المورد مش متاح في أمر الشراء، راجع الـPurchasing View من غير إنشاء BP تاني."
+    ]
+  },
+  "FI-P17-008": {
+    "en": [
+      "Connect the valuation area to the approved account-determination grouping.",
+      "The valuation grouping code helps determine which MM posting rules apply.",
+      "If the derived account differs, verify area, grouping and chart before changing a posting rule."
+    ],
+    "ar": [
+      "اربط منطقة التقييم بتجميع تحديد الحساب المعتمد.",
+      "كود تجميع التقييم بيساعد يحدد قواعد الترحيل اللي تنطبق على MM.",
+      "لو الحساب الناتج مختلف، راجع المنطقة والتجميع ودليل الحسابات قبل تغيير قاعدة ترحيل."
+    ]
+  },
+  "FI-P17-009": {
+    "en": [
+      "Verify the materials posting period independently from the FI period.",
+      "Goods movements can fail a materials period check even when FI allows the date.",
+      "If the date is rejected, display both statuses; never advance or reset a shared period yourself."
+    ],
+    "ar": [
+      "راجع فترة ترحيل المواد بشكل منفصل عن فترة FI.",
+      "حركة مواد ممكن تترفض من فحص فترة MM حتى لو FI سامح بالتاريخ.",
+      "لو التاريخ اترفض، اعرض الحالتين وما تقدّمش أو تعيد ضبط فترة مشتركة بنفسك."
+    ]
+  },
+  "FI-P17-011": {
+    "en": [
+      "Confirm approved defaults for the invoice verification scenario.",
+      "The defaults contribute to the way the invoice is compared with its procurement evidence.",
+      "If matching differs from expectation, compare invoice and PO history plus the actual defaults before editing settings."
+    ],
+    "ar": [
+      "راجع القيم الافتراضية المعتمدة لسيناريو فحص الفاتورة.",
+      "القيم الافتراضية بتساهم في طريقة مقارنة الفاتورة بأدلة الشراء.",
+      "لو المطابقة مختلفة، قارن الفاتورة وسجل الأمر والإعدادات الفعلية قبل التعديل."
+    ]
+  },
+  "FI-P17-012": {
+    "en": [
+      "Check that the asset-assignment fields are available for the procurement case.",
+      "Field selection determines whether the purchaser can enter the required account assignment data.",
+      "If a field is unavailable, inspect the case's field selection and other applicable controls rather than relaxing shared settings."
+    ],
+    "ar": [
+      "اتأكد إن حقول تخصيص الأصل متاحة لحالة الشراء دي.",
+      "اختيار الحقول بيحدد هل المشتري يقدر يدخل بيانات التخصيص اللازمة.",
+      "لو حقل مش ظاهر، راجع اختيار الحقول وباقي الضوابط المعنية من غير تخفيف إعدادات مشتركة."
+    ]
+  },
+  "FI-P17-013": {
+    "en": [
+      "Prepare the material master views used by the stock procurement exercise.",
+      "Valuation class, price control and site-level views affect procurement and accounting outcomes.",
+      "If the material exists, check the relevant plant and valuation views instead of duplicating the material."
+    ],
+    "ar": [
+      "جهّز أجزاء بيانات المادة المستخدمة في تمرين شراء المخزون.",
+      "فئة التقييم والتحكم في السعر وبيانات الموقع بتأثر على نتيجة الشراء والمحاسبة.",
+      "لو المادة موجودة، راجع بيانات المصنع والتقييم المعنية بدل تكرار إنشاء المادة."
     ]
   }
 }
