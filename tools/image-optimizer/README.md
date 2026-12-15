@@ -1,0 +1,14 @@
+# Offline image optimizer
+
+Windows: open this folder in File Explorer and double-click `index.html`, or run `Start-Process .\index.html` in PowerShell from this folder. Use a current desktop Chrome or Edge. No server, sign-in, Node installation, external requests, or repository dependency install is required. Do not copy this tool into the public directory.
+
+1. Drop images or pick up to 20, 80 MiB total (20 MiB each). The header is checked before decode, with limits of 25 megapixels and 10,000 px per side. Unsupported/corrupt files fail individually.
+2. Pick a preset and optional topic. For example use the **Blog card** preset with four licensed covers. Existing art, screenshots and portraits are not altered. Do not put sensitive company/student data in the image pixels.
+3. Process and compare before/after visuals and output sizes. Enter rights/source and both alternative texts per image; blanks signal incomplete metadata. Download the ZIP. Copy only approved derivatives to the site; keep originals outside the served tree.
+4. Use the manifest to review each file’s dimensions, measured size, budget, localized alt and fallback. Larger output can happen, especially for already optimized input or PNG. Recheck text readability before accepting a lower-width screenshot.
+
+Image dimensions and aspect ratio are preserved except resizing down, with no automatic cropping/upscaling. JPEG EXIF orientation is applied on decode. Canvas re-encodes into sRGB without carrying source EXIF/GPS; encoders can add their own color profile. Alpha is retained in PNG and WebP; JPEG fallback composites on white. SAP screenshot and raster diagram presets use PNG to avoid additional lossy encoding. Prefer SVG/HTML for new diagrams; SVG is intentionally not accepted as input. Animated images are not supported (animated WebP is rejected; do not use APNG). AVIF, custom crop, focal point, and fixed OG ratio are not implemented. Use the actual responsive image widths in site markup and manually verify any social image's aspect ratio. No duplicate output filename is silently overwritten.
+
+Review gates: reject drafts with missing rights/alt, and review any budget overages for legibility. Site CI and a standalone external CLI are not changed; browser processing output can vary with encoder version. This tool is not intended to replace licensed original assets or authoritative source files.
+
+For an automated review with Node, extract the ZIP privately, complete its metadata, and run `node tools/image-optimizer/check-manifest.mjs /path/to/manifest.json`. This validates named files, byte counts, signatures, metadata and fallback references; prints SHA-256; and reports preset budget warnings. Add `--strict-budget` to fail on an overage. It checks only the package under review, not legacy site assets. It does not decode pixels or replace a visual review.

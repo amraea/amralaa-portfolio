@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Local image optimizer</title><style>
+body{font:1rem system-ui;max-width:62rem;margin:auto;padding:1rem;background:#f2f8f8;color:#102529}
+section,fieldset,article{background:white;border:1px solid #617a80;border-radius:.5rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.5rem 0} input,button,select{font:inherit}button{padding:.6rem} img{width:min(15rem,48%);vertical-align:middle;max-height:15rem;object-fit:contain;background:repeating-conic-gradient(#e1ebeb 0% 25%,white 0% 50%) 50% / 16px 16px}#drop{border-style:dashed}li{overflow-wrap:anywhere}:focus-visible{outline:3px solid #0755b0}
+</style>
+<h1>Local image optimizer</h1><p>Process responsive JPEG, PNG or WebP images on your device. Nothing is uploaded.</p>
+<section id="drop"><label for="files">Choose files or drop them here</label><input id="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp"></section>
+<fieldset><legend>Batch settings</legend><label>Preset <select id="preset"><option value="blog-card">Blog card</option><option value="blog-cover">Blog cover</option><option value="course">Course / hero</option><option value="portrait">Portrait</option><option value="diagram">Raster diagram</option><option value="sap-screen">SAP screenshot</option></select></label>
+<label>Filename topic <input id="topic" maxlength="80" placeholder="Optional; uses the filename otherwise"></label>
+<label>WebP / JPEG quality <input id="quality" type="number" min=".1" max="1" step=".01" value=".86" required></label>
+<label><input id="jpg" type="checkbox"> Add JPEG fallback (white background)</label></fieldset>
+<button id="run">Process and preview</button> <button id="save" disabled>Download ZIP</button><p id="status" role="status"></p><div id="results"></div>
+<script src="./optimizer.js" defer></script></html>
