@@ -54,7 +54,7 @@ draft: false
 
 **الأهداف:** حدّد الفترة من تاريخ الترحيل، ثم تحقّق من السماح بالترحيل إليها بصورة مستقلة. شخّص ضوابط المستند والحقول من غير فتح فترة مشتركة.
 
-<figure class="fi-teaching-diagram" data-diagram="posting-period"><a href="/images/fi-diagrams/posting-period-ar.svg" aria-label="افتح الرسم بالحجم الكامل"><img src="/images/fi-diagrams/posting-period-ar.svg" width="520" height="368" alt="٣١ مارس يقع في الفترة ٣ في سنة تقويمية. لو فترة نوع الحساب مقفولة نقف، ولو مفتوحة باقي ضوابط FI وCO لسه مطلوبة." loading="lazy" decoding="async"></a><figcaption>٣١ مارس يقع في الفترة ٣ في سنة تقويمية. لو فترة نوع الحساب مقفولة نقف، ولو مفتوحة باقي ضوابط FI وCO لسه مطلوبة.</figcaption></figure>
+<figure class="fi-teaching-diagram" data-diagram="posting-period"><a href="/images/fi-diagrams/posting-period-ar.svg" aria-label="افتح الرسم بالحجم الكامل: تاريخ واحد وفحصين مختلفين"><img src="/images/fi-diagrams/posting-period-ar.svg" width="520" height="368" alt="تاريخ واحد وفحصين مختلفين" loading="lazy" decoding="async"></a><figcaption>٣١ مارس يقع في الفترة ٣ في سنة تقويمية. لو فترة نوع الحساب مقفولة نقف، ولو مفتوحة باقي ضوابط FI وCO لسه مطلوبة.</figcaption></figure>
 
 
 | الفحص | أين تبحث | سبب محتمل للتوقف |

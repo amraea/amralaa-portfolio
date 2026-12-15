@@ -49,7 +49,7 @@ draft: false
 
 مركز تكلفة الخدمات عليه ١٢٬٠٠٠ جنيه. معيار التوزيع المعتمد الاستهلاك: المخزن ٧٥٪ والورشة ٢٥٪، يعني ٩٬٠٠٠ و٣٬٠٠٠. الـ Distribution يحتفظ بعنصر التكلفة الأصلي؛ الـ Assessment بيستخدم العنصر المخصص له. إجمالي مصروف الكهرباء الخارجي للشركة يفضل ثابت في المثال.
 
-<figure class="fi-teaching-diagram" data-diagram="co-receivers"><a href="/images/fi-diagrams/co-receivers-ar.svg" aria-label="افتح الرسم بالحجم الكامل"><img src="/images/fi-diagrams/co-receivers-ar.svg" width="520" height="280" alt="تكلفة ١٢٬٠٠٠ تتوزع ٧٥٪ للمخزن (٩٬٠٠٠) و٢٥٪ للورشة (٣٬٠٠٠)؛ إجمالي المصروف الخارجي ثابت." loading="lazy" decoding="async"></a><figcaption>تكلفة ١٢٬٠٠٠ تتوزع ٧٥٪ للمخزن (٩٬٠٠٠) و٢٥٪ للورشة (٣٬٠٠٠)؛ إجمالي المصروف الخارجي ثابت.</figcaption></figure>
+<figure class="fi-teaching-diagram" data-diagram="co-receivers"><a href="/images/fi-diagrams/co-receivers-ar.svg" aria-label="افتح الرسم بالحجم الكامل: التوزيع ينقل التكلفة، مش المصروف الخارجي"><img src="/images/fi-diagrams/co-receivers-ar.svg" width="520" height="280" alt="التوزيع ينقل التكلفة، مش المصروف الخارجي" loading="lazy" decoding="async"></a><figcaption>تكلفة ١٢٬٠٠٠ تتوزع ٧٥٪ للمخزن (٩٬٠٠٠) و٢٥٪ للورشة (٣٬٠٠٠)؛ إجمالي المصروف الخارجي ثابت.</figcaption></figure>
 
 
 <figure><figcaption>طريق تشخيص فرق التوزيع</figcaption><ol><li>راجع الرصيد الفعلي للمركز المرسل والفترة.</li><li>اتأكد من مجموع نسب الاستخدام والمستلمين المؤهلين.</li><li>جرّب الدورة المعتمدة في وضع الاختبار وقارن دائن المرسل مع مدين المستلمين.</li><li>لو النتيجة مترحلة بالفعل، افحص اللوج والمرجع قبل إعادة التشغيل أو طلب العكس.</li></ol></figure>

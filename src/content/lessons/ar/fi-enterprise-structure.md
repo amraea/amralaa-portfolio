@@ -54,7 +54,7 @@ draft: false
 
 **الأهداف:** ميّز حدود الدفاتر القانونية عن إسنادات التشغيل والإدارة، ثم تحقّق من العلاقات في حالة التدريب.
 
-<figure class="fi-teaching-diagram" data-diagram="organization"><a href="/images/fi-diagrams/organization-ar.svg" aria-label="افتح الرسم بالحجم الكامل"><img src="/images/fi-diagrams/organization-ar.svg" width="520" height="320" alt="شركة NIS مرتبطة بكود NIS1. دليل الحسابات والـ Controlling Area ربطين منفصلين؛ المصنع NP01 مرتبط بكود الشركة." loading="lazy" decoding="async"></a><figcaption>شركة NIS مرتبطة بكود NIS1. دليل الحسابات والـ Controlling Area ربطين منفصلين؛ المصنع NP01 مرتبط بكود الشركة.</figcaption></figure>
+<figure class="fi-teaching-diagram" data-diagram="organization"><a href="/images/fi-diagrams/organization-ar.svg" aria-label="افتح الرسم بالحجم الكامل: الهيكل: الدفاتر والوحدات التشغيلية"><img src="/images/fi-diagrams/organization-ar.svg" width="520" height="320" alt="الهيكل: الدفاتر والوحدات التشغيلية" loading="lazy" decoding="async"></a><figcaption>شركة NIS مرتبطة بكود NIS1. دليل الحسابات والـ Controlling Area ربطين منفصلين؛ المصنع NP01 مرتبط بكود الشركة.</figcaption></figure>
 
 
 | العنصر | مثال الشرح | العلاقة التي يجب التحقق منها |

@@ -43,10 +43,10 @@ const designs={
 const journal=(x,y,w,rows,fill)=>rect(x,y,w,162,fill)+rows.map((r,i)=>txt(x+w/2,y+25+i*31,r,{size:i===3?14:16,weight:i===3?400:600})).join('')+
  `<path d="M${x+10} ${y+108}H${x+w-10}" stroke="${line}" stroke-dasharray="4 3"/>`;
 designs['split-amounts']=(a)=>[head(a,'Document splitting: follow the 1,000','تقسيم المستند: تتبّع مبلغ ١٬٠٠٠'),345,
- b(a,18,82,145,40,['Entry view'],['عرض الإدخال'],blue)+b(a,196,82,145,40,['Ledger: A'],['الليدجر: A'],teal)+b(a,361,82,145,40,['Ledger: B'],['الليدجر: B'],warn)+
- journal(18,134,145,a?['مصروف A: 600','مصروف B: 400','مورد دائن: 1,000','صافي القيد = 0']:['Dr exp. A 600','Dr exp. B 400','Cr supplier 1,000','Net 0'],paper)+
- journal(196,134,145,a?['مصروف مدين 600','مورد دائن 600','','صافي A = 0']:['Dr expense 600','Cr supplier 600','','A net 0'],teal)+
- journal(361,134,145,a?['مصروف مدين 400','مورد دائن 400','','صافي B = 0']:['Dr expense 400','Cr supplier 400','','B net 0'],warn)+
+ b(a,18,82,145,40,['Entry view'],['عرض الإدخال'],blue)+b(a,196,82,145,40,['G/L: PC-A'],['عرض G/L: PC-A'],teal)+b(a,361,82,145,40,['G/L: PC-B'],['عرض G/L: PC-B'],warn)+
+ journal(18,134,145,a?['مصروف A: 700','مصروف B: 300','مورد دائن: 1,000','صافي القيد = 0']:['Dr exp. A 700','Dr exp. B 300','Cr supplier 1,000','Net 0'],paper)+
+ journal(196,134,145,a?['مصروف مدين 700','مورد دائن 700','','صافي A = 0']:['Dr expense 700','Cr supplier 700','','A net 0'],teal)+
+ journal(361,134,145,a?['مصروف مدين 300','مورد دائن 300','','صافي B = 0']:['Dr expense 300','Cr supplier 300','','B net 0'],warn)+
  p('M165 210H194')+tt(a,260,325,'Illustrative split only if rule and characteristic apply.','تقسيم توضيحي بشرط انطباق القاعدة والبُعد.',{size:15})];
 designs['validation-substitution']=(a)=>[head(a,'Derive a value or reject an entry?','نشتق قيمة ولا نرفض قيد؟'),320,
  p('M260 116V144M260 169H134V207M260 169H386V207')+

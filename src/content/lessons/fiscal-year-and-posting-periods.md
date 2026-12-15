@@ -54,7 +54,7 @@ Assign K4 to your company code, create a posting period variant, and open the cu
 
 **Objectives:** Map a posting date to a period and separately test whether that period is permitted. Diagnose document and field controls without opening a shared period.
 
-<figure class="fi-teaching-diagram" data-diagram="posting-period"><a href="/images/fi-diagrams/posting-period-en.svg" aria-label="Open full-size diagram"><img src="/images/fi-diagrams/posting-period-en.svg" width="520" height="368" alt="31 March maps to period 3 in a calendar fiscal year. A closed or inapplicable account-type interval stops the process; an open interval still leaves the other FI and CO checks." loading="lazy" decoding="async"></a><figcaption>31 March maps to period 3 in a calendar fiscal year. A closed or inapplicable account-type interval stops the process; an open interval still leaves the other FI and CO checks.</figcaption></figure>
+<figure class="fi-teaching-diagram" data-diagram="posting-period"><a href="/images/fi-diagrams/posting-period-en.svg" aria-label="Open full-size diagram: One date, two different checks"><img src="/images/fi-diagrams/posting-period-en.svg" width="520" height="368" alt="One date, two different checks" loading="lazy" decoding="async"></a><figcaption>31 March maps to period 3 in a calendar fiscal year. A closed or inapplicable account-type interval stops the process; an open interval still leaves the other FI and CO checks.</figcaption></figure>
 
 
 | Gate | What to inspect | Typical reason to stop |

@@ -54,7 +54,7 @@ draft: false
 
 المساعد لاحظ فاتورة ممكن تكون مكررة. عرض مرجع مصرح للمحلل إنه يشوفه يعتبر قراءة. وقف الدفع إجراء مؤثر لازم يعدّي على الـ Workflow المحدد؛ الإذن بالقراءة مش موافقة على الوقف.
 
-<figure class="fi-teaching-diagram" data-diagram="ai-authority"><a href="/images/fi-diagrams/ai-authority-ar.svg" aria-label="افتح الرسم بالحجم الكامل"><img src="/images/fi-diagrams/ai-authority-ar.svg" width="520" height="342" alt="اعرض الدليل المصرح به؛ من غير قرار مفوض، وقف من غير تعديل. لو في موافقة، استخدم المسار واتأكد من النتيجة فعليًا." loading="lazy" decoding="async"></a><figcaption>اعرض الدليل المصرح به؛ من غير قرار مفوض، وقف من غير تعديل. لو في موافقة، استخدم المسار واتأكد من النتيجة فعليًا.</figcaption></figure>
+<figure class="fi-teaching-diagram" data-diagram="ai-authority"><a href="/images/fi-diagrams/ai-authority-ar.svg" aria-label="افتح الرسم بالحجم الكامل: تنبيه الوكيل مش تصريح بوقف دفعة"><img src="/images/fi-diagrams/ai-authority-ar.svg" width="520" height="342" alt="تنبيه الوكيل مش تصريح بوقف دفعة" loading="lazy" decoding="async"></a><figcaption>اعرض الدليل المصرح به؛ من غير قرار مفوض، وقف من غير تعديل. لو في موافقة، استخدم المسار واتأكد من النتيجة فعليًا.</figcaption></figure>
 
 
 <figure><figcaption>بوابات القرار في الشك بتكرار فاتورة</figcaption><ol><li>اقرأ الحقول المصرّح للمستخدم يشوفها بس.</li><li>اشرح سبب الاشتباه وحدّد الدليل الناقص.</li><li>حوّل اقتراح الوقف للمراجع المفوّض؛ من غير موافقة أو صلاحية، ما تغيّرش الحالة.</li><li>سجّل حالة الطلب وتأكد من نتيجته قبل الإبلاغ بالتنفيذ.</li></ol></figure>

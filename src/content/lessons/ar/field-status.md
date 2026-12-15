@@ -49,7 +49,7 @@ draft: false
 
 فاتورة خدمات بـ١٢٬٠٠٠ جنيه على حساب تكلفة أولية. في المثال من غير ضريبة، القيد المتوقع **مدين مصروف خدمات ١٢٬٠٠٠ / دائن المورد ١٢٬٠٠٠**. مركز التكلفة يصنّف المصروف، مش بيضيف مبلغ جديد ولا بيغيّر إجمالي الفاتورة. في العرض التقليدي، سطر المصروف والمورد ممكن يستخدموا Posting Keys مختلفة؛ افحص السطر اللي فيه المشكلة نفسه.
 
-<figure class="fi-teaching-diagram" data-diagram="field-controls"><a href="/images/fi-diagrams/field-controls-ar.svg" aria-label="افتح الرسم بالحجم الكامل"><img src="/images/fi-diagrams/field-controls-ar.svg" width="520" height="338" alt="ضوابط Posting Key ومجموعة حقول G/L بتأثر على السطر مع بعض. راجع الإعدادين والمعاملة نفسها، مش إزالة الضابط المشترك." loading="lazy" decoding="async"></a><figcaption>ضوابط Posting Key ومجموعة حقول G/L بتأثر على السطر مع بعض. راجع الإعدادين والمعاملة نفسها، مش إزالة الضابط المشترك.</figcaption></figure>
+<figure class="fi-teaching-diagram" data-diagram="field-controls"><a href="/images/fi-diagrams/field-controls-ar.svg" aria-label="افتح الرسم بالحجم الكامل: إزاي حقل الترحيل يبقى متاح"><img src="/images/fi-diagrams/field-controls-ar.svg" width="520" height="338" alt="إزاي حقل الترحيل يبقى متاح" loading="lazy" decoding="async"></a><figcaption>ضوابط Posting Key ومجموعة حقول G/L بتأثر على السطر مع بعض. راجع الإعدادين والمعاملة نفسها، مش إزالة الضابط المشترك.</figcaption></figure>
 
 
 | الملاحظة | تشخيص بالعرض قبل اختيار الحل |
