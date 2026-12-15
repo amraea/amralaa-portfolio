@@ -88,7 +88,7 @@ async function main() {
     assert.equal(await page.locator('.mobile-nav').evaluate(n=>n.open),true);
     await menu.press('Enter'); assert.equal(await page.locator('.mobile-nav').evaluate(n=>n.open),false);
     await page.locator('.mobile-actions .nav-lang').click(); assert.equal(new URL(page.url()).pathname,'/ar/');
-    assert.match(await page.locator('body').innerText(),/17 ساعة و20 دقيقة/);
+    assert.match(await page.locator('body').innerText(),/55 درس · 18 ساعة و10 دقائق/);
     for(const locale of ['', 'ar/']) {
       await page.goto(after.origin+'/'+locale+'search/');
       assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
