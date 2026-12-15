@@ -1,4 +1,7 @@
 ---
+import LearningArt from "../LearningArt.astro";
+import artIndex from "../../data/learning-art.json";
+const learningArt: Readonly<Record<string, string>> = artIndex;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
@@ -58,6 +61,7 @@ const stats = courses.length > 0 ? [
           </div>
         )}
       </PageHero>
+      <div class="page-width"><LearningArt src={learningArt["learn-hub"]} /></div>
     <p class="page-width"><a href={isAr ? '/ar/learn/fi-study-path/' : '/learn/fi-study-path/'}>{isAr ? 'مسار المحاسبة المالية من إجراءات الأعمال إلى الإعداد' : 'Financial Accounting study path: from process to configuration'}</a></p>
       <aside class="page-width build-callout">
         <p class="eyebrow">{isAr ? 'تطبيق عملي' : 'Practice'}</p>

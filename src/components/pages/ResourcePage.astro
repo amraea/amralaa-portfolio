@@ -1,4 +1,7 @@
 ---
+import LearningArt from "../LearningArt.astro";
+import artIndex from "../../data/learning-art.json";
+const learningArt: Readonly<Record<string, string>> = artIndex;
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
@@ -51,6 +54,7 @@ const c = isAr ? {
             <ShareButtons url={shareUrl} title={data.title} label={c.share} />
           </div>
         </header>
+        {learningArt[slug] && <div class="no-print"><LearningArt src={learningArt[slug]} /></div>}
         <div class="prose"><Content /></div>
         <p class="resource__note">{c.note}</p>
       </article>

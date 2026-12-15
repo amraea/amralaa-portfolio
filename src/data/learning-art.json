@@ -38,5 +38,13 @@
   "sap-fi-subledgers-and-closing": "/images/learning-art/sap-fi-subledgers-and-closing.svg",
   "sap-co-controlling": "/images/learning-art/sap-co-controlling.svg",
   "sap-joule-ai": "/images/learning-art/sap-joule-ai.svg",
-  "resources-library": "/images/learning-art/resources-library.svg"
+  "resources-library": "/images/learning-art/resources-library.svg",
+  "learn-hub": "/images/learning-art/learn-hub.svg",
+  "journal-entries-cheat-sheet": "/images/learning-art/journal-entries-cheat-sheet.svg",
+  "fico-tips-and-tricks": "/images/learning-art/fico-tips-and-tricks.svg",
+  "fico-submodule-guides": "/images/learning-art/fico-submodule-guides.svg",
+  "fico-one-page-cheat-sheet": "/images/learning-art/fico-one-page-cheat-sheet.svg",
+  "fico-incidents-part-1": "/images/learning-art/fico-incidents-part-1.svg",
+  "fico-incidents-part-2": "/images/learning-art/fico-incidents-part-2.svg",
+  "ecc-to-s4hana-finance-changes": "/images/learning-art/ecc-to-s4hana-finance-changes.svg"
 }

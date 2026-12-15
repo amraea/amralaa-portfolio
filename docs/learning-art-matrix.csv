@@ -39,3 +39,11 @@ sap-fi-subledgers-and-closing,course banner,SUBLEDGERS / PERIOD CLOSE (match; $[
 sap-co-controlling,course banner,COST DRIVER / COST OBJECT (transfer; $[{]g[}]),/images/learning-art/sap-co-controlling.svg,Original vector; no logos or screenshots
 sap-joule-ai,course banner,USER REQUEST / AUTHORIZED ACTION (decision; $[{]g[}]),/images/learning-art/sap-joule-ai.svg,Original vector; no logos or screenshots
 resources-library,resource index banner,QUICK REFERENCES / GUIDES (tree; $[{]g[}]),/images/learning-art/resources-library.svg,Original vector; no logos or screenshots
+learn-hub,learn index banner,LEARN / PRACTICE (timeline; $[{]g[}]),/images/learning-art/learn-hub.svg,Original vector; no logos or screenshots
+journal-entries-cheat-sheet,resource detail banner,POSTING EXAMPLES / BALANCED LEDGER (balance; $[{]g[}]),/images/learning-art/journal-entries-cheat-sheet.svg,Original vector; no logos or screenshots
+fico-tips-and-tricks,resource detail banner,DAILY WORK / EFFICIENCY (transfer; $[{]g[}]),/images/learning-art/fico-tips-and-tricks.svg,Original vector; no logos or screenshots
+fico-submodule-guides,resource detail banner,SAP FI / SUBMODULES (tree; $[{]g[}]),/images/learning-art/fico-submodule-guides.svg,Original vector; no logos or screenshots
+fico-one-page-cheat-sheet,resource detail banner,TOPIC / QUICK LOOKUP (contrast; $[{]g[}]),/images/learning-art/fico-one-page-cheat-sheet.svg,Original vector; no logos or screenshots
+fico-incidents-part-1,resource detail banner,INCIDENT / FIRST CHECK (decision; $[{]g[}]),/images/learning-art/fico-incidents-part-1.svg,Original vector; no logos or screenshots
+fico-incidents-part-2,resource detail banner,INCIDENT / RECONCILIATION (match; $[{]g[}]),/images/learning-art/fico-incidents-part-2.svg,Original vector; no logos or screenshots
+ecc-to-s4hana-finance-changes,resource detail banner,ECC / S/4HANA (contrast; $[{]g[}]),/images/learning-art/ecc-to-s4hana-finance-changes.svg,Original vector; no logos or screenshots

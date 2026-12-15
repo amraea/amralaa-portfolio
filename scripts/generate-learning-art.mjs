@@ -40,6 +40,14 @@ const art={
 'sap-co-controlling':['transfer','COST DRIVER','COST OBJECT','sliders'],
 'sap-joule-ai':['decision','USER REQUEST','AUTHORIZED ACTION','person'],
 'resources-library':['tree','QUICK REFERENCES','GUIDES','book'],
+'learn-hub':['timeline','LEARN','PRACTICE','person'],
+'journal-entries-cheat-sheet':['balance','POSTING EXAMPLES','BALANCED LEDGER','book'],
+'fico-tips-and-tricks':['transfer','DAILY WORK','EFFICIENCY','sliders'],
+'fico-submodule-guides':['tree','SAP FI','SUBMODULES','sliders'],
+'fico-one-page-cheat-sheet':['contrast','TOPIC','QUICK LOOKUP','file'],
+'fico-incidents-part-1':['decision','INCIDENT','FIRST CHECK','file'],
+'fico-incidents-part-2':['match','INCIDENT','RECONCILIATION','bell'],
+'ecc-to-s4hana-finance-changes':['contrast','ECC','S/4HANA','currency'],
 };
 const glyph={
 balance:'M-34 0H34 M0-31V30 M-21 30H21 M-28 0l-12 26h24zM28 0l-12 26h24z',
@@ -66,7 +74,7 @@ reverse:'M213 196h770l-36-30m36 30-36 30 M983 296h-770l36-30m-36 30 36 30',
 };
 mkdirSync('public/images/learning-art',{recursive:true});
 const names=Object.keys(art);
-const matrix=['slug,role,image brief,asset,source', ...Object.entries(art).map(([slug,[shape,a,b,g]])=>[slug, slug.startsWith('sap-') ? 'course banner' : slug==='resources-library' ? 'resource index banner' : 'lesson cover', `${a} / ${b} (${shape}; $[{]g[}])`, '/images/learning-art/'+slug+'.svg', 'Original vector; no logos or screenshots'].join(','))];
+const matrix=['slug,role,image brief,asset,source', ...Object.entries(art).map(([slug,[shape,a,b,g]])=>[slug, slug.startsWith('sap-') ? 'course banner' : slug==='resources-library' ? 'resource index banner' : slug==='learn-hub' ? 'learn index banner' : names.indexOf(slug)>40 ? 'resource detail banner' : 'lesson cover', `${a} / ${b} (${shape}; $[{]g[}])`, '/images/learning-art/'+slug+'.svg', 'Original vector; no logos or screenshots'].join(','))];
 writeFileSync('docs/learning-art-matrix.csv',matrix.join('\n')+'\n');
 for(const [slug,[shape,a,b,g]] of Object.entries(art)){
  const i=names.indexOf(slug), hue=['#80efcc','#92c4ff','#f8cd8f','#e4b5ff'][i%4], layout=i%3;
