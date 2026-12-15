@@ -67,3 +67,27 @@ export function lessonVisual(slug: string, lang: 'en'|'ar'): LessonVisual | unde
  const i = lang === 'ar' ? 1 : 0;
  return {kind, title:names[kind][i], caption:caption[i], items:items.map(x=>({label:x[i]}))};
 }
+
+const blogToLesson: Record<string,string> = {
+ 'customers-and-vendors-became-business-partners':'business-partner',
+ 'document-splitting-explained':'document-splitting',
+ 'leading-and-non-leading-ledgers':'ledgers-and-universal-journal',
+ 'month-end-close-checklist':'month-end-close',
+ 'new-asset-accounting':'asset-accounting-setup',
+ 'open-item-management-on-gl-accounts':'reconciliation-and-open-items',
+ 'universal-journal-acdoca':'ledgers-and-universal-journal',
+};
+const blogOnly: Record<string, Entry> = {
+ 'accountant-to-sap-fi-consultant':['sequence',['Explain why the business needs a control before demonstrating the configuration.','اشرح احتياج الشغل للضابط قبل عرض الإعداد.'],['Business requirement and journal','متطلب الأعمال والقيد'],['Configuration and test','الإعداد والاختبار'],['Evidence, limits and handover','الدليل وحدود الاختبار والتسليم']],
+ 'gr-ir-clearing':['flow',['Simplified valuated stock purchase with matched receipt and invoice, excluding tax and price differences.','شراء مخزون مبسط فيه الاستلام والفاتورة متطابقين ومن غير ضريبة أو فروق سعر.'],['PO: commitment, normally no FI journal','الطلب: التزام، عادةً من غير قيد FI'],['Receipt: Dr Inventory / Cr GR/IR','الاستلام: من المخزون إلى GR/IR'],['Invoice: Dr GR/IR / Cr Supplier','الفاتورة: من GR/IR إلى المورد'],['Match item quantities and value before clearing','طابق الكميات والقيمة قبل التسوية']],
+ 'greenfield-brownfield-selective':['comparison',['Compare how much process and historical data you have to retain. The feasible migration path needs a separate assessment.','قارن احتياجك للاحتفاظ بالعمليات والتاريخ؛ مسار النقل الممكن محتاج تقييم منفصل.'],['New implementation: redesign and migrate the approved scope','تنفيذ جديد: تصميم ونقل النطاق المعتمد'],['System conversion: preserve the existing system footprint where applicable','تحويل النظام: احتفظ بالنطاق الحالي حسب قابلية التحويل'],['Selective transition: choose what to move and reconcile it','انتقال انتقائي: حدد المحتوى المطلوب وطابقه']],
+ 'master-data-across-companies':['relationship',['Distinguish shared definitions from extensions that permit local posting.','فرّق بين التعريف المشترك وامتداد البيانات اللي يسمح بالترحيل المحلي.'],['Shared chart/account identity','هوية دليل الحسابات والحساب'],['Company A: local control fields','الشركة أ: ضوابطها المحلية'],['Company B: independently verify extension','الشركة ب: تحقق من الامتداد بشكل مستقل']],
+ 'sap-gui-vs-fiori-for-finance':['comparison',['Start with the business task and supported edition, then select the eligible interface and verify the result.','ابدأ بالمهمة والإصدار اللي بيدعمها، ثم اختار الواجهة وتحقق من النتيجة.'],['GUI: transactions where enabled','GUI: معاملات متاحة حسب النظام'],['Fiori: role-based apps where available','Fiori: تطبيقات حسب الدور والتوافر'],['Evidence: compare the actual document or report','الدليل: قارن المستند أو التقرير الفعلي']],
+};
+export function blogVisual(slug:string, lang:'en'|'ar'):LessonVisual|undefined {
+ const match=blogToLesson[slug];
+ if(match)return lessonVisual(match,lang);
+ const d=blogOnly[slug];if(!d)return undefined;
+ const [kind,caption,...items]=d; const i=lang==='ar'?1:0;
+ return {kind,title:names[kind][i],caption:caption[i],items:items.map(item=>({label:item[i]}))};
+}

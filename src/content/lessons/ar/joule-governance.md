@@ -49,3 +49,11 @@ draft: false
 - [SAP Shows How to Lead with AI Governance at SAP TechEd, SAP News, 30 أكتوبر 2026](https://news.sap.com/2026/10/sap-teched-shows-how-to-lead-with-ai-governance/)
 - [SAP AI Agent Hub product page, sap.com](https://www.sap.com/products/artificial-intelligence/ai-agent-hub.html)
 - [SAP Business AI software packages and pricing, sap.com](https://www.sap.com/products/artificial-intelligence/pricing.html)
+
+## فرّق بين اقتراح إجراء وتنفيذه
+
+المساعد لاحظ فاتورة ممكن تكون مكررة. عرض مرجع مصرح للمحلل إنه يشوفه يعتبر قراءة. وقف الدفع إجراء مؤثر لازم يعدّي على الـ Workflow المحدد؛ الإذن بالقراءة مش موافقة على الوقف.
+
+<figure><figcaption>بوابات القرار في الشك بتكرار فاتورة</figcaption><ol><li>اقرأ الحقول المصرّح للمستخدم يشوفها بس.</li><li>اشرح سبب الاشتباه وحدّد الدليل الناقص.</li><li>حوّل اقتراح الوقف للمراجع المفوّض؛ من غير موافقة أو صلاحية، ما تغيّرش الحالة.</li><li>سجّل حالة الطلب وتأكد من نتيجته قبل الإبلاغ بالتنفيذ.</li></ol></figure>
+
+تمرين: لو مفيش تأكيد من الـ Workflow، سجّل الاقتراح «لم يُنفّذ». المثال ضوابط عامة، مش إثبات إن إجراء معين متاح في خطة أو ترخيص Joule محدد.

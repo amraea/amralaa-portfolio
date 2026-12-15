@@ -5,6 +5,8 @@ import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import ShareButtons from '../ShareButtons.astro';
 import Comments from '../Comments.astro';
+import LessonVisual from '../LessonVisual.astro';
+import { blogVisual } from '../../data/lesson-visuals';
 import { formatDate, isoDate } from '../../lib/publishing';
 import { readingMinutes } from '../../lib/reading';
 import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/posts';
@@ -22,6 +24,7 @@ const tile = data.cover ? (tilePaths as Readonly<Record<string, { small: string;
 const { Content } = await render(post);
 const minutes = readingMinutes(post.body);
 const path = postHref(post);
+const diagram = blogVisual(path.split('/').filter(Boolean).at(-1) ?? '', lang);
 const coverUrl = tile?.jpeg ?? data.cover;
 const shareUrl = new URL(path, Astro.site ?? 'https://amralaa.site').href;
 const alternates = await alternatePostPath(post);
@@ -92,7 +95,7 @@ const structuredData = {
           {tile && <source type="image/webp" srcset={`${tile.small} 768w, ${tile.full} 1200w`} sizes="(max-width: 800px) calc(100vw - 40px), 820px" />}
           <img class="article__cover" src={coverUrl} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" fetchpriority="high" />
         </picture>}
-        <div class="prose"><Content /></div>
+        <div class="prose">{diagram&&<LessonVisual visual={diagram} />}<Content /></div>
         {data.tags.length > 0 && <ul class="tag-list" aria-label={c.tags}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
 
         <ShareButtons url={shareUrl} title={data.title} label={c.shareEnd} />

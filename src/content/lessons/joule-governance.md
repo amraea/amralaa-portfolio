@@ -49,3 +49,11 @@ Auditors and regulators will ask who approved a posting, what data an agent used
 - [SAP Shows How to Lead with AI Governance at SAP TechEd, SAP News, October 30, 2026](https://news.sap.com/2026/10/sap-teched-shows-how-to-lead-with-ai-governance/)
 - [SAP AI Agent Hub product page, sap.com](https://www.sap.com/products/artificial-intelligence/ai-agent-hub.html)
 - [SAP Business AI software packages and pricing, sap.com](https://www.sap.com/products/artificial-intelligence/pricing.html)
+
+## Separate a proposed finance action from execution
+
+An assistant identifies a possible duplicate invoice. Showing the analyst its existing authorized reference is a read. Blocking payment is consequential and uses the defined workflow. It does not inherit approval from the earlier read.
+
+<figure><figcaption>Decision gates for a suspected duplicate</figcaption><ol><li>Read only the fields the operator is allowed to see.</li><li>Show why it may be a duplicate and identify missing evidence.</li><li>Route the proposed block to the authorized reviewer; no review or no access means no state change.</li><li>Record status and verify the actual result before reporting execution.</li></ol></figure>
+
+Practice: mark a suggestion “not executed” when there is no workflow confirmation. Do not infer a particular Joule SKU, action or licensing capability from this generic governance example.

@@ -7,9 +7,15 @@ label{display:block;margin:.5rem 0} input,button,select{font:inherit}button{padd
 </style>
 <h1>Local image optimizer</h1><p>Process responsive JPEG, PNG or WebP images on your device. Nothing is uploaded.</p>
 <section id="drop"><label for="files">Choose files or drop them here</label><input id="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp"></section>
-<fieldset><legend>Batch settings</legend><label>Preset <select id="preset"><option value="blog-card">Blog card</option><option value="blog-cover">Blog cover</option><option value="course">Course / hero</option><option value="portrait">Portrait</option><option value="diagram">Raster diagram</option><option value="sap-screen">SAP screenshot</option></select></label>
+<fieldset><legend>Batch settings</legend><label>Preset <select id="preset"><option value="blog-card">Blog card</option><option value="blog-cover">Blog cover</option><option value="social">Social share · 1200 × 630</option><option value="custom">Custom dimensions</option><option value="course">Course / hero</option><option value="portrait">Portrait</option><option value="diagram">Raster diagram</option><option value="sap-screen">SAP screenshot</option></select></label>
+<label>Custom widths, comma-separated (px) <input id="widths" value="480,768,1200" disabled></label>
+<label>Maximum / target height (px) <input id="height" type="number" min="16" max="2400" step="1" value="630"></label>
+<label><input id="cover" type="checkbox"> Crop to fill target ratio (off keeps entire image)</label>
+<label>Horizontal focus (0 left, 50 center, 100 right) <input id="focusX" type="number" min="0" max="100" step="1" value="50"></label>
+<label>Vertical focus (0 top, 50 middle, 100 bottom) <input id="focusY" type="number" min="0" max="100" step="1" value="50"></label>
+<p>Open either preview image at full size in a new tab to check detail.</p>
 <label>Filename topic <input id="topic" maxlength="80" placeholder="Optional; uses the filename otherwise"></label>
 <label>WebP / JPEG quality <input id="quality" type="number" min=".1" max="1" step=".01" value=".86" required></label>
 <label><input id="jpg" type="checkbox"> Add JPEG fallback (white background)</label></fieldset>
 <button id="run">Process and preview</button> <button id="save" disabled>Download ZIP</button><p id="status" role="status"></p><div id="results"></div>
-<script src="./optimizer.js" defer></script></html>
+<script src="./geometry.js" defer></script><script src="./optimizer.js" defer></script></html>

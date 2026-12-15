@@ -2,31 +2,35 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
-interface Props { lang: 'en' | 'ar' }
-const { lang } = Astro.props;
+import { days, publicWorkshop, type Locale } from '../../lib/fi-path';
+const { lang } = Astro.props as {lang: Locale};
 const ar = lang === 'ar';
+const pick = ar ? 1 : 0;
 const base = ar ? '/ar' : '';
 const title = ar ? 'المحاسبة المالية في SAP S/4HANA: من إجراءات الأعمال إلى الإعداد' : 'SAP S/4HANA Financial Accounting: From Business Process to Configuration';
-const intro = ar ? 'ابدأ بأربع جلسات تربط إجراءات الأعمال بالقيود والهيكل التنظيمي وضوابط الترحيل ودليل الحسابات. هذه بداية خطة من ٢٠ يومًا (١٦ للتدريس و٤ للمراجعة)، وليست شهادة إتمام.' : 'Start with four sessions on business processes, organizational design, posting controls and G/L master data. This is the published start of a 20-day plan (16 teaching days and four revision days), not evidence of completion.';
-const days = [
- { n: '01', en: 'From business process to financial entry', ar: 'من إجراء الأعمال إلى القيد المالي', slugs: ['what-is-sap-fi','navigating-s4hana','accounting-refresher'], enLinks: ['SAP FI and business processes','Navigating SAP S/4HANA','Accounting refresher'], arLinks: ['المحاسبة المالية وإجراءات الأعمال','التنقّل في SAP S/4HANA','مراجعة مبادئ المحاسبة'], lab: '00' },
- { n: '02', en: 'Enterprise structure and accountability', ar: 'الهيكل التنظيمي والمسؤوليات', slugs: ['fi-enterprise-structure'], enLinks: ['Enterprise structure'], arLinks: ['الهيكل التنظيمي'], lab: '01' },
- { n: '03', en: 'Global settings and posting controls', ar: 'الإعدادات العامة وضوابط الترحيل', slugs: ['fiscal-year-and-posting-periods','ledgers-and-universal-journal','field-status','document-types-and-number-ranges','posting-keys','tolerance-groups','currencies-and-exchange-rates','reversals'], enLinks: ['Fiscal years and periods','Ledgers','Field status','Document types and ranges','Posting keys','Tolerances','Currencies','Reversals'], arLinks: ['السنة المالية والفترات','دفاتر الأستاذ','حالة الحقول','أنواع المستندات ونطاقات الترقيم','مفاتيح الترحيل','حدود السماح','العملات','عمليات العكس'], lab: '02' },
- { n: '04', en: 'G/L master data and account controls', ar: 'البيانات الرئيسية للأستاذ العام وضوابط الحسابات', slugs: ['chart-of-accounts','gl-account-groups','creating-gl-accounts','reconciliation-and-open-items'], enLinks: ['Chart of accounts','Account groups','G/L account design workshop','Reconciliation and open items'], arLinks: ['دليل الحسابات','مجموعات الحسابات','ورشة تصميم حسابات الأستاذ العام','حسابات التسوية والبنود المفتوحة'], lab: '04' },
-];
+const intro = ar ? 'مسار واحد في أربعة أسابيع: من أساسيات المحاسبة والقيود لحد الإقفال وتسليم مشروع SAP FI.' : 'One four-week learning path, from accounting and postings through financial close and the SAP FI implementation handover.';
+const total = days.reduce((sum,d) => sum+d.hours.reduce((a,b)=>a+b,0),0);
 ---
 <BaseLayout title={title} description={intro} lang={lang} alternates={{en:'/learn/fi-study-path/', ar:'/ar/learn/fi-study-path/'}}>
   <SiteHeader lang={lang} current="learn" altHref={ar ? '/learn/fi-study-path/' : '/ar/learn/fi-study-path/'} />
   <main class="page-width content-page" data-pagefind-body>
     <article class="article"><div class="prose">
       <h1>{title}</h1><p>{intro}</p>
-      <p>{ar ? 'حالة الشرح تستخدم NIS في سياق 1809، بينما قد يعرض التطبيق المرجعي ST00 في إصدار 2023. استخدم معرّفات بيئة التدريب المصرّح بها فقط.' : 'The NIS teaching case uses the 1809 context; reference labs may show ST00 in 2023. Use only the identifiers authorized for your training environment.'}</p>
-      {days.map(d => <section>
-        <h2>{ar ? 'اليوم' : 'Day'} <bdi dir="ltr">{d.n}</bdi>: {ar ? d.ar : d.en}</h2>
-        <ul>{d.slugs.map((slug,i) => <li><a href={`${base}/learn/sap-fi-foundations/${slug}/`}>{(ar ? d.arLinks : d.enLinks)[i]}</a></li>)}</ul>
-        <p><a href={`${base}/build/fi/p${d.lab}/`}>{ar ? 'التطبيق المرجعي' : 'Reference practice'} <bdi dir="ltr">P{d.lab}</bdi></a>{d.n==='03' && <> · <a href={`${base}/build/fi/p03/`}>P03</a></>}{d.n==='04' && <> · <a href={`${base}/build/fi/p05/`}>P05</a> · <a href={`${base}/build/fi/p06/`}>P06</a></>}</p>
+      <p>{ar ? `الخطة الكاملة حوالي ${total} ساعة للدراسة والتطبيق والمراجعة، يتوزعوا على أكتر من جلسة عند الحاجة. ده تقدير، مش سجل حضور أو إثبات إتمام.` : `Budget about ${total} hours for study, lab work and review across the full path. Split heavier days into multiple sessions. These are estimates, not attendance or completion records.`}</p>
+      <p>{ar ? 'NIS1 مثال شرح بإصدار 1809، بينما ST00 تطبيق مرجعي على إصدار 2023. استخدم مفاتيح بيئة التدريب المصرح بها فقط.' : 'NIS1 is the illustrative 1809 teaching case; ST00 is a separate 2023 reference lab. Use only the case keys authorized in your own practice environment.'}</p>
+      <nav aria-label={ar?'أسابيع المنهج':'Course weeks'}><ul>{[1,2,3,4].map(n=><li><a href={'#week-'+n}>{ar?'الأسبوع':'Week'} {n}</a></li>)}</ul></nav>
+      {[1,2,3,4].map(n => <section id={'week-'+n}>
+        <h2>{ar?'الأسبوع':'Week'} {n}</h2>
+        {days.slice((n-1)*5,n*5).map(d => <section id={'day-'+d.n}>
+          <h3>{ar?'اليوم':'Day'} <bdi dir="ltr">{d.n}</bdi>: {d.title[pick]}</h3>
+          <p>{ar?`ساعات تقديرية: ${d.hours[0]} دراسة، ${d.hours[1]} تطبيق، ${d.hours[2]} مراجعة.`:`Estimated hours: ${d.hours[0]} study, ${d.hours[1]} practice, ${d.hours[2]} review.`}</p>
+          {publicWorkshop(d.n)&&<p><a href={`${base}/learn/fi-study-path/${d.n}/`}>{ar?'افتح ورشة اليوم':'Open the day workshop'}</a></p>}
+          {d.links.length>0&&<ul>{d.links.map(([slug,en,arabic])=><li><a href={`${base}/learn/${slug}/`}>{ar?arabic:en}</a></li>)}</ul>}
+          {d.labs.length>0&&<p>{ar?'التطبيق المرجعي عند استيفاء المتطلبات:':'Reference practice after prerequisites:'} {d.labs.map(id=><a class="phase-link" dir="ltr" href={`${base}/build/fi/p${id}/`}>P{id}</a>)}</p>}
+        </section>)}
       </section>)}
     </div></article>
   </main>
   <SiteFooter lang={lang} />
 </BaseLayout>
+<style>.phase-link{display:inline-block;margin-inline:.35rem;min-block-size:26px}</style>

@@ -9,7 +9,7 @@ const {schemaVersion,assets}=JSON.parse(await readFile(file,'utf8'));
 if(schemaVersion!==1||!Array.isArray(assets)||!assets.length||assets.length>80)throw Error('Unexpected manifest structure');
 const names=new Set(assets.map(a=>a.file));
 if(names.size!==assets.length)throw Error('Duplicate asset name');
-const budgets={'blog-card':90,'blog-cover':180,course:180,portrait:120,diagram:250,'sap-screen':250};
+const budgets={'blog-card':90,'blog-cover':180,course:180,social:250,custom:180,portrait:120,diagram:250,'sap-screen':250};
 let errors=0;
 for(const a of assets){
  const err=s=>{console.error(String(a.file),s);errors++;};

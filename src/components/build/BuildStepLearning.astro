@@ -3,9 +3,11 @@ import data from '../../data/build-fi.json';
 import guidance from '../../data/build-fi-learning.json';
 import { stepHref, type BuildStep } from '../../lib/build';
 import type { Lang } from '../../i18n';
+import { practiceLearningImpact } from '../../lib/fi-practice-learning';
 
 const { step, lang } = Astro.props as { step: BuildStep; lang: Lang };
 const ar = lang === 'ar';
+const [impact, postingTests] = practiceLearningImpact(step,lang);
 type Note = { en: [string, string, string]; ar: [string, string, string] };
 const note = (guidance as Record<string, Note>)[step.id]?.[lang];
 const present = (s: string) => s && s !== '—';
@@ -27,6 +29,7 @@ const safe = ar
   ) : (
     <p>{ar ? 'الشرح الخاص بالخطوة لسه محتاج مراجعة. استخدم شروط التنفيذ والأدلة الأصلية أدناه.' : 'Step-specific teaching notes still need review. Use the original prerequisites and verification evidence below.'}</p>
   )}
+  <p data-accounting-impact><strong>{ar ? 'الأثر المحاسبي:' : 'Accounting impact:'}</strong> {impact} {postingTests.length>0&&<bdi dir="ltr">{postingTests.join(' · ')}</bdi>}</p>
   {(present(step.verify) || present(step.evidence)) ? (
     <div data-keyable>
       <p><strong>{ar ? 'الدليل المتوقع في دليل التشغيل المرجعي:' : 'Expected evidence in the reference guide:'}</strong></p>

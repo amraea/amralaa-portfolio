@@ -74,3 +74,11 @@ Follow a maintenance invoice at NP01: EGP 2,000 debit maintenance expense and cr
 
 - [P01: enterprise structure](/build/fi/p01/)
 - [SAP Learning: Customizing Core Settings](https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana)
+
+## Credit, functions and segments are different decisions
+
+A manufacturer can report a margin by business segment, classify payroll by a function such as production or administration, and still use a separate credit limit for a customer. None of those dimensions replaces the company code that owns the legal books. Check which reporting dimensions derive from profit center and master data in your actual design.
+
+<figure><figcaption>Three decisions for a single sale</figcaption><ol><li>Company code owns the legal entry at billing.</li><li>Profit center/segment and functional area support distinct management or reporting views when configured.</li><li>Credit management evaluates exposure versus the approved limit in the relevant credit segment; an order block alone creates no FI journal.</li></ol></figure>
+
+In S/4HANA SAP Credit Management, a credit segment is used for credit assignment and control; a classic integration may map a credit control area to it. Do not assume the older FI-AR credit-control master design is the modern BP credit design. Classic private/on-premise IMG paths and public-cloud configuration activities are not interchangeable. See [SAP Learning: Working with SAP Credit Management](https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-sap-credit-management_d6b177ee-a8bb-4b77-80dc-87c04a9dd3f1). For an approved display-only test, predict the exposure segment and show the document status, not a forced release. A blocked order by itself is not proof of a missing customer accounting view.

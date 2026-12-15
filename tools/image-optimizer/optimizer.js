@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), el=(tag,text)=>Object.assign(document.createElement(tag),text===undefined?{}:{textContent:text});
-const presets={'blog-card':[90,'webp',480,768],'blog-cover':[180,'webp',768,1200,1600],course:[180,'webp',768,1200,1600],portrait:[120,'webp',480,640],diagram:[250,'png',800,1200],'sap-screen':[250,'png',800,1200]};
+const presets={'blog-card':[90,'webp',480,768],'blog-cover':[180,'webp',768,1200,1600],course:[180,'webp',768,1200,1600],social:[250,'webp',1200],custom:[180,'webp'],portrait:[120,'webp',480,640],diagram:[250,'png',800,1200],'sap-screen':[250,'png',800,1200]};
 const MIME={webp:'image/webp',png:'image/png',jpg:'image/jpeg'};
 const MB=1048576, fmt=n=>(n/1024).toFixed(1)+' KiB';
 const slug=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'')||'image';
@@ -34,21 +34,44 @@ function header(buf){
  }
  throw Error('Unsupported, animated WebP, or corrupt image.');
 }
-async function encode(image,width,height,ext,quality){
+async function encode(image,g,ext,quality){
+ const {width,height,sx,sy,cw,ch}=g;
  const cv=el('canvas');cv.width=width;cv.height=height;const c=cv.getContext('2d',{colorSpace:'srgb'});
  if(ext==='jpg'){c.fillStyle='#fff';c.fillRect(0,0,width,height);}
- c.imageSmoothingQuality='high';c.drawImage(image,0,0,width,height);
+ c.imageSmoothingQuality='high';c.drawImage(image,sx,sy,cw,ch,0,0,width,height);
  const b=await new Promise(r=>cv.toBlob(r,MIME[ext],quality));cv.width=cv.height=1;
  if(b?.type!==MIME[ext])throw Error('Browser cannot encode '+ext);return b;
 }
-function preview(blob,alt){const img=el('img');img.alt=alt;img.src=URL.createObjectURL(blob);urls.push(img.src);return img;}
+function preview(blob,alt){const img=el('img');img.alt=alt;img.src=URL.createObjectURL(blob);urls.push(img.src);const a=el('a');a.href=img.src;a.target='_blank';a.rel='noopener noreferrer';a.append(img);return a;}
+function syncSettings(reset=false){
+ const role=$('preset').value, social=role==='social', protectedMedia=['sap-screen','diagram'].includes(role);
+ $('widths').disabled=role!=='custom';
+ if(reset){$('cover').checked=social; if(social)$('height').value='630';}
+ $('cover').disabled=protectedMedia;
+ $('height').disabled=role!=='custom'&&(!$('cover').checked||protectedMedia)||social;
+ for(const id of ['focusX','focusY'])$(id).disabled=!$('cover').checked||protectedMedia;
+}
+$('preset').onchange=()=>syncSettings(true);
+$('cover').onchange=()=>syncSettings();
+syncSettings();
+function getSettings(){
+ const role=$('preset').value,[budget,ext,...defaults]=presets[role], custom=role==='custom', social=role==='social';
+ const widths=custom?$('widths').value.split(',').map(x=>+x.trim()):defaults;
+ if(!widths.length||widths.length>8||!widths.every(n=>Number.isInteger(n)&&n>=16&&n<=2400))throw Error('Enter 1–8 widths from 16 to 2400 px.');
+ const cover=$('cover').checked&&!$('cover').disabled;
+ if(!$('height').disabled&&!$('height').reportValidity()||cover&&['focusX','focusY'].some(id=>!$(id).reportValidity()||!$(id).value.trim()))throw Error('Check the crop settings.');
+ const height=social?630:custom||cover?+$('height').value:Infinity;
+ if(!height)throw Error('Enter a height from 16 to 2400 px.');
+ return {role,budget,ext,widths:[...new Set(widths)].sort((a,b)=>a-b),cover,height, x:+$('focusX').value/100,y:+$('focusY').value/100};
+}
 $('run').onclick=async()=>{
  if(busy||!files.length){$('status').textContent='Select images first.';return;}
  if(!$('quality').reportValidity())return;
+ let settings;try{settings=getSettings();}catch(e){$('status').textContent=e.message;return;}
  busy=true;$('run').disabled=$('save').disabled=$('files').disabled=true;
  try{
   urls.forEach(x=>URL.revokeObjectURL(x));urls=[];rows=[];blobs=[];$('results').replaceChildren();
-  const role=$('preset').value,[budget,ext,...widths]=presets[role],quality=+$('quality').value,jpeg=$('jpg').checked,custom=$('topic').value.trim();
+  const {role,budget,ext,widths,cover,height:limitH,x,y}=settings,quality=+$('quality').value,jpeg=$('jpg').checked,custom=$('topic').value.trim();
   let before=0,after=0,total=0,errors=0;const names=new Set();
   for(const file of files){
    let im;try{
@@ -58,22 +81,28 @@ $('run').onclick=async()=>{
     const stem=slug(custom||file.name.replace(/\.[^.]+$/,''));let n=1,prefix=stem+'-'+role;
     while(names.has(prefix))prefix=stem+'-'+(++n)+'-'+role;
     names.add(prefix);
-    const ws=[...new Set(widths.map(x=>Math.min(x,im.width)))], max=ws.at(-1), fallback=jpeg?prefix+'-'+max+'.jpg':null;
+    const ratioWidth=widths.at(-1);
+    const variants=[...new Map(widths.map(requested=>{
+     const h=cover&&limitH!==Infinity?Math.max(1,Math.round(limitH*requested/ratioWidth)):limitH;
+     const g=geometry(im.width,im.height,requested,h,cover,x,y);
+     return [g.width,g];
+    })).values()];
+    const max=variants.at(-1).width, fallback=jpeg?prefix+'-'+max+'.jpg':null;
     const rec=[],pack=[];let largest, batch=0;
-    for(const width of ws){
-     const height=Math.max(1,Math.round(width*im.height/im.width));
+    for(const g of variants){
+     const {width,height}=g;
      for(const e of jpeg&&width===max?[ext,'jpg']:[ext]){
-      const b=await encode(im,width,height,e,quality);batch+=b.size;
+      const b=await encode(im,g,e,quality);batch+=b.size;
       if(total+batch>96*MB)throw Error('Exceeded 96 MiB export limit.');
       const name=prefix+'-'+width+'.'+e;
       rec.push({file:name,role,width,height,bytes:b.size,withinBudget:b.size<=(e==='jpg'?250:budget)*1024,quality:e==='png'?null:quality,
-        sourceWidth:im.width,sourceHeight:im.height,sourceBytes:file.size,sourceRights:'',altEn:'',altAr:'',fallback:e==='jpg'?null:fallback});
+        sourceWidth:im.width,sourceHeight:im.height,sourceBytes:file.size,sourceRights:'',altEn:'',altAr:'',crop:cover?{x,y}:null,fallback:e==='jpg'?null:fallback});
       pack.push([name,b]);if(e===ext)largest=b;
      }
     }
     before+=file.size;after+=largest.size;total+=batch;rows.push(...rec);blobs.push(...pack);
     const panel=el('article'), list=el('ul');
-    panel.append(el('h2',prefix),el('p','Original: '+im.width+' × '+im.height+' · '+fmt(file.size)+' | Largest processed: '+fmt(largest.size)),preview(source,'Original'),preview(largest,'Largest processed variant'));
+    panel.append(el('h2',prefix),el('p','Original: '+im.width+' × '+im.height+' · '+fmt(file.size)+' | Largest processed: '+max+' × '+variants.at(-1).height+' · '+fmt(largest.size)),preview(source,'Original'),preview(largest,'Largest processed variant'));
     for(const item of rec)list.append(el('li',item.file+' · '+item.width+' × '+item.height+' · '+fmt(item.bytes)+(item.withinBudget?'':' · over target')));
     panel.append(list);
     for(const [key,label] of [['sourceRights','Source / rights'],['altEn','Alt text (English)'],['altAr','Alt text (العربية)']]){

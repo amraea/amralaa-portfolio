@@ -44,3 +44,11 @@ Rent, IT and HR costs are first collected where they are managed, but each depar
 ## Practice
 
 Create a distribution cycle that spreads an IT cost center to three departments by headcount, run it in test mode, then post it.
+
+## Diagnose a receiver that shows more than expected
+
+A utilities cost center starts with EGP 12,000, and the approved driver is metered usage: Warehouse 75%, Workshop 25%. The allocation is EGP 9,000 and EGP 3,000. Distribution keeps the original utility cost element; an assessment uses its designated assessment element. Neither changes the company’s total external electricity expense in this simplified case.
+
+<figure><figcaption>Follow an allocation error back to evidence</figcaption><ol><li>Check the source cost center’s actual balance and period.</li><li>Check the driver totals and eligible receiver set.</li><li>Run a test for the approved cycle; compare sender credit and two receiver debits.</li><li>If the result was already posted, inspect the run log and reference before requesting a rerun or reversal.</li></ol></figure>
+
+Try replacing the weights with 60/40. You should see 7,200 and 4,800, still totaling 12,000. If the balance doubles, investigate duplicate processing rather than changing the driver.

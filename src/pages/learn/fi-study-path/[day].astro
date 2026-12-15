@@ -1,0 +1,6 @@
+---
+import FiWorkshop from '../../../components/pages/FiWorkshop.astro';
+import { workshopPaths } from '../../../lib/fi-path';
+export const getStaticPaths = () => workshopPaths();
+---
+<FiWorkshop lang="en" n={Astro.params.day!} />

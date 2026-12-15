@@ -74,3 +74,11 @@ draft: false
 
 - [الهيكل التنظيمي P01](/ar/build/fi/p01/)
 - [SAP Learning: الإعدادات الأساسية للمحاسبة المالية](https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana)
+
+## الائتمان والوظيفة والـ Segment تلات قرارات مختلفة
+
+المصنع ممكن يحلل الهامش حسب قطاع، ويبوّب المرتبات حسب الوظيفة زي الإنتاج أو الإدارة، ويحط حد ائتمان مختلف لكل عميل. الأبعاد دي ما بتستبدلش الـ Company Code اللي بيملك الدفاتر القانونية. راجع في التصميم المعتمد إيه اللي جاي من مركز الربحية والـ Master Data.
+
+<figure><figcaption>تلات قرارات في عملية بيع واحدة</figcaption><ol><li>القيد القانوني عند الفوترة يخص كود الشركة.</li><li>Profit Center وSegment وFunctional Area لهم أغراض إدارية أو رقابية مختلفة حسب الإعداد.</li><li>Credit Management بيقارن التعرض للائتمان بالحد المعتمد في الـ Credit Segment. منع أمر البيع لوحده مش قيد FI.</li></ol></figure>
+
+في SAP Credit Management على S/4HANA، الـ Credit Segment بيستخدم لتحديد ومراقبة الائتمان؛ بعض مسارات التكامل التقليدية بتربط بيه Credit Control Area. ما تفترضش إن التصميم القديم لبيانات FI-AR هو نفسه تصميم BP الحديث. مسار IMG في On-Premise أو Private Edition مش بديل لنشاط الإعداد في Public Edition. راجع [شرح SAP للتعامل مع Credit Management](https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-sap-credit-management_d6b177ee-a8bb-4b77-80dc-87c04a9dd3f1). في تمرين عرض مصرح بيه، اتوقع القطاع وسجّل حالة المستند بدون فك الحظر. الحظر مش دليل لوحده إن بيانات العميل المحاسبية ناقصة.
