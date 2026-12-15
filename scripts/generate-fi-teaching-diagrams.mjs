@@ -126,6 +126,26 @@ designs['gl-two-segments']=(a)=>[head(a,'Same account ID, different company sett
  b(a,27,206,209,64,['Company A extension','Field group, currency'],['امتداد الشركة A','الحقول والعملة'],teal)+
  b(a,286,206,208,64,['Company B extension','Verify controls separately'],['امتداد الشركة B','راجع ضوابطها لوحدها'],warn)+
  tt(a,260,295,'Account visible in chart does not prove company-code readiness.','ظهور الحساب في الدليل مش إثبات جاهزيته للشركة.',{size:14})];
+designs['asset-config']=(a)=>[head(a,'Asset design: valuation and accounts meet','الأصول: التقييم والحسابات يتقابلوا'),370,
+ p('M130 133V174')+p('M390 133V174')+p('M130 231V250H260V280M390 231V250H260')+
+ b(a,25,80,210,53,['Chart of depreciation'],['دليل الإهلاك'],blue)+b(a,285,80,210,53,['Asset class'],['فئة الأصل'],blue)+
+ b(a,25,174,210,57,['Areas and principles','Valuation and ledger'],['مناطق ومبادئ','تقييم وليدجر'],teal)+
+ b(a,285,174,210,57,['Defaults and G/L key','Useful life / accounts'],['افتراضات ومفتاح G/L','عمر إنتاجي / حسابات'],warn)+
+ b(a,104,280,312,52,['Asset master: verify terms, then simulate'],['بيانات الأصل: راجع الشروط ثم حاكي'],paper)+
+ tt(a,260,352,'Configuration alone creates no FI journal.','الإعداد لوحده مش قيد FI.',{size:14})];
+designs['close-dependencies']=(a)=>[head(a,'Closing: reconcile before sign-off','الإقفال: طابق قبل الاعتماد'),399,
+ p('M260 126V149H130V180M260 149H390V180')+p('M130 237V257H260V280M390 237V257H260')+p('M260 333V348')+
+ b(a,135,80,250,46,['Cutoff + books + owners'],['تاريخ القطع والدفاتر والمسؤولين'],blue)+
+ b(a,20,180,220,57,['Subledger and bank','AP / AR / bank / GRIR'],['مطابقة الأستاذ المساعد والبنك','AP / AR / Bank / GRIR'],teal)+
+ b(a,280,180,220,57,['Adjustments and valuation','FX / accruals / assets'],['التعديلات والتقييم','عملة / استحقاق / أصول'],warn)+
+ b(a,117,280,286,52,['Reconcile adjusted trial balance','Then approve statements'],['طابق الميزان بعد التعديل','ثم اعتمد القوائم'],blue)+
+ b(a,152,349,216,32,['Authorized carryforward'],['ترحيل أرصدة مصرح بيه'],paper)];
+designs['fx-adjustment']=(a)=>[head(a,'FX remeasurement is not settlement','تقييم العملة مش تحصيل'),318,
+ p('M156 154H186M332 154H361')+p('M260 197V225')+
+ b(a,10,112,146,84,['Booked receivable','USD 1,000 × 48','EGP 48,000'],['رصيد في الدفاتر','USD 1,000 × 48','EGP 48,000'],blue)+
+ b(a,188,112,144,84,['Closing valuation','USD 1,000 × 50','EGP 50,000'],['تقييم الإقفال','USD 1,000 × 50','EGP 50,000'],teal)+
+ b(a,362,112,148,84,['Difference','EGP 2,000','No cash received'],['الفرق','EGP 2,000','من غير تحصيل'],warn)+
+ b(a,78,225,364,63,['Dr valuation adjustment 2,000','Cr unrealized FX gain 2,000'],['مدين تسوية تقييم 2,000','دائن مكسب غير محقق 2,000'],paper)];
 for(const [slug,draw] of Object.entries(designs)) for(const locale of ['en','ar']){
  const [title,h,markup]=draw(locale==='ar');
  writeFileSync(`${root}/${slug}-${locale}.svg`,board(title,title,h,markup));
