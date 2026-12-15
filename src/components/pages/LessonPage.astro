@@ -1,4 +1,6 @@
 ---
+import LessonVisual from "../LessonVisual.astro";
+import { lessonVisual } from "../../data/lesson-visuals";
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
@@ -24,6 +26,7 @@ const numbers = lessonNumbers(modules);
 const moduleNumber = modules.findIndex((module) => module.lessons.some((item) => item.id === lesson.id)) + 1;
 const progress = Math.round((position / lessons.length) * 100);
 const slug = slugOf(lesson.id);
+const visual = data.visual ?? lessonVisual(slug, lang);
 const enPath = `/learn/${course.id}/${slug}/`;
 const arPath = `/ar/learn/${course.id}/${slug}/`;
 const c = isAr ? {
@@ -79,6 +82,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
               <ul class="tcode-list" dir="ltr">{data.tcodes.map((code) => <li>{code}</li>)}</ul>
             </div>
           )}
+          {visual && <LessonVisual visual={visual} />}
           <div class="prose"><Content /></div>
           <nav class="lesson-pager" aria-label={c.nav}>
             {previous && <a href={previous.href}><small>{c.previous}</small>{previous.title}</a>}

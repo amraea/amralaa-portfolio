@@ -213,6 +213,12 @@ const lessons = defineCollection({
     lang: z.enum(['en', 'ar']).default('en'),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    visual: z.object({
+      kind: z.enum(['flow', 'relationship', 'comparison', 'journal', 'sequence', 'decision', 'timeline']),
+      title: z.string().min(1),
+      caption: z.string().min(1),
+      items: z.array(z.object({ label: z.string().min(1), detail: z.string().min(1).optional() })).min(2),
+    }).optional(),
     draft: z.boolean().default(false),
   }),
 });
