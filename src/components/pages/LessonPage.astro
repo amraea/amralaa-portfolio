@@ -34,11 +34,14 @@ const c = isAr ? {
   progress: 'Position in this part', tcodes: 'Transaction codes in this lesson', nav: 'Lesson navigation', previous: 'Previous lesson', contents: 'Course contents', all: 'Full course index',
 };
 const crumbs = [{ name: c.learn, path: localePath(lang, '/learn/') }, { name: `${c.part} ${part}: ${course.data.title}`, path: courseHref(lang, course.id) }];
+const seoCourseTitle = course.id === 'sap-joule-ai' && ['joule-finance-features-ga-vs-beta', 'joule-requirements-and-licensing'].includes(slug)
+  ? 'SAP Joule'
+  : isAr && slug === 'co-production-orders-and-ml' ? 'SAP CO' : course.data.title;
 const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseInt(data.duration, 10) || 0)}` : `${data.duration} ${c.read}`) : undefined;
 ---
 
 <BaseLayout
-  title={`${numbers.get(lesson.id)} ${data.title} | ${course.data.title}`}
+  title={`${numbers.get(lesson.id)} ${data.title} | ${seoCourseTitle}`}
   description={data.description}
   ogType="article"
   ogImage={data.cover}

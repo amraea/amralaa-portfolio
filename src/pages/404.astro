@@ -11,11 +11,18 @@ import SiteFooter from '../components/SiteFooter.astro';
       <p class="eyebrow">404 · Page not found</p>
       <h1 id="not-found-title">This page isn’t here.</h1>
       <p class="not-found__copy">The address may have changed, or the page may no longer be available.</p>
-      <p class="not-found__copy" lang="ar" dir="rtl">الصفحة غير موجودة. <a href="/ar/">العودة إلى الصفحة الرئيسية بالعربية</a></p>
       <nav aria-label="404 navigation">
         <a class="button button--blue" href="/">Back to homepage</a>
-        <a class="not-found__work" href="/#work">View selected work <span aria-hidden="true">↗</span></a>
+        <a class="not-found__link" href="/search/">Search the site</a>
       </nav>
+      <section class="not-found__arabic" lang="ar" dir="rtl" aria-labelledby="not-found-ar">
+        <h2 id="not-found-ar">الصفحة غير موجودة</h2>
+        <p class="not-found__copy">ربما تغيّر العنوان أو لم تعد الصفحة متاحة.</p>
+        <nav aria-label="التنقل بعد خطأ 404">
+          <a class="button button--blue" href="/ar/">الصفحة الرئيسية بالعربية</a>
+          <a class="not-found__link" href="/ar/search/">ابحث في الموقع</a>
+        </nav>
+      </section>
     </main>
     <SiteFooter lang="en" />
   </div>
@@ -27,6 +34,8 @@ import SiteFooter from '../components/SiteFooter.astro';
   .not-found h1 { max-width: 720px; margin: 0; color: var(--ink); font-size: clamp(38px, 6vw, 64px); font-weight: 620; letter-spacing: -.05em; line-height: 1.08; }
   .not-found__copy { max-width: 540px; margin: 18px 0 0; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
   .not-found nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 28px; }
-  .not-found__work { color: var(--ink); font-size: 14px; font-weight: 650; text-underline-offset: 4px; }
+  .not-found__arabic { align-self: stretch; margin-top: 44px; padding-block-start: 24px; border-block-start: 1px solid var(--line); }
+  .not-found__arabic h2 { margin: 0; color: var(--ink); font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif; font-size: clamp(24px, 4vw, 36px); font-weight: 700; }
+  .not-found__link { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--ink); font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 560px) { .not-found { min-height: 62vh; padding-block: 48px; } .not-found__copy { font-size: 15px; } }
 </style>

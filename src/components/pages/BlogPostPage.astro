@@ -36,6 +36,9 @@ const c = isAr ? {
   about: 'About me', learn: 'Learn SAP FI', keep: 'Keep reading',
 };
 const crumbs = [{ name: c.home, path: localePath(lang, '/') }, { name: c.blog, path: localePath(lang, '/blog/') }];
+const seoTitle = isAr && path === '/ar/blog/greenfield-brownfield-selective/'
+  ? `الانتقال إلى SAP S/4HANA: Greenfield أم Brownfield أم Selective؟ | ${c.author}`
+  : `${data.title} | ${c.author}`;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -51,7 +54,7 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title={`${data.title} | ${c.author}`}
+  title={seoTitle}
   description={data.description}
   ogType="article"
   ogImage={data.cover}

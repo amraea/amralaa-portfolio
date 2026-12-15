@@ -22,10 +22,15 @@ const c = isAr ? {
   home: 'Home', learn: 'Courses', part: 'Part', modules: 'Modules', lessons: 'Lessons', reading: 'Reading time', start: 'Start lesson 1.1', arrow: '→',
   draft: 'Draft, visible on preview only', module: 'Module', lessonsWord: 'lessons', draftShort: 'Draft', english: 'In English', next: 'Finished this part? Continue with',
 };
+const seoDescription = course.id === 'sap-joule-ai'
+  ? isAr
+    ? 'تعرّف على SAP Joule للمالية: قدرات الوكلاء وحالة إتاحتها، ووحدات الذكاء الاصطناعي، وJoule Studio، والحوكمة ودور الاستشاري.'
+    : 'Learn SAP Joule for Finance: agent capabilities and release status, AI Units, Joule Studio, governance and the consultant’s role.'
+  : data.description;
 const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseInt(value, 10) || 0) : value);
 ---
 
-<BaseLayout title={`${data.title} | ${c.learn}`} description={data.description} noindex={data.draft} lang={lang} alternates={{ en: courseHref('en', course.id), ar: courseHref('ar', course.id) }}>
+<BaseLayout title={`${data.title} | ${c.learn}`} description={seoDescription} noindex={data.draft} lang={lang} alternates={{ en: courseHref('en', course.id), ar: courseHref('ar', course.id) }}>
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="learn" altHref={courseHref(isAr ? 'en' : 'ar', course.id)} />
     <main data-pagefind-body>

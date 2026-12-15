@@ -135,6 +135,7 @@ const certText = (id: string, data: { name: string; issuer: string }) => ({ ...d
 const eduText = (id: string, data: { institution: string; qualification: string; fieldOfStudy?: string }) => ({ ...data, ...(isAr ? educationAr[id] : {}) });
 const h = isAr ? {
   pageTitle: 'عمرو علاء الدين أحمد | SAP المالية والتحول المؤسسي',
+  pageDescription: 'عمرو علاء الدين أحمد يعمل في دعم SAP FI/CO والخزينة وإدارة العقارات بالهيئة المصرية العامة للبترول. استكشف مشروعاته وكورساته وأدلته العملية.',
   badge: 'SAP المالية × التحول المؤسسي',
   first: 'عمرو علاء الدين', last: 'أحمد',
   lead: 'أحوّل خبرتي المالية إلى إجراءات SAP أفضل، وتحليلات، وأتمتة، وذكاء اصطناعي تطبيقي.',
@@ -160,6 +161,7 @@ const h = isAr ? {
   email: 'راسل عمرو', linkedin: 'تواصل على LinkedIn', phone: 'الهاتف',
 } : {
   pageTitle: `${profileData.name} | SAP Finance & Business Transformation`,
+  pageDescription: `${profileData.name} supports SAP FI/CO, Treasury and Real Estate Management at EGPC. Explore his projects, SAP courses and practical guides.`,
   badge: 'SAP Finance × Business Transformation',
   first: 'AMR ALAAELDIN', last: 'AHMED',
   lead: 'Turning finance experience into better SAP processes, analytics, automation and applied AI.',
@@ -209,7 +211,7 @@ const skillIcons: Record<string, string> = {
 };
 ---
 
-<BaseLayout title={h.pageTitle} description={profile.shortBio} lang={lang} alternates={{ en: '/', ar: '/ar/' }}>
+<BaseLayout title={h.pageTitle} description={h.pageDescription} lang={lang} alternates={{ en: '/', ar: '/ar/' }}>
   <script type="application/ld+json" set:html={JSON.stringify(personStructuredData)} />
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="home" altHref={isAr ? '/' : '/ar/'} />
@@ -237,7 +239,12 @@ const skillIcons: Record<string, string> = {
           <figure class="hero-portrait">
             <div class="hero-portrait__glow" aria-hidden="true"></div>
             <div class="hero-portrait__frame">
-              <img src={portrait} width="800" height="800" alt={h.portraitAlt} fetchpriority="high" />
+              <img
+                src={portrait}
+                srcset={portrait === '/images/portrait.webp' ? '/images/portrait-480.webp 480w, /images/portrait-640.webp 640w, /images/portrait.webp 800w' : undefined}
+                sizes={portrait === '/images/portrait.webp' ? '(max-width: 800px) 210px, (max-width: 1000px) 290px, 380px' : undefined}
+                width="800" height="800" alt={h.portraitAlt} fetchpriority="high"
+              />
             </div>
             {sapCertification && (
               <figcaption class="hero-portrait__badge">
