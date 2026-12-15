@@ -1,20 +1,21 @@
-01	D	ERP, S/4HANA and the accounting cycle	ERP وS/4HANA والدورة المحاسبية	what-is-sap-fi,navigating-s4hana,accounting-refresher	00
-02	D	Enterprise structure and ownership of books	الهيكل التنظيمي وملكية الدفاتر	fi-enterprise-structure	01,05,17
-03	D	Global controls and posting eligibility	الإعدادات العامة وشروط الترحيل	fiscal-year-and-posting-periods,currencies-and-exchange-rates,ledgers-and-universal-journal,document-types-and-number-ranges,posting-keys,field-status,tolerance-groups,reversals	02,03
-04	X	G/L master data and design	تصميم الأستاذ العام وبياناته الرئيسية	chart-of-accounts,gl-account-groups,creating-gl-accounts,reconciliation-and-open-items,document-splitting	04,05,06
-05	R	Week 1 review: design and posting checks	مراجعة الأسبوع الأول: التصميم وفحوص الترحيل	fi-enterprise-structure,fiscal-year-and-posting-periods,creating-gl-accounts	00,01,02,03,04,05,06
-06	X	G/L transactions and clearing	معاملات الأستاذ العام والتسوية	first-journal-entry,park-and-post,reversals,recurring-entries,reconciliation-and-open-items	08,19,20
-07	X	Tax concepts and configuration boundaries	مفاهيم الضرائب وحدود الإعداد		07
-08	P	Business Partner and CVI	شريك الأعمال وتكامل العملاء والموردين	business-partner	09,10
-09	P	Accounts payable and payment scenarios	الحسابات الدائنة وسيناريوهات السداد	vendor-invoices,outgoing-payments,vendor-down-payments	09,12
-10	R	Week 2 review: tax, BP and AP	مراجعة الأسبوع الثاني: الضرائب وشركاء الأعمال والدائنون	business-partner,vendor-invoices,outgoing-payments	07,09,10,11,12
-11	X	Accounts receivable, receipts and dunning	الحسابات المدينة والتحصيل والمطالبات	customer-invoices,incoming-payments,dunning	09,10,13
-12	P	Banking, payments and statements	البنوك والمدفوعات وكشوف الحساب	house-banks,outgoing-payments,bank-statements	11,14
-13	X	Treasury and cash boundaries	الخزينة والحدود الفاصلة لإدارة النقدية		11,14
-14	X	Investment concepts and capitalization	مفاهيم الاستثمار والرسملة	asset-accounting-setup,asset-acquisition	15,16,20
-15	R	Week 3 review: cash and capital	مراجعة الأسبوع الثالث: النقدية ورأس المال	customer-invoices,bank-statements,asset-acquisition	13,14,15,16
-16	X	FI–MM and GR/IR	تكامل FI–MM وتسوية الاستلام والفواتير		17,18
-17	X	FI–SD: order-to-cash accounting	تكامل FI–SD: المحاسبة من الطلب إلى التحصيل	customer-invoices,incoming-payments	—
-18	P	Asset Accounting and valuation	محاسبة الأصول والتقييم	asset-accounting-setup,asset-acquisition,depreciation-and-asset-year-end	15,16,19
-19	P	Closing and reporting	الإقفال والتقارير	month-end-close,year-end-close,depreciation-and-asset-year-end	19,20
-20	R	Integrated case, evidence and handover	حالة متكاملة وأدلة التحقق والتسليم	first-journal-entry,month-end-close,year-end-close	20
+Day	Week	English topic	Arabic topic	Study h	Practice h	Review h	Primary mapping	Integrated topics	Starting route (EN)	Status
+01	1	FI basics and the accounting cycle	أساسيات FI والدورة المحاسبية	2	2	1	Original workbook/Day 01	FI basics, accounting, navigation	/learn/fi-study-path/#day-01	Implemented locally; release/system review pending
+02	1	Enterprise structure and reporting dimensions	الهيكل التنظيمي وأبعاد التقارير	2	2	1	Original workbook/Day 02	Company/code, assignments, functional area, segment, profit center and credit-control orientation	/learn/fi-study-path/#day-02	Implemented locally; release/system review pending
+03	1	Global settings and posting controls	الإعدادات العامة وضوابط الترحيل	3	2	1	L01 + L02	Currency layers and valuation introduction; parallel valuation foundations; dates, period keys and posting controls	/learn/fi-study-path/#day-03	Implemented locally; release/system review pending
+04	1	G/L master data • Part 1	بيانات الأستاذ العام • الجزء الأول	2	2	1	Original workbook/Day 04	Chart, groups, account master, reconciliation and open items	/learn/fi-study-path/#day-04	Implemented locally; release/system review pending
+05	1	Revision: design and posting checks	مراجعة: التصميم وفحوص الترحيل	1	2	1	Original workbook/Day 05	Revision: organizational design, posting eligibility and evidence	/learn/fi-study-path/05/	Implemented locally; release/system review pending
+06	2	G/L accounting • Part 2	الأستاذ العام • الجزء الثاني	3	3	1	L02	Document splitting, G/L vs entry view, validations/substitutions, cross-company, ledgers, recurring, document changes, reversals, clearing	/learn/fi-study-path/06/	Implemented locally; release/system review pending
+07	2	VAT and tax configuration	ضريبة القيمة المضافة وإعداداتها	2	3	1	L01	Universal VAT, tax procedure, condition/account keys, input/output, recoverable/non-recoverable examples	/learn/fi-study-path/07/	Implemented locally; release/system review pending
+08	2	Extended withholding tax	ضريبة الخصم من المنبع	3	3	1	L01 + owner override	Extended WHT: types, codes, base, timing, exemptions, determination and settlement	/learn/fi-study-path/08/	Implemented locally; release/system review pending
+09	2	Business Partner, Accounts Payable and payments	Business Partner والحسابات الدائنة والدفع	3	3	1	L02	BP/CVI, suppliers, Special G/L, terms, tolerances, differences, payment program	/learn/fi-study-path/09/	Implemented locally; release/system review pending
+10	2	Revision: G/L, tax and AP	مراجعة: الأستاذ العام والضرائب والموردون	1	3	1	Original workbook/Day 10 + L01/L02	Integrated GL, tax and AP checks	/learn/fi-study-path/10/	Implemented locally; release/system review pending
+11	3	Accounts Receivable, collection and dunning	العملاء والتحصيل والمطالبات	3	3	1	L02	AR receipts, clearing, discounts, advances, partial vs residual, dunning	/learn/fi-study-path/11/	Implemented locally; release/system review pending
+12	3	Banks, statements and reconciliation	البنوك وكشوف الحساب والمطابقة	3	3	1	L03	House bank/BAM, manual/EBS and OT83, checks, cash journal and reconciliation	/learn/fi-study-path/12/	Implemented locally; release/system review pending
+13	3	Cash, liquidity and treasury risk	النقدية والسيولة ومخاطر الخزانة	3	2	1	L03	Cash position, liquidity forecast and Treasury/Risk Management	/learn/fi-study-path/13/	Implemented locally; release/system review pending
+14	3	Investment management and settlement	إدارة الاستثمارات والتسوية	2	3	1	L03	Investment programs, appropriation requests, measures, AuC and settlement	/learn/fi-study-path/14/	Implemented locally; release/system review pending
+15	3	Revision and midterm practice	المراجعة وتدريب منتصف المسار	1	3	1	Original workbook/Day 15 + L03	Midterm rehearsal and reconciliation, original ungraded exercises	/learn/fi-study-path/15/	Implemented locally; release/system review pending
+16	4	FI–MM: procurement, inventory and GR/IR	تكامل FI–MM: الشراء والمخزون وGR/IR	3	3	1	L04	FI-MM: procurement, GR/IR, OBYC, material valuation, price control and troubleshooting	/learn/fi-study-path/#day-16	Implemented locally; release/system review pending
+17	4	FI–SD and FI–CO: revenue, cost and margin	تكامل FI–SD وFI–CO: الإيراد والتكلفة والهامش	3	3	1	L04	FI-SD and FI-CO: PGI, VKOA, account assignment, cost/profit centers and Universal Journal	/learn/fi-study-path/#day-17	Implemented locally; release/system review pending
+18	4	Asset Accounting configuration	تهيئة محاسبة الأصول	3	3	1	L01	AA design: chart, areas, ledgers/principles, classes, AO90, keys and master data	/learn/fi-study-path/18/	Implemented locally; release/system review pending
+19	4	Asset lifecycle, valuation and closing	دورة حياة الأصل والتقييم والإقفال	3	4	1	L01 + L05	Asset lifecycles, integrated technical clearing, transfers/retirement, period control and closing evidence	/learn/fi-study-path/19/	Implemented locally; release/system review pending
+20	4	Close, report and deliver the implementation	الإقفال والتقارير وتسليم المشروع	5	6	2	L04 + L05	Closing/reporting, FX, AP/AR, tax, bank, GR/IR, assets, intercompany, migration, Activate, specs, UAT, transports and capstone	/learn/fi-study-path/20/	Implemented locally; release/system review pending
