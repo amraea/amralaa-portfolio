@@ -1,6 +1,6 @@
 ---
 title: "FI–SD and FI–CO integration: from delivery to margin"
-description: "Trace the business events, accounting entries, and verification checks in a fictional SAP S/4HANA training case."
+description: "Trace delivery, billing, revenue determination and controlling assignments in an SAP FI–SD and FI–CO case."
 course: sap-fi-subledgers-and-closing
 module: "Cross-module integration"
 moduleOrder: 7

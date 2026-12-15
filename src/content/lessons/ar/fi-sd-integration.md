@@ -1,6 +1,6 @@
 ---
 title: "تكامل FI مع SD وCO: من التسليم لهامش الربح"
-description: "تتبّع إجراءات الأعمال والقيود وطريقة التحقق في مثال تدريبي وهمي على SAP S/4HANA."
+description: "تتبّع التسليم والفوترة وتحديد الإيراد وتوزيع التكلفة في حالة تكامل FI مع SD وCO."
 course: sap-fi-subledgers-and-closing
 module: "التكامل بين الوحدات"
 moduleOrder: 7

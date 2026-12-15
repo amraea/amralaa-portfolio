@@ -1,6 +1,6 @@
 ---
 title: "FI–MM integration: from purchase order to invoice"
-description: "Trace the business events, accounting entries, and verification checks in a fictional SAP S/4HANA training case."
+description: "Trace P2P through OBYC, goods receipt, GR/IR and invoice verification with worked SAP FI–MM journals."
 course: sap-fi-subledgers-and-closing
 module: "Cross-module integration"
 moduleOrder: 7

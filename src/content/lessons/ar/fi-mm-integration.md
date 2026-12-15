@@ -1,6 +1,6 @@
 ---
 title: "تكامل FI وMM: من أمر الشراء لفاتورة المورد"
-description: "تتبّع إجراءات الأعمال والقيود وطريقة التحقق في مثال تدريبي وهمي على SAP S/4HANA."
+description: "تتبّع الشراء وOBYC والاستلام وGR/IR والتحقق من الفاتورة مع قيود عملية لتكامل FI وMM."
 course: sap-fi-subledgers-and-closing
 module: "التكامل بين الوحدات"
 moduleOrder: 7
