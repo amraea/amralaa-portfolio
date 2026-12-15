@@ -1,4 +1,7 @@
 ---
+import LearningArt from "../LearningArt.astro";
+import artIndex from "../../data/learning-art.json";
+const learningArt: Readonly<Record<string, string>> = artIndex;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
@@ -52,6 +55,7 @@ const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseI
       </PageHero>
 
       <div class="content-page page-width">
+        {learningArt[course.id] && <LearningArt src={learningArt[course.id]} />}
         <ol class="module-list">
           {modules.map((module, index) => (
             <li class="module">

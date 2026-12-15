@@ -1,4 +1,7 @@
 ---
+import LearningArt from "../LearningArt.astro";
+import artIndex from "../../data/learning-art.json";
+const learningArt: Readonly<Record<string, string>> = artIndex;
 import LessonVisual from "../LessonVisual.astro";
 import { lessonVisual } from "../../data/lesson-visuals";
 import { render } from 'astro:content';
@@ -75,7 +78,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
             <a class="lesson-contents-link" href="#lesson-contents">{c.contents}</a>
             <div class="lesson-progress" role="progressbar" aria-label={c.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={`width: ${progress}%`}></span></div>
           </header>
-          {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" />}
+          {learningArt[slug] ? <LearningArt src={learningArt[slug]} priority /> : data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" />}
           {data.tcodes.length > 0 && (
             <div class="tcode-box">
               <p>{c.tcodes}</p>

@@ -1,0 +1,41 @@
+slug,role,image brief,asset,source
+accounting-refresher,lesson cover,DEBIT / CREDIT (balance; $[{]g[}]),/images/learning-art/accounting-refresher.svg,Original vector; no logos or screenshots
+asset-accounting-setup,lesson cover,ASSET CLASS / VALUATION (tree; $[{]g[}]),/images/learning-art/asset-accounting-setup.svg,Original vector; no logos or screenshots
+asset-acquisition,lesson cover,SUPPLIER / ASSET (transfer; $[{]g[}]),/images/learning-art/asset-acquisition.svg,Original vector; no logos or screenshots
+bank-statements,lesson cover,STATEMENT / OPEN ITEM (match; $[{]g[}]),/images/learning-art/bank-statements.svg,Original vector; no logos or screenshots
+business-partner,lesson cover,PARTNER / ROLES (tree; $[{]g[}]),/images/learning-art/business-partner.svg,Original vector; no logos or screenshots
+chart-of-accounts,lesson cover,CHART / COMPANY CODES (tree; $[{]g[}]),/images/learning-art/chart-of-accounts.svg,Original vector; no logos or screenshots
+creating-gl-accounts,lesson cover,CHART LEVEL / COMPANY LEVEL (contrast; $[{]g[}]),/images/learning-art/creating-gl-accounts.svg,Original vector; no logos or screenshots
+currencies-and-exchange-rates,lesson cover,DOCUMENT / LOCAL CURRENCY (transfer; $[{]g[}]),/images/learning-art/currencies-and-exchange-rates.svg,Original vector; no logos or screenshots
+customer-invoices,lesson cover,CUSTOMER / REVENUE (balance; $[{]g[}]),/images/learning-art/customer-invoices.svg,Original vector; no logos or screenshots
+depreciation-and-asset-year-end,lesson cover,ASSET VALUE / YEAR-END (decline; $[{]g[}]),/images/learning-art/depreciation-and-asset-year-end.svg,Original vector; no logos or screenshots
+document-splitting,lesson cover,JOURNAL / SEGMENTS (tree; $[{]g[}]),/images/learning-art/document-splitting.svg,Original vector; no logos or screenshots
+document-types-and-number-ranges,lesson cover,DOCUMENT TYPE / NUMBER RANGE (transfer; $[{]g[}]),/images/learning-art/document-types-and-number-ranges.svg,Original vector; no logos or screenshots
+dunning,lesson cover,OVERDUE ITEMS / REVIEW (decision; $[{]g[}]),/images/learning-art/dunning.svg,Original vector; no logos or screenshots
+fi-enterprise-structure,lesson cover,COMPANY CODE / ASSIGNMENTS (tree; $[{]g[}]),/images/learning-art/fi-enterprise-structure.svg,Original vector; no logos or screenshots
+field-status,lesson cover,FIELD RULES / REQUIRED / OPTIONAL (decision; $[{]g[}]),/images/learning-art/field-status.svg,Original vector; no logos or screenshots
+first-journal-entry,lesson cover,OFFICE EXPENSE / BANK (balance; $[{]g[}]),/images/learning-art/first-journal-entry.svg,Original vector; no logos or screenshots
+fiscal-year-and-posting-periods,lesson cover,POSTING DATE / OPEN PERIOD? (decision; $[{]g[}]),/images/learning-art/fiscal-year-and-posting-periods.svg,Original vector; no logos or screenshots
+gl-account-groups,lesson cover,ACCOUNT GROUP / MASTER DATA (tree; $[{]g[}]),/images/learning-art/gl-account-groups.svg,Original vector; no logos or screenshots
+house-banks,lesson cover,HOUSE BANK / ACCOUNTS (tree; $[{]g[}]),/images/learning-art/house-banks.svg,Original vector; no logos or screenshots
+incoming-payments,lesson cover,BANK RECEIPT / CUSTOMER INVOICE (match; $[{]g[}]),/images/learning-art/incoming-payments.svg,Original vector; no logos or screenshots
+ledgers-and-universal-journal,lesson cover,LEDGER SCOPE / JOURNAL LINES (contrast; $[{]g[}]),/images/learning-art/ledgers-and-universal-journal.svg,Original vector; no logos or screenshots
+month-end-close,lesson cover,PRE-CLOSE / RECONCILIATION (timeline; $[{]g[}]),/images/learning-art/month-end-close.svg,Original vector; no logos or screenshots
+navigating-s4hana,lesson cover,TRANSACTIONS / ROLE-BASED APPS (contrast; $[{]g[}]),/images/learning-art/navigating-s4hana.svg,Original vector; no logos or screenshots
+opening-balances,lesson cover,SOURCE BALANCE / OPENING TOTAL (match; $[{]g[}]),/images/learning-art/opening-balances.svg,Original vector; no logos or screenshots
+outgoing-payments,lesson cover,BANK PAYMENT / SUPPLIER INVOICE (match; $[{]g[}]),/images/learning-art/outgoing-payments.svg,Original vector; no logos or screenshots
+park-and-post,lesson cover,PARK / REVIEW & POST (timeline; $[{]g[}]),/images/learning-art/park-and-post.svg,Original vector; no logos or screenshots
+posting-keys,lesson cover,40: G/L DEBIT / 50: G/L CREDIT (contrast; $[{]g[}]),/images/learning-art/posting-keys.svg,Original vector; no logos or screenshots
+reconciliation-and-open-items,lesson cover,SUBLEDGER / G/L CONTROL (match; $[{]g[}]),/images/learning-art/reconciliation-and-open-items.svg,Original vector; no logos or screenshots
+recurring-entries,lesson cover,TEMPLATE / DUE RUN (timeline; $[{]g[}]),/images/learning-art/recurring-entries.svg,Original vector; no logos or screenshots
+reversals,lesson cover,ORIGINAL / REVERSAL (reverse; $[{]g[}]),/images/learning-art/reversals.svg,Original vector; no logos or screenshots
+tolerance-groups,lesson cover,DIFFERENCE / WITHIN LIMIT? (decision; $[{]g[}]),/images/learning-art/tolerance-groups.svg,Original vector; no logos or screenshots
+vendor-down-payments,lesson cover,DOWN PAYMENT / CLEARING (timeline; $[{]g[}]),/images/learning-art/vendor-down-payments.svg,Original vector; no logos or screenshots
+vendor-invoices,lesson cover,EXPENSE / SUPPLIER (balance; $[{]g[}]),/images/learning-art/vendor-invoices.svg,Original vector; no logos or screenshots
+what-is-sap-fi,lesson cover,BUSINESS EVENT / FINANCIAL REPORT (transfer; $[{]g[}]),/images/learning-art/what-is-sap-fi.svg,Original vector; no logos or screenshots
+year-end-close,lesson cover,CLOSING BALANCE / OPENING BALANCE (timeline; $[{]g[}]),/images/learning-art/year-end-close.svg,Original vector; no logos or screenshots
+sap-fi-foundations,course banner,FINANCIAL ACCOUNTING / FOUNDATION (tree; $[{]g[}]),/images/learning-art/sap-fi-foundations.svg,Original vector; no logos or screenshots
+sap-fi-subledgers-and-closing,course banner,SUBLEDGERS / PERIOD CLOSE (match; $[{]g[}]),/images/learning-art/sap-fi-subledgers-and-closing.svg,Original vector; no logos or screenshots
+sap-co-controlling,course banner,COST DRIVER / COST OBJECT (transfer; $[{]g[}]),/images/learning-art/sap-co-controlling.svg,Original vector; no logos or screenshots
+sap-joule-ai,course banner,USER REQUEST / AUTHORIZED ACTION (decision; $[{]g[}]),/images/learning-art/sap-joule-ai.svg,Original vector; no logos or screenshots
+resources-library,resource index banner,QUICK REFERENCES / GUIDES (tree; $[{]g[}]),/images/learning-art/resources-library.svg,Original vector; no logos or screenshots

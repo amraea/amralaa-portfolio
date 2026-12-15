@@ -1,4 +1,7 @@
 ---
+import LearningArt from "../LearningArt.astro";
+import artIndex from "../../data/learning-art.json";
+const learningArt: Readonly<Record<string, string>> = artIndex;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
@@ -41,6 +44,7 @@ const extras = ['/interview/', '/learn/sap-fi-foundations/', '/learn/sap-fi-subl
     <SiteHeader lang={lang} current="resources" altHref={isAr ? '/resources/' : '/ar/resources/'} />
     <main data-pagefind-body>
       <PageHero title={c.title} lead={c.lead} stats={c.stats} crumbs={[{ href: localePath(lang, '/'), label: c.home }, { label: c.title }]} />
+      <div class="page-width"><LearningArt src={learningArt["resources-library"]} /></div>
       <div class="content-page page-width res-index">
         <section aria-labelledby="res-all">
           <h2 id="res-all">{c.all}</h2>
