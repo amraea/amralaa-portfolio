@@ -18,10 +18,11 @@ const { post, related, lang = 'en' } = Astro.props;
 const isAr = lang === 'ar';
 const text = t(lang);
 const { data } = post;
-const tile = data.cover ? (tilePaths as Readonly<Record<string, { small: string; full: string }>>)[data.cover] : undefined;
+const tile = data.cover ? (tilePaths as Readonly<Record<string, { small: string; full: string; jpeg: string }>>)[data.cover] : undefined;
 const { Content } = await render(post);
 const minutes = readingMinutes(post.body);
 const path = postHref(post);
+const coverUrl = tile?.jpeg ?? data.cover;
 const shareUrl = new URL(path, Astro.site ?? 'https://amralaa.site').href;
 const alternates = await alternatePostPath(post);
 const altHref = isAr ? alternates.en ?? '/blog/' : alternates.ar ?? '/ar/blog/';
@@ -48,7 +49,7 @@ const structuredData = {
   description: data.description,
   datePublished: isoDate(data.date),
   ...(data.updated ? { dateModified: isoDate(data.updated) } : {}),
-  ...(data.cover ? { image: new URL(data.cover, shareUrl).href } : {}),
+  ...(coverUrl ? { image: new URL(coverUrl!, shareUrl).href } : {}),
   mainEntityOfPage: { '@type': 'WebPage', '@id': shareUrl },
   inLanguage: data.lang,
   author: { '@type': 'Person', name: 'Amr AlaaEldin Ahmed', url: 'https://amralaa.site/' },
@@ -59,7 +60,7 @@ const structuredData = {
   title={seoTitle}
   description={data.description}
   ogType="article"
-  ogImage={data.cover}
+  ogImage={coverUrl}
   ogImageAlt={data.coverAlt}
   noindex={data.draft}
   lang={data.lang}
@@ -89,7 +90,7 @@ const structuredData = {
         </header>
         {data.cover && <picture>
           {tile && <source type="image/webp" srcset={`${tile.small} 768w, ${tile.full} 1200w`} sizes="(max-width: 800px) calc(100vw - 40px), 820px" />}
-          <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" fetchpriority="high" />
+          <img class="article__cover" src={coverUrl} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" fetchpriority="high" />
         </picture>}
         <div class="prose"><Content /></div>
         {data.tags.length > 0 && <ul class="tag-list" aria-label={c.tags}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
