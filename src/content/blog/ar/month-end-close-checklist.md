@@ -9,7 +9,7 @@ tags:
   - SAP FI
 lang: ar
 cover: "/images/blog/ar-month-end-close-checklist-cover.jpg"
-coverAlt: "غلاف مقال: قائمة مراجعة للإقفال الشهري في SAP FI"
+coverAlt: "قائمة تحقق وتقويم للإقفال الشهري"
 draft: false
 ---
 

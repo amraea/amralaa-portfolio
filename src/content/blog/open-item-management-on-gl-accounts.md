@@ -9,7 +9,7 @@ tags:
   - Clearing
 lang: en
 cover: "/images/blog/open-item-management-on-gl-accounts-cover.jpg"
-coverAlt: "Cover image for the article: Open item management on G/L accounts: when and why"
+coverAlt: "Open items progress to clearing."
 draft: false
 ---
 

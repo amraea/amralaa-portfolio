@@ -9,7 +9,7 @@ tags:
   - SAP FI
 lang: en
 cover: "/images/blog/month-end-close-checklist-cover.jpg"
-coverAlt: "Cover image for the article: A month-end close checklist for SAP FI"
+coverAlt: "Period-end checklist and calendar."
 draft: false
 ---
 

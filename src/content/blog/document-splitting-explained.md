@@ -10,7 +10,7 @@ tags:
   - Segment
 lang: en
 cover: "/images/blog/document-splitting-explained-cover.jpg"
-coverAlt: "Cover image for the article: Document splitting explained without the jargon"
+coverAlt: "Journal divided into segments."
 draft: false
 ---
 

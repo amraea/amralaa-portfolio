@@ -9,7 +9,7 @@ tags:
   - Depreciation areas
 lang: ar
 cover: "/images/blog/ar-new-asset-accounting-cover.jpg"
-coverAlt: "غلاف مقال: محاسبة الأصول الجديدة في S/4HANA: ما الذي تغيّر"
+coverAlt: "دورة الأصل من الاقتناء والاستهلاك إلى الاستبعاد"
 draft: false
 ---
 

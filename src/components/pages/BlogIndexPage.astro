@@ -10,7 +10,7 @@ import { localePath, t, type Lang } from '../../i18n';
 import '../../styles/content.css';
 import tilePaths from '../../lib/blog-tiles.json';
 
-const tiles: Readonly<Record<string, string>> = tilePaths;
+const tiles: Readonly<Record<string, { small: string; full: string }>> = tilePaths;
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -64,14 +64,14 @@ const c = isAr ? {
             <ul class="post-grid" data-posts>
               {posts.map((post, index) => (
                 <li class:list={['post-card', { 'post-card--featured': index === 0 }]} data-category={categorySlug(post.data.category)} lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
-                  {post.data.cover && <a class="post-card__media" href={postHref(post)} aria-hidden="true" tabindex="-1"><img
+                  {post.data.cover && <a class="post-card__media" href={postHref(post)} aria-hidden="true" tabindex="-1"><picture>
+                    {tiles[post.data.cover] && <source type="image/webp"
+                    srcset={`${tiles[post.data.cover].small} 768w, ${tiles[post.data.cover].full} 1200w`}
+                    sizes={index === 0 ? '(max-width: 800px) calc(100vw - 40px), 540px' : '(max-width: 700px) calc(100vw - 40px), 570px'} />}
+                    <img
                     src={post.data.cover}
-                    srcset={tiles[post.data.cover] ? `${tiles[post.data.cover]} 768w, ${post.data.cover} 1200w` : undefined}
-                    sizes={tiles[post.data.cover]
-                      ? index === 0 ? '(max-width: 800px) calc(100vw - 40px), 540px' : '(max-width: 700px) calc(100vw - 40px), 570px'
-                      : undefined}
-                    alt="" width="1200" height="630" loading={index < 3 ? 'eager' : 'lazy'}
-                  /></a>}
+                    alt="" width="1200" height="630" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined}
+                  /></picture></a>}
                   {index === 0 && <p class="post-card__flag">{c.latest}</p>}
                   <p class="post-meta">
                     <strong>{categoryName(post.data.category)}</strong>

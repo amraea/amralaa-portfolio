@@ -10,7 +10,7 @@ tags:
   - Procure to pay
 lang: en
 cover: "/images/blog/gr-ir-clearing-cover.jpg"
-coverAlt: "Cover image for the article: GR/IR clearing: why it never seems to be zero"
+coverAlt: "Three-way match around a clearing hub."
 draft: false
 ---
 

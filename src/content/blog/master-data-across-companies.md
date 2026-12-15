@@ -9,7 +9,7 @@ tags:
   - S/4HANA
 lang: en
 cover: "/images/blog/master-data-across-companies-cover.jpg"
-coverAlt: "Cover image for the article: Master data across ten companies is a finance problem"
+coverAlt: "Shared master with local company branches."
 draft: false
 ---
 

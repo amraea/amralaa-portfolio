@@ -10,7 +10,7 @@ tags:
   - Selective data transition
 lang: ar
 cover: "/images/blog/ar-greenfield-brownfield-selective-cover.jpg"
-coverAlt: "غلاف مقال: Greenfield أم Brownfield أم Selective: اختيار طريق الانتقال إلى S/4HANA"
+coverAlt: "ثلاثة مسارات للتحوّل: جديد وتحويل وانتقائي"
 draft: false
 ---
 

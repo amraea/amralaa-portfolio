@@ -11,12 +11,14 @@ import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/po
 import { localePath, t, type Lang } from '../../i18n';
 import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import '../../styles/content.css';
+import tilePaths from '../../lib/blog-tiles.json';
 
 interface Props { post: Post; related: Post[]; lang?: Lang }
 const { post, related, lang = 'en' } = Astro.props;
 const isAr = lang === 'ar';
 const text = t(lang);
 const { data } = post;
+const tile = data.cover ? (tilePaths as Readonly<Record<string, { small: string; full: string }>>)[data.cover] : undefined;
 const { Content } = await render(post);
 const minutes = readingMinutes(post.body);
 const path = postHref(post);
@@ -85,7 +87,10 @@ const structuredData = {
           </p>
           <ShareButtons url={shareUrl} title={data.title} label={c.share} />
         </header>
-        {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" />}
+        {data.cover && <picture>
+          {tile && <source type="image/webp" srcset={`${tile.small} 768w, ${tile.full} 1200w`} sizes="(max-width: 800px) calc(100vw - 40px), 820px" />}
+          <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" fetchpriority="high" />
+        </picture>}
         <div class="prose"><Content /></div>
         {data.tags.length > 0 && <ul class="tag-list" aria-label={c.tags}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
 

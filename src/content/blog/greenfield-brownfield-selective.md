@@ -10,7 +10,7 @@ tags:
   - Selective data transition
 lang: en
 cover: "/images/blog/greenfield-brownfield-selective-cover.jpg"
-coverAlt: "Cover image for the article: Greenfield, brownfield or selective: choosing an S/4HANA path"
+coverAlt: "Three transformation paths diverge."
 draft: false
 ---
 

@@ -10,7 +10,7 @@ tags:
   - Procure to pay
 lang: ar
 cover: "/images/blog/ar-gr-ir-clearing-cover.jpg"
-coverAlt: "غلاف مقال: تسوية GR/IR: لماذا لا يبدو رصيده صفرًا أبدًا"
+coverAlt: "مطابقة ثلاثية حول حساب تسوية الاستلام والفاتورة"
 draft: false
 ---
 

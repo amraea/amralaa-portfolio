@@ -9,7 +9,7 @@ tags:
   - User experience
 lang: en
 cover: "/images/blog/sap-gui-vs-fiori-for-finance-cover.jpg"
-coverAlt: "Cover image for the article: SAP GUI or Fiori: what finance users should use"
+coverAlt: "Transaction list versus role tiles."
 draft: false
 ---
 

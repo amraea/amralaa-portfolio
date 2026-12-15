@@ -9,7 +9,7 @@ tags:
   - S/4HANA
 lang: ar
 cover: "/images/blog/ar-master-data-across-companies-cover.jpg"
-coverAlt: "غلاف مقال: البيانات الرئيسية عبر عشر شركات مشكلة مالية"
+coverAlt: "بيانات رئيسية مشتركة وفروع خاصة برموز الشركات"
 draft: false
 ---
 

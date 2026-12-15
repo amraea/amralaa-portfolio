@@ -9,7 +9,7 @@ tags:
   - User experience
 lang: ar
 cover: "/images/blog/ar-sap-gui-vs-fiori-for-finance-cover.jpg"
-coverAlt: "غلاف مقال: SAP GUI أم Fiori: ماذا يستخدم مستخدمو المالية"
+coverAlt: "مقارنة بين قائمة المعاملات وبطاقات المهام حسب الدور"
 draft: false
 ---
 

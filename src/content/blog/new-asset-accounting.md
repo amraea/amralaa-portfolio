@@ -9,7 +9,7 @@ tags:
   - Depreciation areas
 lang: en
 cover: "/images/blog/new-asset-accounting-cover.jpg"
-coverAlt: "Cover image for the article: New Asset Accounting in S/4HANA: what changed"
+coverAlt: "Asset acquisition, depreciation and retirement."
 draft: false
 ---
 

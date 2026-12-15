@@ -9,7 +9,7 @@ tags:
   - Clearing
 lang: ar
 cover: "/images/blog/ar-open-item-management-on-gl-accounts-cover.jpg"
-coverAlt: "غلاف مقال: إدارة البنود المفتوحة على حسابات الأستاذ العام: متى ولماذا"
+coverAlt: "بنود مفتوحة تنتقل من التسجيل إلى التسوية"
 draft: false
 ---
 

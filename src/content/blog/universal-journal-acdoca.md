@@ -10,7 +10,7 @@ tags:
   - Reporting
 lang: en
 cover: "/images/blog/universal-journal-acdoca-cover.jpg"
-coverAlt: "Cover image for the article: The Universal Journal (ACDOCA) in plain words"
+coverAlt: "Unified line-item grid."
 draft: false
 ---
 

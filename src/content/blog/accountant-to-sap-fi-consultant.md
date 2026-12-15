@@ -9,7 +9,7 @@ tags:
   - Learning path
 lang: en
 cover: "/images/blog/accountant-to-sap-fi-consultant-cover.jpg"
-coverAlt: "Cover image for the article: From accountant to SAP FI consultant: a practical roadmap"
+coverAlt: "Journey from accounting to configuration."
 draft: false
 ---
 

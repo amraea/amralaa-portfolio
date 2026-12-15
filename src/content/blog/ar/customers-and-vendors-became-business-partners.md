@@ -10,7 +10,7 @@ tags:
   - S/4HANA
 lang: ar
 cover: "/images/blog/ar-customers-and-vendors-became-business-partners-cover.jpg"
-coverAlt: "غلاف مقال: لماذا أصبح العملاء والموردون Business Partners"
+coverAlt: "شريك أعمال واحد تتفرع منه أدوار العميل والمورّد"
 draft: false
 ---
 

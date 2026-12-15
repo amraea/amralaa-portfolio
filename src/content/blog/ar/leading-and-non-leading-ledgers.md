@@ -10,7 +10,7 @@ tags:
   - Local GAAP
 lang: ar
 cover: "/images/blog/ar-leading-and-non-leading-ledgers-cover.jpg"
-coverAlt: "غلاف مقال: الـ Ledgers الرئيسية وغير الرئيسية والإضافية (Extension)"
+coverAlt: "قيد واحد يتفرّع إلى دفتر رئيسي وآخر غير رئيسي"
 draft: false
 ---
 

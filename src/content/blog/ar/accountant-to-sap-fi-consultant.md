@@ -9,7 +9,7 @@ tags:
   - Learning path
 lang: ar
 cover: "/images/blog/ar-accountant-to-sap-fi-consultant-cover.jpg"
-coverAlt: "غلاف مقال: من محاسب إلى استشاري SAP FI: خارطة طريق عملية"
+coverAlt: "مسار انتقال المحاسب إلى الاستشارات وتهيئة النظام"
 draft: false
 ---
 

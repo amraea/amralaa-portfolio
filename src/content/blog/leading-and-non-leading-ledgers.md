@@ -10,7 +10,7 @@ tags:
   - Local GAAP
 lang: en
 cover: "/images/blog/leading-and-non-leading-ledgers-cover.jpg"
-coverAlt: "Cover image for the article: Leading, non-leading and extension ledgers"
+coverAlt: "Two ledger tracks from one entry."
 draft: false
 ---
 

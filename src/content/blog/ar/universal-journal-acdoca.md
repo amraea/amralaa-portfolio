@@ -10,7 +10,7 @@ tags:
   - Reporting
 lang: ar
 cover: "/images/blog/ar-universal-journal-acdoca-cover.jpg"
-coverAlt: "غلاف مقال: الـ Universal Journal (ACDOCA) بكلام بسيط"
+coverAlt: "شبكة بنود موحّدة لدفتر اليومية العام"
 draft: false
 ---
 

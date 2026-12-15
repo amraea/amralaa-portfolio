@@ -10,7 +10,7 @@ tags:
   - Segment
 lang: ar
 cover: "/images/blog/ar-document-splitting-explained-cover.jpg"
-coverAlt: "غلاف مقال: تقسيم المستندات (Document splitting) بلا مصطلحات معقدة"
+coverAlt: "قيد محاسبي مقسّم إلى قطاعات متوازنة"
 draft: false
 ---
 

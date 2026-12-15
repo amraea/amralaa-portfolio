@@ -10,7 +10,7 @@ tags:
   - S/4HANA
 lang: en
 cover: "/images/blog/customers-and-vendors-became-business-partners-cover.jpg"
-coverAlt: "Cover image for the article: Why customers and vendors became Business Partners"
+coverAlt: "One root, two partner roles."
 draft: false
 ---
 
