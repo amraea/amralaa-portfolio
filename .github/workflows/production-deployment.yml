@@ -78,8 +78,8 @@ jobs:
           done
 
           # A live page must never carry noindex. The 404 page and the private
-          # comments moderation page and the sign-in callback are the only exceptions.
-          if grep -rl --include='*.html' 'noindex' dist | grep -v -e '^dist/404.html$' -e '^dist/comments-admin/index.html$' -e '^dist/auth/callback/index.html$' -E -e '^dist/(ar/)?(account|exams|practice|admin)/index.html$'; then
+          # private routes, callback and on-site search are intentional exceptions.
+          if grep -rl --include='*.html' 'noindex' dist | grep -v -e '^dist/404.html$' -e '^dist/comments-admin/index.html$' -e '^dist/auth/callback/index.html$' -E -e '^dist/(ar/)?(account|exams|practice|admin|search)/index.html$'; then
             echo 'Found noindex on a page that should be public. Stopping.' >&2
             exit 1
           fi

@@ -32,9 +32,9 @@ const ui = isAr
   : {};
 ---
 
-<BaseLayout title={copy.title} description={copy.description} lang={lang} alternates={{ en: "/search/", ar: "/ar/search/" }}>
+<BaseLayout title={copy.title} description={copy.description} lang={lang} noindex>
   <div class="site-shell">
-    <SiteHeader lang={lang} />
+    <SiteHeader lang={lang} altHref={copy.otherHref} />
     <main class="page-width search-page" aria-labelledby="search-title">
       <p class="eyebrow">{copy.eyebrow}</p>
       <h1 id="search-title">{copy.heading}</h1>

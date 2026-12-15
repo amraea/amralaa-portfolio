@@ -35,7 +35,7 @@ const ar: typeof en = {
     if (m < 60) return mins(m);
     const h = Math.floor(m / 60);
     const rest = m % 60;
-    const hours = h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : `${h} ساعات`;
+    const hours = h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : h <= 10 ? `${h} ساعات` : `${h} ساعة`;
     return rest ? `${hours} و${mins(rest)}` : hours;
   },
 };

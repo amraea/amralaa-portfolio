@@ -18,21 +18,21 @@ const moduleCount = courses.reduce((sum, { lessons }) => sum + groupModules(less
 const first = courses[0];
 const firstLesson = first?.lessons[0];
 const c = isAr ? {
-  title: 'كورسات SAP FICO | عمرو علاء الدين أحمد',
+  title: 'كورسات SAP FICO مجانية بالعربي | عمرو علاء الدين أحمد',
   description: 'كورسات مجانية خطوة بخطوة لـ SAP FI وCO على S/4HANA وSAP Joule: الهيكل التنظيمي، ودفتر الأستاذ العام، والدائنون، والمدينون، والبنوك، والأصول، والإقفال، ومحاسبة التكاليف، ووكلاء الذكاء الاصطناعي.',
   eyebrow: 'الكورسات', heading: 'SAP FICO على S/4HANA خطوة بخطوة',
   lead: 'كورسات مجانية بلغة بسيطة. كل درس يشرح لماذا يهم الإعداد، وماذا تفعل في النظام، والأخطاء التي تتجنبها، وتمرينًا قصيرًا.',
-  courses: (n: number) => (n === 1 ? 'كورس' : 'كورسات'), modules: 'وحدات', lessons: 'دروس', reading: 'وقت القراءة',
+  courses: (n: number) => (n === 1 ? 'كورس' : 'كورسات'), modules: 'وحدات', lessons: 'دروس', reading: 'وقت الدراسة التقديري',
   start: 'ابدأ بالدرس 1.1', seeIndex: 'شاهد الفهرس كاملًا', arrow: '←',
   howTitle: 'كيف تستخدم هذا الكورس',
   steps: [['التزم بالترتيب.', 'كل درس يبني على الذي قبله، من الكود الخاص بالشركة حتى الإقفال السنوي.'], ['تدرّب على نظام تجريبي.', 'كل درس ينتهي بتمرين قصير تقدر تعمله على نظام تدريب.'], ['احتفظ بالـ T-codes.', 'أكواد المعاملات الخاصة بكل درس مكتوبة في أوله للرجوع السريع.']],
   empty: 'أول الدروس في الطريق.', part: 'الجزء', module: 'الوحدة', modulesWord: 'وحدات', lessonsWord: 'دروس', draft: 'مسودة', english: 'بالإنجليزية',
 } : {
-  title: 'SAP FICO courses | Amr AlaaEldin Ahmed',
+  title: 'Free SAP FICO Courses for S/4HANA | Amr AlaaEldin Ahmed',
   description: 'Free, step-by-step SAP FI, CO and Joule courses on S/4HANA: enterprise structure, general ledger, payables, receivables, bank, assets, closing, controlling and AI agents.',
   eyebrow: 'Courses', heading: 'SAP FICO on S/4HANA, step by step',
   lead: 'Free courses in plain language. Each lesson explains why a setting matters, what to do in the system, the mistakes to avoid and a short exercise.',
-  courses: (n: number) => (n === 1 ? 'Course' : 'Courses'), modules: 'Modules', lessons: 'Lessons', reading: 'Reading time',
+  courses: (n: number) => (n === 1 ? 'Course' : 'Courses'), modules: 'Modules', lessons: 'Lessons', reading: 'Estimated study time',
   start: 'Start with lesson 1.1', seeIndex: 'See the full index', arrow: '→',
   howTitle: 'How to use this course',
   steps: [['Follow the order.', 'Each lesson builds on the one before it, from company code to year-end close.'], ['Practice in a sandbox.', 'Every lesson ends with a short exercise you can do in a training client.'], ['Keep the T-codes.', 'The transaction codes for each lesson are listed at the top for quick reference.']],

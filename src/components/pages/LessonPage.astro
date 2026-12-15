@@ -6,6 +6,7 @@ import SiteFooter from '../SiteFooter.astro';
 import Comments from '../Comments.astro';
 import { courseHref, groupModules, lessonNumbers, lessonHref, slugOf, type Course, type Lesson } from '../../lib/courses';
 import { localePath, t, type Lang } from '../../i18n';
+import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import '../../styles/content.css';
 
 interface Link { href: string; title: string; label: string }
@@ -26,12 +27,13 @@ const slug = slugOf(lesson.id);
 const enPath = `/learn/${course.id}/${slug}/`;
 const arPath = `/ar/learn/${course.id}/${slug}/`;
 const c = isAr ? {
-  learn: 'الكورسات', part: 'الجزء', module: 'الوحدة', lesson: 'الدرس', of: 'من', read: 'قراءة', draft: 'مسودة، تظهر على preview فقط',
+  learn: 'الكورسات', part: 'الجزء', module: 'الوحدة', lesson: 'الدرس', of: 'من', read: 'مدة دراسة تقديرية:', draft: 'مسودة، تظهر على preview فقط',
   progress: 'موقعك في هذا الجزء', tcodes: 'أكواد المعاملات في هذا الدرس', nav: 'التنقل بين الدروس', previous: 'الدرس السابق', contents: 'محتوى الكورس', all: 'فهرس الكورس كاملًا',
 } : {
-  learn: 'Courses', part: 'Part', module: 'Module', lesson: 'Lesson', of: 'of', read: 'read', draft: 'Draft, visible on preview only',
+  learn: 'Courses', part: 'Part', module: 'Module', lesson: 'Lesson', of: 'of', read: 'estimated study time', draft: 'Draft, visible on preview only',
   progress: 'Position in this part', tcodes: 'Transaction codes in this lesson', nav: 'Lesson navigation', previous: 'Previous lesson', contents: 'Course contents', all: 'Full course index',
 };
+const crumbs = [{ name: c.learn, path: localePath(lang, '/learn/') }, { name: `${c.part} ${part}: ${course.data.title}`, path: courseHref(lang, course.id) }];
 const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseInt(data.duration, 10) || 0)}` : `${data.duration} ${c.read}`) : undefined;
 ---
 
@@ -45,6 +47,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
   lang={lang}
   alternates={hasOther ? { en: enPath, ar: arPath } : isAr ? { ar: arPath } : { en: enPath }}
 >
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, crumbs))} />
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="learn" altHref={isAr ? enPath : hasOther ? arPath : '/ar/learn/'} />
     <main data-pagefind-body class="content-page page-width">
@@ -52,8 +55,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
         <article class="article">
           <header class="article__header">
             <ol class="breadcrumb">
-              <li><a href={localePath(lang, '/learn/')}>{c.learn}</a></li>
-              <li><a href={courseHref(lang, course.id)}>{c.part} {part}: {course.data.title}</a></li>
+              {crumbs.map(({ name, path }) => <li><a href={path}>{name}</a></li>)}
               <li>{c.module} {moduleNumber}: {data.module}</li>
             </ol>
             <p class="lesson-kicker">{c.lesson} {numbers.get(lesson.id)}</p>
@@ -64,6 +66,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
               {duration && <span>{duration}</span>}
               {data.draft && <span class="draft-badge">{c.draft}</span>}
             </p>
+            <a class="lesson-contents-link" href="#lesson-contents">{c.contents}</a>
             <div class="lesson-progress" role="progressbar" aria-label={c.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={`width: ${progress}%`}></span></div>
           </header>
           {data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" />}
@@ -81,7 +84,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
           <Comments page={isAr ? arPath : enPath} lang={lang} />
         </article>
 
-        <aside class="lesson-toc" aria-label={c.contents}>
+        <aside id="lesson-contents" class="lesson-toc" aria-label={c.contents} tabindex="-1">
           <p class="lesson-toc__title"><a href={courseHref(lang, course.id)}>{c.part} {part}: {course.data.title}</a></p>
           {modules.map((module, index) => (
             <details open={index + 1 === moduleNumber}>

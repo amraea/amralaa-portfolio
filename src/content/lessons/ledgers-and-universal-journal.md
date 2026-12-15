@@ -1,6 +1,6 @@
 ---
 title: "Ledgers and the Universal Journal"
-description: "How S/4HANA stores every posting in one table, what the leading ledger is, and when you need a second ledger."
+description: "How ACDOCA integrates FI and CO actuals, and how leading, non-leading and extension ledgers differ."
 course: sap-fi-foundations
 module: General ledger settings
 moduleOrder: 3
@@ -16,13 +16,13 @@ draft: false
 
 ## Why it matters
 
-In older SAP systems, FI, CO, asset accounting and the material ledger each kept their own tables, and month end meant reconciling them. In S/4HANA every line goes into one table, ACDOCA, called the Universal Journal. That is the biggest change for anyone coming from ECC.
+ACDOCA integrates actual FI and CO line items with relevant actuals from Asset Accounting, Margin Analysis and Material Ledger. This is not one row per business transaction: entry-view data and ledger-specific line items serve different needs.
 
 ## Key ideas
 
-- **ACDOCA.** One line per posting item, with the G/L account, cost center, profit center, segment, asset, material and amounts in several currencies on the same row.
+- **ACDOCA.** Actual journal line items hold currency amounts and account assignments. A transaction may generate multiple lines and ledger-specific records. `BKPF` holds document headers; `BSEG` remains for operational entry-view items where applicable.
 - **Leading ledger (0L).** The ledger that holds the books for the group accounting principle, often IFRS. Every company code is assigned to it automatically.
-- **Non-leading ledgers.** Extra ledgers for a different accounting principle, such as local GAAP or tax. They only receive postings that differ, or a full copy, depending on the ledger type.
+- **Non-leading standard ledgers.** These support parallel accounting. Shared postings normally reach assigned standard ledgers; postings for a specific accounting principle can target a ledger group.
 - **Extension ledgers.** Lightweight ledgers that store only the adjustment lines on top of a base ledger. Useful for management adjustments.
 - **Currencies per ledger.** Each ledger and company code combination defines its currencies, such as company code currency and group currency.
 
@@ -46,3 +46,9 @@ If the company code settings for the ledger are incomplete, postings fail with a
 ## Practice
 
 Open the ledger settings for your company code and write down the leading ledger, the currencies and the fiscal year variant it uses.
+
+## Related reading and official references
+
+- [Universal Journal and worked supplier-invoice example](/blog/universal-journal-acdoca/)
+- [SAP Help: Universal Journal FAQ](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3eb1567cf97543c08087efb0936964e6/8b8e5695c4dc4749a706f9fa2f6bda92.html)
+- [SAP Learning: Basic G/L and ledger settings](https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/checking-the-basic-settings-in-general-ledger-g-l-accounting)

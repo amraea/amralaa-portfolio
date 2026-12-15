@@ -14,7 +14,9 @@ const prev = project.phases[i - 1];
 const next = project.phases[i + 1];
 const steps = stepsOf(phase.id);
 const name = isAr ? phase.titleAr : phase.title;
-const title = `${phase.id} ${name} | ${c.section}`;
+const title = phase.slug === "p01"
+  ? (isAr ? "إعداد الهيكل التنظيمي في SAP FI | التطبيق العملي" : "SAP FI Enterprise Structure Configuration | Practice")
+  : `${phase.id} ${name} | ${c.section}`;
 const arrowPrev = isAr ? '→' : '←';
 const arrowNext = isAr ? '←' : '→';
 ---

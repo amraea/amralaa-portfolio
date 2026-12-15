@@ -1,0 +1,18 @@
+ID,Priority,Status,Workstream,Next action,Owner gate
+R01,P0,Completed locally,Repository and baseline,Review candidate diff and exact base,None for review
+S01,P0,Blocked external,Sitemap alias,Check hosting rewrite or ErrorDocument logs for sitemap.xml 500,Hosting access and approval only if repair desired
+S02,P1,Completed locally,Search indexability,Validate two noindex search routes and unchanged Pagefind on staging,Staging access
+S03,P1,Completed locally,International SEO,Retain valid pairs and confirm repeated live fetch failures in owner environment,Hosting access if failures persist
+S04,P1,Completed locally,Metadata and structured data,Confirm schema validation and SERP monitors after publication,Production release only
+U01,P1,Completed locally,Mobile and accessibility,Repeat seven-width controls and native browser keyboard checks,Staging plus supported browsers
+P01,P1,Partial,Performance,Establish field CWV and retest Arabic lab result with real font delivery,Owner field data and staging
+C01,P1,Completed locally,SAP technical corrections,Review sourced BP CVI and Universal Journal revisions,Editorial review before deployment
+C02,P1,Deferred,Course quality and practice,Verify remaining release-specific claims and test exercises in approved SAP client,Test SAP environment
+C03,P2,Completed locally,Internal learning links,Review contextual lesson practice and article links,None for review
+A01,P1,Awaiting access,Authenticated functional validation,Test Google and email auth comments exam timer submission and server progress,Restricted staging and test accounts
+A02,P1,Awaiting review,Dependency hygiene,Map high registry advisories to build and browser runtime then scope patched releases,Separate reviewed dependency change
+A03,P2,Deferred,Accessibility depth,Screen reader and keyboard sweep; coordinate shared bypass link,Assistive technology and staging
+O01,P2,Owner managed,OAuth verification,Run owner-approved provider verification,Owner only
+G01,P2,Completed planning,SEO growth,Collect actual Search Console queries impressions and index coverage before new content,Search Console access
+G02,P2,Deferred,GA4 coordination,Retain frozen branch and reconcile search and collector verifier gates only after separate approval,GA4 staging and owner approval
+D01,P0,Awaiting approval,Release,No push merge or deploy; retain prior build and run owner staging checklist,Separate release authorization

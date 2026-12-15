@@ -1,0 +1,15 @@
+# Search growth, content quality and release review
+
+The learner journey should lead from a concept article to a course lesson, practical exercise and assessment. The existing course hub should own broad discovery; link to FI, CO and Joule by role, prerequisites and edition. Keep free instructional access, external SAP training-system costs, and any certification distinct. Interview already has answers and common mistakes; add business-constraint scenarios and a link to practice rather than duplicating the interview hub. Keep the ACDOCA article conceptual and its ledger lesson hands-on. Keep the BP migration article distinct from the configuration lesson.
+
+| Public comparator | Useful pattern without an unsupported claim |
+|---|---|
+| [SAP Learning FI](https://learning.sap.com/learning-journeys/implementing-financial-accounting-in-sap-s-4hana) and [CO](https://learning.sap.com/learning-journeys/implementing-management-accounting-in-sap-s-4hana) | Show edition, expected outcomes and prerequisites. Do not imply official affiliation or certification. |
+| [SES Arabic FI](https://ses-enterprise.com/ar/sap-fi-course-ar/) and [TeraCourses Arabic finance course](https://teracourses.com/ar/course/financial-SAP-course6) | Emphasize cited bilingual text, structured exercises, troubleshooting and verification rather than playlist length. |
+| [Workomap interview questions](https://workomap.com/guides/sap-fi-interview-questions) | Change a business constraint in each scenario and link to the hands-on topic. Not a traffic or ranking comparison. |
+
+Protect Amr AlaaEldin Ahmed’s factual branding. The linked portfolio distinguishes the Power BI solution developed through DEPI, contributions to the master-data initiative, and the team’s non-production BRICKS proof of concept. Do not invent ownership, credentials or results. Keep Arabic author naming consistent. Captions, dated edition labels and anonymized project artifacts improve credibility. Standardize abbreviated metadata name suffixes later if desired.
+
+Prioritize lab verification and sources for existing pages. Use actual Search Console by page, query, country and device before claiming demand, index rate or cannibalization. Track rolling 28-day windows only after meaningful impressions. Bilingual equivalents are not duplicate targeting by themselves. If the owner requests promotion, draft a practical LinkedIn excerpt per updated guide and obtain approval before sending or publishing. No accounts, paid links, outreach or external actions were taken. [Google’s AI-search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) does not justify promises or special metadata.
+
+**Release prerequisites:** owner-approved production action; live and authentic test evidence for Google/email sign-in, commenting/moderation, timed tests, and synced practice; verification across supported browsers; no accidental GA4 payload. Coordinate BaseLayout, SiteFooter, privacy pages, shared CSS and production verifier with the separate frozen GA4 branch. No production or infrastructure changes were made.

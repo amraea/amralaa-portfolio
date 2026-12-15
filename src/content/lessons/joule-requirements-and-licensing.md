@@ -19,9 +19,9 @@ The first question a CFO asks after a demo is "what does it cost and what do we 
 - **Cloud subscription first.** SAP's pricing page says Base AI is included with an SAP cloud subscription. Most finance AI features in this course name S/4HANA Cloud Public or Private Edition.
 - **Base AI.** Joule Base (the conversational assistant) and embedded AI features are included at no extra cost, with availability varying by solution.
 - **Premium AI.** Agents that take action, plus services such as Document AI and Document Grounding. These are paid in AI Units.
-- **AI Units.** One shared currency, bought annually and pooled across Premium AI capabilities. SAP states that unused units expire after 12 months, that Base AI consumes none, and that agents consume none while not running. For SAP-delivered agents in 2026 SAP lists 0.02 AI Units per agent action. Joule Assistants carry no separate charge.
+- **AI Units.** SAP’s public pricing lists 0.02 AI Units per standard Joule Studio action and 0.05 per advanced action. These are published examples, not universal rates or a contract quote; verify classification and terms before budgeting.
 - **Tracking.** Activation and consumption are tracked in SAP for Me, where a customer can deactivate agents or features as usage approaches the purchased volume.
-- **SAP BTP.** Building your own agents is free. Running custom-built AI in production is billed on consumption through the SAP BTP Enterprise Agreement. SAP noted that custom agents in a productive Joule Studio runtime are free through the end of 2026.
+- **SAP BTP.** SAP lists a deployed Joule setup and an eligible BTP commercial model (BTPEA, CPEA, or PAYG). Check tenant entitlements and production charges. Any time-limited 2026 offer should be read against its dates and eligibility, not treated as a permanent entitlement.
 - **Roles.** An agent works inside authorizations. Use the business roles SAP delivers for each agent as documented on SAP Help for your release, and design approval so that the person who approves is not the one who prepared.
 
 ## In the system
@@ -43,9 +43,11 @@ The first question a CFO asks after a demo is "what does it cost and what do we 
 ## Practice
 
 1. Explain to a CFO in four sentences what is included and what is consumed.
-2. A pilot agent runs 2,000 tasks a month at about 10 actions per task. Using SAP's 2026 rate of 0.02 AI Units per action, how many AI Units is that per month?
+2. A pilot runs 2,000 tasks a month at 10 actions each. What would 20,000 actions consume at the published standard versus advanced example rates? (Illustration: 400 versus 1,000 AI Units, not a quote.)
 
 ## Sources
 
 - [SAP Business AI software packages and pricing, sap.com](https://www.sap.com/products/artificial-intelligence/pricing.html)
 - [AI Release Highlights Q3 2026, SAP News, October 26, 2026](https://news.sap.com/2026/10/ai-release-highlights-q3-2026/)
+
+- [SAP: Business AI pricing and Joule Studio prerequisites](https://www.sap.com/products/artificial-intelligence/pricing.html)

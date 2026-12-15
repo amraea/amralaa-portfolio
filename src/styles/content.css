@@ -63,9 +63,11 @@
 .lesson-pager small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .lesson-pager__next { text-align: end; grid-column: 2; }
 
+.lesson-contents-link { display: none; }
 @media (max-width: 900px) {
-  .lesson-layout { grid-template-columns: 1fr; }
-  .lesson-toc { position: static; order: -1; }
+  .lesson-layout { grid-template-columns: minmax(0, 1fr); }
+  .lesson-toc { position: static; scroll-margin-top: 5rem; }
+  .lesson-contents-link { display: inline-flex; align-items: center; min-height: 36px; margin-block: 8px; color: var(--blue-deep); }
 }
 @media (max-width: 560px) {
   .lesson-pager { grid-template-columns: 1fr; }
@@ -288,7 +290,7 @@
 .home-posts__all a { color: var(--accent-deep) !important; }
 
 .share__button { border-radius: 50%; }
-.share__button:hover, .share__button:focus-visible { border-color: var(--teal); background: var(--teal); }
+.share__button:hover, .share__button:focus-visible { border-color: var(--teal-deep); background: var(--teal-deep); }
 .article .prose + .tag-list + .share, .article .prose + .share { border-radius: var(--radius); }
 .tag-list li { border-radius: 999px; }
 

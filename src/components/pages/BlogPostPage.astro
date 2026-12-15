@@ -9,6 +9,7 @@ import { formatDate, isoDate } from '../../lib/publishing';
 import { readingMinutes } from '../../lib/reading';
 import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/posts';
 import { localePath, t, type Lang } from '../../i18n';
+import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import '../../styles/content.css';
 
 interface Props { post: Post; related: Post[]; lang?: Lang }
@@ -34,13 +35,16 @@ const c = isAr ? {
   bio: 'Finance professional working in SAP FI/CO support at EGPC, with a background in budgeting and financial analysis. I also teach SAP FI.',
   about: 'About me', learn: 'Learn SAP FI', keep: 'Keep reading',
 };
+const crumbs = [{ name: c.home, path: localePath(lang, '/') }, { name: c.blog, path: localePath(lang, '/blog/') }];
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: data.title,
   description: data.description,
   datePublished: isoDate(data.date),
-  dateModified: isoDate(data.updated ?? data.date),
+  ...(data.updated ? { dateModified: isoDate(data.updated) } : {}),
+  ...(data.cover ? { image: new URL(data.cover, shareUrl).href } : {}),
+  mainEntityOfPage: { '@type': 'WebPage', '@id': shareUrl },
   inLanguage: data.lang,
   author: { '@type': 'Person', name: 'Amr AlaaEldin Ahmed', url: 'https://amralaa.site/' },
 };
@@ -56,15 +60,15 @@ const structuredData = {
   lang={data.lang}
   alternates={alternates}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" set:html={jsonLd(structuredData)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, crumbs))} />
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="blog" altHref={altHref} />
     <main data-pagefind-body class="content-page page-width">
       <article class="article article--centered">
         <header class="article__header">
           <ol class="breadcrumb">
-            <li><a href={localePath(lang, '/')}>{c.home}</a></li>
-            <li><a href={localePath(lang, '/blog/')}>{c.blog}</a></li>
+            {crumbs.map(({ name, path }) => <li><a href={path}>{name}</a></li>)}
             <li>{category}</li>
           </ol>
           <h1>{data.title}</h1>
