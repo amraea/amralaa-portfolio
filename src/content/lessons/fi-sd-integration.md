@@ -61,7 +61,7 @@ In this simplified period/segment, gross profit is EGP 17,000 and gross margin a
 
 ### Try it
 
-1. Split the example: eight units shipped and billed this period, two next period. Expected first-period COGS 24,800, revenue 38,400, gross margin 13,600 EGP when both events land in period; reconcile by delivery and billing item, not cash.
+1. Split the example: eight units shipped and billed this period, two next period. Expected first-period COGS 24,800, revenue 38,400, gross profit 13,600 EGP when both events land in period; reconcile by delivery and billing item, not cash.
 2. Invoice reverses but goods are not returned. Should inventory rise? No. The billing reversal adjusts billing/accounting; inventory depends on the separate physical and posted goods movement.
 3. Which evidence proves margin by product? The reconciled posting lines with consistent period/ledger/currency and the verified market segment, not the sales order total alone.
 
