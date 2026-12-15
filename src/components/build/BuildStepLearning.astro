@@ -1,0 +1,50 @@
+---
+import data from '../../data/build-fi.json';
+import guidance from '../../data/build-fi-learning.json';
+import { stepHref, type BuildStep } from '../../lib/build';
+import type { Lang } from '../../i18n';
+
+const { step, lang } = Astro.props as { step: BuildStep; lang: Lang };
+const ar = lang === 'ar';
+type Note = { en: [string, string, string]; ar: [string, string, string] };
+const note = (guidance as Record<string, Note>)[step.id]?.[lang];
+const present = (s: string) => s && s !== '—';
+const prereq = new Set(step.prereq.match(/FI-P\d{2}-\d{3}/g) ?? []);
+const linked = data.steps.filter(s => prereq.has(s.id));
+const next = data.steps.find(s => s.prereq.match(/FI-P\d{2}-\d{3}/g)?.includes(step.id));
+const safe = ar
+  ? 'استخدم مفاتيح الحالة التدريبية المعتمدة فقط. لو لقيت مستند مرحّل أو إعدادًا مشتركًا أو نتيجة مختلفة، توقّف وراجع دليل الخطوة والمدرّب. ما تحذفش ولا تكرر الترحيل.'
+  : 'Use only approved training keys. If a posting already exists, the setting is shared, or the evidence differs, stop and check the step guidance with the instructor. Do not delete or repost.';
+---
+<section class="learning-note" data-learning-status={note ? 'tailored' : 'review-required'}>
+  <h4>{ar ? 'افهم الخطوة قبل التنفيذ' : 'Understand the step before acting'}</h4>
+  {note ? (
+    <dl class="learning-note__rows" data-keyable>
+      <div><dt>{ar ? 'ليه بنعمل الخطوة؟' : 'Why this step?'}</dt><dd>{note[0]}</dd></div>
+      <div><dt>{ar ? 'أهميتها إيه؟' : 'What depends on it?'}</dt><dd>{note[1]}</dd></div>
+      <div><dt>{ar ? 'لو اتخطّت: تتأكد إزاي؟' : 'If skipped: what should you check?'}</dt><dd>{note[2]}</dd></div>
+    </dl>
+  ) : (
+    <p>{ar ? 'الشرح الخاص بالخطوة لسه محتاج مراجعة. استخدم شروط التنفيذ والأدلة الأصلية أدناه.' : 'Step-specific teaching notes still need review. Use the original prerequisites and verification evidence below.'}</p>
+  )}
+  {(present(step.verify) || present(step.evidence)) ? (
+    <div data-keyable>
+      <p><strong>{ar ? 'الدليل المتوقع في دليل التشغيل المرجعي:' : 'Expected evidence in the reference guide:'}</strong></p>
+      {present(step.verify) && <p lang="en" dir="ltr">{step.verify}</p>}
+      {present(step.evidence) && <p lang="en" dir="ltr">{step.evidence}</p>}
+    </div>
+  ) : (
+    <p>{ar ? 'الدليل المتوقع غير محدد في المصدر. راجع المدرّب قبل تسجيل الخطوة كمكتملة.' : 'The source does not specify expected evidence. Check with the instructor before recording completion.'}</p>
+  )}
+  {present(step.errors) && <p><strong>{ar ? 'تشخيص من دليل التشغيل:' : 'Diagnostic from the reference guide:'}</strong> <bdi lang="en" dir="ltr" data-keyable>{step.errors}</bdi></p>}
+  <p><strong>{ar ? 'للرجوع الآمن:' : 'Safe recovery:'}</strong> {safe}</p>
+  {linked.length > 0 && <p class="learning-note__links"><strong>{ar ? 'خطوات مطلوبة قبلها:' : 'Prerequisite steps:'}</strong> {linked.map(s => <a href={stepHref(lang, s)} dir="ltr">{s.id}</a>)}</p>}
+  {next && <p class="learning-note__links"><strong>{ar ? 'خطوة تعتمد عليها:' : 'One dependent step:'}</strong> <a href={stepHref(lang, next)} dir="ltr">{next.id}</a></p>}
+</section>
+<style>
+  .learning-note { margin-block: 1rem; padding: .9rem; border: 1px solid #94a3b8; border-inline-start: 4px solid #0f766e; border-radius: .5rem; overflow-wrap: anywhere; }
+  .learning-note h4 { font-weight: 700; margin-block-end: .6rem; }
+  .learning-note p, .learning-note dd { margin-block-end: .5rem; }
+  .learning-note dt { font-weight: 600; }
+  .learning-note__links a { display: inline-flex; align-items: center; min-block-size: 28px; margin-inline: .25rem; text-decoration: underline; }
+</style>

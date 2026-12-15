@@ -1,6 +1,7 @@
 ---
 import { profileLabel, shotsOf, testsOf, ui, type BuildStep } from '../../lib/build';
 import type { Lang } from '../../i18n';
+import BuildStepLearning from './BuildStepLearning.astro';
 interface Props { step: BuildStep; lang?: Lang }
 const { step, lang = 'en' } = Astro.props;
 const c = ui(lang);
@@ -35,6 +36,7 @@ const liveRows: [string, string | undefined][] = live ? [
     </summary>
     <div class="build-step__body">
       {isAr && <p class="build-step__en" dir="ltr" lang="en">{step.title}</p>}
+      <BuildStepLearning step={step} lang={lang} />
       <dl class="build-fields" dir="ltr" lang="en" data-keyable>
         {rows.filter(([, v]) => show(v)).map(([label, value]) => (
           <div><dt lang={lang} dir={isAr ? 'rtl' : 'ltr'}>{label}</dt><dd>{value}</dd></div>
