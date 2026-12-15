@@ -49,3 +49,28 @@ Copying from a reference company code (in the IMG under Enterprise Structure) br
 ## Practice
 
 Create a training company code with your own key, assign it to a company, and open OBY6. Note which fields are still empty; you will fill them over the next three lessons.
+
+## Day 2 workshop: map accounting responsibility
+
+**Objectives:** Distinguish a legal accounting boundary from operational and management assignments, then read those relationships back in the training case.
+
+| Object | Teaching example | Dependency to verify |
+| --- | --- | --- |
+| Client | Authorized training client | Shared configuration must not be changed from a learner exercise. |
+| Company | Fictional NIS group | The assignment to a company is a distinct configuration decision. |
+| Company code | NIS1, separate books in EGP | Verify country, currency, operating chart and fiscal settings for this code. |
+| Plant | NP01, operating location | A plant is assigned to one company code; a company code may have several plants. |
+| Controlling area | Management-accounting boundary | Check compatibility and assignment separately. A profit center tracks responsibility; it is not another legal set of books. |
+
+Follow a maintenance invoice at NP01: EGP 2,000 debit maintenance expense and credit supplier; NIS1 identifies the books. A valid maintenance cost center assigns responsibility on the expense line; the plant does not replace the company code or cost center. This paper example omits tax and parallel valuations. Business area, functional area and segment provide different reporting views; don't make them mandatory simply because they appear in a diagram. Purchasing organization and sales area model separate process responsibilities.
+
+**End user:** Identify the correct organizational values before entering a document. **Consultant:** Compare existing configuration to the approved case design. In SAP GUI for an authorized on-premises/Private Edition training system, inspect the Enterprise Structure definition and assignment areas in the IMG without changing shared objects. Public Edition uses edition-specific configuration activities. NIS1/NP01 (1809 teaching case) must not be substituted blindly for ST00 (2023 reference evidence).
+
+**Expected evidence:** A labeled assignment map and redisplay of code/country/currency and plant-to-code assignment, with edition and client noted. **Common mistake:** creating an object but never assigning it. **If skipped:** A valid existing assignment needs no recreation; if missing, the intended process or reporting scope may not be supported.
+
+**Check yourself:** Do two plants necessarily need two company codes? No, several plants can be assigned to one code. Does a profit center create statutory books? No, that is a company-code function.
+
+**Recap:** Definition creates the object; assignment connects it to a process or accounting boundary.
+
+- [P01: enterprise structure](/build/fi/p01/)
+- [SAP Learning: Customizing Core Settings](https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana)

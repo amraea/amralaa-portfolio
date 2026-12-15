@@ -1,0 +1,20 @@
+01	D	ERP, S/4HANA and the accounting cycle	ERP وS/4HANA والدورة المحاسبية	what-is-sap-fi,navigating-s4hana,accounting-refresher	00
+02	D	Enterprise structure and ownership of books	الهيكل التنظيمي وملكية الدفاتر	fi-enterprise-structure	01,05,17
+03	D	Global controls and posting eligibility	الإعدادات العامة وشروط الترحيل	fiscal-year-and-posting-periods,currencies-and-exchange-rates,ledgers-and-universal-journal,document-types-and-number-ranges,posting-keys,field-status,tolerance-groups,reversals	02,03
+04	X	G/L master data and design	تصميم الأستاذ العام وبياناته الرئيسية	chart-of-accounts,gl-account-groups,creating-gl-accounts,reconciliation-and-open-items,document-splitting	04,05,06
+05	R	Week 1 review: design and posting checks	مراجعة الأسبوع الأول: التصميم وفحوص الترحيل	fi-enterprise-structure,fiscal-year-and-posting-periods,creating-gl-accounts	00,01,02,03,04,05,06
+06	X	G/L transactions and clearing	معاملات الأستاذ العام والتسوية	first-journal-entry,park-and-post,reversals,recurring-entries,reconciliation-and-open-items	08,19,20
+07	X	Tax concepts and configuration boundaries	مفاهيم الضرائب وحدود الإعداد		07
+08	P	Business Partner and CVI	شريك الأعمال وتكامل العملاء والموردين	business-partner	09,10
+09	P	Accounts payable and payment scenarios	الحسابات الدائنة وسيناريوهات السداد	vendor-invoices,outgoing-payments,vendor-down-payments	09,12
+10	R	Week 2 review: tax, BP and AP	مراجعة الأسبوع الثاني: الضرائب وشركاء الأعمال والدائنون	business-partner,vendor-invoices,outgoing-payments	07,09,10,11,12
+11	X	Accounts receivable, receipts and dunning	الحسابات المدينة والتحصيل والمطالبات	customer-invoices,incoming-payments,dunning	09,10,13
+12	P	Banking, payments and statements	البنوك والمدفوعات وكشوف الحساب	house-banks,outgoing-payments,bank-statements	11,14
+13	X	Treasury and cash boundaries	الخزينة والحدود الفاصلة لإدارة النقدية		11,14
+14	X	Investment concepts and capitalization	مفاهيم الاستثمار والرسملة	asset-accounting-setup,asset-acquisition	15,16,20
+15	R	Week 3 review: cash and capital	مراجعة الأسبوع الثالث: النقدية ورأس المال	customer-invoices,bank-statements,asset-acquisition	13,14,15,16
+16	X	FI–MM and GR/IR	تكامل FI–MM وتسوية الاستلام والفواتير		17,18
+17	X	FI–SD: order-to-cash accounting	تكامل FI–SD: المحاسبة من الطلب إلى التحصيل	customer-invoices,incoming-payments	
+18	P	Asset Accounting and valuation	محاسبة الأصول والتقييم	asset-accounting-setup,asset-acquisition,depreciation-and-asset-year-end	15,16,19
+19	P	Closing and reporting	الإقفال والتقارير	month-end-close,year-end-close,depreciation-and-asset-year-end	19,20
+20	R	Integrated case, evidence and handover	حالة متكاملة وأدلة التحقق والتسليم	first-journal-entry,month-end-close,year-end-close	20

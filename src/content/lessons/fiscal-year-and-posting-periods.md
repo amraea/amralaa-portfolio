@@ -49,3 +49,27 @@ Every posting gets a fiscal year and a period from its posting date. If the peri
 ## Practice
 
 Assign K4 to your company code, create a posting period variant, and open the current month only. Try a posting dated next month later in the course and read the error.
+
+## Day 3 workshop: predict whether a journal can post
+
+**Objectives:** Map a posting date to a period and separately test whether that period is permitted. Diagnose document and field controls without opening a shared period.
+
+| Gate | What to inspect | Typical reason to stop |
+| --- | --- | --- |
+| Fiscal calendar | Fiscal-year variant and posting date | A noncalendar fiscal year does not map calendar month numbers directly to periods. |
+| Period control | Assigned posting-period variant, relevant account range/type and authorization | The mapped period can exist but be closed to this posting. |
+| Document controls | Document type/range, posting key and G/L field status | Numbering rules, a missing required assignment, or an incompatible field can prevent posting. |
+| Further controls | Ledger, currency rules, applicable tolerances and CO periods | FI period eligibility alone does not guarantee that other checks pass. |
+
+Illustration: NIS1 has a calendar fiscal year. A March supplier invoice entered April 2, with posting date March 31, maps to March even though its entry date is in April. If March is closed for the relevant accounts, escalate; do not change the posting date or open a shared period merely to get through the exercise. When approved and supported, the illustrative EGP 2,000 rent invoice debits expense and credits supplier. A document date records the underlying document date; an entry date records input; neither replaces the posting date in the mapping. Special closing periods are additional controls, not extra calendar months.
+
+**End user:** Confirm dates and holds with the closing owner. **Consultant:** Inspect assigned variants and settings in display mode. The lesson's classic GUI transaction examples apply only to enabled on-premises/Private Edition training environments; Public Edition uses its own activities/apps. Keep FI and CO period checks distinct and verify tolerance scopes and reversal policy with the owner.
+
+**Evidence:** Show the mapped period, relevant opening interval and account applicability and record the prerequisite settings. **Common mistake:** editing the calendar when the problem is open-period authorization. **If skipped:** A correct mapping may still be used, but there is no evidence the posting entered the intended period.
+
+**Check yourself:** Can March exist but reject the entry? Yes, the FYV maps it; posting-period control governs whether it is open. Will changing the invoice date alone move the posting to April? No, the posting date controls the mapping in this example.
+
+**Recap:** Map first, then check permission, then validate document and account rules.
+
+- [P02: fiscal settings](/build/fi/p02/) and [P03: document settings](/build/fi/p03/)
+- [SAP Learning: Basic G/L settings](https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/checking-the-basic-settings-in-general-ledger-g-l-accounting)

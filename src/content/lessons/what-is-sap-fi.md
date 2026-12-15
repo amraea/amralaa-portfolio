@@ -44,3 +44,28 @@ Most beginner confusion disappears once you ask, for any screen, "which of the t
 ## Practice
 
 Write down three business events from any company you know (a purchase, a sale, a salary payment). For each one, write the journal entry on paper and name the SAP module that would create it.
+
+## Day 1 workshop: follow a transaction through the business
+
+**Objectives:** Explain why one business event can affect several teams, distinguish operational and accounting documents, and independently check whether a proposed journal balances.
+
+An ERP links process documents and shared master data. Finance still validates company code, dates, account assignments and amounts; integration does not make an incorrect supplier, account or date correct. ECC and S/4HANA are different software generations. SAP GUI and SAP Fiori are ways of working with the system; available apps and transactions depend on edition, release and authorization.
+
+| Business lane | Events in simplified order | Accounting checkpoint |
+| --- | --- | --- |
+| Procure to pay (P2P) | Purchase order → goods receipt → supplier invoice → payment | A purchase order normally creates no FI journal. In a valued stock example goods receipt debits inventory and credits GR/IR; the matching invoice clears the GR/IR side and creates a supplier payable. |
+| Order to cash (O2C) | Sales order → delivery and goods issue → billing → receipt | Goods issue and billing may generate different entries. Billing creates a receivable in the simplified example; receipt settles it only when the relevant open items are matched. |
+| Record to report (R2R) | Record → reconcile → adjust → report | Compare trial balance and source evidence. Accruals and depreciation are distinct from bank settlement. |
+
+In the fictional NIS1 case, rent of EGP 100,000 incurs a liability before payment. Debit rent expense 100,000 and credit the supplier 100,000, ignoring tax and currency differences. The approved Administration cost center identifies who consumed the expense; it is not a second FI expense. In S/4HANA the Universal Journal integrates relevant actual line items; it does not eliminate bank or subledger controls. Use the supplier account and configured reconciliation mechanism, not a manual duplicate line to the reconciliation account.
+
+**End user:** Compare process evidence and explain the expected entry before posting. **Consultant:** Check legal company, ledger/currency, account and cost center validity and period controls; do not alter shared configuration. **Training prerequisites:** Approved environment, login, permissions, and known edition/release. For day 1 use the display/readiness checks only; no transaction code or posting is mandatory.
+
+**Expected evidence:** A balanced mock entry, process-event label and source document; list two dimensions used by the expense. **If skipped:** Reasoning about which event should generate which journal becomes unreliable, but no system configuration changes.
+
+**Check yourself:** An approved purchase order is not enough to book an invoice. Why? Because it establishes a purchasing commitment, not the supplier liability in this scenario. Does recording the cost center double the expense? No: it classifies the same cost for management reporting.
+
+**Recap:** Process events explain why an entry exists; FI dimensions explain where it is reported.
+
+- [P00: readiness](/build/fi/p00/)
+- [SAP Learning: Integrated General Ledger](https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/understanding-the-general-ledger-in-the-context-of-integrated-business-processes_c9463129-6cb7-4a7b-b592-81841ed1cc97)
