@@ -42,16 +42,23 @@ for(const [i,[slug,concept,altAr,draw]] of tx.entries()){
  const src=source+'/'+slug+'.svg', png=join(scratch,ix+'.png');
  writeFileSync(src,svg+'\n');
  run('inkscape',[src,'--export-filename='+png],{stdio:'pipe'});
+ const outputs=['.jpg','.webp','-1200.webp'].map(suffix=>dir+'/v12/'+slug+'-cover'+suffix);
+ const definitions=[['JPEG fallback / OG / JSON-LD',1200,630,86],['768w WebP card',768,403,82],['1200w WebP article and card',1200,630,84]];
+ mkdirSync(dir+'/v12',{recursive:true});
+ for(const [n,[,w,h,q]] of definitions.entries()){
+  run('convert',[png,'-strip','-resize',w+'x'+h+'!','-quality',String(q),outputs[n]]);
+ }
  for(const ar of [false,true]){
-  const b=(ar?'ar-':'')+slug+'-cover', jpeg=dir+'/'+b+'.jpg', tile=dir+'/tiles/'+b+'.webp', full=dir+'/tiles/'+b+'-1200.webp';
-  const md='src/content/blog/'+(ar?'ar/':'')+slug+'.md', j='/'+jpeg.slice(7);
+  const b=(ar?'ar-':'')+slug+'-cover';
+  const oldNames=[dir+'/'+b+'.jpg',dir+'/tiles/'+b+'.webp',null];
+  const md='src/content/blog/'+(ar?'ar/':'')+slug+'.md';
   const before=readFileSync(md,'utf8');
   if(!/^coverAlt:.*$/m.test(before)) throw Error(md+' missing coverAlt');
   writeFileSync(md,before.replace(/^coverAlt:.*$/m,'coverAlt: '+JSON.stringify(ar?altAr:altEn)));
-  index[j]= {small:'/'+tile.slice(7),full:'/'+full.slice(7)};
-  for(const [file,role,w,h,q] of [[jpeg,'JPEG fallback / OG / JSON-LD',1200,630,86],[tile,'768w WebP card',768,403,82],[full,'1200w WebP article and card',1200,630,84]]){
-   let old;try{old=run('git',['show','3f5028a64656c34a9809dfb5e9e59dbd39a026db:'+file],{stdio:['ignore','pipe','ignore']})}catch(e){if(!file.endsWith('-1200.webp')) throw e}
-   run('convert',[png,'-strip','-resize',w+'x'+h+'!','-quality',String(q),file]);
+  index['/'+oldNames[0].slice(7)]= {small:'/'+outputs[1].slice(7),full:'/'+outputs[2].slice(7),jpeg:'/'+outputs[0].slice(7)};
+  for(const [n,[role,w,h]] of definitions.entries()){
+   const file=outputs[n];
+   const old=oldNames[n] ? readFileSync(oldNames[n]) : null;
    const after=readFileSync(file), size=run('identify',['-format','%wx%h',file],{encoding:'utf8'});
    if(size!==w+'x'+h||after.length>180*1024) throw Error(file+' invalid asset '+size);
    rows.push(csv([(ar?'/ar':'')+'/blog/'+slug+'/',slug,concept,'Distinct technical vector composition; shared neutral art with localized alt',role,file,old?.length??0,after.length,old?digest(old):'',digest(after),altEn,altAr,'Original repository-authored SVG; no external assets',size+'; decoded; byte budget passed']));
@@ -61,4 +68,3 @@ for(const [i,[slug,concept,altAr,draw]] of tx.entries()){
 writeFileSync('src/lib/blog-tiles.json',JSON.stringify(index,null,2)+'\n');
 writeFileSync(docs,rows.join('\n')+'\n');
 } finally { rmSync(scratch,{recursive:true,force:true}); }
-
