@@ -1,7 +1,10 @@
 ---
 title: "SAP Cash and Treasury Assistant: cash positioning with agents"
-description: "What SAP's Cash and Treasury Assistant and its agents do for daily cash positioning and bank transfers, and what treasury teams should prepare."
+description: >-
+  What SAP's Cash and Treasury Assistant and its agents do for daily cash
+  positioning and bank transfers, and what treasury teams should prepare.
 date: 2026-12-16
+updated: 2026-12-16
 category: S/4HANA Finance
 tags:
   - SAP Business AI
@@ -9,9 +12,10 @@ tags:
   - Treasury
   - Cash management
 lang: en
+cover: /images/blog/d54ab446-4400-42f1-b377-bd040e57e741.png
+coverAlt: "SAP Cash and Treasury Assistant "
 draft: true
 ---
-
 Daily cash positioning is repetitive: collect balances, add expected flows, decide which account funds which. SAP's Cash and Treasury Assistant is aimed at that routine.
 
 ## From Cash Management Agent to assistant
