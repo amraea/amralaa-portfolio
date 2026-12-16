@@ -9,7 +9,7 @@ tags:
   - Accounts receivable
   - Dispute management
 lang: en
-draft: true
+draft: false
 ---
 
 Disputed invoices are one of the slowest parts of collections. SAP's Accounts Receivable Assistant targets that work with agents.

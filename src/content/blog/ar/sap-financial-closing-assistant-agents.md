@@ -9,7 +9,7 @@ tags:
   - Period-end close
   - Joule
 lang: ar
-draft: true
+draft: false
 ---
 
 تذكر ملخصات إصدارات الذكاء الاصطناعي من SAP للربع الثالث 2026 أن Financial Closing Assistant متاح بشكل عام، ويُطرح على مراحل. وهو ليس ميزة واحدة، بل منسق لعدة وكلاء يعملون على إقفال نهاية الفترة.

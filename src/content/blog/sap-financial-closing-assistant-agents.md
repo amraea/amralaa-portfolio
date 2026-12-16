@@ -9,7 +9,7 @@ tags:
   - Period-end close
   - Joule
 lang: en
-draft: true
+draft: false
 ---
 
 SAP's Q3 2026 AI release highlights list the Financial Closing Assistant as being in general availability, rolled out in phases. It is not one feature but a coordinator for several agents that work on the period-end close.

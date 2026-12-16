@@ -9,7 +9,7 @@ tags:
   - Treasury
   - Cash management
 lang: ar
-draft: true
+draft: false
 ---
 
 تحديد المركز النقدي اليومي عمل متكرر: جمع الأرصدة، وإضافة التدفقات المتوقعة، وتحديد أي حساب يموّل أي حساب. ويستهدف Cash and Treasury Assistant من SAP هذا الروتين.
