@@ -30,6 +30,9 @@ const seoDescription = course.id === 'sap-joule-ai'
     ? 'تعرّف على SAP Joule للمالية: قدرات الوكلاء وحالة إتاحتها، ووحدات الذكاء الاصطناعي، وJoule Studio، والحوكمة ودور الاستشاري.'
     : 'Learn SAP Joule for Finance: agent capabilities and release status, AI Units, Joule Studio, governance and the consultant’s role.'
   : data.description;
+const isFiLibrary = ['sap-fi-foundations', 'sap-fi-subledgers-and-closing'].includes(course.id);
+const partLabel = isFiLibrary ? `${isAr ? 'مكتبة دروس FI · الجزء' : 'FI lesson library · Part'} ${part}` : (isAr ? 'كورس منفصل' : 'Separate course');
+const fiCourseHref = localePath(lang, '/learn/fi-study-path/');
 const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseInt(value, 10) || 0) : value);
 ---
 
@@ -38,8 +41,8 @@ const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseI
     <SiteHeader lang={lang} current="learn" altHref={courseHref(isAr ? 'en' : 'ar', course.id)} />
     <main data-pagefind-body>
       <PageHero
-        crumbs={[{ href: localePath(lang, '/'), label: c.home }, { href: localePath(lang, '/learn/'), label: c.learn }, { label: `${c.part} ${part}` }]}
-        eyebrow={`${c.part} ${part} · ${levels[data.level]}`}
+        crumbs={[{ href: localePath(lang, '/'), label: c.home }, { href: localePath(lang, '/learn/'), label: c.learn }, { label: isFiLibrary ? `${c.part} ${part}` : data.title }]}
+        eyebrow={`${partLabel} · ${levels[data.level]}`}
         title={data.title}
         lead={data.description}
         stats={[
@@ -55,6 +58,12 @@ const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseI
       </PageHero>
 
       <div class="content-page page-width">
+        {isFiLibrary && (
+          <p class="fi-course-banner">
+            <span>{isAr ? <>الدروس دي جزء من <strong>كورس SAP FI المتكامل في 20 يومًا</strong>، ومرتبة هناك يوم بيوم مع ورش التطبيق.</> : <>These lessons are part of the <strong>integrated 20-day SAP FI course</strong>, arranged there day by day with hands-on workshops.</>}</span>
+            <a href={fiCourseHref}>{isAr ? 'افتح كورس الـ 20 يوم' : 'Open the 20-day course'} <span aria-hidden="true">{c.arrow}</span></a>
+          </p>
+        )}
         {learningArt[course.id] && <LearningArt src={learningArt[course.id]} />}
         <ol class="module-list">
           {modules.map((module, index) => (
@@ -78,7 +87,7 @@ const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseI
             </li>
           ))}
         </ol>
-        {nextCourse && (
+        {nextCourse && (!isFiLibrary || nextCourse.id.startsWith("sap-fi-")) && (
           <p class="course-next">{c.next} <a href={courseHref(lang, nextCourse.id)}>{nextCourse.data.title}</a>.</p>
         )}
       </div>

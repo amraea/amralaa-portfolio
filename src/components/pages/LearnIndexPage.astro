@@ -8,6 +8,7 @@ import SiteFooter from '../SiteFooter.astro';
 import PageHero from '../PageHero.astro';
 import { courseHref, groupModules, lessonHref, lessonNumbers, levelLabel, levelLabelAr, loadCourses, totalMinutes } from '../../lib/courses';
 import { arCount, t, type Lang } from '../../i18n';
+import { pathTotals, days as fiDays, weeks as fiWeeks } from '../../lib/fi-path';
 import '../../styles/content.css';
 
 interface Props { lang?: Lang }
@@ -16,17 +17,27 @@ const isAr = lang === 'ar';
 const text = t(lang);
 const levels = isAr ? levelLabelAr : levelLabel;
 const courses = await loadCourses(lang);
-const allLessons = courses.flatMap(({ lessons }) => lessons);
-const moduleCount = courses.reduce((sum, { lessons }) => sum + groupModules(lessons).length, 0);
-const first = courses[0];
-const firstLesson = first?.lessons[0];
+const FI_LIBRARY = ['sap-fi-foundations', 'sap-fi-subledgers-and-closing'];
+const fiCourses = courses.filter(({ course }) => FI_LIBRARY.includes(course.id));
+const otherCourses = courses.filter(({ course }) => !FI_LIBRARY.includes(course.id));
+const otherLessons = otherCourses.flatMap(({ lessons }) => lessons);
+const fi = pathTotals();
+const fiHref = isAr ? '/ar/learn/fi-study-path/' : '/learn/fi-study-path/';
+const hours = (n: number) => (isAr ? `${n} ساعة` : `${n} h`);
 const c = isAr ? {
   title: 'كورسات SAP FICO مجانية بالعربي | عمرو علاء الدين أحمد',
   description: 'كورسات مجانية خطوة بخطوة لـ SAP FI وCO على S/4HANA وSAP Joule: الهيكل التنظيمي، ودفتر الأستاذ العام، والدائنون، والمدينون، والبنوك، والأصول، والإقفال، ومحاسبة التكاليف، ووكلاء الذكاء الاصطناعي.',
   eyebrow: 'الكورسات', heading: 'SAP FICO على S/4HANA خطوة بخطوة',
   lead: 'كورسات مجانية بلغة بسيطة. كل درس يشرح لماذا يهم الإعداد، وماذا تفعل في النظام، والأخطاء التي تتجنبها، وتمرينًا قصيرًا.',
   courses: (n: number) => (n === 1 ? 'كورس' : 'كورسات'), modules: 'وحدات', lessons: 'دروس', reading: 'وقت الدراسة التقديري',
-  start: 'ابدأ بالدرس 1.1', seeIndex: 'شاهد الفهرس كاملًا', arrow: '←',
+  start: 'ابدأ كورس SAP FI', seeIndex: 'شاهد كل الكورسات', arrow: '←',
+  fiDays: 'يومًا في كورس SAP FI', fiHours: 'كورس FI: دراسة وتطبيق ومراجعة', otherReading: 'وقت قراءة كورسي CO وJoule',
+  featEyebrow: 'الكورس الأساسي · 20 يومًا', featTitle: 'المحاسبة المالية في SAP S/4HANA: من إجراءات الأعمال إلى الإعداد',
+  featBody: 'كورس واحد في أربعة أسابيع يجمع دروس SAP FI وورش التطبيق اليومية: الهيكل التنظيمي، والأستاذ العام، والضرائب، والموردون، والعملاء، والبنوك، والأصول، والتكامل، والإقفال.',
+  featWeeks: 'أسابيع', featStudy: 'دراسة', featPractice: 'تطبيق عملي', featReview: 'مراجعة',
+  featStart: 'ابدأ الكورس', featLibrary: 'مكتبة الدروس',
+  libTitle: 'مكتبة دروس كورس SAP FI', libBody: 'دي الدروس الأصلية اللي كورس الـ 20 يوم بيرتبها يوم بيوم. لو بتراجع موضوع معين، ادخل على الدرس مباشرة.',
+  libLabel: 'مكتبة دروس FI', otherTitle: 'كورسات منفصلة', otherLabel: 'كورس منفصل',
   howTitle: 'كيف تستخدم هذا الكورس',
   steps: [['التزم بالترتيب.', 'كل درس يبني على الذي قبله، من الكود الخاص بالشركة حتى الإقفال السنوي.'], ['تدرّب على نظام تجريبي.', 'كل درس ينتهي بتمرين قصير تقدر تعمله على نظام تدريب.'], ['احتفظ بالـ T-codes.', 'أكواد المعاملات الخاصة بكل درس مكتوبة في أوله للرجوع السريع.']],
   empty: 'أول الدروس في الطريق.', part: 'الجزء', module: 'الوحدة', modulesWord: 'وحدات', lessonsWord: 'دروس', draft: 'مسودة', english: 'بالإنجليزية',
@@ -36,17 +47,26 @@ const c = isAr ? {
   eyebrow: 'Courses', heading: 'SAP FICO on S/4HANA, step by step',
   lead: 'Free courses in plain language. Each lesson explains why a setting matters, what to do in the system, the mistakes to avoid and a short exercise.',
   courses: (n: number) => (n === 1 ? 'Course' : 'Courses'), modules: 'Modules', lessons: 'Lessons', reading: 'Estimated study time',
-  start: 'Start with lesson 1.1', seeIndex: 'See the full index', arrow: '→',
+  start: 'Start the SAP FI course', seeIndex: 'See all courses', arrow: '→',
+  fiDays: 'days in the SAP FI course', fiHours: 'FI course: study, practice, review', otherReading: 'CO and Joule reading time',
+  featEyebrow: 'Main course · 20 days', featTitle: 'SAP S/4HANA Financial Accounting: From Business Process to Configuration',
+  featBody: 'One four-week course that brings the SAP FI lessons and the daily hands-on workshops together: enterprise structure, general ledger, tax, payables, receivables, bank, assets, integration and close.',
+  featWeeks: 'weeks', featStudy: 'study', featPractice: 'hands-on practice', featReview: 'review',
+  featStart: 'Start the course', featLibrary: 'Lesson library',
+  libTitle: 'SAP FI course lesson library', libBody: 'These are the original lessons that the 20-day course arranges day by day. To review one topic, open its lesson directly.',
+  libLabel: 'FI lesson library', otherTitle: 'Separate courses', otherLabel: 'Separate course',
   howTitle: 'How to use this course',
   steps: [['Follow the order.', 'Each lesson builds on the one before it, from company code to year-end close.'], ['Practice in a sandbox.', 'Every lesson ends with a short exercise you can do in a training client.'], ['Keep the T-codes.', 'The transaction codes for each lesson are listed at the top for quick reference.']],
   empty: 'The first lessons are on their way.', part: 'Part', module: 'Module', modulesWord: 'modules', lessonsWord: 'lessons', draft: 'Draft', english: 'In English',
 };
-const stats = courses.length > 0 ? [
-  { value: String(courses.length), label: c.courses(courses.length) },
-  { value: String(moduleCount), label: c.modules },
-  { value: String(allLessons.length), label: c.lessons },
-  { value: text.minutes(totalMinutes(allLessons)), label: c.reading },
-] : [];
+// Courses = the integrated FI course plus each separate course (CO, Joule). The FI
+// lesson library is part of the FI course, so its reading time is not shown as a course length.
+const stats = [
+  { value: String(1 + otherCourses.length), label: c.courses(1 + otherCourses.length) },
+  { value: String(fiDays.length), label: c.fiDays },
+  { value: hours(fi.all), label: c.fiHours },
+  ...(otherLessons.length ? [{ value: text.minutes(totalMinutes(otherLessons)), label: c.otherReading }] : []),
+];
 ---
 
 <BaseLayout title={c.title} description={c.description} lang={lang} alternates={{ en: '/learn/', ar: '/ar/learn/' }}>
@@ -54,15 +74,32 @@ const stats = courses.length > 0 ? [
     <SiteHeader lang={lang} current="learn" altHref={isAr ? '/learn/' : '/ar/learn/'} />
     <main data-pagefind-body>
       <PageHero eyebrow={c.eyebrow} title={c.heading} lead={c.lead} stats={stats}>
-        {firstLesson && (
-          <div class="page-hero__actions">
-            <a class="button button--blue" href={lessonHref(first.course.id, firstLesson)}>{c.start} <span aria-hidden="true">{c.arrow}</span></a>
-            <a class="button button--outline-light" href="#curriculum">{c.seeIndex}</a>
-          </div>
-        )}
+        <div class="page-hero__actions">
+          <a class="button button--blue" href={fiHref}>{c.start} <span aria-hidden="true">{c.arrow}</span></a>
+          <a class="button button--outline-light" href="#curriculum">{c.seeIndex}</a>
+        </div>
       </PageHero>
-      <div class="page-width"><LearningArt src={learningArt["learn-hub"]} /></div>
-    <p class="page-width"><a href={isAr ? '/ar/learn/fi-study-path/' : '/learn/fi-study-path/'}>{isAr ? 'مسار المحاسبة المالية من إجراءات الأعمال إلى الإعداد' : 'Financial Accounting study path: from process to configuration'}</a></p>
+      <section class="page-width fi-feature-wrap" aria-labelledby="fi-feature-title">
+        <div class="fi-feature">
+          <a href={fiHref} tabindex="-1" aria-hidden="true"><LearningArt src={learningArt["fi-study-path"]} priority /></a>
+          <div>
+            <p class="eyebrow">{c.featEyebrow}</p>
+            <h2 id="fi-feature-title"><a href={fiHref}>{c.featTitle}</a></h2>
+            <p>{c.featBody}</p>
+            <ul class="fi-feature__facts">
+              <li>{fiDays.length} {isAr ? 'يومًا' : 'days'}</li>
+              <li>{fiWeeks.length} {c.featWeeks}</li>
+              <li>{hours(fi.study)} {c.featStudy}</li>
+              <li>{hours(fi.practice)} {c.featPractice}</li>
+              <li>{hours(fi.review)} {c.featReview}</li>
+            </ul>
+            <div class="fi-feature__actions">
+              <a class="button button--teal" href={fiHref}>{c.featStart} <span aria-hidden="true">{c.arrow}</span></a>
+              <a class="button button--outline" href="#fi-library">{c.featLibrary}</a>
+            </div>
+          </div>
+        </div>
+      </section>
       <aside class="page-width build-callout">
         <p class="eyebrow">{isAr ? 'تطبيق عملي' : 'Practice'}</p>
         <p class="build-callout__title">{isAr ? 'جاهز تطبّق؟ ابنِ شركة كاملة على SAP خطوة بخطوة، والموقع يتابع تقدمك.' : 'Ready to practise? Build a full company in SAP step by step, and the site tracks your progress.'}</p>
@@ -81,13 +118,16 @@ const stats = courses.length > 0 ? [
           <p class="content-empty">{c.empty}</p>
         ) : (
           <div id="curriculum" class="curriculum">
-            {courses.map(({ course, lessons }, courseIndex) => {
+            {[{ id: 'fi-library', title: c.libTitle, body: c.libBody, label: c.libLabel, list: fiCourses }, { id: 'separate-courses', title: c.otherTitle, body: '', label: c.otherLabel, list: otherCourses }].filter((g) => g.list.length).map((group) => (
+            <div id={group.id} class="curriculum-group">
+            <header class="curriculum-group__header"><h2>{group.title}</h2>{group.body && <p>{group.body}</p>}</header>
+            {group.list.map(({ course, lessons }, courseIndex) => {
               const modules = groupModules(lessons);
               const numbers = lessonNumbers(modules);
               return (
                 <section class="curriculum-part" aria-labelledby={`part-${course.id}`}>
                   <header class="curriculum-part__header">
-                    <p class="curriculum-part__label">{c.part} {courseIndex + 1} · {levels[course.data.level]}</p>
+                    <p class="curriculum-part__label">{group.label}{group.id === 'fi-library' && <> · {c.part} {courseIndex + 1}</>} · {levels[course.data.level]}</p>
                     <h2 id={`part-${course.id}`}><a href={courseHref(lang, course.id)}>{course.data.title}</a></h2>
                     <p>{course.data.description}</p>
                     <p class="post-meta">
@@ -118,6 +158,8 @@ const stats = courses.length > 0 ? [
                 </section>
               );
             })}
+            </div>
+            ))}
           </div>
         )}
       </div>

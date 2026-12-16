@@ -2,26 +2,62 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import FiPathProgress from '../FiPathProgress.astro';
 import '../../styles/content.css';
-import { days, workshop, type Locale } from '../../lib/fi-path';
+import { days, weeks, workshop, dayHref, type Locale } from '../../lib/fi-path';
 const {lang, n} = Astro.props as {lang: Locale; n: string};
 const ar = lang==='ar';
+const pick = ar ? 1 : 0;
 const base = ar?'/ar':'';
-const day = days.find(d => d.n===n)!;
+const index = days.findIndex(d => d.n===n);
+const day = days[index];
+const prev = days[index - 1];
+const next = days[index + 1];
+const week = weeks[Math.floor(index / 5)];
 const {Content} = workshop(lang,n)!;
-const title = `${ar?'ورشة SAP FI | اليوم':'SAP FI workshop | Day'} ${day.n}: ${day.title[ar?1:0]}`;
+const title = `${ar?'ورشة SAP FI | اليوم':'SAP FI workshop | Day'} ${day.n}: ${day.title[pick]}`;
 const href = `/learn/fi-study-path/${day.n}/`;
+const h = (v: number) => (ar ? `${v} ساعة` : `${v} h`);
+const L = ar ? {
+  home: 'الرئيسية', learn: 'الكورسات', course: 'كورس SAP FI', day: 'اليوم', week: 'الأسبوع',
+  study: 'دراسة', practice: 'تطبيق', review: 'مراجعة', back: 'ارجع لخطة الكورس', lessons: 'دروس اليوم',
+  done: 'علّم اليوم إنه خلص', doneOn: 'خلص ✓', prev: 'اليوم السابق', next: 'اليوم التالي',
+} : {
+  home: 'Home', learn: 'Courses', course: 'SAP FI course', day: 'Day', week: 'Week',
+  study: 'Study', practice: 'Practice', review: 'Review', back: 'Back to the course plan', lessons: 'Lessons for the day',
+  done: 'Mark day as done', doneOn: 'Done ✓', prev: 'Previous day', next: 'Next day',
+};
 ---
-<BaseLayout title={title} description={day.title[ar?1:0]} lang={lang} alternates={{en:href,ar:'/ar'+href}}>
-  <SiteHeader lang={lang} current="learn" altHref={ar?href:'/ar'+href} />
-  <main class="page-width content-page" data-pagefind-body>
-    <article class="article"><div class="prose fi-workshop">
-      <p><a href={`${base}/learn/fi-study-path/#day-${day.n}`}>{ar?'ارجع لترتيب المسار':'Back to the study path'}</a></p>
-      <h1>{title}</h1>
-      <Content />
-    </div></article>
-  </main>
-  <SiteFooter lang={lang} />
+<BaseLayout title={title} description={day.title[pick]} lang={lang} alternates={{en:href,ar:'/ar'+href}}>
+  <div class="site-shell">
+    <SiteHeader lang={lang} current="learn" altHref={ar?href:'/ar'+href} />
+    <main data-pagefind-body>
+      <PageHero
+        crumbs={[{ href: `${base}/`, label: L.home }, { href: `${base}/learn/`, label: L.learn }, { href: `${base}/learn/fi-study-path/`, label: L.course }, { label: `${L.day} ${day.n}` }]}
+        eyebrow={`${L.week} ${week.n} · ${week.title[pick]}`}
+        title={title}
+        stats={[{ value: h(day.hours[0]), label: L.study }, { value: h(day.hours[1]), label: L.practice }, { value: h(day.hours[2]), label: L.review }]}
+      />
+      <div class="page-width content-page">
+        <article class="article"><div class="prose fi-workshop">
+          <p class="fi-course-banner"><a href={`${base}/learn/fi-study-path/#day-${day.n}`}>{L.back}</a>
+            {day.links.length > 0 && <span>{L.lessons}: {day.links.map(([slug, en, arabic], i) => <>{i > 0 && ' · '}<a href={`${base}/learn/${slug}/`}>{ar ? arabic : en}</a></>)}</span>}
+          </p>
+          <Content />
+          <div class="fi-workshop-done" data-fi-day={day.n} data-href={dayHref(lang, day)}>
+            <button type="button" class="fi-day__done" data-fi-done={day.n} aria-pressed="false" data-label-off={L.done} data-label-on={L.doneOn}>{L.done}</button>
+          </div>
+          <nav class="fi-daynav" aria-label={ar ? 'التنقل بين الأيام' : 'Day navigation'}>
+            {prev && <a href={dayHref(lang, prev)}><span>{L.prev} · {prev.n}</span>{prev.title[pick]}</a>}
+            {next && <a class="fi-daynav__next" href={dayHref(lang, next)}><span>{L.next} · {next.n}</span>{next.title[pick]}</a>}
+          </nav>
+        </div></article>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+  <FiPathProgress />
 </BaseLayout>
 
 <style>
@@ -31,4 +67,11 @@ const href = `/learn/fi-study-path/${day.n}/`;
 .fi-workshop :global(figure li){padding:.35rem .55rem;border-inline-start:.18rem solid #0f766e;overflow-wrap:anywhere;background:white;}
 .fi-workshop :global(table){font-variant-numeric:tabular-nums;}
 .fi-workshop :global(th),.fi-workshop :global(td){overflow-wrap:anywhere;}
+.fi-workshop :global(h2){font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;padding-top:.4em;border-top:1px solid var(--line);}
+.fi-workshop :global(h2:first-of-type){border-top:0;padding-top:0;margin-top:.5em;}
+.fi-workshop :global(h3){color:var(--teal-deep);}
+@media (max-width: 640px){
+  .fi-workshop :global(table){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .fi-workshop :global(th),.fi-workshop :global(td){min-width:9rem;overflow-wrap:normal;}
+}
 </style>
