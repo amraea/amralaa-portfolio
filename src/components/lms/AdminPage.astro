@@ -5,6 +5,7 @@ import SiteFooter from '../SiteFooter.astro';
 import SignInBox from './SignInBox.astro';
 import { lmsText, type LmsLang } from '../../lib/lms';
 import '../../styles/lms.css';
+import { showDrafts } from '../../lib/publishing';
 
 interface Props { lang: LmsLang }
 const { lang } = Astro.props;
@@ -44,7 +45,7 @@ const site = ar ? {
               <p class="lms-site__links">
                 <a class="button button--accent" href="https://app.pagescms.org/" target="_blank" rel="noopener">{site.open} <span aria-hidden="true">↗</span></a>
                 <a href="/comments-admin/">{site.comments}</a>
-                <a href="https://preview.amralaa.site/" target="_blank" rel="noopener">{site.preview} <span aria-hidden="true">↗</span></a>
+                {showDrafts && <a href="/" target="_blank" rel="noopener">{site.preview} <span aria-hidden="true">↗</span></a>}
               </p>
             </section>
             <div class="lms-tabs" role="tablist">
