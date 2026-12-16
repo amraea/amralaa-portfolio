@@ -18,7 +18,8 @@ const week = weeks[Math.floor(index / 5)];
 const {Content} = workshop(lang,n)!;
 const title = `${ar?'ورشة SAP FI | اليوم':'SAP FI workshop | Day'} ${day.n}: ${day.title[pick]}`;
 const href = `/learn/fi-study-path/${day.n}/`;
-const h = (v: number) => (ar ? `${v} ساعة` : `${v} h`);
+const arHours = (v: number) => (v === 1 ? 'ساعة واحدة' : v === 2 ? 'ساعتان' : v >= 3 && v <= 10 ? `${v} ساعات` : `${v} ساعة`);
+const h = (v: number) => (ar ? arHours(v) : `${v} h`);
 const L = ar ? {
   home: 'الرئيسية', learn: 'الكورسات', course: 'كورس SAP FI', day: 'اليوم', week: 'الأسبوع',
   study: 'دراسة', practice: 'تطبيق', review: 'مراجعة', back: 'ارجع لخطة الكورس', lessons: 'دروس اليوم',

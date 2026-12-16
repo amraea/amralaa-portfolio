@@ -414,7 +414,7 @@
 .fi-tone-teal { --fi-tone: #0f766e; --fi-tone-soft: #ecfdf8; }
 .fi-tone-amber { --fi-tone: #b45309; --fi-tone-soft: #fff8eb; }
 .fi-tone-violet { --fi-tone: #6d28d9; --fi-tone-soft: #f5f3ff; }
-.fi-weeknav { position: sticky; top: 0; z-index: 5; padding: 10px 0; background: color-mix(in srgb, var(--white) 92%, transparent); backdrop-filter: blur(8px); scroll-margin-top: 0; }
+.fi-weeknav { padding: 10px 0; }
 .fi-weeknav ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .fi-weeknav a { display: grid; gap: 2px; height: 100%; padding: 10px 14px; border: 1px solid var(--line); border-top: 4px solid var(--fi-tone); border-radius: 10px; color: var(--ink); background: var(--white); font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: none; }
 .fi-weeknav a span { color: var(--fi-tone); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
@@ -474,7 +474,6 @@
 }
 @media (max-width: 560px) {
   .fi-time { grid-template-columns: 1fr; }
-  .fi-weeknav { position: static; }
   .fi-weeknav a { padding: 8px 10px; font-size: 13px; }
   .fi-week { padding: 16px 14px; border-inline-start-width: 4px; }
   .fi-daynav a { max-width: 100%; flex: 1 1 100%; }
