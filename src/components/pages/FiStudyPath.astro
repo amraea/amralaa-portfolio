@@ -2,35 +2,192 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
-import { days, publicWorkshop, type Locale } from '../../lib/fi-path';
-const { lang } = Astro.props as {lang: Locale};
+import PageHero from '../PageHero.astro';
+import LearningArt from '../LearningArt.astro';
+import FiPathProgress from '../FiPathProgress.astro';
+import artIndex from '../../data/learning-art.json';
+import { days, weeks, weekDays, sumHours, pathTotals, dayHref, publicWorkshop, type Locale } from '../../lib/fi-path';
+import '../../styles/content.css';
+
+const { lang } = Astro.props as { lang: Locale };
 const ar = lang === 'ar';
 const pick = ar ? 1 : 0;
 const base = ar ? '/ar' : '';
+const art = (artIndex as Record<string, string>)['fi-study-path'];
+const total = pathTotals();
+const lessonCount = new Set(days.flatMap((d) => d.links.map(([slug]) => slug))).size;
+const workshopCount = days.filter((d) => publicWorkshop(d.n)).length;
 const title = ar ? 'المحاسبة المالية في SAP S/4HANA: من إجراءات الأعمال إلى الإعداد' : 'SAP S/4HANA Financial Accounting: From Business Process to Configuration';
 const intro = ar ? 'مسار واحد في أربعة أسابيع: من أساسيات المحاسبة والقيود لحد الإقفال وتسليم مشروع SAP FI.' : 'One four-week learning path, from accounting and postings through financial close and the SAP FI implementation handover.';
-const total = days.reduce((sum,d) => sum+d.hours.reduce((a,b)=>a+b,0),0);
+const c = ar ? {
+  home: 'الرئيسية', learn: 'الكورسات', eyebrow: 'كورس SAP FI المتكامل · 20 يومًا',
+  days: 'أيام', weeks: 'أسابيع', study: 'دراسة', practice: 'تطبيق عملي', review: 'مراجعة',
+  start: 'ابدأ اليوم 01', cont: 'كمّل من اليوم', arrow: '←', outline: 'شوف خطة الأسابيع',
+  objTitle: 'أهداف الكورس', outTitle: 'في نهاية الكورس هتقدر',
+  objectives: [
+    'تفهم كيف تتحول إجراءات الأعمال اليومية إلى قيود في SAP S/4HANA.',
+    'تعرف الهيكل التنظيمي والإعدادات العامة التي تتحكم في كل ترحيل.',
+    'تربط الأستاذ العام بالدفاتر الفرعية: الموردين والعملاء والبنوك والأصول.',
+    'تتابع تكامل FI مع MM وSD وCO حتى الإقفال والتقارير.',
+  ],
+  outcomes: [
+    'تصمم دليل حسابات ومجموعات حسابات وضوابط ترحيل لشركة واحدة.',
+    'تنفذ دورة الشراء والسداد ودورة البيع والتحصيل وتطابق البنك.',
+    'تهيئ محاسبة الأصول وتتابع الأصل من الاقتناء حتى الإهلاك والإقفال.',
+    'تقرأ قيود التكامل وتعزل سبب الخطأ قبل تغيير أي إعداد.',
+    'تجهز قائمة إقفال شهري وسنوي وملف تسليم لمشروع SAP FI.',
+  ],
+  timeTitle: 'مدة الدراسة بدقة',
+  timeBody: (s: number, p: number, r: number, a: number) => `الخطة كلها حوالي ${a} ساعة: ${s} ساعة دراسة، و${p} ساعة تطبيق عملي على نظام تدريب، و${r} ساعة مراجعة. لو يومك تقيل قسّمه على أكتر من جلسة. الأرقام دي تقدير، مش سجل حضور أو إثبات إتمام.`,
+  libNote: (l: number, w: number) => `الكورس بيجمع ${l} درسًا من دروس SAP FI الأصلية و${w} ورشة يومية في ترتيب واحد. روابط الدروس القديمة زي ما هي.`,
+  caseNote: 'NIS1 مثال شرح بإصدار 1809، بينما ST00 تطبيق مرجعي على إصدار 2023. استخدم مفاتيح بيئة التدريب المصرح بها فقط.',
+  progress: 'تقدمك في الكورس', of: 'من', doneDays: 'يوم خلص', saveLocal: 'التقدم محفوظ على الجهاز ده. سجّل الدخول من حسابي عشان تحفظه على أي جهاز.',
+  week: 'الأسبوع', day: 'اليوم', openWorkshop: 'افتح ورشة اليوم', openLesson: 'ابدأ أول درس', lessons: 'دروس اليوم', labs: 'تطبيق عملي بعد المتطلبات', markDone: 'علّم اليوم إنه خلص', marked: 'خلص ✓',
+  hoursLine: (h: [number, number, number]) => `${h[0]} دراسة · ${h[1]} تطبيق · ${h[2]} مراجعة`,
+  weekHours: (h: [number, number, number]) => `${h[0] + h[1] + h[2]} ساعة`,
+  practiceTitle: 'التطبيق العملي', practiceBody: 'كل يوم مربوط بمراحل مشروع التطبيق العملي. افتح المرحلة بعد ما تخلص دروس اليوم، والموقع بيتابع خطواتك هناك.', practiceCta: 'افتح قسم التطبيق العملي',
+} : {
+  home: 'Home', learn: 'Courses', eyebrow: 'Integrated SAP FI course · 20 days',
+  days: 'Days', weeks: 'Weeks', study: 'Study', practice: 'Hands-on practice', review: 'Review',
+  start: 'Start Day 01', cont: 'Continue with Day', arrow: '→', outline: 'See the weekly plan',
+  objTitle: 'Course objectives', outTitle: 'By the end you will be able to',
+  objectives: [
+    'Understand how everyday business processes become postings in SAP S/4HANA.',
+    'Know the enterprise structure and global settings that control every posting.',
+    'Connect the general ledger to the subledgers: payables, receivables, bank and assets.',
+    'Follow FI integration with MM, SD and CO through to close and reporting.',
+  ],
+  outcomes: [
+    'Design a chart of accounts, account groups and posting controls for one company.',
+    'Run procure-to-pay and order-to-cash cycles and reconcile the bank.',
+    'Configure Asset Accounting and follow an asset from acquisition to depreciation and close.',
+    'Read integration postings and isolate the cause of an error before changing any setting.',
+    'Prepare a month-end and year-end close checklist and an SAP FI handover file.',
+  ],
+  timeTitle: 'Accurate study time',
+  timeBody: (s: number, p: number, r: number, a: number) => `The full plan is about ${a} hours: ${s} hours of study, ${p} hours of hands-on practice in a training system and ${r} hours of review. Split heavier days into several sessions. These are estimates, not attendance or completion records.`,
+  libNote: (l: number, w: number) => `The course brings ${l} original SAP FI lessons and ${w} day workshops into one order. The original lesson links stay the same.`,
+  caseNote: 'NIS1 is the illustrative 1809 teaching case; ST00 is a separate 2023 reference lab. Use only the case keys authorized in your own practice environment.',
+  progress: 'Your course progress', of: 'of', doneDays: 'days done', saveLocal: 'Progress is saved on this device. Sign in from My account to keep it on any device.',
+  week: 'Week', day: 'Day', openWorkshop: 'Open the day workshop', openLesson: 'Start the first lesson', lessons: 'Lessons for the day', labs: 'Practice after prerequisites', markDone: 'Mark day as done', marked: 'Done ✓',
+  hoursLine: (h: [number, number, number]) => `${h[0]} study · ${h[1]} practice · ${h[2]} review`,
+  weekHours: (h: [number, number, number]) => `${h[0] + h[1] + h[2]} hours`,
+  practiceTitle: 'Hands-on practice', practiceBody: 'Every day links to phases of the practice project. Open a phase after the day’s lessons, and the site tracks your steps there.', practiceCta: 'Open the practice section',
+};
+const hourStat = (n: number) => (ar ? `${n} ساعة` : `${n} h`);
+const first = days[0];
 ---
-<BaseLayout title={title} description={intro} lang={lang} alternates={{en:'/learn/fi-study-path/', ar:'/ar/learn/fi-study-path/'}}>
-  <SiteHeader lang={lang} current="learn" altHref={ar ? '/learn/fi-study-path/' : '/ar/learn/fi-study-path/'} />
-  <main class="page-width content-page" data-pagefind-body>
-    <article class="article"><div class="prose">
-      <h1>{title}</h1><p>{intro}</p>
-      <p>{ar ? `الخطة الكاملة حوالي ${total} ساعة للدراسة والتطبيق والمراجعة، يتوزعوا على أكتر من جلسة عند الحاجة. ده تقدير، مش سجل حضور أو إثبات إتمام.` : `Budget about ${total} hours for study, lab work and review across the full path. Split heavier days into multiple sessions. These are estimates, not attendance or completion records.`}</p>
-      <p>{ar ? 'NIS1 مثال شرح بإصدار 1809، بينما ST00 تطبيق مرجعي على إصدار 2023. استخدم مفاتيح بيئة التدريب المصرح بها فقط.' : 'NIS1 is the illustrative 1809 teaching case; ST00 is a separate 2023 reference lab. Use only the case keys authorized in your own practice environment.'}</p>
-      <nav aria-label={ar?'أسابيع المنهج':'Course weeks'}><ul>{[1,2,3,4].map(n=><li><a href={'#week-'+n}>{ar?'الأسبوع':'Week'} {n}</a></li>)}</ul></nav>
-      {[1,2,3,4].map(n => <section id={'week-'+n}>
-        <h2>{ar?'الأسبوع':'Week'} {n}</h2>
-        {days.slice((n-1)*5,n*5).map(d => <section id={'day-'+d.n}>
-          <h3>{ar?'اليوم':'Day'} <bdi dir="ltr">{d.n}</bdi>: {d.title[pick]}</h3>
-          <p>{ar?`ساعات تقديرية: ${d.hours[0]} دراسة، ${d.hours[1]} تطبيق، ${d.hours[2]} مراجعة.`:`Estimated hours: ${d.hours[0]} study, ${d.hours[1]} practice, ${d.hours[2]} review.`}</p>
-          {publicWorkshop(d.n)&&<p><a href={`${base}/learn/fi-study-path/${d.n}/`}>{ar?'افتح ورشة اليوم':'Open the day workshop'}</a></p>}
-          {d.links.length>0&&<ul>{d.links.map(([slug,en,arabic])=><li><a href={`${base}/learn/${slug}/`}>{ar?arabic:en}</a></li>)}</ul>}
-          {d.labs.length>0&&<p>{ar?'التطبيق المرجعي عند استيفاء المتطلبات:':'Reference practice after prerequisites:'} {d.labs.map(id=><a class="phase-link" dir="ltr" href={`${base}/build/fi/p${id}/`}>P{id}</a>)}</p>}
-        </section>)}
-      </section>)}
-    </div></article>
-  </main>
-  <SiteFooter lang={lang} />
+<BaseLayout title={title} description={intro} lang={lang} alternates={{ en: '/learn/fi-study-path/', ar: '/ar/learn/fi-study-path/' }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="learn" altHref={ar ? '/learn/fi-study-path/' : '/ar/learn/fi-study-path/'} />
+    <main data-pagefind-body class="fi-course" data-fi-course>
+      <PageHero
+        crumbs={[{ href: `${base}/`, label: c.home }, { href: `${base}/learn/`, label: c.learn }, { label: ar ? 'كورس SAP FI' : 'SAP FI course' }]}
+        eyebrow={c.eyebrow}
+        title={title}
+        lead={intro}
+        stats={[
+          { value: String(days.length), label: c.days },
+          { value: String(weeks.length), label: c.weeks },
+          { value: hourStat(total.study), label: c.study },
+          { value: hourStat(total.practice), label: c.practice },
+          { value: hourStat(total.review), label: c.review },
+        ]}
+      >
+        <div class="page-hero__actions">
+          <a class="button button--blue" href={dayHref(lang, first)} data-fi-continue data-label-continue={c.cont}>
+            <span data-fi-continue-label>{c.start}</span> <span aria-hidden="true">{c.arrow}</span>
+          </a>
+          <a class="button button--outline-light" href="#weeks">{c.outline}</a>
+        </div>
+      </PageHero>
+
+      <div class="content-page page-width fi-course__body">
+        {art && <LearningArt src={art} priority />}
+
+        <section class="fi-course__intro" aria-label={c.objTitle}>
+          <div class="fi-panel">
+            <h2>{c.objTitle}</h2>
+            <ul class="fi-checklist">{c.objectives.map((o) => <li>{o}</li>)}</ul>
+          </div>
+          <div class="fi-panel">
+            <h2>{c.outTitle}</h2>
+            <ul class="fi-checklist fi-checklist--teal">{c.outcomes.map((o) => <li>{o}</li>)}</ul>
+          </div>
+        </section>
+
+        <section class="fi-course__meta">
+          <div class="fi-panel fi-panel--soft">
+            <h2>{c.timeTitle}</h2>
+            <dl class="fi-time">
+              <div><dt>{c.study}</dt><dd>{hourStat(total.study)}</dd></div>
+              <div><dt>{c.practice}</dt><dd>{hourStat(total.practice)}</dd></div>
+              <div><dt>{c.review}</dt><dd>{hourStat(total.review)}</dd></div>
+            </dl>
+            <p>{c.timeBody(total.study, total.practice, total.review, total.all)}</p>
+            <p>{c.libNote(lessonCount, workshopCount)}</p>
+            <p class="fi-muted">{c.caseNote}</p>
+          </div>
+          <div class="fi-panel fi-progress">
+            <h2>{c.progress}</h2>
+            <p class="fi-progress__count"><strong data-fi-progress-count>0</strong> {c.of} {days.length} <span>{c.doneDays}</span></p>
+            <div class="fi-progress__bar" role="progressbar" aria-label={c.progress} aria-valuemin="0" aria-valuemax={days.length} aria-valuenow="0" data-fi-progress-bar><span></span></div>
+            <ol class="fi-progress__weeks">
+              {weeks.map((w) => <li class={`fi-tone-${w.tone}`}><span>{c.week} {w.n}</span> <strong data-fi-week-count={w.n}>0</strong>/5</li>)}
+            </ol>
+            <p class="fi-muted">{c.saveLocal}</p>
+          </div>
+        </section>
+
+        <nav class="fi-weeknav" aria-label={ar ? 'أسابيع المنهج' : 'Course weeks'} id="weeks">
+          <ul>{weeks.map((w) => <li class={`fi-tone-${w.tone}`}><a href={`#week-${w.n}`}><span>{c.week} {w.n}</span>{w.title[pick]}</a></li>)}</ul>
+        </nav>
+
+        {weeks.map((w) => {
+          const list = weekDays(w.n);
+          const h = sumHours(list);
+          return (
+            <section id={`week-${w.n}`} class={`fi-week fi-tone-${w.tone}`} aria-labelledby={`week-${w.n}-title`}>
+              <header class="fi-week__head">
+                <p class="fi-week__label">{c.week} {w.n} · {c.weekHours(h)}</p>
+                <h2 id={`week-${w.n}-title`}>{w.title[pick]}</h2>
+                <p>{w.goal[pick]}</p>
+              </header>
+              <ol class="fi-days">
+                {list.map((d) => (
+                  <li id={`day-${d.n}`} class="fi-day" data-fi-day={d.n} data-href={dayHref(lang, d)}>
+                    <div class="fi-day__top">
+                      <span class="fi-day__num">{c.day} <bdi dir="ltr">{d.n}</bdi></span>
+                      <span class="fi-day__status" data-fi-day-status hidden>{c.marked}</span>
+                    </div>
+                    <h3>{d.title[pick]}</h3>
+                    <p class="fi-day__hours">{c.hoursLine(d.hours)}</p>
+                    <a class="fi-day__cta" href={dayHref(lang, d)}>{publicWorkshop(d.n) ? c.openWorkshop : c.openLesson} <span aria-hidden="true">{c.arrow}</span></a>
+                    {d.links.length > 0 && (
+                      <details class="fi-day__lessons">
+                        <summary>{c.lessons} ({d.links.length})</summary>
+                        <ul>{d.links.map(([slug, en, arabic]) => <li><a href={`${base}/learn/${slug}/`}>{ar ? arabic : en}</a></li>)}</ul>
+                      </details>
+                    )}
+                    {d.labs.length > 0 && (
+                      <p class="fi-day__labs"><span>{c.labs}</span> {d.labs.map((id) => <a class="fi-chip" dir="ltr" href={`${base}/build/fi/p${id}/`}>P{id}</a>)}</p>
+                    )}
+                    <button type="button" class="fi-day__done" data-fi-done={d.n} aria-pressed="false" data-label-off={c.markDone} data-label-on={c.marked}>{c.markDone}</button>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          );
+        })}
+
+        <aside class="build-callout fi-course__practice">
+          <p class="eyebrow">{c.practiceTitle}</p>
+          <p class="build-callout__title">{c.practiceBody}</p>
+          <a class="button button--teal" href={`${base}/build/`}>{c.practiceCta}</a>
+        </aside>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+  <FiPathProgress />
 </BaseLayout>
-<style>.phase-link{display:inline-block;margin-inline:.35rem;min-block-size:26px}</style>

@@ -1,7 +1,7 @@
 import type { MarkdownInstance } from 'astro';
 export type Locale = 'en' | 'ar';
 type TopicLink = [string, string, string]; // canonical course/slug, English text, Arabic text
-type Day = {
+export type Day = {
   n: string; title: [string,string]; hours: [number,number,number];
   links: TopicLink[]; labs: string[]; advanced: string;
 };
@@ -33,3 +33,25 @@ const pages = import.meta.glob<MarkdownInstance<Record<string, never>>>('../cont
 export const workshop = (locale: Locale, n: string) => pages[`../content/fi-workshops/${locale}/${n}.md`];
 export const publicWorkshop = (n: string) => !!workshop('en',n) && !!workshop('ar',n);
 export const workshopPaths = () => days.filter(d => publicWorkshop(d.n)).map(day => ({params:{day:day.n}}));
+
+/* V1.2.1: course landing data. Totals are computed from `days`, so they stay in step with the curriculum. */
+export type Week = { n: number; title: [string,string]; goal: [string,string]; tone: 'blue'|'teal'|'amber'|'violet' };
+export const weeks: Week[] = [
+  {n:1,tone:'blue',title:['Foundations and G/L design','الأساسيات وتصميم الأستاذ العام'],goal:['Accounting basics, enterprise structure, global settings and the G/L master data that every posting depends on.','أساسيات المحاسبة والهيكل التنظيمي والإعدادات العامة وبيانات الأستاذ العام التي يعتمد عليها كل قيد.']},
+  {n:2,tone:'teal',title:['G/L operations, tax and payables','عمليات الأستاذ العام والضرائب والموردون'],goal:['Document splitting, recurring entries, VAT, withholding tax, Business Partner and the supplier payment cycle.','تقسيم المستند والقيود الدورية وضريبة القيمة المضافة والخصم من المنبع وشريك الأعمال ودورة سداد الموردين.']},
+  {n:3,tone:'amber',title:['Receivables, bank and treasury','العملاء والبنوك والخزانة'],goal:['Customer invoicing and collection, bank statements and reconciliation, liquidity, investments and a midterm review.','فواتير العملاء والتحصيل وكشوف البنوك والمطابقة والسيولة والاستثمارات، ثم مراجعة منتصف المسار.']},
+  {n:4,tone:'violet',title:['Integration, assets, close and handover','التكامل والأصول والإقفال والتسليم'],goal:['FI–MM and FI–SD integration, Asset Accounting from configuration to year-end, financial close and the project handover.','تكامل FI مع MM وSD، ومحاسبة الأصول من الإعداد حتى نهاية السنة، والإقفال المالي وتسليم المشروع.']},
+];
+export const weekDays = (n: number) => days.slice((n-1)*5, n*5);
+export const sumHours = (list: Day[]) => list.reduce((t, d) => [t[0]+d.hours[0], t[1]+d.hours[1], t[2]+d.hours[2]] as [number,number,number], [0,0,0] as [number,number,number]);
+export const pathTotals = () => { const h = sumHours(days); return {study:h[0], practice:h[1], review:h[2], all:h[0]+h[1]+h[2]}; };
+/** Where a day card or a "continue" button should send the learner first. */
+export const dayHref = (locale: Locale, d: Day) => {
+  const base = locale === 'ar' ? '/ar' : '';
+  if (publicWorkshop(d.n)) return `${base}/learn/fi-study-path/${d.n}/`;
+  if (d.links.length) return `${base}/learn/${d.links[0][0]}/`;
+  return `${base}/learn/fi-study-path/#day-${d.n}`;
+};
+/** Days of the 20-day course that use a given original lesson (course/slug). */
+export const daysForLesson = (slug: string) => days.filter(d => d.links.some(([s]) => s === slug)).map(d => d.n);
+export const FI_PATH_PROGRESS = 'fi-study-path';

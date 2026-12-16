@@ -12,6 +12,7 @@ import Comments from '../Comments.astro';
 import { courseHref, groupModules, lessonNumbers, lessonHref, slugOf, type Course, type Lesson } from '../../lib/courses';
 import { localePath, t, type Lang } from '../../i18n';
 import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
+import { daysForLesson } from '../../lib/fi-path';
 import '../../styles/content.css';
 
 interface Link { href: string; title: string; label: string }
@@ -31,6 +32,8 @@ const progress = Math.round((position / lessons.length) * 100);
 const slug = slugOf(lesson.id);
 const visual = data.visual ?? lessonVisual(slug, lang);
 const enPath = `/learn/${course.id}/${slug}/`;
+const fiDays = daysForLesson(`${course.id}/${slug}`);
+const fiCourse = localePath(lang, '/learn/fi-study-path/');
 const arPath = `/ar/learn/${course.id}/${slug}/`;
 const c = isAr ? {
   learn: 'الكورسات', part: 'الجزء', module: 'الوحدة', lesson: 'الدرس', of: 'من', read: 'مدة دراسة تقديرية:', draft: 'مسودة، تظهر على preview فقط',
@@ -78,6 +81,12 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
             <a class="lesson-contents-link" href="#lesson-contents">{c.contents}</a>
             <div class="lesson-progress" role="progressbar" aria-label={c.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={`width: ${progress}%`}></span></div>
           </header>
+          {fiDays.length > 0 && (
+            <p class="fi-course-banner">
+              <span>{isAr ? 'الدرس ده جزء من كورس SAP FI في 20 يومًا:' : 'This lesson is part of the 20-day SAP FI course:'} {fiDays.map((n, i) => <>{i > 0 && ' · '}<a href={`${fiCourse}#day-${n}`}>{isAr ? 'اليوم' : 'Day'} {n}</a></>)}</span>
+              <a href={fiCourse}>{isAr ? 'خطة الكورس' : 'Course plan'}</a>
+            </p>
+          )}
           {learningArt[slug] ? <LearningArt src={learningArt[slug]} priority /> : data.cover && <img class="article__cover" src={data.cover} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" />}
           {data.tcodes.length > 0 && (
             <div class="tcode-box">

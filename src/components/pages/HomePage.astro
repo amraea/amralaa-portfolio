@@ -7,6 +7,7 @@ import SiteHeader from '../SiteHeader.astro';
 import { caseStudies } from '../../content/caseStudies';
 import { isVisible } from '../../lib/publishing';
 import { loadCourses, totalMinutes, formatMinutes } from '../../lib/courses';
+import { pathTotals, days as fiDays, weeks as fiWeeks } from '../../lib/fi-path';
 import { readingMinutes } from '../../lib/reading';
 import SiteFooter from '../SiteFooter.astro';
 import { localePath, t, type Lang } from '../../i18n';
@@ -156,7 +157,7 @@ const h = isAr ? {
   formalAria: 'الشهادات الرسمية والتعليم', formalIndex: 'الشهادات الرسمية', certsTitle: 'الشهادات', passed: (d: string) => `اجتاز الاختبار في ${d}`, eduIndex: 'التعليم', eduTitle: 'المؤهلات الدراسية',
   programsIndex: 'البرامج والإنجازات', programsTitle: 'برامج وإنجازات مختارة', teamAchievement: 'إنجاز جماعي', program: 'برنامج',
   writingEyebrow: 'الكتابة والتعليم', writingTitle: 'أشارك ما أتعلمه عن SAP المالية', writingDesc: 'كورس مجاني لـ SAP FI بلغة بسيطة، ومقالات عملية عن أكثر المواضيع التي يسأل عنها الناس.',
-  courseEyebrow: 'تعلّم SAP FI', courseTitle: 'SAP FI على S/4HANA خطوة بخطوة', parts: 'أجزاء', lessonsWord: 'درس', courseCta: 'افتح فهرس الكورس', allArticles: 'كل المقالات', arrow: '←',
+  courseEyebrow: 'كورس SAP FI المجاني · 20 يومًا', courseTitle: 'المحاسبة المالية في SAP S/4HANA: من إجراءات الأعمال إلى الإعداد', parts: 'أجزاء', lessonsWord: 'درس', courseCta: 'ابدأ الكورس', heroCourse: 'كورس SAP FI مجاني في 20 يومًا', courseFacts: (d: number, w: number, a: number) => `${d} يومًا · ${w} أسابيع · حوالي ${a} ساعة دراسة وتطبيق ومراجعة`, allArticles: 'كل المقالات', arrow: '←',
   nextStep: 'الخطوة التالية', contactTitle1: 'تعرّف على الخبرة', contactTitle2: 'وراء هذه الأعمال.', contactBody: 'للتواصل حول SAP المالية، والتطبيق والتحول، وتحسين الإجراءات، والتحليلات والأتمتة، أو استكشاف BTP والذكاء الاصطناعي التطبيقي.',
   email: 'راسل عمرو', linkedin: 'تواصل على LinkedIn', phone: 'الهاتف',
 } : {
@@ -182,12 +183,14 @@ const h = isAr ? {
   formalAria: 'Formal certifications and education', formalIndex: 'FORMAL CERTIFICATIONS', certsTitle: 'Certifications', passed: (d: string) => `Passed ${d}`, eduIndex: 'EDUCATION', eduTitle: 'Education',
   programsIndex: 'PROGRAMS & ACHIEVEMENTS', programsTitle: 'Selected programs and recognition', teamAchievement: 'Team achievement', program: 'Program',
   writingEyebrow: 'Writing & teaching', writingTitle: 'Sharing what I learn about SAP finance', writingDesc: 'A free SAP FI course in plain language, and practical articles on the topics people ask about most.',
-  courseEyebrow: 'Learn SAP FI', courseTitle: 'SAP FI on S/4HANA, step by step', parts: 'parts', lessonsWord: 'lessons', courseCta: 'Open the course index', allArticles: 'All articles', arrow: '→',
+  courseEyebrow: 'Free SAP FI course · 20 days', courseTitle: 'SAP S/4HANA Financial Accounting: From Business Process to Configuration', parts: 'parts', lessonsWord: 'lessons', courseCta: 'Start the course', heroCourse: 'Free 20-day SAP FI course', courseFacts: (d: number, w: number, a: number) => `${d} days · ${w} weeks · about ${a} hours of study, practice and review`, allArticles: 'All articles', arrow: '→',
   nextStep: 'Next step', contactTitle1: 'See the experience', contactTitle2: 'behind the work.', contactBody: 'For conversations about SAP Finance, implementation and transformation, process improvement, analytics and automation, or BTP and applied-AI exploration.',
   email: 'Email Amr', linkedin: 'Connect on LinkedIn', phone: 'Phone',
 };
 const blogBase = localePath(lang, '/blog/');
 const learnBase = localePath(lang, '/learn/');
+const fiCourseHref = localePath(lang, '/learn/fi-study-path/');
+const fiTotals = pathTotals();
 void courseAr;
 const impactMetrics = isAr ? [
   { value: '+14', label: 'سنة في المالية وSAP' },
@@ -234,6 +237,7 @@ const skillIcons: Record<string, string> = {
               {profile.resume && <a class="button button--glass" href={profile.resume} download>{text.nav.cv} <span aria-hidden="true">↓</span></a>}
               <a class="button button--teal" href="#contact">{h.contact}</a>
             </div>
+            <p class="hero__course"><a href={fiCourseHref}>{h.heroCourse} <span aria-hidden="true">{h.arrow}</span></a></p>
           </div>
 
           <figure class="hero-portrait">
@@ -404,10 +408,10 @@ const skillIcons: Record<string, string> = {
             <SectionHeading eyebrow={h.writingEyebrow} title={h.writingTitle} description={h.writingDesc} />
             <div class="home-writing">
               {learnLessons.length > 0 && (
-                <a class="home-course" href={learnBase}>
+                <a class="home-course" href={fiCourseHref}>
                   <span class="eyebrow eyebrow--light">{h.courseEyebrow}</span>
                   <strong>{h.courseTitle}</strong>
-                  <span>{learnCourses.length} {h.parts} · {learnLessons.length} {h.lessonsWord} · {text.minutes(totalMinutes(learnLessons))}</span>
+                  <span>{h.courseFacts(fiDays.length, fiWeeks.length, fiTotals.all)}</span>
                   <span class="home-course__cta">{h.courseCta} <span aria-hidden="true">{h.arrow}</span></span>
                 </a>
               )}
