@@ -14,7 +14,7 @@ tags:
 lang: en
 cover: /images/blog/d54ab446-4400-42f1-b377-bd040e57e741.png
 coverAlt: "SAP Cash and Treasury Assistant "
-draft: true
+draft: false
 ---
 Daily cash positioning is repetitive: collect balances, add expected flows, decide which account funds which. SAP's Cash and Treasury Assistant is aimed at that routine.
 
