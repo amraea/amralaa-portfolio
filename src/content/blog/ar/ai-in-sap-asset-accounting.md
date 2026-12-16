@@ -9,7 +9,7 @@ tags:
   - Asset accounting
   - Depreciation
 lang: ar
-draft: true
+draft: false
 ---
 
 "لماذا إهلاك هذا الأصل بهذا المبلغ؟" من أكثر الأسئلة التي يتلقاها محاسب الأصول. وقد أضافت SAP خصائص ذكاء اصطناعي تجيب عنه بلغة بسيطة.

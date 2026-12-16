@@ -9,7 +9,7 @@ tags:
   - Group reporting
   - Consolidation
 lang: ar
-draft: true
+draft: false
 ---
 
 يعتمد توحيد القوائم المالية للمجموعة على أن ترسل الشركات التابعة بيانات سليمة في موعدها. وهناك تحديثان حديثان من SAP يستهدفان ذلك.

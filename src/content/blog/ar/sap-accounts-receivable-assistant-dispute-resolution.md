@@ -9,7 +9,7 @@ tags:
   - Accounts receivable
   - Dispute management
 lang: ar
-draft: true
+draft: false
 ---
 
 الفواتير المتنازع عليها من أبطأ أجزاء التحصيل. ويستهدف Accounts Receivable Assistant من SAP هذا العمل بالوكلاء.

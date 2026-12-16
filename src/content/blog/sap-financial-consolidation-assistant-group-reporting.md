@@ -9,7 +9,7 @@ tags:
   - Group reporting
   - Consolidation
 lang: en
-draft: true
+draft: false
 ---
 
 Group consolidation depends on local entities sending clean data on time. Two recent SAP updates target that.
