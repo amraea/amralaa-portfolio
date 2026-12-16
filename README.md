@@ -34,6 +34,8 @@ For normal editing, use a content branch and review/build before merging. Do not
 
 ## Blog and Learn SAP FI
 
+Pages CMS lists English articles under **Articles (English)** (`src/content/blog/`) and Arabic articles under **Articles (Arabic)** (`src/content/blog/ar/`). A new Arabic article takes its file name from the *Web address name* field; use the English article's file name so the two versions link to each other. Home page wording and section switches are in **Site settings > Home page** (`src/content/home/home.json`); an empty field keeps the built-in wording in `HomePage.astro`. The admin page `/admin/` links to Pages CMS for admins.
+
 Articles live in `src/content/blog/*.md` and SAP FI lessons in `src/content/lessons/*.md`, both as Markdown with YAML front matter. Courses are JSON files in `src/content/courses/`. All three are editable in Pages CMS under **Blog & Learn SAP FI**; images go to `public/images/blog`.
 
 - Routes: `/blog/`, `/blog/<file-name>/`, `/learn/`, `/learn/<course>/`, `/learn/<course>/<lesson-file-name>/`.

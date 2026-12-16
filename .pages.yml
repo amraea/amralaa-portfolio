@@ -627,9 +627,10 @@ content:
     type: group
     items:
       - name: blog
-        label: Blog articles
+        label: Articles (English)
         type: collection
         path: src/content/blog
+        subfolders: false
         format: yaml-frontmatter
         filename: "{title}.md"
         view:
@@ -676,6 +677,89 @@ content:
             type: select
             required: true
             default: en
+            options:
+              values:
+                - name: en
+                  label: English
+                - name: ar
+                  label: Arabic
+          - name: cover
+            label: Cover image
+            type: image
+            required: false
+            options:
+              media: blog_images
+          - name: coverAlt
+            label: Cover image description
+            type: string
+            required: false
+          - name: draft
+            label: Draft (visible on preview only)
+            type: boolean
+            required: true
+            default: true
+          - name: body
+            label: Article
+            type: rich-text
+            options:
+              media: blog_images
+
+      - name: blog_ar
+        label: Articles (Arabic)
+        type: collection
+        path: src/content/blog/ar
+        format: yaml-frontmatter
+        filename: "{urlName}.md"
+        view:
+          primary: title
+          fields: [title, category, date, draft]
+          sort: [date, title]
+          default:
+            sort: date
+            order: desc
+        operations:
+          create: true
+          rename: false
+          delete: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: urlName
+            label: Web address name (new articles only)
+            type: string
+            required: false
+            pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+            description: "English letters, numbers and dashes, e.g. gr-ir-clearing. Use the same name as the English article so both versions link to each other. Fill it before creating a new Arabic article; it is ignored on existing ones."
+          - name: description
+            label: Summary (shown in lists and search results)
+            type: text
+            required: true
+          - name: date
+            label: Publish date
+            type: date
+            required: true
+          - name: updated
+            label: Last updated
+            type: date
+            required: false
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values: [SAP FI, SAP CO, S/4HANA Finance, Finance & Controlling, Data & Analytics, Career & Learning]
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+            required: false
+          - name: lang
+            label: Language
+            type: select
+            required: true
+            default: ar
             options:
               values:
                 - name: en
@@ -844,6 +928,357 @@ content:
             type: boolean
             required: true
             default: true
+
+  - name: site
+    label: Site settings
+    type: group
+    items:
+      - name: home
+        label: Home page
+        type: file
+        path: src/content/home/home.json
+        format: json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: sections
+            label: Sections to show
+            type: object
+            fields:
+              - name: about
+                label: "Show the About section"
+                type: boolean
+                default: true
+              - name: expertise
+                label: "Show the Expertise section"
+                type: boolean
+                default: true
+              - name: work
+                label: "Show the Selected work section"
+                type: boolean
+                default: true
+              - name: experience
+                label: "Show the Experience section"
+                type: boolean
+                default: true
+              - name: credentials
+                label: "Show the Credentials and programs section"
+                type: boolean
+                default: true
+              - name: writing
+                label: "Show the Writing and course section"
+                type: boolean
+                default: true
+              - name: contact
+                label: "Show the Contact section"
+                type: boolean
+                default: true
+              - name: latestPosts
+                label: Number of latest articles on the home page (0 to 6)
+                type: number
+                default: 3
+                options:
+                  min: 0
+                  max: 6
+          - name: en
+            label: English text (leave a field empty to keep the built-in wording)
+            type: object
+            fields:
+              - name: badge
+                label: "Small badge above the name"
+                type: string
+                required: false
+              - name: first
+                label: "Name, first line"
+                type: string
+                required: false
+              - name: last
+                label: "Name, second line"
+                type: string
+                required: false
+              - name: lead
+                label: "Main sentence under the name"
+                type: text
+                required: false
+              - name: explore
+                label: "Button: explore work"
+                type: string
+                required: false
+              - name: contact
+                label: "Button: get in touch"
+                type: string
+                required: false
+              - name: heroCourse
+                label: "Course link under the buttons"
+                type: string
+                required: false
+              - name: aboutEyebrow
+                label: "About: small label"
+                type: string
+                required: false
+              - name: aboutTitle
+                label: "About: title"
+                type: string
+                required: false
+              - name: aboutDesc
+                label: "About: description"
+                type: text
+                required: false
+              - name: story1
+                label: "About: first paragraph"
+                type: text
+                required: false
+              - name: story2
+                label: "About: second paragraph"
+                type: text
+                required: false
+              - name: expertiseEyebrow
+                label: "Expertise: small label"
+                type: string
+                required: false
+              - name: expertiseTitle
+                label: "Expertise: title"
+                type: string
+                required: false
+              - name: expertiseDesc
+                label: "Expertise: description"
+                type: text
+                required: false
+              - name: workEyebrow
+                label: "Selected work: small label"
+                type: string
+                required: false
+              - name: workTitle
+                label: "Selected work: title"
+                type: string
+                required: false
+              - name: workDesc
+                label: "Selected work: description"
+                type: text
+                required: false
+              - name: expEyebrow
+                label: "Experience: small label"
+                type: string
+                required: false
+              - name: expTitle
+                label: "Experience: title"
+                type: string
+                required: false
+              - name: expDesc
+                label: "Experience: description"
+                type: text
+                required: false
+              - name: credEyebrow
+                label: "Credentials: small label"
+                type: string
+                required: false
+              - name: credTitle
+                label: "Credentials: title"
+                type: string
+                required: false
+              - name: credDesc
+                label: "Credentials: description"
+                type: text
+                required: false
+              - name: writingEyebrow
+                label: "Writing: small label"
+                type: string
+                required: false
+              - name: writingTitle
+                label: "Writing: title"
+                type: string
+                required: false
+              - name: writingDesc
+                label: "Writing: description"
+                type: text
+                required: false
+              - name: courseEyebrow
+                label: "Course card: small label"
+                type: string
+                required: false
+              - name: courseTitle
+                label: "Course card: title"
+                type: text
+                required: false
+              - name: courseCta
+                label: "Course card: button"
+                type: string
+                required: false
+              - name: allArticles
+                label: "Link to all articles"
+                type: string
+                required: false
+              - name: nextStep
+                label: "Contact: small label"
+                type: string
+                required: false
+              - name: contactTitle1
+                label: "Contact: title, first line"
+                type: string
+                required: false
+              - name: contactTitle2
+                label: "Contact: title, second line"
+                type: string
+                required: false
+              - name: contactBody
+                label: "Contact: paragraph"
+                type: text
+                required: false
+              - name: expertise
+                label: Expertise list under the sentence
+                type: string
+                list: true
+                required: false
+          - name: ar
+            label: Arabic text (leave a field empty to keep the built-in wording)
+            type: object
+            fields:
+              - name: badge
+                label: "Small badge above the name"
+                type: string
+                required: false
+              - name: first
+                label: "Name, first line"
+                type: string
+                required: false
+              - name: last
+                label: "Name, second line"
+                type: string
+                required: false
+              - name: lead
+                label: "Main sentence under the name"
+                type: text
+                required: false
+              - name: explore
+                label: "Button: explore work"
+                type: string
+                required: false
+              - name: contact
+                label: "Button: get in touch"
+                type: string
+                required: false
+              - name: heroCourse
+                label: "Course link under the buttons"
+                type: string
+                required: false
+              - name: aboutEyebrow
+                label: "About: small label"
+                type: string
+                required: false
+              - name: aboutTitle
+                label: "About: title"
+                type: string
+                required: false
+              - name: aboutDesc
+                label: "About: description"
+                type: text
+                required: false
+              - name: story1
+                label: "About: first paragraph"
+                type: text
+                required: false
+              - name: story2
+                label: "About: second paragraph"
+                type: text
+                required: false
+              - name: expertiseEyebrow
+                label: "Expertise: small label"
+                type: string
+                required: false
+              - name: expertiseTitle
+                label: "Expertise: title"
+                type: string
+                required: false
+              - name: expertiseDesc
+                label: "Expertise: description"
+                type: text
+                required: false
+              - name: workEyebrow
+                label: "Selected work: small label"
+                type: string
+                required: false
+              - name: workTitle
+                label: "Selected work: title"
+                type: string
+                required: false
+              - name: workDesc
+                label: "Selected work: description"
+                type: text
+                required: false
+              - name: expEyebrow
+                label: "Experience: small label"
+                type: string
+                required: false
+              - name: expTitle
+                label: "Experience: title"
+                type: string
+                required: false
+              - name: expDesc
+                label: "Experience: description"
+                type: text
+                required: false
+              - name: credEyebrow
+                label: "Credentials: small label"
+                type: string
+                required: false
+              - name: credTitle
+                label: "Credentials: title"
+                type: string
+                required: false
+              - name: credDesc
+                label: "Credentials: description"
+                type: text
+                required: false
+              - name: writingEyebrow
+                label: "Writing: small label"
+                type: string
+                required: false
+              - name: writingTitle
+                label: "Writing: title"
+                type: string
+                required: false
+              - name: writingDesc
+                label: "Writing: description"
+                type: text
+                required: false
+              - name: courseEyebrow
+                label: "Course card: small label"
+                type: string
+                required: false
+              - name: courseTitle
+                label: "Course card: title"
+                type: text
+                required: false
+              - name: courseCta
+                label: "Course card: button"
+                type: string
+                required: false
+              - name: allArticles
+                label: "Link to all articles"
+                type: string
+                required: false
+              - name: nextStep
+                label: "Contact: small label"
+                type: string
+                required: false
+              - name: contactTitle1
+                label: "Contact: title, first line"
+                type: string
+                required: false
+              - name: contactTitle2
+                label: "Contact: title, second line"
+                type: string
+                required: false
+              - name: contactBody
+                label: "Contact: paragraph"
+                type: text
+                required: false
+              - name: expertise
+                label: Expertise list under the sentence
+                type: string
+                list: true
+                required: false
 
 settings:
   content:

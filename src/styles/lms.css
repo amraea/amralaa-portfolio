@@ -92,3 +92,8 @@
 .quiz-topic-bar { display: grid; gap: 4px; min-width: 120px; }
 .quiz-setup { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .quiz-setup label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+
+/* Site content card on the admin page */
+.lms-site { margin-bottom: 20px; }
+.lms-site ol { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 6px; }
+.lms-site__links { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }

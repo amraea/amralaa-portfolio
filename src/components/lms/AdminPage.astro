@@ -12,6 +12,20 @@ const L = lmsText(lang);
 const enabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
 const alternates = { en: '/admin/', ar: '/ar/admin/' };
 const tabs = Object.entries(L.tabs);
+const ar = lang === 'ar';
+const site = ar ? {
+  title: 'إدارة محتوى الموقع',
+  intro: 'المقالات والصفحة الرئيسية والدروس تُدار من Pages CMS. كل حفظ يظهر على النسخة التجريبية بعد دقائق، والنشر على amralaa.site يحتاج تشغيل النشر والموافقة عليه في GitHub.',
+  open: 'افتح Pages CMS',
+  steps: ['سجّل الدخول بحساب GitHub، واختر المستودع amraea/amralaa-portfolio والفرع rebuild/astro.', 'مقال جديد أو تعديل أو حذف: Blog & Learn SAP FI ثم Articles (English) أو Articles (Arabic).', 'الصفحة الرئيسية: Site settings ثم Home page. الحقل الفارغ يُبقي النص الحالي.', 'اترك Draft مفعّلًا لتراجع المقال على النسخة التجريبية أولًا، ثم ألغه قبل النشر.'],
+  comments: 'مراجعة التعليقات', preview: 'النسخة التجريبية',
+} : {
+  title: 'Manage site content',
+  intro: 'Articles, the home page and lessons are managed in Pages CMS. Each save shows on the preview site within minutes; going live on amralaa.site needs a production run approved in GitHub.',
+  open: 'Open Pages CMS',
+  steps: ['Sign in with GitHub and pick the repository amraea/amralaa-portfolio, branch rebuild/astro.', 'New, edit or delete an article: Blog & Learn SAP FI, then Articles (English) or Articles (Arabic).', 'Home page: Site settings, then Home page. An empty field keeps the current wording.', 'Keep Draft on to review an article on preview first, then turn it off before publishing.'],
+  comments: 'Review comments', preview: 'Preview site',
+};
 ---
 <BaseLayout title={`${L.adminTitle} | Amr Alaa`} description={L.adminTitle} canonicalURL={null} noindex lang={lang}>
   <div class="site-shell">
@@ -23,6 +37,16 @@ const tabs = Object.entries(L.tabs);
           <p class="lms-status" data-note role="status">{L.loading}</p>
           <SignInBox lang={lang} id="admin-email" />
           <div class="lms" data-body hidden>
+            <section class="lms-card lms-site" aria-labelledby="site-content-title">
+              <h2 id="site-content-title">{site.title}</h2>
+              <p>{site.intro}</p>
+              <ol>{site.steps.map((step) => <li>{step}</li>)}</ol>
+              <p class="lms-site__links">
+                <a class="button button--accent" href="https://app.pagescms.org/" target="_blank" rel="noopener">{site.open} <span aria-hidden="true">↗</span></a>
+                <a href="/comments-admin/">{site.comments}</a>
+                <a href="https://preview.amralaa.site/" target="_blank" rel="noopener">{site.preview} <span aria-hidden="true">↗</span></a>
+              </p>
+            </section>
             <div class="lms-tabs" role="tablist">
               {tabs.map(([key, label], i) => <button type="button" role="tab" data-tab={key} aria-selected={i === 0 ? 'true' : 'false'}>{label}</button>)}
             </div>

@@ -29,7 +29,7 @@ const [profileEntry, experiences, projects, skills, programs, education, certifi
   getCollection('certifications'),
 ]);
 
-const latestPosts = (await getCollection('blog', (entry) => isVisible(entry) && entry.data.lang === lang)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title)).slice(0, 3);
+const latestPosts = (await getCollection('blog', (entry) => isVisible(entry) && entry.data.lang === lang)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title));
 const learnCourses = await loadCourses(lang);
 const learnLessons = learnCourses.flatMap(({ lessons }) => lessons);
 
@@ -134,7 +134,7 @@ const companyLabel = (group: { company: string; roles: { id: string; data: Exper
 const programText = (id: string, data: { title: string; organization?: string; location?: string; date?: string; summary: string }) => ({ ...data, ...(isAr ? programsAr[id] : {}) });
 const certText = (id: string, data: { name: string; issuer: string }) => ({ ...data, ...(isAr ? certificationsAr[id] : {}) });
 const eduText = (id: string, data: { institution: string; qualification: string; fieldOfStudy?: string }) => ({ ...data, ...(isAr ? educationAr[id] : {}) });
-const h = isAr ? {
+const hBase = isAr ? {
   pageTitle: 'عمرو علاء الدين أحمد | SAP المالية والتحول المؤسسي',
   pageDescription: 'عمرو علاء الدين أحمد يعمل في دعم SAP FI/CO والخزينة وإدارة العقارات بالهيئة المصرية العامة للبترول. استكشف مشروعاته وكورساته وأدلته العملية.',
   badge: 'SAP المالية × التحول المؤسسي',
@@ -187,6 +187,13 @@ const h = isAr ? {
   nextStep: 'Next step', contactTitle1: 'See the experience', contactTitle2: 'behind the work.', contactBody: 'For conversations about SAP Finance, implementation and transformation, process improvement, analytics and automation, or BTP and applied-AI exploration.',
   email: 'Email Amr', linkedin: 'Connect on LinkedIn', phone: 'Phone',
 };
+// Wording edited in Pages CMS (src/content/home/home.json) wins over the built-in text; empty values keep the built-in text.
+const homeEntry = await getEntry('home', 'home');
+const homeEdits = Object.fromEntries(
+  Object.entries(homeEntry?.data?.[lang] ?? {}).filter(([, value]) => (Array.isArray(value) ? value.length > 0 : typeof value === 'string' && value.trim() !== '')),
+);
+const h = { ...hBase, ...homeEdits } as typeof hBase;
+const show = homeEntry?.data?.sections ?? { about: true, expertise: true, work: true, experience: true, credentials: true, writing: true, contact: true, latestPosts: 3 };
 const blogBase = localePath(lang, '/blog/');
 const learnBase = localePath(lang, '/learn/');
 const fiCourseHref = localePath(lang, '/learn/fi-study-path/');
@@ -233,9 +240,9 @@ const skillIcons: Record<string, string> = {
             <p class="hero__lead">{h.lead}</p>
             <p class="hero__expertise">{h.expertise.map((item, index) => <>{index > 0 && <span>·</span>}{item}</>)}</p>
             <div class="hero__actions">
-              <a class="button button--accent" href="#work">{h.explore} <span aria-hidden="true">{isAr ? '↙' : '↘'}</span></a>
+              {show.work && <a class="button button--accent" href="#work">{h.explore} <span aria-hidden="true">{isAr ? '↙' : '↘'}</span></a>}
               {profile.resume && <a class="button button--glass" href={profile.resume} download>{text.nav.cv} <span aria-hidden="true">↓</span></a>}
-              <a class="button button--teal" href="#contact">{h.contact}</a>
+              {show.contact && <a class="button button--teal" href="#contact">{h.contact}</a>}
             </div>
             <p class="hero__course"><a href={fiCourseHref}>{h.heroCourse} <span aria-hidden="true">{h.arrow}</span></a></p>
           </div>
@@ -272,6 +279,7 @@ const skillIcons: Record<string, string> = {
         </div>
       </section>
 
+      {show.about && (
       <section id="about" class="section section--paper">
         <div class="page-width">
           <SectionHeading eyebrow={h.aboutEyebrow} title={h.aboutTitle} description={h.aboutDesc} />
@@ -284,7 +292,9 @@ const skillIcons: Record<string, string> = {
           </ol>
         </div>
       </section>
+      )}
 
+      {show.expertise && (
       <section id="expertise" class="section section--white">
         <div class="page-width">
           <SectionHeading eyebrow={h.expertiseEyebrow} title={h.expertiseTitle} description={h.expertiseDesc} />
@@ -322,7 +332,9 @@ const skillIcons: Record<string, string> = {
           </div>
         </div>
       </section>
+      )}
 
+      {show.work && (
       <section id="work" class="section section--paper">
         <div class="page-width">
           <SectionHeading eyebrow={h.workEyebrow} title={h.workTitle} description={h.workDesc} />
@@ -340,7 +352,9 @@ const skillIcons: Record<string, string> = {
           </div>
         </div>
       </section>
+      )}
 
+      {show.experience && (
       <section id="experience" class="section section--white">
         <div class="page-width">
           <SectionHeading eyebrow={h.expEyebrow} title={h.expTitle} description={h.expDesc} />
@@ -380,7 +394,9 @@ const skillIcons: Record<string, string> = {
           </div>
         </div>
       </section>
+      )}
 
+      {show.credentials && (
       <section id="credentials" class="section section--paper">
         <div class="page-width">
           <SectionHeading eyebrow={h.credEyebrow} title={h.credTitle} description={h.credDesc} />
@@ -401,8 +417,9 @@ const skillIcons: Record<string, string> = {
           </div>
         </div>
       </section>
+      )}
 
-      {(latestPosts.length > 0 || learnLessons.length > 0) && (
+      {show.writing && ((show.latestPosts > 0 && latestPosts.length > 0) || learnLessons.length > 0) && (
         <section id="writing" class="section section--white">
           <div class="page-width">
             <SectionHeading eyebrow={h.writingEyebrow} title={h.writingTitle} description={h.writingDesc} />
@@ -415,9 +432,9 @@ const skillIcons: Record<string, string> = {
                   <span class="home-course__cta">{h.courseCta} <span aria-hidden="true">{h.arrow}</span></span>
                 </a>
               )}
-              {latestPosts.length > 0 && (
+              {show.latestPosts > 0 && latestPosts.length > 0 && (
                 <ul class="home-posts">
-                  {latestPosts.map((post) => (
+                  {latestPosts.slice(0, show.latestPosts).map((post) => (
                     <li>
                       <p class="post-meta"><strong>{post.data.category}</strong><span>{text.minRead(readingMinutes(post.body))}</span></p>
                       <a href={`${blogBase}${post.id.replace(/^ar\//, '')}/`}>{post.data.title}</a>
@@ -431,6 +448,7 @@ const skillIcons: Record<string, string> = {
         </section>
       )}
 
+      {show.contact && (
       <section id="contact" class="contact-section">
         <div class="contact-section__inner page-width">
           <div>
@@ -446,6 +464,7 @@ const skillIcons: Record<string, string> = {
           </div>
         </div>
       </section>
+      )}
     </main>
 
     <SiteFooter lang={lang} />

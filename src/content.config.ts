@@ -237,7 +237,31 @@ const resources = defineCollection({
   }),
 });
 
+// Editable home page text and section switches (Pages CMS: Site settings > Home page).
+// Every text is optional: an empty value falls back to the built-in wording in HomePage.astro.
+const homeText = z.object({
+  expertise: z.array(z.string()).optional(),
+}).catchall(z.string().optional());
+const home = defineCollection({
+  loader: jsonDirectory('home'),
+  schema: z.object({
+    sections: z.object({
+      about: z.boolean().default(true),
+      expertise: z.boolean().default(true),
+      work: z.boolean().default(true),
+      experience: z.boolean().default(true),
+      credentials: z.boolean().default(true),
+      writing: z.boolean().default(true),
+      contact: z.boolean().default(true),
+      latestPosts: z.number().int().min(0).max(6).default(3),
+    }).default({}),
+    en: homeText.default({}),
+    ar: homeText.default({}),
+  }),
+});
+
 export const collections = {
+  home,
   resources,
   blog,
   courses,
