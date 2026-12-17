@@ -33,10 +33,24 @@ const seoDescription = course.id === 'sap-joule-ai'
 const isFiLibrary = ['sap-fi-foundations', 'sap-fi-subledgers-and-closing'].includes(course.id);
 const partLabel = isFiLibrary ? `${isAr ? 'مكتبة دروس FI · الجزء' : 'FI lesson library · Part'} ${part}` : (isAr ? 'كورس منفصل' : 'Separate course');
 const fiCourseHref = localePath(lang, '/learn/fi-study-path/');
+const site = Astro.site ?? new URL('https://amralaa.site');
+const courseData = courseSchema({
+  name: data.title,
+  description: seoDescription,
+  url: new URL(courseHref(lang, course.id), site).href,
+  lang,
+  level: levelLabel[data.level],
+  minutes: totalMinutes(lessons),
+  lessons: lessons.map((lesson) => ({ name: lesson.data.title, url: new URL(lessonHref(course.id, lesson), site).href })),
+});
+const crumbList = [{ name: c.home, path: localePath(lang, '/') }, { name: c.learn, path: localePath(lang, '/learn/') }, { name: data.title, path: courseHref(lang, course.id) }];
 const duration = (value?: string) => (value && isAr ? text.minutes(Number.parseInt(value, 10) || 0) : value);
+import { breadcrumbSchema, courseSchema, jsonLd } from '../../lib/seo-structured';
 ---
 
 <BaseLayout title={`${data.title} | ${c.learn}`} description={seoDescription} noindex={data.draft} lang={lang} alternates={{ en: courseHref('en', course.id), ar: courseHref('ar', course.id) }}>
+  <script type="application/ld+json" set:html={jsonLd(courseData)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, crumbList))} />
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="learn" altHref={courseHref(isAr ? 'en' : 'ar', course.id)} />
     <main data-pagefind-body>
