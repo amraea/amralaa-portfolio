@@ -9,14 +9,21 @@ interface Props { lang: 'en' | 'ar'; kind: 'privacy' | 'terms' }
 const { lang, kind } = Astro.props;
 const isAr = lang === 'ar';
 const email = profile.email;
-const updated = isAr ? 'آخر تحديث: 13 ديسمبر 2026' : 'Last updated: 13 December 2026';
+const updated = kind === 'privacy'
+  ? (isAr ? 'آخر تحديث: 17 ديسمبر 2026' : 'Last updated: 17 December 2026')
+  : (isAr ? 'آخر تحديث: 13 ديسمبر 2026' : 'Last updated: 13 December 2026');
 const paths = { privacy: { en: '/privacy/', ar: '/ar/privacy/' }, terms: { en: '/terms/', ar: '/ar/terms/' } };
 const other = kind === 'privacy' ? 'terms' : 'privacy';
 
-type Section = { h: string; p?: string[]; li?: string[] };
+type Section = { h: string; id?: string; p?: string[]; li?: string[] };
 const privacyEn: Section[] = [
   { h: 'Who runs this site', p: [`amralaa.site is the personal website of Amr AlaaEldin Ahmed. It holds articles, SAP FI lessons, a practice project and exams for students. For any privacy question, write to ${email}.`] },
-  { h: 'What you can do without an account', p: ['You can read every article and lesson without signing in. The site does not use advertising or analytics trackers.'] },
+  { h: 'What you can do without an account', p: ['You can read every article and lesson without signing in. The site shows no ads.'] },
+  { h: 'Visitor measurement (Google Analytics)', id: 'measurement', p: [
+    'With your agreement only, the site uses Google Analytics 4 to count visits and see which pages and topics are read most, so we can write more of what helps. Until you press Accept on the measurement message, no analytics script is loaded and no analytics cookie is set.',
+    'If you accept, Google Analytics sets its own cookies (named _ga) and receives the page you visit, the site you came from (for example a LinkedIn post), the page language, your device and browser type and an approximate location. Google signals and ad personalisation are switched off, and we do not send your name, email or exam results to Google Analytics.',
+    'You can change your choice at any time from "Measurement settings" at the bottom of every page. If you withdraw, measurement stops and the _ga cookies are removed from your browser. Your choice is remembered in your browser\'s local storage.',
+  ] },
   { h: 'What we keep when you sign in', p: ['You can sign in with Google or with a link sent to your email. When you do, the site keeps:'], li: [
     'Your email address, and your name and profile picture if you sign in with Google.',
     'Your role on the site (student, instructor or admin).',
@@ -31,7 +38,7 @@ const privacyEn: Section[] = [
   ] },
   { h: 'Who can see it', p: [
     'Your name and approved comments are public on the page where you commented. Your email, answers and results are visible only to you, the site owner and instructors on the site.',
-    'The data is stored with Supabase, which hosts the database and sign-in for this site. Google is used only when you choose to sign in with Google. The site files are hosted by HostGator. We do not sell or share your data with anyone else.',
+    'The data is stored with Supabase, which hosts the database and sign-in for this site. Google is used only when you choose to sign in with Google, and for visitor measurement only if you accept it. The site files are hosted by HostGator. We do not sell or share your data with anyone else.',
   ] },
   { h: 'In your browser', p: ['The site keeps your sign-in session and some progress (such as an open practice session) in your browser\'s local storage. Clearing your browser data signs you out and removes it.'] },
   { h: 'How long we keep it and your choices', p: [`We keep your data while your account exists. You can ask for a copy of your data, a correction, or for your account and data to be deleted by writing to ${email}. We will answer within 30 days.`] },
@@ -39,7 +46,12 @@ const privacyEn: Section[] = [
 ];
 const privacyAr: Section[] = [
   { h: 'من يدير هذا الموقع', p: [`amralaa.site هو الموقع الشخصي لعمرو علاء الدين أحمد، ويضم مقالات ودروس SAP FI ومشروعًا تطبيقيًا وامتحانات للطلاب. لأي سؤال عن الخصوصية راسلنا على ${email}.`] },
-  { h: 'ما يمكنك فعله دون حساب', p: ['يمكنك قراءة كل المقالات والدروس دون تسجيل الدخول. لا يستخدم الموقع إعلانات ولا أدوات تتبع أو تحليلات.'] },
+  { h: 'ما يمكنك فعله دون حساب', p: ['يمكنك قراءة كل المقالات والدروس دون تسجيل الدخول. لا يعرض الموقع إعلانات.'] },
+  { h: 'قياس الزيارات (Google Analytics)', id: 'measurement', p: [
+    'بموافقتك فقط، يستخدم الموقع Google Analytics 4 لعدّ الزيارات ومعرفة الصفحات والموضوعات الأكثر قراءة، حتى نكتب المزيد مما يفيد. قبل أن تضغط "أوافق" في رسالة القياس لا يُحمَّل أي كود تحليلات ولا تُحفظ أي ملفات تعريف ارتباط خاصة بالتحليلات.',
+    'إذا وافقت، يحفظ Google Analytics ملفات تعريف ارتباط خاصة به (اسمها _ga) ويستقبل الصفحة التي تزورها، والموقع الذي جئت منه (مثل منشور على لينكدإن)، ولغة الصفحة، ونوع جهازك ومتصفحك، وموقعًا جغرافيًا تقريبيًا. ميزة Google signals وتخصيص الإعلانات متوقفتان، ولا نرسل اسمك أو بريدك أو نتائج امتحاناتك إلى Google Analytics.',
+    'يمكنك تغيير اختيارك في أي وقت من رابط "إعدادات القياس" أسفل كل صفحة. إذا سحبت موافقتك يتوقف القياس وتُحذف ملفات _ga من متصفحك. يُحفظ اختيارك في التخزين المحلي لمتصفحك.',
+  ] },
   { h: 'ما نحفظه عند تسجيل الدخول', p: ['يمكنك الدخول بحساب Google أو برابط يصلك على بريدك الإلكتروني. عندها يحفظ الموقع:'], li: [
     'بريدك الإلكتروني، واسمك وصورتك إذا دخلت بحساب Google.',
     'دورك في الموقع (طالب أو محاضر أو مدير).',
@@ -54,7 +66,7 @@ const privacyAr: Section[] = [
   ] },
   { h: 'من يرى هذه البيانات', p: [
     'اسمك وتعليقاتك المعتمدة تظهر للجميع في الصفحة التي علّقت عليها. أما بريدك وإجاباتك ونتائجك فلا يراها إلا أنت وصاحب الموقع والمحاضرون فيه.',
-    'تُحفظ البيانات لدى Supabase، وهي الخدمة التي تستضيف قاعدة البيانات وتسجيل الدخول لهذا الموقع. يُستخدم Google فقط إذا اخترت الدخول به. ملفات الموقع مستضافة لدى HostGator. لا نبيع بياناتك ولا نشاركها مع أي جهة أخرى.',
+    'تُحفظ البيانات لدى Supabase، وهي الخدمة التي تستضيف قاعدة البيانات وتسجيل الدخول لهذا الموقع. يُستخدم Google فقط إذا اخترت الدخول به، ولقياس الزيارات فقط إذا وافقت عليه. ملفات الموقع مستضافة لدى HostGator. لا نبيع بياناتك ولا نشاركها مع أي جهة أخرى.',
   ] },
   { h: 'في متصفحك', p: ['يحفظ الموقع جلسة دخولك وبعض التقدم (مثل جلسة تدريب مفتوحة) في التخزين المحلي لمتصفحك. مسح بيانات المتصفح يسجّل خروجك ويحذفها.'] },
   { h: 'مدة الحفظ وحقوقك', p: [`نحتفظ ببياناتك ما دام حسابك موجودًا. يمكنك طلب نسخة من بياناتك أو تصحيحها أو حذف حسابك وبياناتك بمراسلتنا على ${email}، وسنرد خلال 30 يومًا.`] },
@@ -102,7 +114,7 @@ const mailParts = (text: string) => text.split(email);
       <p class="legal-page__date">{updated}</p>
       <div class="prose">
         {sections.map((section) => (
-          <section>
+          <section id={section.id}>
             <h2>{section.h}</h2>
             {section.p?.map((text) => <p>{mailParts(text).map((part, i) => i === 0 ? part : <><a href={`mailto:${email}`}>{email}</a>{part}</>)}</p>)}
             {section.li && <ul>{section.li.map((item) => <li>{item}</li>)}</ul>}
