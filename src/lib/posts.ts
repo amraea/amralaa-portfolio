@@ -42,4 +42,12 @@ export const categoryAr: Record<string, string> = {
   'Finance & Controlling': 'المالية والتكاليف',
   'Data & Analytics': 'البيانات والتحليلات',
   'Career & Learning': 'المسار المهني والتعلم',
+  'ERP & SAP': 'أنظمة ERP و SAP',
+  'Egyptian Accounting Standards': 'معايير المحاسبة المصرية',
+  IFRS: 'المعايير الدولية IFRS',
+  'Cost & Industrial Accounting': 'محاسبة التكاليف والمحاسبة الصناعية',
+  'Commercial Accounting': 'المحاسبة التجارية',
+  'Digital Transformation': 'التحول الرقمي',
+  'Financial Reporting': 'التقارير المالية',
+  'Financial Analysis': 'التحليل المالي',
 };

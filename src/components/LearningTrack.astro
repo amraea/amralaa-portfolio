@@ -1,0 +1,122 @@
+---
+import { courseHref, levelLabel, levelLabelAr, loadCourses, totalMinutes } from '../lib/courses';
+import { pathTotals, days as fiDays } from '../lib/fi-path';
+import { localePath, t, type Lang } from '../i18n';
+
+interface Props { lang?: Lang; compact?: boolean }
+const { lang = 'en', compact = false } = Astro.props;
+const isAr = lang === 'ar';
+const text = t(lang);
+const levels = isAr ? levelLabelAr : levelLabel;
+const courses = await loadCourses(lang);
+const byId = (id: string) => courses.find(({ course }) => course.id === id);
+const fi = pathTotals();
+const co = byId('sap-co-controlling');
+const joule = byId('sap-joule-ai');
+const hours = (n: number) => (isAr ? `${n} ساعة` : `${n} h`);
+const arrow = isAr ? '←' : '→';
+
+const steps = [
+  {
+    key: 'fi',
+    title: isAr ? 'كورس SAP FI في 20 يومًا' : 'SAP FI course in 20 days',
+    body: isAr ? 'الأساس: الهيكل التنظيمي والأستاذ العام والموردون والعملاء والبنوك والأصول والإقفال، مع ورشة تطبيق كل يوم.' : 'The foundation: enterprise structure, general ledger, payables, receivables, bank, assets and close, with a hands-on workshop every day.',
+    level: levels.beginner,
+    length: isAr ? `${fiDays.length} يومًا · ${hours(fi.all)}` : `${fiDays.length} days · ${hours(fi.all)}`,
+    href: localePath(lang, '/learn/fi-study-path/'),
+    cta: isAr ? 'ابدأ من هنا' : 'Start here',
+  },
+  {
+    key: 'build',
+    title: isAr ? 'مشروع تطبيقي: ابنِ شركة كاملة' : 'Practice project: build a full company',
+    body: isAr ? 'طبّق ما تعلمته على شركة صناعية كاملة خطوة بخطوة، والموقع يحفظ تقدمك.' : 'Apply what you learned to a full manufacturing company, step by step, while the site keeps your progress.',
+    level: levels.intermediate,
+    length: isAr ? '21 مرحلة' : '21 phases',
+    href: localePath(lang, '/build/'),
+    cta: isAr ? 'افتح المشروع' : 'Open the project',
+  },
+  ...(co ? [{
+    key: 'co',
+    title: co.course.data.title,
+    body: isAr ? 'بعد FI: مراكز التكلفة والأوامر الداخلية وتكاليف المنتجات والربحية.' : 'After FI: cost centers, internal orders, product costing and profitability.',
+    level: levels[co.course.data.level],
+    length: text.minutes(totalMinutes(co.lessons)),
+    href: courseHref(lang, co.course.id),
+    cta: isAr ? 'افتح الكورس' : 'Open the course',
+  }] : []),
+  ...(joule ? [{
+    key: 'joule',
+    title: joule.course.data.title,
+    body: isAr ? 'الذكاء الاصطناعي داخل SAP: ماذا يفعل Joule ووكلاؤه في المالية اليوم.' : 'AI inside SAP: what Joule and its agents do in finance today.',
+    level: levels[joule.course.data.level],
+    length: text.minutes(totalMinutes(joule.lessons)),
+    href: courseHref(lang, joule.course.id),
+    cta: isAr ? 'افتح الكورس' : 'Open the course',
+  }] : []),
+  {
+    key: 'ready',
+    title: isAr ? 'اختبر نفسك واستعد للمقابلة' : 'Test yourself and get interview-ready',
+    body: isAr ? 'امتحانات على كل المنهج، ثم أسئلة مقابلات SAP FICO مع إجابات نموذجية.' : 'Exams across the whole curriculum, then SAP FICO interview questions with model answers.',
+    level: levels.intermediate,
+    length: isAr ? 'حسب سرعتك' : 'At your own pace',
+    href: localePath(lang, '/exams/'),
+    cta: isAr ? 'الامتحانات' : 'Exams',
+    extra: { href: localePath(lang, '/interview/'), label: isAr ? 'أسئلة المقابلات' : 'Interview questions' },
+  },
+];
+const c = isAr
+  ? { eyebrow: 'مسار التعلّم', title: 'من أين تبدأ؟ اتبع المسار بالترتيب', lead: 'لو جديد على SAP ابدأ بالخطوة الأولى. لو تعرف FI بالفعل، انتقل إلى المشروع التطبيقي أو كورس CO.', level: 'المستوى', length: 'المدة', step: 'الخطوة' }
+  : { eyebrow: 'Learning track', title: 'Where to start? Follow the track in order', lead: 'New to SAP? Start at step 1. Already know FI? Jump to the practice project or the CO course.', level: 'Level', length: 'Length', step: 'Step' };
+---
+
+<section class:list={['learning-track', { 'learning-track--compact': compact }]} aria-labelledby="learning-track-title">
+  <header class="learning-track__header">
+    <p class="eyebrow">{c.eyebrow}</p>
+    <h2 id="learning-track-title">{c.title}</h2>
+    <p>{c.lead}</p>
+  </header>
+  <ol class="learning-track__steps">
+    {steps.map((step, index) => (
+      <li class={`learning-track__step learning-track__step--${step.key}`}>
+        <span class="learning-track__number" aria-hidden="true">{index + 1}</span>
+        <div>
+          <h3><a href={step.href}>{step.title}</a></h3>
+          <p>{step.body}</p>
+          <dl class="learning-track__facts">
+            <div><dt>{c.level}</dt><dd>{step.level}</dd></div>
+            <div><dt>{c.length}</dt><dd>{step.length}</dd></div>
+          </dl>
+          <p class="learning-track__links">
+            <a href={step.href}>{step.cta} <span aria-hidden="true">{arrow}</span></a>
+            {step.extra && <a href={step.extra.href}>{step.extra.label} <span aria-hidden="true">{arrow}</span></a>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .learning-track { margin: clamp(28px, 4vw, 48px) 0; }
+  .learning-track__header { max-width: 760px; margin-bottom: 22px; }
+  .learning-track__header h2 { margin: 4px 0 8px; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; }
+  .learning-track__header p:last-child { color: var(--ink-soft); }
+  .learning-track__steps { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+  .learning-track__step { position: relative; display: grid; gap: 12px; grid-template-columns: auto 1fr; padding: 18px; border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: var(--radius, 14px); background: var(--white); box-shadow: var(--shadow); }
+  .learning-track__step:nth-child(2) { border-top-color: var(--accent); }
+  .learning-track__step:nth-child(3) { border-top-color: var(--navy, #1e3a5f); }
+  .learning-track__step:nth-child(4) { border-top-color: #7c3aed; }
+  .learning-track__step:nth-child(5) { border-top-color: var(--blue, #2563eb); }
+  .learning-track__number { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; color: var(--ink); font-weight: 800; background: var(--accent); }
+  .learning-track__step h3 { margin: 4px 0 6px; font-size: 17px; line-height: 1.3; }
+  .learning-track__step h3 a { text-decoration: none; }
+  .learning-track__step h3 a:hover { color: var(--teal-deep); }
+  .learning-track__step p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+  .learning-track__facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 12.5px; }
+  .learning-track__facts div { display: flex; gap: 5px; }
+  .learning-track__facts dt { color: var(--ink-soft); }
+  .learning-track__facts dd { margin: 0; color: var(--ink); font-weight: 700; }
+  .learning-track__links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px !important; }
+  .learning-track__links a { color: var(--teal-deep); font-weight: 700; text-decoration: none; }
+  .learning-track__links a:hover { text-decoration: underline; }
+</style>

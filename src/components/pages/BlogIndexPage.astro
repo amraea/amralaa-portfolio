@@ -6,19 +6,22 @@ import PageHero from '../PageHero.astro';
 import { formatDate, isoDate } from '../../lib/publishing';
 import { categorySlug, readingMinutes } from '../../lib/reading';
 import { categoryAr, loadPosts, postHref } from '../../lib/posts';
+import { categoryDescription, categoryPath } from '../../lib/categories';
+import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import { localePath, t, type Lang } from '../../i18n';
 import '../../styles/content.css';
 import tilePaths from '../../lib/blog-tiles.json';
 
 const tiles: Readonly<Record<string, { small: string; full: string; jpeg: string }>> = tilePaths;
 
-interface Props { lang?: Lang }
-const { lang = 'en' } = Astro.props;
+interface Props { lang?: Lang; category?: string }
+const { lang = 'en', category } = Astro.props;
 const isAr = lang === 'ar';
 const text = t(lang);
-const posts = await loadPosts(lang);
-const categories = [...new Set(posts.map(({ data }) => data.category))].sort();
-const categoryName = (category: string) => (isAr ? categoryAr[category] ?? category : category);
+const allPosts = await loadPosts(lang);
+const posts = category ? allPosts.filter(({ data }) => data.category === category) : allPosts;
+const categories = [...new Set(allPosts.map(({ data }) => data.category))].sort();
+const categoryName = (name: string) => (isAr ? categoryAr[name] ?? name : name);
 const c = isAr ? {
   title: 'المدونة | عمرو علاء الدين أحمد',
   description: 'مقالات عملية عن SAP FI وS/4HANA المالية والإقفال الشهري والبيانات الرئيسية وبناء مسار مهني في مالية SAP.',
@@ -36,17 +39,59 @@ const c = isAr ? {
   latest: 'Latest', draft: 'Draft', read: 'Read article', arrow: '→', english: 'In English',
   ctaEyebrow: 'Learn SAP FI', ctaTitle: 'Want the full picture, in order?', ctaBody: 'The free SAP FI course walks from company code to year-end close, one short lesson at a time.', ctaButton: 'Open the course index',
 };
+const home = isAr ? 'الرئيسية' : 'Home';
+const blogName = isAr ? 'المدونة' : 'Blog';
+const author = isAr ? 'عمرو علاء الدين أحمد' : 'Amr AlaaEldin Ahmed';
+const topicLabel = isAr ? 'تصفّح حسب الموضوع' : 'Browse by topic';
+const page = category ? {
+  title: `${categoryName(category)} | ${isAr ? 'مقالات' : 'Articles'} | ${author}`,
+  description: categoryDescription(category, lang) || c.description,
+  eyebrow: isAr ? 'موضوع في المدونة' : 'Blog topic',
+  heading: categoryName(category),
+  lead: categoryDescription(category, lang) || c.lead,
+} : { title: c.title, description: c.description, eyebrow: c.eyebrow, heading: c.heading, lead: c.lead };
+const enPosts = category ? await loadPosts('en') : [];
+const alternates = category
+  ? { ar: categoryPath(category, 'ar'), en: enPosts.some(({ data }) => data.category === category) ? categoryPath(category, 'en') : undefined }
+  : { en: '/blog/', ar: '/ar/blog/' };
+const altHref = isAr ? alternates.en ?? '/blog/' : alternates.ar ?? '/ar/blog/';
+const crumbs = [{ name: home, path: localePath(lang, '/') }, { name: blogName, path: localePath(lang, '/blog/') }];
+if (category) crumbs.push({ name: categoryName(category), path: categoryPath(category, lang) });
+const pageUrl = new URL(category ? categoryPath(category, lang) : localePath(lang, '/blog/'), Astro.site ?? 'https://amralaa.site').href;
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': category ? 'CollectionPage' : 'Blog',
+  name: page.heading,
+  description: page.description,
+  url: pageUrl,
+  inLanguage: lang,
+  ...(category ? { about: category } : {}),
+  author: { '@type': 'Person', name: 'Amr AlaaEldin Ahmed', url: 'https://amralaa.site/' },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, index) => ({
+      '@type': 'ListItem', position: index + 1, name: post.data.title,
+      url: new URL(postHref(post), Astro.site ?? 'https://amralaa.site').href,
+    })),
+  },
+};
 ---
 
-<BaseLayout title={c.title} description={c.description} lang={lang} alternates={{ en: '/blog/', ar: '/ar/blog/' }}>
+<BaseLayout title={page.title} description={page.description} lang={lang} alternates={alternates}>
+  <script type="application/ld+json" set:html={jsonLd(collection)} />
+  {category && <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, crumbs))} />}
   <div id="top" class="site-shell">
-    <SiteHeader lang={lang} current="blog" altHref={isAr ? '/blog/' : '/ar/blog/'} />
+    <SiteHeader lang={lang} current="blog" altHref={altHref} />
     <main data-pagefind-body>
       <PageHero
-        eyebrow={c.eyebrow}
-        title={c.heading}
-        lead={c.lead}
-        stats={[{ value: String(posts.length), label: c.articles }, { value: String(categories.length), label: c.topics }]}
+        eyebrow={page.eyebrow}
+        title={page.heading}
+        lead={page.lead}
+        crumbs={category ? crumbs.map(({ name, path }, index) => ({ label: name, href: index < crumbs.length - 1 ? path : undefined })) : []}
+        stats={category
+          ? [{ value: String(posts.length), label: c.articles }]
+          : [{ value: String(posts.length), label: c.articles }, { value: String(categories.length), label: c.topics }]}
       />
 
       <div class="content-page page-width">
@@ -55,15 +100,15 @@ const c = isAr ? {
         ) : (
           <>
             {categories.length > 1 && (
-              <div class="content-filter" role="group" aria-label={c.filter}>
-                <button type="button" data-filter="all" aria-pressed="true">{c.all}</button>
-                {categories.map((category) => <button type="button" data-filter={categorySlug(category)} aria-pressed="false">{categoryName(category)}</button>)}
-              </div>
+              <nav class="content-filter content-filter--links" aria-label={topicLabel}>
+                <a href={localePath(lang, '/blog/')} aria-current={category ? undefined : 'page'}>{c.all}</a>
+                {categories.map((name) => <a href={categoryPath(name, lang)} aria-current={name === category ? 'page' : undefined}>{categoryName(name)}</a>)}
+              </nav>
             )}
 
             <ul class="post-grid" data-posts>
               {posts.map((post, index) => (
-                <li class:list={['post-card', { 'post-card--featured': index === 0 }]} data-category={categorySlug(post.data.category)} lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+                <li class:list={['post-card', { 'post-card--featured': index === 0 && !category }]} data-category={categorySlug(post.data.category)} lang={post.data.lang} dir={post.data.lang === 'ar' ? 'rtl' : 'ltr'}>
                   {post.data.cover && <a class="post-card__media" href={postHref(post)} aria-hidden="true" tabindex="-1"><picture>
                     {tiles[post.data.cover] && <source type="image/webp"
                     srcset={`${tiles[post.data.cover].small} 768w, ${tiles[post.data.cover].full} 1200w`}
@@ -72,9 +117,9 @@ const c = isAr ? {
                     src={tiles[post.data.cover]?.jpeg ?? post.data.cover}
                     alt="" width="1200" height="630" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined}
                   /></picture></a>}
-                  {index === 0 && <p class="post-card__flag">{c.latest}</p>}
+                  {index === 0 && !category && <p class="post-card__flag">{c.latest}</p>}
                   <p class="post-meta">
-                    <strong>{categoryName(post.data.category)}</strong>
+                    <a class="post-meta__topic" href={categoryPath(post.data.category, lang)}><strong>{categoryName(post.data.category)}</strong></a>
                     <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date, lang)}</time>
                     <span>{text.minRead(readingMinutes(post.body))}</span>
                     {isAr && post.data.lang === 'en' && <span class="lang-badge">{c.english}</span>}
@@ -103,14 +148,3 @@ const c = isAr ? {
   </div>
 </BaseLayout>
 
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.content-filter button');
-  const cards = document.querySelectorAll<HTMLElement>('[data-posts] > li');
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
-    });
-  });
-</script>

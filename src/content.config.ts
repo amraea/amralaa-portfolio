@@ -169,6 +169,14 @@ const blogCategories = [
   'Finance & Controlling',
   'Data & Analytics',
   'Career & Learning',
+  'ERP & SAP',
+  'Egyptian Accounting Standards',
+  'IFRS',
+  'Cost & Industrial Accounting',
+  'Commercial Accounting',
+  'Digital Transformation',
+  'Financial Reporting',
+  'Financial Analysis',
 ] as const;
 
 const blog = defineCollection({

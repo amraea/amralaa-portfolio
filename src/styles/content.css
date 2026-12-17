@@ -489,3 +489,10 @@
 .hero__course { margin: 18px 0 0; }
 .hero__course a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid rgb(255 255 255 / 28%); border-radius: 99px; color: var(--white); background: rgb(255 255 255 / 8%); font-size: 14px; font-weight: 650; text-decoration: none; }
 .hero__course a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Topic hub links (blog) */
+.content-filter--links a { padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); font-size: 13px; font-weight: 600; text-decoration: none; background: var(--white); }
+.content-filter--links a:hover { border-color: var(--teal); color: var(--teal-deep); }
+.content-filter--links a[aria-current="page"] { border-color: var(--accent); color: var(--ink); background: var(--accent); }
+.post-meta__topic { color: inherit; text-decoration: none; }
+.post-meta__topic:hover strong { color: var(--teal-deep); text-decoration: underline; }
