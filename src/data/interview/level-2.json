@@ -955,5 +955,28 @@
    "ar": "القول بأن Joule يرحل القيود وحده."
   },
   "lesson": "joule-what-is-joule"
+ },
+ {
+  "ref": "IV-L2-043",
+  "level": 2,
+  "topic": "aa",
+  "kind": "technical",
+  "q": {
+   "en": "You buy an asset in the middle of the month. When does depreciation start?",
+   "ar": "اشتريت أصلًا في منتصف الشهر. متى يبدأ الإهلاك؟"
+  },
+  "a": {
+   "en": "Asset Accounting calculates depreciation by period, not by day. Two things decide the start. The asset value date on the acquisition tells the system in which period the asset was acquired; for a purchase through MM it is taken from the goods receipt or invoice posting date. Then the period control method in the depreciation key decides what an acquisition in that period means: depreciation can start at the beginning of that period, at the start of the next period, from the middle of the year, or on a split rule where an acquisition in the first half of the month starts in that month and one in the second half starts in the next.\n\nSo buying on the 15th does not by itself mean half a month of depreciation. The system derives the depreciation start date from these two settings, you can see it in the asset master, and you change the start by correcting the asset value date or by using a depreciation key with a different period control.",
+   "ar": "تحسب محاسبة الأصول الإهلاك بالفترات وليس بالأيام. ويحدد البداية أمران. الأول هو الـ Asset Value Date في عملية الاقتناء، وهو الذي يحدد الفترة التي اقتُني فيها الأصل، وفي الشراء من خلال MM يُؤخذ من تاريخ ترحيل استلام البضاعة أو الفاتورة. والثاني هو الـ Period Control Method في الـ Depreciation Key، وهو الذي يحدد معنى الاقتناء في تلك الفترة: فقد يبدأ الإهلاك من أول الفترة نفسها، أو من أول الفترة التالية، أو من منتصف السنة، أو بقاعدة تقسيم يبدأ فيها الإهلاك في نفس الشهر إذا كان الاقتناء في نصفه الأول، وفي الشهر التالي إذا كان في نصفه الثاني.\n\nلذلك فالشراء يوم 15 لا يعني تلقائيًا إهلاك نصف شهر. فالنظام يستنتج تاريخ بداية الإهلاك من هذين الإعدادين، ويظهر في الـ Asset Master، ويمكن تغيير البداية بتصحيح الـ Asset Value Date أو باستخدام Depreciation Key له Period Control مختلف."
+  },
+  "wants": {
+   "en": "Periods not days, the asset value date, and the period control method in the depreciation key.",
+   "ar": "الفترات وليس الأيام، والـ Asset Value Date، والـ Period Control Method في الـ Depreciation Key."
+  },
+  "mistake": {
+   "en": "Answering \"from the purchase day\" or \"from the next month\" as a fixed rule, without naming the setting that decides it.",
+   "ar": "الإجابة بأنه يبدأ \"من يوم الشراء\" أو \"من الشهر التالي\" كقاعدة ثابتة، دون ذكر الإعداد الذي يحدد ذلك."
+  },
+  "lesson": "depreciation-and-asset-year-end"
  }
 ]

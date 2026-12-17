@@ -1036,5 +1036,51 @@
    "ar": "وصفه كصندوق أسود."
   },
   "lesson": "joule-how-an-agent-works"
+ },
+ {
+  "ref": "IV-L3-047",
+  "level": 3,
+  "topic": "gl",
+  "kind": "technical",
+  "q": {
+   "en": "What types of ledgers are there in S/4HANA, and what is the difference between a leading, a non-leading and an extension ledger?",
+   "ar": "ما أنواع الـ Ledgers في S/4HANA، وما الفرق بين الـ Leading والـ Non-leading والـ Extension Ledger؟"
+  },
+  "a": {
+   "en": "There are standard ledgers and extension ledgers. Among the standard ledgers exactly one is the leading ledger, usually 0L. Every company code is assigned to it, it carries the main accounting principle, it is the ledger that feeds Controlling, and the statutory statements of the group principle come from it. Non-leading ledgers are further standard ledgers for a parallel view, for example local GAAP or tax next to IFRS. You activate them per company code, assign an accounting principle to each, and each can have its own fiscal year variant if needed.\n\nAn extension ledger is not a full ledger. It is assigned to an underlying standard ledger and stores only the delta postings, such as management or valuation adjustments. Reports on the extension ledger show the underlying ledger's figures plus those deltas, so you get an adjusted view without copying data. A normal posting goes to all standard ledgers at once; to post to only some of them you use a ledger group.",
+   "ar": "هناك Standard Ledgers وExtension Ledgers. ومن بين الـ Standard Ledgers يوجد Leading Ledger واحد فقط، عادة 0L. وكل Company Code مرتبطة به، ويحمل المبدأ المحاسبي الرئيسي، وهو الذي يغذي الـ Controlling، ومنه تخرج القوائم القانونية بمبدأ المجموعة. أما الـ Non-leading Ledgers فهي Standard Ledgers إضافية لعرض موازٍ، مثل المعيار المحلي أو الضريبي بجانب IFRS. وتُفعَّل لكل Company Code، ويُربط بكل منها Accounting Principle، ويمكن أن يكون لكل منها Fiscal Year Variant خاص عند الحاجة.\n\nأما الـ Extension Ledger فليس Ledger كاملًا. فهو مرتبط بـ Standard Ledger أساسي ويخزن قيود الفروق فقط، مثل تسويات الإدارة أو التقييم. والتقارير على الـ Extension Ledger تعرض أرقام الـ Ledger الأساسي مضافًا إليها هذه الفروق، فتحصل على عرض معدّل دون نسخ البيانات. والقيد العادي يُرحَّل إلى كل الـ Standard Ledgers مرة واحدة، ولترحيله إلى بعضها فقط تستخدم Ledger Group."
+  },
+  "wants": {
+   "en": "One leading ledger that feeds CO, non-leading ledgers per accounting principle, and the extension ledger as a delta on top of a base ledger.",
+   "ar": "Leading Ledger واحد يغذي CO، وNon-leading Ledgers لكل مبدأ محاسبي، والـ Extension Ledger كفروق فوق Ledger أساسي."
+  },
+  "mistake": {
+   "en": "Treating the extension ledger as a third full copy of the books, or saying you post the same document once per ledger.",
+   "ar": "اعتبار الـ Extension Ledger نسخة كاملة ثالثة من الدفاتر، أو القول بأنك ترحّل نفس المستند مرة لكل Ledger."
+  },
+  "lesson": "ledgers-and-universal-journal"
+ },
+ {
+  "ref": "IV-L3-048",
+  "level": 3,
+  "topic": "integration",
+  "kind": "technical",
+  "q": {
+   "en": "Walk me through the production cycle and what Controlling sees at each step.",
+   "ar": "اشرح دورة الإنتاج وما يراه الـ Controlling في كل خطوة."
+  },
+  "a": {
+   "en": "Before production starts, a standard cost estimate is built from the BOM, the routing and the activity rates of the cost centers, then marked and released, so the material has a standard price. MRP creates a planned order, which is converted into a production order. The order is released and gets its planned costs. Components are issued to the order with goods issue (movement 261), which debits the order with material costs. Operations are confirmed, which debits the order with activity costs and credits the producing cost centers. The finished product is received into stock (movement 101) at the standard price, which credits the order.\n\nAt period end, overhead is applied, WIP is calculated for open orders and variances for delivered or technically complete orders, and settlement posts WIP to the balance sheet and variances to FI and profitability. So the production order is a cost object that collects actuals and is compared with its target cost.",
+   "ar": "قبل بدء الإنتاج يُبنى Standard Cost Estimate من الـ BOM والـ Routing وأسعار الأنشطة في مراكز التكلفة، ثم يُعلَّم ويُصدَر، فيصبح للمادة سعر معياري. ثم ينشئ الـ MRP أمرًا مخططًا (Planned Order) يُحوَّل إلى Production Order. ويُصدَر الأمر فتُحسب تكاليفه المخططة. وتُصرف المكونات للأمر بحركة صرف (Movement 261) فيُحمَّل الأمر بتكلفة المواد. وتُؤكَّد العمليات (Confirmation) فيُحمَّل الأمر بتكلفة الأنشطة وتُخفَّض مراكز التكلفة المنتجة. ويُستلم المنتج التام في المخزن (Movement 101) بالسعر المعياري، فيُخفَّض الأمر.\n\nوفي نهاية الفترة تُحمّل الأعباء، ويُحسب الـ WIP للأوامر المفتوحة والانحرافات للأوامر المسلمة أو المكتملة فنيًا، ثم تُرحّل التسوية (Settlement) الـ WIP إلى الميزانية والانحرافات إلى FI والربحية. فالـ Production Order هو Cost Object يجمع التكاليف الفعلية ويُقارن بالتكلفة المستهدفة."
+  },
+  "wants": {
+   "en": "The logistics steps in order and the cost effect of each: standard cost, goods issue, confirmation, goods receipt, then WIP, variances and settlement.",
+   "ar": "خطوات الإنتاج بالترتيب وأثر كل منها على التكلفة: التكلفة المعيارية، والصرف، والتأكيد، والاستلام، ثم الـ WIP والانحرافات والتسوية."
+  },
+  "mistake": {
+   "en": "Describing only the PP steps with no cost effect, or forgetting that goods receipt is valued at the standard price.",
+   "ar": "شرح خطوات PP فقط دون أثرها على التكلفة، أو نسيان أن الاستلام يُقيَّم بالسعر المعياري."
+  },
+  "lesson": "co-production-orders-and-ml"
  }
 ]
