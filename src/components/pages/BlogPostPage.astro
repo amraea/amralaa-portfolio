@@ -13,6 +13,7 @@ import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/po
 import { localePath, t, type Lang } from '../../i18n';
 import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import { categoryPath } from '../../lib/categories';
+import { relatedLessons } from '../../lib/related';
 import '../../styles/content.css';
 import tilePaths from '../../lib/blog-tiles.json';
 
@@ -50,6 +51,7 @@ const crumbs = [
 const seoTitle = isAr && path === '/ar/blog/greenfield-brownfield-selective/'
   ? `الانتقال إلى SAP S/4HANA: Greenfield أم Brownfield أم Selective؟ | ${c.author}`
   : `${data.title} | ${c.author}`;
+const lessonsForPost = await relatedLessons(post, lang);
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -60,7 +62,10 @@ const structuredData = {
   ...(coverUrl ? { image: new URL(coverUrl!, shareUrl).href } : {}),
   mainEntityOfPage: { '@type': 'WebPage', '@id': shareUrl },
   inLanguage: data.lang,
-  author: { '@type': 'Person', name: 'Amr AlaaEldin Ahmed', url: 'https://amralaa.site/' },
+  author: { '@type': 'Person', '@id': 'https://amralaa.site/#person', name: 'Amr AlaaEldin Ahmed', url: 'https://amralaa.site/' },
+  articleSection: data.category,
+  ...(data.tags.length ? { keywords: data.tags.join(', ') } : {}),
+  ...(lessonsForPost.length ? { mentions: lessonsForPost.map((item) => ({ '@type': 'LearningResource', name: item.title, url: new URL(item.href, shareUrl).href })) } : {}),
 };
 ---
 
@@ -101,6 +106,21 @@ const structuredData = {
         </picture>}
         <div class="prose">{diagram&&<LessonVisual visual={diagram} />}<Content /></div>
         {data.tags.length > 0 && <ul class="tag-list" aria-label={c.tags}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+
+        {lessonsForPost.length > 0 && (
+          <section class="related-links related-links--lessons" aria-labelledby="post-lessons-title">
+            <h2 id="post-lessons-title">{isAr ? 'تعلّم الموضوع خطوة بخطوة' : 'Learn it step by step'}</h2>
+            <ul>
+              {lessonsForPost.map((item) => (
+                <li>
+                  <small>{item.course}</small>
+                  <a href={item.href}>{item.title}</a>
+                  <p>{item.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <ShareButtons url={shareUrl} title={data.title} label={c.shareEnd} />
 

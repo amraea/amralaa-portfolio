@@ -8,6 +8,7 @@ import FiPathProgress from '../FiPathProgress.astro';
 import artIndex from '../../data/learning-art.json';
 import { days, weeks, weekDays, sumHours, pathTotals, dayHref, publicWorkshop, type Locale } from '../../lib/fi-path';
 import '../../styles/content.css';
+import { breadcrumbSchema, courseSchema, jsonLd } from '../../lib/seo-structured';
 
 const { lang } = Astro.props as { lang: Locale };
 const ar = lang === 'ar';
@@ -76,8 +77,17 @@ const c = ar ? {
 };
 const hourStat = (n: number) => (ar ? `${n} ساعة` : `${n} h`);
 const first = days[0];
+const fiUrl = `https://amralaa.site${base}/learn/fi-study-path/`;
+const fiCourseData = {
+  ...courseSchema({ name: title, description: intro, url: fiUrl, lang, level: 'Beginner', minutes: total.all * 60 }),
+  teaches: c.outcomes,
+  coursePrerequisites: ar ? 'أساسيات المحاسبة المالية' : 'Basic financial accounting',
+};
+const fiCrumbs = [{ name: c.home, path: `${base}/` }, { name: c.learn, path: `${base}/learn/` }, { name: title, path: `${base}/learn/fi-study-path/` }];
 ---
 <BaseLayout title={title} description={intro} lang={lang} alternates={{ en: '/learn/fi-study-path/', ar: '/ar/learn/fi-study-path/' }}>
+  <script type="application/ld+json" set:html={jsonLd(fiCourseData)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, fiCrumbs))} />
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="learn" altHref={ar ? '/learn/fi-study-path/' : '/ar/learn/fi-study-path/'} />
     <main data-pagefind-body class="fi-course" data-fi-course>

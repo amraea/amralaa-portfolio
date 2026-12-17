@@ -11,7 +11,7 @@ import SiteFooter from '../SiteFooter.astro';
 import Comments from '../Comments.astro';
 import { courseHref, groupModules, lessonNumbers, lessonHref, slugOf, type Course, type Lesson } from '../../lib/courses';
 import { localePath, t, type Lang } from '../../i18n';
-import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
+import { breadcrumbSchema, jsonLd, lessonSchema } from '../../lib/seo-structured';
 import { daysForLesson } from '../../lib/fi-path';
 import '../../styles/content.css';
 
@@ -46,7 +46,21 @@ const crumbs = [{ name: c.learn, path: localePath(lang, '/learn/') }, { name: `$
 const seoCourseTitle = course.id === 'sap-joule-ai' && ['joule-finance-features-ga-vs-beta', 'joule-requirements-and-licensing'].includes(slug)
   ? 'SAP Joule'
   : isAr && slug === 'co-production-orders-and-ml' ? 'SAP CO' : course.data.title;
+const site = Astro.site ?? new URL('https://amralaa.site');
+const lessonUrl = new URL(isAr ? arPath : enPath, site).href;
+const relatedArticles = await relatedPosts(lesson, lang);
+const lessonData = lessonSchema({
+  name: data.title,
+  description: data.description,
+  url: lessonUrl,
+  lang: data.lang,
+  minutes: Number.parseInt(data.duration ?? '', 10) || undefined,
+  course: { name: course.data.title, url: new URL(courseHref(lang, course.id), site).href },
+  position,
+  keywords: data.tcodes,
+});
 const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseInt(data.duration, 10) || 0)}` : `${data.duration} ${c.read}`) : undefined;
+import { relatedPosts, postHref } from '../../lib/related';
 ---
 
 <BaseLayout
@@ -59,6 +73,7 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
   lang={lang}
   alternates={hasOther ? { en: enPath, ar: arPath } : isAr ? { ar: arPath } : { en: enPath }}
 >
+  <script type="application/ld+json" set:html={jsonLd(lessonData)} />
   <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, crumbs))} />
   <div id="top" class="site-shell">
     <SiteHeader lang={lang} current="learn" altHref={isAr ? enPath : hasOther ? arPath : '/ar/learn/'} />
@@ -100,6 +115,19 @@ const duration = data.duration ? (isAr ? `${c.read} ${text.minutes(Number.parseI
             {previous && <a href={previous.href}><small>{c.previous}</small>{previous.title}</a>}
             {next && <a class="lesson-pager__next" href={next.href}><small>{next.label}</small>{next.title}</a>}
           </nav>
+          {relatedArticles.length > 0 && (
+            <section class="related-links" aria-labelledby="lesson-articles-title">
+              <h2 id="lesson-articles-title">{isAr ? 'مقالات عن الموضوع نفسه' : 'Articles on the same topic'}</h2>
+              <ul>
+                {relatedArticles.map((item) => (
+                  <li lang={item.data.lang} dir={item.data.lang === 'ar' ? 'rtl' : 'ltr'}>
+                    <a href={postHref(item)}>{item.data.title}</a>
+                    <p>{item.data.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <Comments page={isAr ? arPath : enPath} lang={lang} />
         </article>
 
