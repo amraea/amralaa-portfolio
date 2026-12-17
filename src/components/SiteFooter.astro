@@ -7,5 +7,5 @@ const text = t(lang);
 ---
 
 <footer class="site-footer">
-  <div class="page-width"><a href={`${localePath(lang, '/')}#top`}>{text.brandName}</a><span>{text.footer.tagline}</span><span class="site-footer__legal"><a href={localePath(lang, '/privacy/')}>{lang === 'ar' ? 'الخصوصية' : 'Privacy'}</a> · <a href={localePath(lang, '/terms/')}>{lang === 'ar' ? 'شروط الاستخدام' : 'Terms'}</a></span><a href="#top" class="back-to-top">{text.footer.backToTop}</a></div>
+  <div class="page-width"><a href={`${localePath(lang, '/')}#top`}>{text.brandName}</a><span>{text.footer.tagline}</span><span class="site-footer__legal"><a href={localePath(lang, '/privacy/')}>{lang === 'ar' ? 'الخصوصية' : 'Privacy'}</a> · <a href={localePath(lang, '/terms/')}>{lang === 'ar' ? 'شروط الاستخدام' : 'Terms'}</a> · <a href={localePath(lang, '/privacy/#measurement')} data-consent-open>{lang === 'ar' ? 'إعدادات القياس' : 'Measurement settings'}</a></span><a href="#top" class="back-to-top">{text.footer.backToTop}</a></div>
 </footer>

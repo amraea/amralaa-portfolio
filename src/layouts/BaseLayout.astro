@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { env } from 'node:process';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 
 interface Props {
   title: string;
@@ -41,6 +42,8 @@ const socialDescription = ogDescription ?? description;
 const socialImage = ogImage ? new URL(ogImage, siteURL).href : undefined;
 const socialCard = twitterCard ?? (socialImage ? 'summary_large_image' : 'summary');
 const emitNoindex = noindex || env.SITE_ENV === 'preview';
+// Analytics only on public production pages, and only after the visitor opts in.
+const analyticsEnabled = !emitNoindex && !import.meta.env.DEV && env.SITE_ENV !== 'preview';
 ---
 
 <!doctype html>
@@ -86,5 +89,6 @@ const emitNoindex = noindex || env.SITE_ENV === 'preview';
   </head>
   <body>
     <slot />
+    <AnalyticsConsent lang={lang} enabled={analyticsEnabled} />
   </body>
 </html>

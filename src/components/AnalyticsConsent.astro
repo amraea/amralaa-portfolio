@@ -1,0 +1,96 @@
+---
+import { CONSENT_KEY, GA_MEASUREMENT_ID } from '../lib/analytics';
+import { localePath, type Lang } from '../i18n';
+
+interface Props { lang?: Lang; enabled: boolean }
+const { lang = 'en', enabled } = Astro.props;
+const isAr = lang === 'ar';
+const c = isAr ? {
+  title: 'قياس الزيارات',
+  body: 'نود استخدام Google Analytics لمعرفة الصفحات الأكثر فائدة، دون إعلانات ودون بيع بياناتك. لن نبدأ القياس إلا بموافقتك، ويمكنك تغيير اختيارك في أي وقت من رابط "إعدادات القياس" أسفل الصفحة.',
+  accept: 'أوافق', decline: 'لا أوافق', more: 'سياسة الخصوصية', label: 'الموافقة على قياس الزيارات',
+} : {
+  title: 'Visitor measurement',
+  body: 'We would like to use Google Analytics to learn which pages help most, with no ads and no selling of your data. Nothing is measured unless you agree, and you can change your choice any time from "Measurement settings" at the bottom of the page.',
+  accept: 'Accept', decline: 'Decline', more: 'Privacy policy', label: 'Consent to visitor measurement',
+};
+---
+
+<div class="consent" data-consent data-ga-id={enabled ? GA_MEASUREMENT_ID : undefined} data-consent-key={CONSENT_KEY} data-lang={lang} role="dialog" aria-live="polite" aria-label={c.label} hidden data-pagefind-ignore="all">
+  <div class="consent__inner">
+    <p class="consent__title">{c.title}</p>
+    <p class="consent__body">{c.body} <a href={localePath(lang, '/privacy/')}>{c.more}</a></p>
+    <div class="consent__actions">
+      <button type="button" class="consent__button consent__button--accept" data-consent-choice="granted">{c.accept}</button>
+      <button type="button" class="consent__button" data-consent-choice="denied">{c.decline}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type W = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void } & Record<string, unknown>;
+  const box = document.querySelector<HTMLElement>('[data-consent]');
+  if (box) {
+    const key = box.dataset.consentKey ?? 'amralaa-analytics-consent';
+    const gaId = box.dataset.gaId;
+    const lang = box.dataset.lang ?? 'en';
+    const w = window as W;
+    const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+    const write = (value: string) => { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } };
+
+    const load = () => {
+      if (!gaId || w.gtag) return;
+      w[`ga-disable-${gaId}`] = false;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.append(script);
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function gtag() { w.dataLayer!.push(arguments); };
+      w.gtag('js', new Date());
+      w.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+      w.gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false, content_language: lang });
+    };
+
+    const clearCookies = () => {
+      const host = location.hostname;
+      const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+      document.cookie.split(';').map((item) => item.split('=')[0].trim()).filter((name) => name === '_ga' || name.startsWith('_ga_') || name === '_gid')
+        .forEach((name) => domains.forEach((domain) => {
+          document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+        }));
+    };
+
+    const show = () => { box.hidden = false; box.querySelector<HTMLButtonElement>('[data-consent-choice="granted"]')?.focus({ preventScroll: true }); };
+    const choice = read();
+    if (choice === 'granted') load();
+    else if (choice !== 'denied') show();
+
+    box.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const value = button.dataset.consentChoice!;
+        const before = read();
+        write(value);
+        box.hidden = true;
+        if (value === 'granted') { load(); return; }
+        if (gaId) w[`ga-disable-${gaId}`] = true;
+        clearCookies();
+        if (before === 'granted') location.reload();
+      });
+    });
+    document.querySelectorAll('[data-consent-open]').forEach((link) => link.addEventListener('click', (event) => { event.preventDefault(); show(); }));
+  }
+</script>
+
+<style>
+  .consent { position: fixed; z-index: 60; inset-inline: 16px; bottom: 16px; display: flex; justify-content: center; pointer-events: none; }
+  .consent[hidden] { display: none; }
+  .consent__inner { pointer-events: auto; width: min(640px, 100%); padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius, 14px); background: var(--white); box-shadow: 0 18px 40px rgb(16 29 44 / 18%); }
+  .consent__title { margin: 0 0 4px; color: var(--ink); font-weight: 760; }
+  .consent__body { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
+  .consent__body a { color: var(--teal-deep, #0f766e); font-weight: 700; }
+  .consent__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .consent__button { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; background: var(--white); cursor: pointer; }
+  .consent__button:hover { border-color: var(--ink); }
+  .consent__button--accept { border-color: var(--accent, #f59e0b); background: var(--accent, #f59e0b); }
+</style>
