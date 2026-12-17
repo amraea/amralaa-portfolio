@@ -10,6 +10,8 @@ tags:
   - Financial analysis
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/working-capital-dso-dio-dpo-cash-conversion-cycle-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة التحويل النقدي"
 ---
 
 الربح يخبرك هل تكسب الشركة أم لا، أما رأس المال العامل فيخبرك متى تصل النقدية فعلًا. وأربعة مقاييس تشرح معظم الصورة.

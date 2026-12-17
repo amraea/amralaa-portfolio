@@ -118,5 +118,70 @@
     "small": "/images/blog/edition-02/universal-journal-acdoca-cover.webp",
     "full": "/images/blog/edition-02/universal-journal-acdoca-cover-1200.webp",
     "jpeg": "/images/blog/edition-02/universal-journal-acdoca-cover.jpg"
+  },
+  "/images/blog/edition-03/ai-in-sap-asset-accounting-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-in-sap-asset-accounting-cover.jpg",
+    "full": "/images/blog/edition-03/ai-in-sap-asset-accounting-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-in-sap-asset-accounting-cover.webp"
+  },
+  "/images/blog/edition-03/sap-accounts-receivable-assistant-dispute-resolution-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-accounts-receivable-assistant-dispute-resolution-cover.jpg",
+    "full": "/images/blog/edition-03/sap-accounts-receivable-assistant-dispute-resolution-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-accounts-receivable-assistant-dispute-resolution-cover.webp"
+  },
+  "/images/blog/edition-03/sap-financial-closing-assistant-agents-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-financial-closing-assistant-agents-cover.jpg",
+    "full": "/images/blog/edition-03/sap-financial-closing-assistant-agents-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-financial-closing-assistant-agents-cover.webp"
+  },
+  "/images/blog/edition-03/sap-financial-consolidation-assistant-group-reporting-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-financial-consolidation-assistant-group-reporting-cover.jpg",
+    "full": "/images/blog/edition-03/sap-financial-consolidation-assistant-group-reporting-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-financial-consolidation-assistant-group-reporting-cover.webp"
+  },
+  "/images/blog/edition-03/sap-cash-and-treasury-assistant-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-cash-and-treasury-assistant-cover.jpg",
+    "full": "/images/blog/edition-03/sap-cash-and-treasury-assistant-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-cash-and-treasury-assistant-cover.webp"
+  },
+  "/images/blog/edition-03/what-is-erp-and-where-sap-s4hana-fits-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/what-is-erp-and-where-sap-s4hana-fits-cover.jpg",
+    "full": "/images/blog/edition-03/what-is-erp-and-where-sap-s4hana-fits-cover-1200.webp",
+    "small": "/images/blog/edition-03/what-is-erp-and-where-sap-s4hana-fits-cover.webp"
+  },
+  "/images/blog/edition-03/egyptian-accounting-standards-map-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/egyptian-accounting-standards-map-cover.jpg",
+    "full": "/images/blog/edition-03/egyptian-accounting-standards-map-cover-1200.webp",
+    "small": "/images/blog/edition-03/egyptian-accounting-standards-map-cover.webp"
+  },
+  "/images/blog/edition-03/ifrs-18-what-changes-in-the-income-statement-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ifrs-18-what-changes-in-the-income-statement-cover.jpg",
+    "full": "/images/blog/edition-03/ifrs-18-what-changes-in-the-income-statement-cover-1200.webp",
+    "small": "/images/blog/edition-03/ifrs-18-what-changes-in-the-income-statement-cover.webp"
+  },
+  "/images/blog/edition-03/production-order-variances-in-sap-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/production-order-variances-in-sap-cover.jpg",
+    "full": "/images/blog/edition-03/production-order-variances-in-sap-cover-1200.webp",
+    "small": "/images/blog/edition-03/production-order-variances-in-sap-cover.webp"
+  },
+  "/images/blog/edition-03/egypt-e-invoice-and-e-receipt-for-trading-companies-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/egypt-e-invoice-and-e-receipt-for-trading-companies-cover.jpg",
+    "full": "/images/blog/edition-03/egypt-e-invoice-and-e-receipt-for-trading-companies-cover-1200.webp",
+    "small": "/images/blog/edition-03/egypt-e-invoice-and-e-receipt-for-trading-companies-cover.webp"
+  },
+  "/images/blog/edition-03/clean-core-for-finance-teams-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/clean-core-for-finance-teams-cover.jpg",
+    "full": "/images/blog/edition-03/clean-core-for-finance-teams-cover-1200.webp",
+    "small": "/images/blog/edition-03/clean-core-for-finance-teams-cover.webp"
+  },
+  "/images/blog/edition-03/ifrs-s1-and-s2-sustainability-reporting-for-finance-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ifrs-s1-and-s2-sustainability-reporting-for-finance-cover.jpg",
+    "full": "/images/blog/edition-03/ifrs-s1-and-s2-sustainability-reporting-for-finance-cover-1200.webp",
+    "small": "/images/blog/edition-03/ifrs-s1-and-s2-sustainability-reporting-for-finance-cover.webp"
+  },
+  "/images/blog/edition-03/working-capital-dso-dio-dpo-cash-conversion-cycle-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/working-capital-dso-dio-dpo-cash-conversion-cycle-cover.jpg",
+    "full": "/images/blog/edition-03/working-capital-dso-dio-dpo-cash-conversion-cycle-cover-1200.webp",
+    "small": "/images/blog/edition-03/working-capital-dso-dio-dpo-cash-conversion-cycle-cover.webp"
   }
 }

@@ -10,6 +10,8 @@ tags:
   - Dispute management
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-accounts-receivable-assistant-dispute-resolution-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة حل النزاع"
 ---
 
 الفواتير المتنازع عليها من أبطأ أجزاء التحصيل. ويستهدف Accounts Receivable Assistant من SAP هذا العمل بالوكلاء.

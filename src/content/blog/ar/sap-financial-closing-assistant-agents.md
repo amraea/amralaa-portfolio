@@ -10,6 +10,8 @@ tags:
   - Joule
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-financial-closing-assistant-agents-cover.jpg"
+coverAlt: "قائمة إقفال تحيط بها أربع نقاط لوكلاء مساعدين"
 ---
 
 تذكر ملخصات إصدارات الذكاء الاصطناعي من SAP للربع الثالث 2026 أن Financial Closing Assistant متاح بشكل عام، ويُطرح على مراحل. وهو ليس ميزة واحدة، بل منسق لعدة وكلاء يعملون على إقفال نهاية الفترة.

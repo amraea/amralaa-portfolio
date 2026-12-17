@@ -12,6 +12,8 @@ tags:
   - Financial analysis
 lang: en
 draft: false
+cover: "/images/blog/edition-03/working-capital-dso-dio-dpo-cash-conversion-cycle-cover.jpg"
+coverAlt: "Three linked arcs forming the cash conversion cycle"
 ---
 
 Profit tells you whether the business makes money. Working capital tells you when the cash actually arrives. Four measures explain most of it.

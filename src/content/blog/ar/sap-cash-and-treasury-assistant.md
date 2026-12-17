@@ -10,6 +10,8 @@ tags:
   - Cash management
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-cash-and-treasury-assistant-cover.jpg"
+coverAlt: "منحنى المركز النقدي مع عملات ومؤشر للسيولة"
 ---
 
 تحديد المركز النقدي اليومي عمل متكرر: جمع الأرصدة، وإضافة التدفقات المتوقعة، وتحديد أي حساب يموّل أي حساب. ويستهدف Cash and Treasury Assistant من SAP هذا الروتين.

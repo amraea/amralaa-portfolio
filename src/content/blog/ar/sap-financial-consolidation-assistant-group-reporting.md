@@ -10,6 +10,8 @@ tags:
   - Consolidation
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-financial-consolidation-assistant-group-reporting-cover.jpg"
+coverAlt: "ثلاثة تقارير لشركات تابعة تتجمع في تقرير مجموعة واحد"
 ---
 
 يعتمد توحيد القوائم المالية للمجموعة على أن ترسل الشركات التابعة بيانات سليمة في موعدها. وهناك تحديثان حديثان من SAP يستهدفان ذلك.

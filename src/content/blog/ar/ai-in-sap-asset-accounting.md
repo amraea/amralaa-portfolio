@@ -10,6 +10,8 @@ tags:
   - Depreciation
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ai-in-sap-asset-accounting-cover.jpg"
+coverAlt: "خط قيمة أصل يتناقص مع إشارة مساعد ذكي بجانبه"
 ---
 
 "لماذا إهلاك هذا الأصل بهذا المبلغ؟" من أكثر الأسئلة التي يتلقاها محاسب الأصول. وقد أضافت SAP خصائص ذكاء اصطناعي تجيب عنه بلغة بسيطة.

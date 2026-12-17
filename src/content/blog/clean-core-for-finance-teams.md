@@ -13,6 +13,8 @@ tags:
   - Digital transformation
 lang: en
 draft: false
+cover: "/images/blog/edition-03/clean-core-for-finance-teams-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Every SAP finance team has a list of custom reports, custom fields and small programs that "we can't live without". Clean core is SAP's answer to the cost of that list.

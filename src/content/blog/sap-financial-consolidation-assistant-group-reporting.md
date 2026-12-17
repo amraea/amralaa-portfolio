@@ -10,6 +10,8 @@ tags:
   - Consolidation
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-financial-consolidation-assistant-group-reporting-cover.jpg"
+coverAlt: "Three entity reports flowing into one group report"
 ---
 
 Group consolidation depends on local entities sending clean data on time. Two recent SAP updates target that.

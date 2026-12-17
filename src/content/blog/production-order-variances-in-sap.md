@@ -13,6 +13,8 @@ tags:
   - Variances
 lang: en
 draft: false
+cover: "/images/blog/edition-03/production-order-variances-in-sap-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars with the gap marked"
 ---
 
 In a manufacturing company that uses standard costs, every production order closes the month with a balance: the actual cost charged to it minus the standard value of what it delivered to stock. SAP calls this the variance, and the useful part is not the total but its breakdown.

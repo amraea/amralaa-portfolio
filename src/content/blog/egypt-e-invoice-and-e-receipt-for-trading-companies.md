@@ -13,6 +13,8 @@ tags:
   - Tax
 lang: en
 draft: false
+cover: "/images/blog/edition-03/egypt-e-invoice-and-e-receipt-for-trading-companies-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a confirmed check"
 ---
 
 For a trading company in Egypt, every sale now has a digital twin at the Egyptian Tax Authority (ETA). Sales to other businesses go through the e-invoice system, and sales to final consumers go through the e-receipt system. This article explains how the two fit together and what they change for accounting.
