@@ -935,5 +935,27 @@
    "en": "Claiming project experience you do not have; interviewers test it with one follow-up question.",
    "ar": "ادعاء خبرة مشاريع غير موجودة، فالمحاور يكشفها بسؤال متابعة واحد."
   }
+ },
+ {
+  "ref": "IV-L1-042",
+  "level": 1,
+  "topic": "soft",
+  "kind": "behavioral",
+  "q": {
+   "en": "Tell me about yourself.",
+   "ar": "حدثني عن نفسك."
+  },
+  "a": {
+   "en": "Keep it to about 90 seconds and follow present, past, future. Present: your current role and what you actually do in it, for example \"I work in finance and support the SAP FI users in my company\" or \"I recently finished my accounting degree and the SAP FI training\". Past: one or two steps that brought you here and one result you can prove, such as a close you made faster or a practice company you set up end to end. Skills: name the SAP areas you know well and any certification, without listing every course.\n\nFuture: close with one sentence on what you are looking for and why this role fits it, for example \"I want to move into a consultant role where I design the process, not only use it.\" Stop there and let the interviewer pick the next topic.",
+   "ar": "اجعلها في حدود 90 ثانية، واتبع ترتيب الحاضر ثم الماضي ثم المستقبل. الحاضر: دورك الحالي وما تفعله فيه فعلًا، مثل \"أعمل في الإدارة المالية وأدعم مستخدمي SAP FI في شركتي\" أو \"أنهيت دراسة المحاسبة وتدريب SAP FI مؤخرًا\". الماضي: خطوة أو خطوتان أوصلتاك إلى هنا، ونتيجة واحدة يمكنك إثباتها، مثل إقفال جعلته أسرع أو شركة تدريبية أعددتها من البداية إلى النهاية. المهارات: اذكر مجالات SAP التي تعرفها جيدًا وأي شهادة حصلت عليها، دون سرد كل الدورات.\n\nالمستقبل: اختم بجملة واحدة عما تبحث عنه ولماذا تناسبه هذه الوظيفة، مثل \"أريد الانتقال إلى دور استشاري أصمم فيه العملية ولا أكتفي باستخدامها\". ثم توقف واترك للمحاور اختيار الموضوع التالي."
+  },
+  "wants": {
+   "en": "A short, ordered story with one proof point and a clear goal that fits the role.",
+   "ar": "قصة قصيرة مرتبة فيها دليل واحد وهدف واضح يناسب الوظيفة."
+  },
+  "mistake": {
+   "en": "Reading out the whole CV in date order, or talking for five minutes with no point at the end.",
+   "ar": "قراءة السيرة الذاتية كاملة بترتيب التواريخ، أو الكلام خمس دقائق دون خلاصة في النهاية."
+  }
  }
 ]

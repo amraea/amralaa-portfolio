@@ -808,5 +808,50 @@
    "ar": "البدء بالتقنية وعدم ذكر سياسة الاستحقاقات."
   },
   "lesson": "joule-finance-agents"
+ },
+ {
+  "ref": "IV-L4-037",
+  "level": 4,
+  "topic": "tax",
+  "kind": "technical",
+  "q": {
+   "en": "What is SAP Document and Reporting Compliance (DRC), and when do you use it?",
+   "ar": "ما هو SAP Document and Reporting Compliance (DRC)، ومتى تستخدمه؟"
+  },
+  "a": {
+   "en": "DRC is SAP's solution for legal electronic documents and statutory reporting in S/4HANA. It has two parts. eDocuments: the system creates the electronic version of a business document, such as an invoice or a delivery document, in the format a country requires, sends it to the tax authority or a network, and tracks its status in the eDocument Cockpit, including rejections and resubmission. Statutory reporting: the system generates legal reports such as VAT returns or SAF-T files from the posted data, lets you review and approve them, and submits them electronically or as a file. This part took over from the older Advanced Compliance Reporting.\n\nYou use it whenever a country requires e-invoicing or electronic reporting, for example the Egyptian e-invoice, instead of building a custom interface. The consultant checks which country scenario SAP delivers, maps master data and tax codes to the required fields, and designs who handles rejected documents.",
+   "ar": "الـ DRC هو حل SAP للمستندات الإلكترونية القانونية والتقارير الإلزامية في S/4HANA، وله جزءان. الأول eDocuments: ينشئ النظام النسخة الإلكترونية من مستند العمل، مثل الفاتورة أو مستند التسليم، بالصيغة التي تطلبها الدولة، ويرسلها لمصلحة الضرائب أو للشبكة، ويتابع حالتها في الـ eDocument Cockpit، بما في ذلك الرفض وإعادة الإرسال. والثاني Statutory Reporting: ينشئ النظام التقارير القانونية مثل إقرارات ضريبة القيمة المضافة أو ملفات SAF-T من البيانات المرحّلة، ويتيح مراجعتها واعتمادها، ثم تقديمها إلكترونيًا أو كملف. وهذا الجزء حل محل الحل الأقدم Advanced Compliance Reporting.\n\nوتستخدمه كلما طلبت الدولة فاتورة إلكترونية أو تقارير إلكترونية، مثل الفاتورة الإلكترونية في مصر، بدلًا من بناء واجهة مخصصة. ويتحقق الاستشاري من السيناريو الذي توفره SAP لهذه الدولة، ويربط البيانات الأساسية وأكواد الضريبة بالحقول المطلوبة، ويحدد من يعالج المستندات المرفوضة."
+  },
+  "wants": {
+   "en": "The full name, its two parts (eDocuments and statutory reporting), the cockpit, and using the delivered country scenario before custom work.",
+   "ar": "الاسم الكامل، وجزآه (eDocuments والتقارير القانونية)، والـ Cockpit، واستخدام سيناريو الدولة الجاهز قبل أي تطوير مخصص."
+  },
+  "mistake": {
+   "en": "Knowing only the e-invoice side and missing statutory reporting, or getting the name wrong.",
+   "ar": "معرفة جانب الفاتورة الإلكترونية فقط وإغفال التقارير القانونية، أو الخطأ في الاسم."
+  }
+ },
+ {
+  "ref": "IV-L4-038",
+  "level": 4,
+  "topic": "gl",
+  "kind": "scenario",
+  "q": {
+   "en": "When do you use one chart of accounts for all company codes, and when do you not?",
+   "ar": "متى تستخدم دليل حسابات واحدًا لكل الـ Company Codes، ومتى لا تفعل؟"
+  },
+  "a": {
+   "en": "Use one operational chart of accounts for all company codes by default. Accounts then mean the same thing everywhere, master data is maintained once, group reporting needs no mapping, and company codes can share one controlling area, which requires the same operational chart and matching fiscal year variants. When one country needs a different statutory structure, keep the shared operational chart and add a country chart for that company code, linked through the alternative account number.\n\nUse different operational charts only when the company codes cannot share one, for example after an acquisition that keeps its own chart, or when local law requires the local chart for daily postings. Then the group chart of accounts, linked through the group account number, brings them together for consolidation, and you accept that those company codes cannot sit in the same controlling area.",
+   "ar": "الأصل أن تستخدم دليلًا تشغيليًا واحدًا لكل الـ Company Codes. فتكون للحسابات نفس الدلالة في كل مكان، وتُدار البيانات الأساسية مرة واحدة، ولا تحتاج تقارير المجموعة إلى ربط، ويمكن أن تشترك الـ Company Codes في Controlling Area واحدة، وهذا يتطلب نفس الدليل التشغيلي وFiscal Year Variants متوافقة. وإذا احتاجت دولة إلى هيكل قانوني مختلف، فاحتفظ بالدليل التشغيلي المشترك وأضف دليل دولة لتلك الـ Company Code، يُربط من خلال Alternative Account Number.\n\nولا تستخدم أدلة تشغيلية مختلفة إلا عندما لا تستطيع الـ Company Codes الاشتراك في دليل واحد، مثل شركة مستحوذ عليها تحتفظ بدليلها، أو عندما يُلزم القانون المحلي باستخدام الدليل المحلي في الترحيل اليومي. وعندها يجمعها دليل المجموعة من خلال Group Account Number لأغراض التجميع، مع قبول أن هذه الـ Company Codes لا يمكن أن تكون في نفس الـ Controlling Area."
+  },
+  "wants": {
+   "en": "One shared chart as the default with its benefits, the country chart for local needs, and the cost of separate charts for consolidation and the controlling area.",
+   "ar": "الدليل المشترك كأصل مع مزاياه، ودليل الدولة للاحتياجات المحلية، وتكلفة الأدلة المنفصلة على التجميع والـ Controlling Area."
+  },
+  "mistake": {
+   "en": "Giving every company code its own chart \"to be safe\", which breaks the shared controlling area and makes group reporting a mapping exercise.",
+   "ar": "إعطاء كل Company Code دليلًا خاصًا بها \"للاحتياط\"، وهذا يمنع الـ Controlling Area المشتركة ويحوّل تقارير المجموعة إلى عملية ربط."
+  },
+  "lesson": "chart-of-accounts"
  }
 ]
