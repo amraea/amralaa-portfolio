@@ -11,6 +11,8 @@ tags:
   - Finance basics
 lang: en
 draft: false
+cover: "/images/blog/edition-03/what-is-erp-and-where-sap-s4hana-fits-cover.jpg"
+coverAlt: "A central core connected to six business modules"
 ---
 
 If you work in finance, you already use the output of an ERP system every day: the trial balance, the vendor ageing, the stock valuation. This article explains what sits behind those reports.

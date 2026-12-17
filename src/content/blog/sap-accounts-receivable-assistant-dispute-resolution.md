@@ -10,6 +10,8 @@ tags:
   - Dispute management
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-accounts-receivable-assistant-dispute-resolution-cover.jpg"
+coverAlt: "An invoice beside two conversation bubbles and a resolved check mark"
 ---
 
 Disputed invoices are one of the slowest parts of collections. SAP's Accounts Receivable Assistant targets that work with agents.

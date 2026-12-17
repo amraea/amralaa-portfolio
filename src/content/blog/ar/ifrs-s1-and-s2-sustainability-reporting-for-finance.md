@@ -10,6 +10,8 @@ tags:
   - Climate
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ifrs-s1-and-s2-sustainability-reporting-for-finance-cover.jpg"
+coverAlt: "تقرير برسم بياني صاعد بجانب ورقة نبات"
 ---
 
 كانت تقارير الاستدامة تخص فريقًا منفصلًا وتقريرًا مصقولًا. ثم غيّر مجلس معايير الاستدامة الدولية (ISSB) ذلك عندما كتب إفصاحات الاستدامة بأسلوب التقارير المالية نفسه.

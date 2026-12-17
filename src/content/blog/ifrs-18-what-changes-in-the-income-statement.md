@@ -12,6 +12,8 @@ tags:
   - Financial statements
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ifrs-18-what-changes-in-the-income-statement-cover.jpg"
+coverAlt: "An income statement divided into categories with subtotal blocks"
 ---
 
 IFRS 18 *Presentation and Disclosure in Financial Statements* is the biggest change to the income statement in many years. The IASB issued it in April 2024, and it is effective for annual reporting periods beginning on or after 1 January 2027, with earlier application allowed. It replaces IAS 1, although many IAS 1 requirements carry over unchanged.

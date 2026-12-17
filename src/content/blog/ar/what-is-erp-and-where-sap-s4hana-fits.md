@@ -9,6 +9,8 @@ tags:
   - Finance basics
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/what-is-erp-and-where-sap-s4hana-fits-cover.jpg"
+coverAlt: "نواة مركزية متصلة بست وحدات أعمال"
 ---
 
 إذا كنت تعمل في الإدارة المالية فأنت تستخدم مخرجات نظام ERP كل يوم: ميزان المراجعة، وأعمار أرصدة الموردين، وتقييم المخزون. يشرح هذا المقال ما يقف خلف هذه التقارير.

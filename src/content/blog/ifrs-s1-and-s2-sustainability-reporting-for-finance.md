@@ -13,6 +13,8 @@ tags:
   - Climate
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ifrs-s1-and-s2-sustainability-reporting-for-finance-cover.jpg"
+coverAlt: "A report with a rising chart beside a leaf"
 ---
 
 Sustainability reporting used to sit with a separate team and a glossy report. The International Sustainability Standards Board (ISSB) changed that by writing sustainability disclosures in the same style as financial reporting.

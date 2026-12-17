@@ -10,6 +10,8 @@ tags:
   - Joule
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-financial-closing-assistant-agents-cover.jpg"
+coverAlt: "A closing checklist circled by four assistant nodes"
 ---
 
 SAP's Q3 2026 AI release highlights list the Financial Closing Assistant as being in general availability, rolled out in phases. It is not one feature but a coordinator for several agents that work on the period-end close.

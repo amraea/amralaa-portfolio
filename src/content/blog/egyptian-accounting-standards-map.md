@@ -12,6 +12,8 @@ tags:
   - IFRS
 lang: en
 draft: false
+cover: "/images/blog/edition-03/egyptian-accounting-standards-map-cover.jpg"
+coverAlt: "A row of standard volumes beside a location pin"
 ---
 
 Many accountants in Egypt work with the Egyptian Accounting Standards (EAS) every day but have never seen how the standards are issued and changed. This article gives a short map, with links to the official files published by the Financial Regulatory Authority (FRA).

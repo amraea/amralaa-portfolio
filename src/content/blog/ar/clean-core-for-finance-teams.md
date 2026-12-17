@@ -10,6 +10,8 @@ tags:
   - Digital transformation
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/clean-core-for-finance-teams-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 لدى كل فريق مالية يعمل على SAP قائمة من التقارير الخاصة والحقول الخاصة والبرامج الصغيرة التي "لا نستطيع العمل بدونها". ونهج clean core هو رد SAP على تكلفة هذه القائمة.

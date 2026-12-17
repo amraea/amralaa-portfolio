@@ -10,6 +10,8 @@ tags:
   - Depreciation
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-in-sap-asset-accounting-cover.jpg"
+coverAlt: "An asset value line stepping down with an assistant spark beside it"
 ---
 
 "Why is the depreciation on this asset this amount?" is one of the most common questions an asset accountant gets. SAP has added AI features that answer it in plain language.
