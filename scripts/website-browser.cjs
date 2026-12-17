@@ -58,7 +58,7 @@ async function main() {
               minControlWidth:Math.round(Math.min(...controls.map(el=>bounds(el).width))),
               menuWidth:visible(menu)?Math.round(bounds(menu).width):null,
               menuHeight:visible(menu)?Math.round(bounds(menu).height):null,
-              h1Y:Math.round(bounds(node('h1'))?.top??0), metricsY:Math.round(bounds(node('.hero-metrics, .bento-stat'))?.top??-1),
+              h1Y:Math.round(bounds(node('h1'))?.top??0), metricsY:Math.round(bounds(node('.hero-metrics'))?.top??-1),
               tocY:Math.round(bounds(node('.lesson-toc'))?.top??-1), h1:node('h1')?.textContent.trim()};
           });
           data.push({label,w,p,...layout});

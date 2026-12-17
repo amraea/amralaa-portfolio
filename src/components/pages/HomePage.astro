@@ -9,13 +9,10 @@ import { isVisible } from '../../lib/publishing';
 import { loadCourses, totalMinutes, formatMinutes } from '../../lib/courses';
 import { pathTotals, days as fiDays, weeks as fiWeeks } from '../../lib/fi-path';
 import { readingMinutes } from '../../lib/reading';
-import { categoryAr } from '../../lib/posts';
-import blogTiles from '../../lib/blog-tiles.json';
 import SiteFooter from '../SiteFooter.astro';
 import { localePath, t, type Lang } from '../../i18n';
 import { profileAr, experienceAr, projectsAr, skillsAr, skillCategoryAr, exposureAr, programsAr, certificationsAr, educationAr, courseAr } from '../../i18n/content-ar';
 import '../../styles/content.css';
-import '../../styles/bento.css';
 
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
@@ -166,7 +163,6 @@ const hBase = isAr ? {
   courseEyebrow: 'كورس SAP FI المجاني · 20 يومًا', courseTitle: 'المحاسبة المالية في SAP S/4HANA: من إجراءات الأعمال إلى الإعداد', parts: 'أجزاء', lessonsWord: 'درس', courseCta: 'ابدأ الكورس', heroCourse: 'كورس SAP FI مجاني في 20 يومًا', courseFacts: (d: number, w: number, a: number) => `${d} يومًا · ${w} أسابيع · حوالي ${a} ساعة دراسة وتطبيق ومراجعة`, allArticles: 'كل المقالات', arrow: '←',
   nextStep: 'الخطوة التالية', contactTitle1: 'تعرّف على الخبرة', contactTitle2: 'وراء هذه الأعمال.', contactBody: 'للتواصل حول SAP المالية، والتطبيق والتحول، وتحسين الإجراءات، والتحليلات والأتمتة، أو استكشاف BTP والذكاء الاصطناعي التطبيقي.',
   email: 'راسل عمرو', linkedin: 'تواصل على LinkedIn', phone: 'الهاتف',
-  bentoSkillsAria: 'مجالات الخبرة', bentoLatest: 'أحدث مقال', bentoStartDesc: 'اختر هدفك، وسنرشدك إلى الكورس والمقالات المناسبة.', bentoConnect: 'لنتواصل',
 } : {
   pageTitle: `${profileData.name} | SAP Finance & Business Transformation`,
   pageDescription: `${profileData.name} supports SAP FI/CO, Treasury and Real Estate Management at EGPC. Explore his projects, SAP courses and practical guides.`,
@@ -193,7 +189,6 @@ const hBase = isAr ? {
   courseEyebrow: 'Free SAP FI course · 20 days', courseTitle: 'SAP S/4HANA Financial Accounting: From Business Process to Configuration', parts: 'parts', lessonsWord: 'lessons', courseCta: 'Start the course', heroCourse: 'Free 20-day SAP FI course', courseFacts: (d: number, w: number, a: number) => `${d} days · ${w} weeks · about ${a} hours of study, practice and review`, allArticles: 'All articles', arrow: '→',
   nextStep: 'Next step', contactTitle1: 'See the experience', contactTitle2: 'behind the work.', contactBody: 'For conversations about SAP Finance, implementation and transformation, process improvement, analytics and automation, or BTP and applied-AI exploration.',
   email: 'Email Amr', linkedin: 'Connect on LinkedIn', phone: 'Phone',
-  bentoSkillsAria: 'Areas of expertise', bentoLatest: 'Latest article', bentoStartDesc: 'Pick your goal and get pointed to the right course and articles.', bentoConnect: "Let's connect",
 };
 // Wording edited in Pages CMS (src/content/home/home.json) wins over the built-in text; empty values keep the built-in text.
 const homeEntry = await getEntry('home', 'home');
@@ -219,10 +214,6 @@ const impactMetrics = isAr ? [
   { value: '11', label: 'Companies covered by SAP Support Analytics' },
 ];
 const portrait = profile.portrait ?? '/images/portrait.webp';
-const latestPost = show.latestPosts > 0 ? latestPosts[0] : undefined;
-const latestCover = latestPost?.data.cover;
-const latestTile = latestCover ? (blogTiles as Record<string, { small: string; full: string; jpeg: string }>)[latestCover] : undefined;
-const currentRole = currentRoles[0] ? (() => { const text = expText(currentRoles[0].id, currentRoles[0].data); return { role: text.role, company: splitCompany(text.company).name }; })() : undefined;
 const sapCertification = certifications.find(({ data }) => data.issuer === 'SAP');
 const cardTones = ['accent', 'teal', 'navy'] as const;
 const skillIcons: Record<string, string> = {
@@ -241,99 +232,55 @@ import { jsonLd, websiteSchema } from '../../lib/seo-structured';
     <SiteHeader lang={lang} current="home" altHref={isAr ? '/' : '/ar/'} />
 
     <main data-pagefind-body>
-      <section class="bento-hero" aria-labelledby="hero-title">
-        <div class="bento-hero__glow" aria-hidden="true"></div>
-        <div class="bento page-width">
-          <div class="bento-tile bento-tile--intro">
+      <section class="hero" aria-labelledby="hero-title">
+        <svg class="hero__waves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,50 Q25,30 50,50 T100,50" />
+          <path d="M0,60 Q25,40 50,60 T100,60" />
+          <path d="M0,40 Q25,20 50,40 T100,40" />
+        </svg>
+        <div class="hero__inner page-width">
+          <div class="hero__copy">
             <p class="hero__badge"><span class="hero__badge-dot" aria-hidden="true"></span>{h.badge}</p>
             <h1 id="hero-title">{h.first} <span>{h.last}</span></h1>
-            <p class="bento-intro__lead">{h.lead}</p>
-            <ul class="bento-chips" aria-label={h.bentoSkillsAria}>{h.expertise.map((item) => <li>{item}</li>)}</ul>
-            <div class="bento-intro__actions">
+            <p class="hero__lead">{h.lead}</p>
+            <p class="hero__expertise">{h.expertise.map((item, index) => <>{index > 0 && <span>·</span>}{item}</>)}</p>
+            <div class="hero__actions">
               {show.work && <a class="button button--accent" href="#work">{h.explore} <span aria-hidden="true">{isAr ? '↙' : '↘'}</span></a>}
               {profile.resume && <a class="button button--glass" href={profile.resume} download>{text.nav.cv} <span aria-hidden="true">↓</span></a>}
+              {show.contact && <a class="button button--teal" href="#contact">{h.contact}</a>}
             </div>
+            <p class="hero__course"><a href={fiCourseHref}>{h.heroCourse} <span aria-hidden="true">{h.arrow}</span></a></p>
           </div>
 
-          <figure class="bento-tile bento-tile--portrait">
-            <img
-              src={portrait}
-              srcset={portrait === '/images/portrait.webp' ? '/images/portrait-480.webp 480w, /images/portrait-640.webp 640w, /images/portrait.webp 800w' : undefined}
-              sizes={portrait === '/images/portrait.webp' ? '(max-width: 600px) calc(100vw - 40px), (max-width: 1000px) 45vw, 380px' : undefined}
-              width="800" height="800" alt={h.portraitAlt} fetchpriority="high"
-            />
+          <figure class="hero-portrait">
+            <div class="hero-portrait__glow" aria-hidden="true"></div>
+            <div class="hero-portrait__frame">
+              <img
+                src={portrait}
+                srcset={portrait === '/images/portrait.webp' ? '/images/portrait-480.webp 480w, /images/portrait-640.webp 640w, /images/portrait.webp 800w' : undefined}
+                sizes={portrait === '/images/portrait.webp' ? '(max-width: 800px) 210px, (max-width: 1000px) 290px, 380px' : undefined}
+                width="800" height="800" alt={h.portraitAlt} fetchpriority="high"
+              />
+            </div>
             {sapCertification && (
-              <figcaption class="bento-portrait__badge">
-                <span class="bento-portrait__badge-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
+              <figcaption class="hero-portrait__badge">
+                <span class="hero-portrait__badge-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg>
                 </span>
                 <span><small>{h.certSmall}</small><strong>{h.certStrong}</strong></span>
               </figcaption>
             )}
           </figure>
 
-          {impactMetrics.map((metric, index) => (
-            <div class:list={['bento-tile', 'bento-stat', `bento-stat--${['accent', 'white', 'teal', 'sky'][index % 4]}`]}>
-              <p class="bento-stat__value">{metric.value}</p>
-              <p class="bento-stat__label">{metric.label}</p>
-              {metric.detail && <p class="bento-stat__detail">{metric.detail}</p>}
-            </div>
-          ))}
-
-          <a class="bento-tile bento-tile--course" href={fiCourseHref}>
-            <span class="bento-kicker">{h.courseEyebrow}</span>
-            <strong class="bento-tile__title">{h.heroCourse}</strong>
-            <span class="bento-tile__text">{h.courseFacts(fiDays.length, fiWeeks.length, fiTotals.all)}</span>
-            <span class="bento-tile__cta">{h.courseCta} <span aria-hidden="true">{h.arrow}</span></span>
-          </a>
-
-          {latestPost && (
-            <a class="bento-tile bento-tile--post" href={`${blogBase}${latestPost.id.replace(/^ar\//, '')}/`}>
-              {latestCover && <picture class="bento-post__media">
-                {latestTile && <source type="image/webp" srcset={`${latestTile.small} 768w, ${latestTile.full} 1200w`} sizes="(max-width: 600px) calc(100vw - 40px), 380px" />}
-                <img src={latestTile?.jpeg ?? latestCover} alt="" width="1200" height="630" loading="lazy" />
-              </picture>}
-              <span class="bento-kicker">{h.bentoLatest} · {isAr ? categoryAr[latestPost.data.category] ?? latestPost.data.category : latestPost.data.category}</span>
-              <strong class="bento-post__title">{latestPost.data.title}</strong>
-            </a>
-          )}
-
-          <a class="bento-tile bento-tile--start" href={localePath(lang, '/start/')}>
-            <span class="bento-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg></span>
-            <strong class="bento-tile__title">{text.nav.start}</strong>
-            <span class="bento-tile__text">{h.bentoStartDesc}</span>
-            <span class="bento-tile__cta" aria-hidden="true">{h.arrow}</span>
-          </a>
-
-          {currentRole && (
-            <div class="bento-tile bento-tile--role">
-              <span class="bento-kicker">{h.current}</span>
-              <strong class="bento-tile__title">{currentRole.role}</strong>
-              <span class="bento-tile__text">{currentRole.company}</span>
-            </div>
-          )}
-
-          {orderedCertifications.length > 0 && (
-            <div class="bento-tile bento-tile--certs">
-              <span class="bento-kicker">{h.certsTitle}</span>
-              <ul class="bento-certs">
-                {orderedCertifications.map(({ id, data: raw }) => { const data = certText(id, raw); return (
-                  <li><strong>{data.issuer}</strong><span>{data.name}</span>{raw.issueDate && <time datetime={raw.issueDate}>{monthYearLabel(raw.issueDate)}</time>}</li>
-                ); })}
-              </ul>
-            </div>
-          )}
-
-          {show.contact && (
-            <div class="bento-tile bento-tile--connect">
-              <span class="bento-kicker">{h.bentoConnect}</span>
-              <div class="bento-connect">
-                {profile.linkedin && <a class="button button--teal" href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>}
-                {profile.email && <a class="button button--glass" href={`mailto:${profile.email}`}>{h.email}</a>}
-                <a class="button button--glass" href="#contact">{h.contact}</a>
+          <div class="hero-metrics" aria-label={h.metricsAria}>
+            {impactMetrics.map((metric, index) => (
+              <div class="hero-metrics__item">
+                <p class:list={["hero-metrics__value", `hero-metrics__value--${['accent', 'white', 'teal', 'accent'][index % 4]}`]}>{metric.value}</p>
+                <p class="hero-metrics__label">{metric.label}</p>
+                {metric.detail && <p class="hero-metrics__detail">{metric.detail}</p>}
               </div>
-            </div>
-          )}
+            ))}
+          </div>
         </div>
       </section>
 
