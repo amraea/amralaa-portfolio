@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import PageHero from '../PageHero.astro';
+import LearningTrack from '../LearningTrack.astro';
 import { courseHref, groupModules, lessonHref, lessonNumbers, levelLabel, levelLabelAr, loadCourses, totalMinutes } from '../../lib/courses';
 import { arCount, t, type Lang } from '../../i18n';
 import { pathTotals, days as fiDays, weeks as fiWeeks } from '../../lib/fi-path';
@@ -79,6 +80,7 @@ const stats = [
           <a class="button button--outline-light" href="#curriculum">{c.seeIndex}</a>
         </div>
       </PageHero>
+      <div class="page-width"><LearningTrack lang={lang} /></div>
       <section class="page-width fi-feature-wrap" aria-labelledby="fi-feature-title">
         <div class="fi-feature">
           <a href={fiHref} tabindex="-1" aria-hidden="true"><LearningArt src={learningArt["fi-study-path"]} priority /></a>

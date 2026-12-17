@@ -1,0 +1,15 @@
+---
+import BlogIndexPage from '../../../../components/pages/BlogIndexPage.astro';
+import { loadPosts } from '../../../../lib/posts';
+import { categorySlug } from '../../../../lib/reading';
+
+export async function getStaticPaths() {
+  const posts = await loadPosts('ar');
+  const categories = [...new Set(posts.map(({ data }) => data.category))];
+  return categories.map((category) => ({ params: { topic: categorySlug(category) }, props: { category } }));
+}
+
+const { category } = Astro.props;
+---
+
+<BlogIndexPage lang="ar" category={category} />

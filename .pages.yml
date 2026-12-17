@@ -666,7 +666,7 @@ content:
             type: select
             required: true
             options:
-              values: [SAP FI, SAP CO, S/4HANA Finance, Finance & Controlling, Data & Analytics, Career & Learning]
+              values: [SAP FI, SAP CO, S/4HANA Finance, Finance & Controlling, Data & Analytics, Career & Learning, ERP & SAP, Egyptian Accounting Standards, IFRS, Cost & Industrial Accounting, Commercial Accounting, Digital Transformation, Financial Reporting, Financial Analysis]
           - name: tags
             label: Tags
             type: string
@@ -749,7 +749,7 @@ content:
             type: select
             required: true
             options:
-              values: [SAP FI, SAP CO, S/4HANA Finance, Finance & Controlling, Data & Analytics, Career & Learning]
+              values: [SAP FI, SAP CO, S/4HANA Finance, Finance & Controlling, Data & Analytics, Career & Learning, ERP & SAP, Egyptian Accounting Standards, IFRS, Cost & Industrial Accounting, Commercial Accounting, Digital Transformation, Financial Reporting, Financial Analysis]
           - name: tags
             label: Tags
             type: string

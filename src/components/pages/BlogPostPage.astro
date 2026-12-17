@@ -12,6 +12,7 @@ import { readingMinutes } from '../../lib/reading';
 import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/posts';
 import { localePath, t, type Lang } from '../../i18n';
 import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
+import { categoryPath } from '../../lib/categories';
 import '../../styles/content.css';
 import tilePaths from '../../lib/blog-tiles.json';
 
@@ -41,7 +42,11 @@ const c = isAr ? {
   bio: 'Finance professional working in SAP FI/CO support at EGPC, with a background in budgeting and financial analysis. I also teach SAP FI.',
   about: 'About me', learn: 'Learn SAP FI', keep: 'Keep reading',
 };
-const crumbs = [{ name: c.home, path: localePath(lang, '/') }, { name: c.blog, path: localePath(lang, '/blog/') }];
+const crumbs = [
+  { name: c.home, path: localePath(lang, '/') },
+  { name: c.blog, path: localePath(lang, '/blog/') },
+  { name: category, path: categoryPath(data.category, lang) },
+];
 const seoTitle = isAr && path === '/ar/blog/greenfield-brownfield-selective/'
   ? `الانتقال إلى SAP S/4HANA: Greenfield أم Brownfield أم Selective؟ | ${c.author}`
   : `${data.title} | ${c.author}`;
@@ -78,12 +83,11 @@ const structuredData = {
         <header class="article__header">
           <ol class="breadcrumb">
             {crumbs.map(({ name, path }) => <li><a href={path}>{name}</a></li>)}
-            <li>{category}</li>
           </ol>
           <h1>{data.title}</h1>
           <p class="article__lead">{data.description}</p>
           <p class="post-meta">
-            <strong>{category}</strong>
+            <a class="post-meta__topic" href={categoryPath(data.category, lang)}><strong>{category}</strong></a>
             <time datetime={isoDate(data.date)}>{formatDate(data.date, lang)}</time>
             {data.updated && <span>{c.updated} <time datetime={isoDate(data.updated)}>{formatDate(data.updated, lang)}</time></span>}
             <span>{text.minRead(minutes)}</span>

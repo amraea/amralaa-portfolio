@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import LearningTrack from '../LearningTrack.astro';
+import { categoryAr, loadPosts } from '../../lib/posts';
+import { categoryDescription, categoryPath } from '../../lib/categories';
+import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
+import { localePath, type Lang } from '../../i18n';
+import '../../styles/content.css';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const isAr = lang === 'ar';
+const p = (path: string) => localePath(lang, path);
+const arrow = isAr ? '←' : '→';
+const posts = await loadPosts(lang);
+const counts = new Map<string, number>();
+posts.forEach(({ data }) => counts.set(data.category, (counts.get(data.category) ?? 0) + 1));
+const topics = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+const name = (category: string) => (isAr ? categoryAr[category] ?? category : category);
+
+const c = isAr ? {
+  title: 'ابدأ من هنا | عمرو علاء الدين أحمد',
+  description: 'دليل سريع للموقع: اختر هدفك، طالب أو محاسب أو استشاري SAP، واعرف من أين تبدأ في كورسات SAP FICO والمقالات والامتحانات.',
+  eyebrow: 'ابدأ من هنا', heading: 'ما هدفك؟ اختر طريقك في الموقع',
+  lead: 'الموقع فيه كورسات ومقالات وتطبيق عملي وامتحانات. اختر الوصف الأقرب لك، وستجد الخطوات بالترتيب.',
+  goalsTitle: 'اختر هدفك', topicsTitle: 'كل موضوعات المدونة', topicsLead: 'كل موضوع له صفحة تجمع مقالاته.', articles: (n: number) => (n === 1 ? 'مقال واحد' : n === 2 ? 'مقالان' : n <= 10 ? `${n} مقالات` : `${n} مقالًا`),
+  home: 'الرئيسية',
+  goals: [
+    { tag: 'طالب أو جديد على SAP', title: 'أريد أن أتعلم SAP FI من الصفر', body: 'ابدأ بالكورس الأساسي يومًا بيوم، ثم طبّق على المشروع، ثم اختبر نفسك.', links: [['كورس SAP FI في 20 يومًا', '/learn/fi-study-path/'], ['المشروع التطبيقي', '/build/'], ['الامتحانات', '/exams/']] },
+    { tag: 'محاسب', title: 'أريد أن أفهم المحاسبة داخل SAP وأطوّر شغلي', body: 'اقرأ المقالات حسب الموضوع، وراجع القيود المحاسبية في SAP، ثم ادخل الكورس عند الحاجة.', links: [['المدونة حسب الموضوع', '/blog/'], ['الموارد والقيود المحاسبية', '/resources/'], ['كل الكورسات', '/learn/']] },
+    { tag: 'استشاري أو باحث عن عمل', title: 'أريد أن أستعد لمقابلة أو مشروع SAP FICO', body: 'راجع أسئلة المقابلات والمشكلات الشائعة في الدعم، وأكمل كورسي CO و Joule.', links: [['أسئلة المقابلات', '/interview/'], ['الموارد والمشكلات الشائعة', '/resources/'], ['كورس SAP CO', '/learn/sap-co-controlling/']] },
+  ],
+} : {
+  title: 'Start here | Amr AlaaEldin Ahmed',
+  description: 'A quick guide to the site: pick your goal, student, accountant or SAP consultant, and see where to start with the SAP FICO courses, articles and exams.',
+  eyebrow: 'Start here', heading: 'What is your goal? Pick your path through the site',
+  lead: 'The site has courses, articles, a practice project and exams. Pick the description closest to you and follow the steps in order.',
+  goalsTitle: 'Pick your goal', topicsTitle: 'All blog topics', topicsLead: 'Each topic has its own page with all its articles.', articles: (n: number) => (n === 1 ? '1 article' : `${n} articles`),
+  home: 'Home',
+  goals: [
+    { tag: 'Student or new to SAP', title: 'I want to learn SAP FI from zero', body: 'Start with the main course day by day, then practise on the project, then test yourself.', links: [['SAP FI course in 20 days', '/learn/fi-study-path/'], ['Practice project', '/build/'], ['Exams', '/exams/']] },
+    { tag: 'Accountant', title: 'I want to understand accounting inside SAP and grow at work', body: 'Read the articles by topic, review SAP journal entries, then take the course when you need it.', links: [['Blog by topic', '/blog/'], ['Resources and journal entries', '/resources/'], ['All courses', '/learn/']] },
+    { tag: 'Consultant or job seeker', title: 'I want to prepare for an SAP FICO interview or project', body: 'Go through the interview questions and common support issues, and finish the CO and Joule courses.', links: [['Interview questions', '/interview/'], ['Resources and common issues', '/resources/'], ['SAP CO course', '/learn/sap-co-controlling/']] },
+  ],
+};
+const crumbs = [{ name: c.home, path: p('/') }, { name: c.eyebrow, path: p('/start/') }];
+---
+
+<BaseLayout title={c.title} description={c.description} lang={lang} alternates={{ en: '/start/', ar: '/ar/start/' }}>
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, crumbs))} />
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="start" altHref={isAr ? '/start/' : '/ar/start/'} />
+    <main data-pagefind-body>
+      <PageHero eyebrow={c.eyebrow} title={c.heading} lead={c.lead} />
+      <div class="content-page page-width">
+        <section aria-labelledby="goals-title">
+          <h2 id="goals-title" class="visually-hidden">{c.goalsTitle}</h2>
+          <ul class="start-goals">
+            {c.goals.map((goal) => (
+              <li class="start-goal">
+                <p class="eyebrow">{goal.tag}</p>
+                <h3>{goal.title}</h3>
+                <p>{goal.body}</p>
+                <ol class="start-goal__steps">
+                  {goal.links.map(([label, path]) => <li><a href={p(path)}>{label} <span aria-hidden="true">{arrow}</span></a></li>)}
+                </ol>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <LearningTrack lang={lang} />
+
+        {topics.length > 0 && (
+          <section class="start-topics" aria-labelledby="topics-title">
+            <h2 id="topics-title">{c.topicsTitle}</h2>
+            <p>{c.topicsLead}</p>
+            <ul>
+              {topics.map(([category, count]) => (
+                <li>
+                  <a href={categoryPath(category, lang)}><strong>{name(category)}</strong> <small>{c.articles(count)}</small></a>
+                  <p>{categoryDescription(category, lang)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<style>
+  .start-goals { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .start-goal { display: grid; align-content: start; gap: 8px; padding: 22px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius, 14px); background: var(--white); box-shadow: var(--shadow); }
+  .start-goal:nth-child(2) { border-top-color: var(--teal); }
+  .start-goal:nth-child(3) { border-top-color: var(--navy, #1e3a5f); }
+  .start-goal h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+  .start-goal > p:not(.eyebrow) { margin: 0; color: var(--ink-soft); }
+  .start-goal__steps { display: grid; gap: 6px; margin: 6px 0 0; padding-inline-start: 20px; }
+  .start-goal__steps a { color: var(--teal-deep); font-weight: 700; text-decoration: none; }
+  .start-goal__steps a:hover { text-decoration: underline; }
+  .start-topics { margin: clamp(28px, 4vw, 48px) 0; }
+  .start-topics h2 { margin: 0 0 6px; font-size: clamp(22px, 2.6vw, 28px); }
+  .start-topics > p { color: var(--ink-soft); }
+  .start-topics ul { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 16px 0 0; padding: 0; list-style: none; }
+  .start-topics li { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius, 14px); background: var(--white); }
+  .start-topics li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; }
+  .start-topics li a:hover strong { color: var(--teal-deep); text-decoration: underline; }
+  .start-topics small { color: var(--ink-soft); }
+  .start-topics li p { margin: 6px 0 0; color: var(--ink-soft); font-size: 14px; }
+</style>
