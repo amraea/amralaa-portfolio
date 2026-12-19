@@ -8,7 +8,7 @@ import { caseStudies } from '../../content/caseStudies';
 import { isVisible } from '../../lib/publishing';
 import { loadCourses, totalMinutes, formatMinutes } from '../../lib/courses';
 import { pathTotals, days as fiDays, weeks as fiWeeks } from '../../lib/fi-path';
-import { readingMinutes } from '../../lib/reading';
+import { entryMinutes } from '../../lib/reading';
 import SiteFooter from '../SiteFooter.astro';
 import { localePath, t, type Lang } from '../../i18n';
 import { profileAr, experienceAr, projectsAr, skillsAr, skillCategoryAr, exposureAr, programsAr, certificationsAr, educationAr, courseAr } from '../../i18n/content-ar';
@@ -441,7 +441,7 @@ import { jsonLd, websiteSchema } from '../../lib/seo-structured';
                 <ul class="home-posts">
                   {latestPosts.slice(0, show.latestPosts).map((post) => (
                     <li>
-                      <p class="post-meta"><strong>{post.data.category}</strong><span>{text.minRead(readingMinutes(post.body))}</span></p>
+                      <p class="post-meta"><strong>{post.data.category}</strong><span>{text.minRead(entryMinutes(post))}</span></p>
                       <a href={`${blogBase}${post.id.replace(/^ar\//, '')}/`}>{post.data.title}</a>
                     </li>
                   ))}

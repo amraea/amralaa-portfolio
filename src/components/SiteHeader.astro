@@ -4,7 +4,7 @@ import { localePath, t, type Lang } from '../i18n';
 interface Props {
   name?: string;
   base?: string;
-  current?: 'home' | 'start' | 'blog' | 'learn' | 'build' | 'exams' | 'interview' | 'resources';
+  current?: 'home' | 'start' | 'blog' | 'learn' | 'build' | 'exams' | 'interview' | 'resources' | 'glossary' | 'downloads' | 'work';
   lang?: Lang;
   /** Address of this page in the other language. */
   altHref?: string;
@@ -17,6 +17,7 @@ const links = [
   { href: home, label: text.nav.home, key: 'home' },
   { href: localePath(lang, '/start/'), label: text.nav.start, key: 'start' },
   { href: localePath(lang, '/blog/'), label: text.nav.blog, key: 'blog' },
+  { href: localePath(lang, '/work-with-me/'), label: text.nav.work, key: 'work' },
 ];
 const learnLinks = [
   { href: localePath(lang, '/learn/'), label: text.nav.learn, key: 'learn' },
@@ -24,6 +25,8 @@ const learnLinks = [
   { href: localePath(lang, '/exams/'), label: text.nav.exams, key: 'exams' },
   { href: localePath(lang, '/interview/'), label: text.nav.interview, key: 'interview' },
   { href: localePath(lang, '/resources/'), label: text.nav.resources, key: 'resources' },
+  { href: localePath(lang, '/glossary/'), label: text.nav.glossary, key: 'glossary' },
+  { href: localePath(lang, '/downloads/'), label: text.nav.downloads, key: 'downloads' },
 ];
 const inLearn = learnLinks.some((link) => link.key === current);
 const switchHref = altHref ?? (lang === 'ar' ? '/' : '/ar/');

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import { glossary } from '../../data/glossary';
+import { localePath, type Lang } from '../../i18n';
+import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
+import '../../styles/content.css';
+import '../../styles/growth.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+const path = localePath(lang, '/glossary/');
+const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'en'));
+const groups = [...new Set(sorted.map((item) => item.term[0].toUpperCase()))].map((letter) => ({
+  letter, items: sorted.filter((item) => item.term[0].toUpperCase() === letter),
+}));
+const anchor = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const c = isAr ? {
+  title: 'قاموس مصطلحات SAP FICO', lead: `${glossary.length} مصطلح في SAP FI و CO و S/4HANA Finance، بتعريف بسيط بالعربي والإنجليزي والـ T-codes المرتبطة.`,
+  home: 'الرئيسية', filter: 'ابحث عن مصطلح', also: 'بالإنجليزي:', tc: 'T-codes:',
+} : {
+  title: 'SAP FICO glossary', lead: `${glossary.length} SAP FI, CO and S/4HANA Finance terms, each with a plain definition in English and Arabic and the related T-codes.`,
+  home: 'Home', filter: 'Filter terms', also: 'In Arabic:', tc: 'T-codes:',
+};
+const site = Astro.site ?? new URL('https://amralaa.site');
+const structured = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': new URL(path, site).href,
+  name: c.title,
+  inLanguage: lang,
+  hasDefinedTerm: sorted.map((item) => ({
+    '@type': 'DefinedTerm', name: item.term, description: isAr ? item.ar : item.en, url: new URL(`${path}#${anchor(item.term)}`, site).href,
+  })),
+};
+---
+<BaseLayout title={`${c.title} | ${isAr ? 'عمرو علاء' : 'Amr Alaa'}`} description={c.lead} lang={lang} alternates={{ en: '/glossary/', ar: '/ar/glossary/' }}>
+  <script type="application/ld+json" set:html={jsonLd(structured)} />
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, [{ name: c.home, path: localePath(lang, '/') }, { name: c.title, path }]))} />
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="glossary" altHref={isAr ? '/glossary/' : '/ar/glossary/'} />
+    <main data-pagefind-body>
+      <PageHero title={c.title} lead={c.lead} crumbs={[{ href: localePath(lang, '/'), label: c.home }, { label: c.title }]} />
+      <div class="content-page page-width growth-page">
+        <label class="visually-hidden" for="glossary-filter">{c.filter}</label>
+        <input id="glossary-filter" class="glossary-filter" type="search" placeholder={c.filter} dir="auto" data-glossary-filter />
+        <ul class="glossary-index" dir="ltr">{groups.map((g) => <li><a href={`#letter-${g.letter}`}>{g.letter}</a></li>)}</ul>
+        {groups.map((g) => (
+          <section class="glossary-group" id={`letter-${g.letter}`} data-glossary-group>
+            <h2 dir="ltr">{g.letter}</h2>
+            <dl class="glossary-list">
+              {g.items.map((item) => (
+                <div class="glossary-item" id={anchor(item.term)} data-glossary-item>
+                  <dt dir="ltr">{item.term}{item.aka && <span> ({item.aka})</span>}</dt>
+                  <dd dir={isAr ? 'rtl' : 'ltr'}>{isAr ? item.ar : item.en}</dd>
+                  <dd dir={isAr ? 'ltr' : 'rtl'} lang={isAr ? 'en' : 'ar'}>{isAr ? item.en : item.ar}</dd>
+                  {item.tcodes && <dd dir="ltr">{c.tc} {item.tcodes.map((code, i) => <>{i > 0 && ' · '}<code>{code}</code></>)}</dd>}
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-glossary-filter]');
+  input?.addEventListener('input', () => {
+    const needle = input.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('[data-glossary-group]').forEach((group) => {
+      let shown = 0;
+      group.querySelectorAll<HTMLElement>('[data-glossary-item]').forEach((item) => {
+        const hit = !needle || (item.textContent ?? '').toLowerCase().includes(needle);
+        item.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      group.hidden = shown === 0;
+    });
+  });
+</script>

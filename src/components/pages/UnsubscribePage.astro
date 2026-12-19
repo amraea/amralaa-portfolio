@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import { localePath, type Lang } from '../../i18n';
+import '../../styles/content.css';
+import '../../styles/growth.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+const c = isAr ? {
+  title: 'إلغاء الاشتراك في النشرة', working: 'جاري إلغاء الاشتراك...', done: 'تم إلغاء اشتراكك. مش هتوصلك رسائل النشرة تاني.',
+  missing: 'الرابط ناقص. استخدم رابط إلغاء الاشتراك اللي في آخر أي رسالة من النشرة.', fail: 'مقدرناش نلاقي الاشتراك ده، أو حصلت مشكلة. جرّب الرابط تاني أو تواصل معايا من صفحة اعمل معايا.',
+  back: 'رجوع للمدونة',
+} : {
+  title: 'Unsubscribe from the newsletter', working: 'Unsubscribing...', done: 'You are unsubscribed. You will not get the newsletter again.',
+  missing: 'This link is incomplete. Use the unsubscribe link at the end of any newsletter email.', fail: 'We could not find this subscription, or something went wrong. Try the link again or contact me from the Work with me page.',
+  back: 'Back to the blog',
+};
+---
+<BaseLayout title={c.title} description={c.title} lang={lang} noindex alternates={{ en: '/newsletter/unsubscribe/', ar: '/ar/newsletter/unsubscribe/' }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="blog" altHref={isAr ? '/newsletter/unsubscribe/' : '/ar/newsletter/unsubscribe/'} />
+    <main class="content-page page-width growth-page">
+      <section class="growth-box" data-unsubscribe data-msg-working={c.working} data-msg-done={c.done} data-msg-missing={c.missing} data-msg-fail={c.fail}>
+        <h1 class="growth-box__title">{c.title}</h1>
+        <p class="growth-form__status" role="status" aria-live="polite">{c.working}</p>
+        <p><a href={localePath(lang, '/blog/')}>{c.back}</a></p>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase } from '../../lib/comments-client';
+  const box = document.querySelector<HTMLElement>('[data-unsubscribe]')!;
+  const status = box.querySelector<HTMLElement>('.growth-form__status')!;
+  const say = (key: string, ok = false) => { status.textContent = box.dataset[key] ?? ''; status.classList.toggle('is-ok', ok); };
+  const token = new URLSearchParams(location.search).get('t') ?? '';
+  const sb = supabase();
+  if (!/^[0-9a-f-]{36}$/i.test(token)) say('msgMissing');
+  else if (!sb) say('msgFail');
+  else {
+    const { data, error } = await sb.rpc('newsletter_unsubscribe', { p_token: token });
+    if (error || !data) say('msgFail'); else say('msgDone', true);
+  }
+</script>

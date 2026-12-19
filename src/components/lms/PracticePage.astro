@@ -133,7 +133,12 @@ const examsHref = lang === 'ar' ? '/ar/exams/' : '/exams/';
 
     await dashboard();
     const params = new URLSearchParams(location.search);
-    if (session?.questions?.length) openSession(session);
+    // Links from blog articles name a topic by its ref (e.g. ?topicRef=MEC) and start a fresh session on it.
+    const refTopic = params.get('topicRef') ? topics.find((topic) => (topic as Topic & { ref?: string | null }).ref === params.get('topicRef')) : undefined;
+    if (refTopic) {
+      topicSelect.value = String(refTopic.id);
+      begin();
+    } else if (session?.questions?.length) openSession(session);
     else if (params.get('source') || params.get('topic')) {
       if (params.get('topic')) topicSelect.value = params.get('topic')!;
       if (params.get('source')) (setup.elements.namedItem('source') as HTMLSelectElement).value = params.get('source')!;

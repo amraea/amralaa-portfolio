@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import { localePath, type Lang } from '../../i18n';
+import '../../styles/content.css';
+import '../../styles/growth.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+
+/** Original files built by scripts/build-downloads.py into public/downloads/. */
+const files = [
+  {
+    id: 'month-end-close-checklist',
+    en: { title: 'Month-end close checklist (SAP S/4HANA Finance)', text: '25 close tasks from cut-off to sign-off, each with its T-code, a check and a status column. English and Arabic.' },
+    ar: { title: 'قائمة مراجعة إقفال نهاية الشهر (SAP S/4HANA Finance)', text: '25 مهمة إقفال من الـ cut-off حتى الاعتماد، لكل مهمة الـ T-code وطريقة التأكد وخانة للحالة. بالإنجليزي والعربي.' },
+    links: [{ href: '/downloads/month-end-close-checklist.xlsx', label: 'Excel (.xlsx)' }, { href: '/downloads/month-end-close-checklist.pdf', label: 'PDF' }],
+  },
+  {
+    id: 'close-calendar-template',
+    en: { title: 'Close calendar template', text: 'Type the month-end date and your weekend, and every task gets its working day and date. Add your public holidays on the second sheet.' },
+    ar: { title: 'قالب تقويم الإقفال', text: 'اكتب تاريخ آخر الشهر ونوع الإجازة الأسبوعية، وكل مهمة تاخد يوم العمل والتاريخ بتوعها. ضيف الإجازات الرسمية في الشيت التاني.' },
+    links: [{ href: '/downloads/close-calendar-template.xlsx', label: 'Excel (.xlsx)' }],
+  },
+];
+
+const c = isAr ? {
+  title: 'ملفات مجانية للتحميل', lead: 'أدوات عملية لإقفال الشهر في SAP S/4HANA Finance. اكتب بريدك وحمّل الملف على طول.',
+  home: 'الرئيسية', email: 'بريدك الإلكتروني', get: 'حمّل الملف',
+  keep: 'أوافق على حفظ بريدي مع طلب التحميل ده.',
+  join: 'وكمان ابعتلي النشرة الأسبوعية (أهم 3 مقالات). أقدر ألغي في أي وقت.',
+  ready: 'الملف جاهز:', bad: 'اكتب بريد صحيح ووافق على حفظه.', note: 'بنستخدم بريدك عشان نعرف مين بيحمّل إيه، ومش هنبعتلك حاجة غير لو اخترت النشرة.',
+  privacy: 'سياسة الخصوصية',
+} : {
+  title: 'Free downloads', lead: 'Practical month-end close tools for SAP S/4HANA Finance. Enter your email and download straight away.',
+  home: 'Home', email: 'Your email', get: 'Get the file',
+  keep: 'I agree that my email is saved with this download request.',
+  join: 'Also send me the weekly newsletter (top 3 articles). I can unsubscribe at any time.',
+  ready: 'Your file is ready:', bad: 'Enter a valid email and agree to it being saved.', note: 'We use your email to see who downloads what. We send nothing unless you choose the newsletter.',
+  privacy: 'Privacy policy',
+};
+---
+<BaseLayout title={`${c.title} | ${isAr ? 'عمرو علاء' : 'Amr Alaa'}`} description={c.lead} lang={lang} alternates={{ en: '/downloads/', ar: '/ar/downloads/' }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="downloads" altHref={isAr ? '/downloads/' : '/ar/downloads/'} />
+    <main data-pagefind-body>
+      <PageHero title={c.title} lead={c.lead} crumbs={[{ href: localePath(lang, '/'), label: c.home }, { href: localePath(lang, '/resources/'), label: isAr ? 'الموارد' : 'Resources' }, { label: c.title }]} />
+      <div class="content-page page-width growth-page">
+        <ul class="download-grid">
+          {files.map((file) => (
+            <li class="growth-box download-card" data-download={file.id} data-lang={lang} data-msg-bad={c.bad}>
+              <h2 class="growth-box__title">{file[lang].title}</h2>
+              <p class="growth-box__lead">{file[lang].text}</p>
+              <form class="growth-form" novalidate>
+                <label class="visually-hidden" for={`dl-${file.id}`}>{c.email}</label>
+                <div class="growth-form__row">
+                  <input id={`dl-${file.id}`} name="email" type="email" required autocomplete="email" placeholder={c.email} dir="ltr" />
+                  <button type="submit" class="growth-btn">{c.get}</button>
+                </div>
+                <input class="growth-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <label class="growth-consent"><input type="checkbox" name="keep" required /> <span>{c.keep}</span></label>
+                <label class="growth-consent"><input type="checkbox" name="newsletter" /> <span data-consent-text>{c.join}</span></label>
+                <p class="growth-form__status" role="status" aria-live="polite"></p>
+              </form>
+              <div class="download-links" hidden>
+                <p>{c.ready}</p>
+                <ul>{file.links.map((link) => <li><a class="growth-btn growth-btn--light" href={link.href} download>{link.label} ↓</a></li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="growth-note">{c.note} <a href={localePath(lang, '/privacy/')}>{c.privacy}</a></p>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase } from '../../lib/comments-client';
+
+  document.querySelectorAll<HTMLElement>('[data-download]').forEach((card) => {
+    const form = card.querySelector('form')!;
+    const status = form.querySelector<HTMLElement>('.growth-form__status')!;
+    const links = card.querySelector<HTMLElement>('.download-links')!;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (String(data.get('website') ?? '')) return;
+      const email = String(data.get('email') ?? '').trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !data.get('keep')) { status.textContent = card.dataset.msgBad ?? ''; return; }
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      const sb = supabase();
+      if (sb) {
+        // A failed save never blocks the file: the visitor still gets it.
+        await sb.rpc('request_download', {
+          p_email: email, p_resource: card.dataset.download, p_lang: card.dataset.lang,
+          p_newsletter: Boolean(data.get('newsletter')), p_consent: form.querySelector('[data-consent-text]')?.textContent ?? '',
+        });
+      }
+      form.hidden = true;
+      links.hidden = false;
+      links.querySelector('a')?.focus();
+    });
+  });
+</script>
