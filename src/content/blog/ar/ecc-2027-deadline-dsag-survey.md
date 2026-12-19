@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ecc-2027-deadline-dsag-survey-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 ما زالت SAP تعتبر نهاية 2027 موعد انتهاء الصيانة الأساسية لنظام ECC، لكن أكبر مجموعة لمستخدميها تقول إن كثيرًا من العملاء لن يلحقوا بهذا الموعد.

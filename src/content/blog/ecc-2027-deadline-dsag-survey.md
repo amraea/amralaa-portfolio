@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ecc-2027-deadline-dsag-survey-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 SAP keeps 2027 as the end of mainstream maintenance for ECC. Its largest user group says many customers will not make it.

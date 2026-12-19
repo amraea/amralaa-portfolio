@@ -10,6 +10,8 @@ tags:
   - "Integration"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-api-policy-third-party-ai-agents-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Every finance automation project depends on getting data in and out of SAP. A policy update in April 2026 changed the rules for AI.

@@ -10,6 +10,8 @@ tags:
   - "ISG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-migrations-delayed-over-budget-isg-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Every SAP customer has heard a migration horror story. A 2026 study puts a number on it.

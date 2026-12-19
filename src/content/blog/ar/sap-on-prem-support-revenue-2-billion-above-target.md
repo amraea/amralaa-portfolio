@@ -10,6 +10,8 @@ tags:
   - "Maintenance"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-on-prem-support-revenue-2-billion-above-target-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 رقم إيرادات يتجاوز الهدف بملياري يورو يبدو نجاحًا، لكنه كان إشارة تحذير لخطة SAP السحابية.

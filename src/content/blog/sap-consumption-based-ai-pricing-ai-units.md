@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-consumption-based-ai-pricing-ai-units-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 For decades SAP priced by users. AI is pushing it toward pricing by use, and finance teams are the ones who must budget for it.

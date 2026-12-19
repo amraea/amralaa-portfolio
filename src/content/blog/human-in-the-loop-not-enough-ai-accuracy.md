@@ -10,6 +10,8 @@ tags:
   - "SAP TechEd 2026"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/human-in-the-loop-not-enough-ai-accuracy-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 When someone asks whether AI can be trusted in finance, the usual answer is "a human will check it." Analysts say that is not enough.

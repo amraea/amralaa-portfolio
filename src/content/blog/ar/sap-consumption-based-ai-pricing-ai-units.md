@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-consumption-based-ai-pricing-ai-units-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 لعقود سعّرت SAP حسب عدد المستخدمين، والذكاء الاصطناعي يدفعها نحو التسعير حسب الاستخدام، وفرق المالية هي من يضع الميزانية لذلك.

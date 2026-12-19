@@ -10,6 +10,8 @@ tags:
   - "Process design"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/s4hana-migration-without-process-reengineering-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 S/4HANA is sold as a chance to redesign how finance works. Many companies choose not to take that chance.

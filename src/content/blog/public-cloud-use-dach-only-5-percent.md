@@ -10,6 +10,8 @@ tags:
   - "Cloud ERP"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/public-cloud-use-dach-only-5-percent-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 SAP describes public cloud as the most standard, fastest-moving edition of S/4HANA. Its users in Germany, Austria and Switzerland are not rushing to it.

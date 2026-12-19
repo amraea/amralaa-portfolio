@@ -10,6 +10,8 @@ tags:
   - "AI adoption"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/customers-use-non-sap-ai-more-than-sap-ai-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 SAP wants to be the AI layer for business processes. Its customers are, for now, mostly using someone else's AI.

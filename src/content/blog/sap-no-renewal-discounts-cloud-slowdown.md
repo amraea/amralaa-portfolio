@@ -10,6 +10,8 @@ tags:
   - "SAP business"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-no-renewal-discounts-cloud-slowdown-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 When a vendor's growth slows, customers expect better deals. SAP said early in 2026 that renewals will not be the place for them.

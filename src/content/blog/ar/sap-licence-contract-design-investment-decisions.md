@@ -10,6 +10,8 @@ tags:
   - "Investment planning"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-licence-contract-design-investment-decisions-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 معظم نقاشات SAP تدور حول الوظائف والبنية التقنية، لكن المستخدمين يقولون إن العقد يهم بنفس القدر تقريبًا.

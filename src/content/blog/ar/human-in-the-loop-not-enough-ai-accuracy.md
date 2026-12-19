@@ -10,6 +10,8 @@ tags:
   - "SAP TechEd 2026"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/human-in-the-loop-not-enough-ai-accuracy-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 عندما يسأل أحد هل يمكن الوثوق بالذكاء الاصطناعي في المالية، تكون الإجابة المعتادة "سيراجعه إنسان". والمحللون يقولون إن هذا لا يكفي.

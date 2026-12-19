@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/new-sap-business-suite-branding-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 يتذكر مستخدمو SAP القدامى حزمة Business Suite 7 التي كانت تضم ECC 6. وفي 2025 أعادت SAP استخدام الاسم لشيء مختلف تمامًا.

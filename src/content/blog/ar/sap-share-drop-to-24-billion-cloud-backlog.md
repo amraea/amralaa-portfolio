@@ -10,6 +10,8 @@ tags:
   - "SAP results"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-share-drop-to-24-billion-cloud-backlog-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 يُظهر عام SAP كيف يمكن أن تتأرجح قصة شركة برمجيات بسرعة. والسؤال للعملاء هو ماذا تعني هذه التأرجحات بالنسبة لهم.

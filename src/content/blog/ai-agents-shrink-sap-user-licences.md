@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-agents-shrink-sap-user-licences-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 SAP licences have always scaled with the number of people using the system. Agents break that link.

@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-forward-deployed-engineers-services-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 For years SAP left most implementation work to partners. Its AI push is bringing SAP engineers closer to customers.

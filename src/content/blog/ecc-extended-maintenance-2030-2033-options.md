@@ -10,6 +10,8 @@ tags:
   - "Licensing"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ecc-extended-maintenance-2030-2033-options-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 After 2027, ECC customers have two ways to keep support. Both come with conditions, and the debate is about what those conditions are for.

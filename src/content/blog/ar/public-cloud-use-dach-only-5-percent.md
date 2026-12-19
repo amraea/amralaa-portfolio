@@ -10,6 +10,8 @@ tags:
   - "Cloud ERP"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/public-cloud-use-dach-only-5-percent-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 تصف SAP السحابة العامة بأنها الإصدار الأكثر التزامًا بالمعايير والأسرع تطورًا من S/4HANA، لكن مستخدميها في ألمانيا والنمسا وسويسرا لا يندفعون إليها.

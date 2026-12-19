@@ -10,6 +10,8 @@ tags:
   - "S/4HANA migration"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/clean-core-vs-customisation-late-movers-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Clean core is SAP's recommended path. For companies moving late, it is also the hardest one.

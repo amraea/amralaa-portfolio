@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-innovation-reserved-for-cloud-contracts-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 On-premise customers pay maintenance every year. The question is what they get for it while new features go to the cloud.

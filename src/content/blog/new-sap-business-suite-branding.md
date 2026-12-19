@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/new-sap-business-suite-branding-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 Old SAP users remember Business Suite 7, which included ECC 6. SAP reused the name in 2025 for something very different.

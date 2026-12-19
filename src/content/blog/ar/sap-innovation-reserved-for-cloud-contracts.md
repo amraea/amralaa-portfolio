@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-innovation-reserved-for-cloud-contracts-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 يدفع عملاء الأنظمة المحلية رسوم الصيانة كل عام، والسؤال هو ماذا يحصلون عليه بينما تذهب الوظائف الجديدة إلى السحابة.

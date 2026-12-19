@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ai-agents-shrink-sap-user-licences-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 كانت تراخيص SAP دائمًا تزيد مع عدد الأشخاص الذين يستخدمون النظام، والوكلاء يكسرون هذه العلاقة.

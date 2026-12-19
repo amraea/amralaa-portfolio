@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-forward-deployed-engineers-services-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 لسنوات تركت SAP معظم أعمال التطبيق للشركاء، ودفعها نحو الذكاء الاصطناعي يقرّب مهندسيها من العملاء.

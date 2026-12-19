@@ -10,6 +10,8 @@ tags:
   - "Maintenance"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-on-prem-support-revenue-2-billion-above-target-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 A revenue figure that beats a target by two billion euros sounds like success. For SAP's cloud plan it was a warning sign.

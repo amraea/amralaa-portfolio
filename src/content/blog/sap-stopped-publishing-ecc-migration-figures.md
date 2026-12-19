@@ -10,6 +10,8 @@ tags:
   - "Transparency"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-stopped-publishing-ecc-migration-figures-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 For years, the count of customers moving from ECC to S/4HANA was a headline number. In 2026 it reportedly went quiet.

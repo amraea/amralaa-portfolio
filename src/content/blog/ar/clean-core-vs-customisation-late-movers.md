@@ -10,6 +10,8 @@ tags:
   - "S/4HANA migration"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/clean-core-vs-customisation-late-movers-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 النواة النظيفة هي الطريق الذي توصي به SAP، وهي أيضًا الطريق الأصعب للشركات التي تنتقل متأخرة.

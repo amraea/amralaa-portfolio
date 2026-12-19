@@ -10,6 +10,8 @@ tags:
   - "Joule Studio"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/approvers-cannot-see-what-ai-agents-ask-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 الاعتماد هو قلب الرقابة المالية، ومع الوكلاء تصبح شاشة الاعتماد هي الضابط نفسه.

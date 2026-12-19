@@ -10,6 +10,8 @@ tags:
   - "AI adoption"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/customers-use-non-sap-ai-more-than-sap-ai-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 تريد SAP أن تكون طبقة الذكاء الاصطناعي للعمليات التجارية، لكن عملاءها يستخدمون حاليًا ذكاء آخرين في الغالب.

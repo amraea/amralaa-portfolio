@@ -10,6 +10,8 @@ tags:
   - "S/4HANA migration"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/gartner-10000-sap-customers-on-ecc-2030-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 رسالة SAP هي الاستعجال، لكن المحللين يتوقعون عددًا كبيرًا من العملاء لن ينتقلوا لسنوات.

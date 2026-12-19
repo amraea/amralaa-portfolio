@@ -10,6 +10,8 @@ tags:
   - "AI value"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/is-sap-joule-worth-the-money-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 SAP is betting on AI to restart growth. Early in 2026, customers and partners started asking out loud whether it pays off.

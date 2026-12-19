@@ -10,6 +10,8 @@ tags:
   - "Transparency"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-stopped-publishing-ecc-migration-figures-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 لسنوات كان عدد العملاء المنتقلين من ECC إلى S/4HANA رقمًا رئيسيًا في الأخبار، لكنه في 2026 اختفى وفق التقارير.

@@ -10,6 +10,8 @@ tags:
   - "ISG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-migrations-delayed-over-budget-isg-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 كل عميل لـ SAP سمع قصة مشروع هجرة متعثر. ودراسة من 2026 تضع رقمًا لهذه القصص.

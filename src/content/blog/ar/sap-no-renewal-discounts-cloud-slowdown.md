@@ -10,6 +10,8 @@ tags:
   - "SAP business"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-no-renewal-discounts-cloud-slowdown-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 عندما يتباطأ نمو المورّد يتوقع العملاء صفقات أفضل، لكن SAP قالت في بداية 2026 إن التجديدات لن تكون مكان هذه الصفقات.

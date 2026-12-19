@@ -10,6 +10,8 @@ tags:
   - "On-premise"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/leave-no-customer-behind-sap-promise-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 الوعود التي تُقال في مؤتمرات المستخدمين تعود عادة، وهذا الوعد عاد في 2026.

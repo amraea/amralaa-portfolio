@@ -10,6 +10,8 @@ tags:
   - "S/4HANA migration"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/gartner-10000-sap-customers-on-ecc-2030-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 SAP's message is urgency. Analysts expect a long tail of customers who will not move for years.

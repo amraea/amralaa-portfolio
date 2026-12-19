@@ -10,6 +10,8 @@ tags:
   - "SAP results"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-share-drop-to-24-billion-cloud-backlog-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 SAP's year shows how fast the story about a software company can swing. For customers, the question is what those swings mean for them.

@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/autonomous-enterprise-vision-vs-daily-value-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 At Sapphire 2026 SAP described a company where agents largely run business processes. Its users asked what that looks like on a Monday morning.

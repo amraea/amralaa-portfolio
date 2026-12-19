@@ -10,6 +10,8 @@ tags:
   - "SAP TechEd 2026"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/joule-studio-runtime-free-until-december-2026-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Free trials are a classic way to start adoption. With agents, the cost after the trial is the real question.

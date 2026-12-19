@@ -10,6 +10,8 @@ tags:
   - "AI agents"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-gatekeeper-of-enterprise-ai-forrester-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 وصل نقاش سياسة الواجهات إلى شركات التحليل، واتخذت Forrester موقفًا واضحًا.

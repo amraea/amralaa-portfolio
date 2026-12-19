@@ -10,6 +10,8 @@ tags:
   - "AI value"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/is-sap-joule-worth-the-money-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 تراهن SAP على الذكاء الاصطناعي لاستعادة النمو، وفي بداية 2026 بدأ العملاء والشركاء يسألون علنًا هل يستحق ذلك.

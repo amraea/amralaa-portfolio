@@ -10,6 +10,8 @@ tags:
   - "On-premise"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/leave-no-customer-behind-sap-promise-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 Promises made at user conferences tend to come back. This one came back in 2026.

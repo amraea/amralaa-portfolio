@@ -10,6 +10,8 @@ tags:
   - "AI agents"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-gatekeeper-of-enterprise-ai-forrester-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 The API policy debate reached the analyst firms. Forrester took a clear side.

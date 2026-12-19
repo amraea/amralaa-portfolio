@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/autonomous-enterprise-vision-vs-daily-value-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 في Sapphire 2026 وصفت SAP شركة تدير فيها الوكلاء العمليات التجارية إلى حد كبير، وسأل مستخدموها كيف يبدو ذلك صباح يوم عمل عادي.

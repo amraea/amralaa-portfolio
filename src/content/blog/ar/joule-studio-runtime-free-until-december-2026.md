@@ -10,6 +10,8 @@ tags:
   - "SAP TechEd 2026"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/joule-studio-runtime-free-until-december-2026-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 التجربة المجانية طريقة تقليدية لبدء التبني، ومع الوكلاء تصبح التكلفة بعد التجربة هي السؤال الحقيقي.

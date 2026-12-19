@@ -10,6 +10,8 @@ tags:
   - "Licensing"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ecc-extended-maintenance-2030-2033-options-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 بعد 2027 أمام عملاء ECC طريقان للاحتفاظ بالدعم، وكلاهما بشروط. والنقاش يدور حول الغرض من هذه الشروط.

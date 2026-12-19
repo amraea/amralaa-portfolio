@@ -10,6 +10,8 @@ tags:
   - "Joule Studio"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/approvers-cannot-see-what-ai-agents-ask-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Approval is the heart of finance control. With agents, the approval screen becomes the control.

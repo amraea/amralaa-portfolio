@@ -10,6 +10,8 @@ tags:
   - "Investment planning"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-licence-contract-design-investment-decisions-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 Most SAP debates are about functions and architecture. Users say the contract matters almost as much.
