@@ -10,6 +10,8 @@ tags:
   - "Accounts receivable"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-posting-bills-of-exchange-from-pdf-cover.jpg"
+coverAlt: "An invoice beside conversation bubbles and a check mark"
 ---
 
 Bills of exchange (الكمبيالات) are still common in Egypt and the Gulf. Posting them is manual work SAP now wants to automate.

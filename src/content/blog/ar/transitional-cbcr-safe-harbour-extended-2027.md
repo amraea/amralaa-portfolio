@@ -10,6 +10,8 @@ tags:
   - "CbCR"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/transitional-cbcr-safe-harbour-extended-2027-cover.jpg"
+coverAlt: "قائمة دخل مقسمة إلى فئات"
 ---
 
 تتيح الملاذات الآمنة للمجموعات تجنب حسابات GloBE الكاملة إذا تحققت اختبارات بسيطة، والملاذ الانتقالي حصل على سنة إضافية.

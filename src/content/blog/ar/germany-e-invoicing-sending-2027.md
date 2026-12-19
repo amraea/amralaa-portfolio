@@ -10,6 +10,8 @@ tags:
   - "Output management"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/germany-e-invoicing-sending-2027-cover.jpg"
+coverAlt: "إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد"
 ---
 
 قسمت ألمانيا التغيير إلى الاستقبال أولًا ثم الإرسال لاحقًا، وخطوة الإرسال تصل خلال أسابيع.

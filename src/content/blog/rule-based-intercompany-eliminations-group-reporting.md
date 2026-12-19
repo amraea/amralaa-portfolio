@@ -10,6 +10,8 @@ tags:
   - "Automation"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/rule-based-intercompany-eliminations-group-reporting-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Intercompany eliminations are among the most manual steps in consolidation. SAP is automating them with rules.

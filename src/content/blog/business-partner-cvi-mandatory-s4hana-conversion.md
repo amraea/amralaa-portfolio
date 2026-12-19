@@ -10,6 +10,8 @@ tags:
   - "Master data"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/business-partner-cvi-mandatory-s4hana-conversion-cover.jpg"
+coverAlt: "An invoice beside conversation bubbles and a check mark"
 ---
 
 Every ECC to S/4HANA conversion passes through Customer Vendor Integration. Many projects discover their data quality there.

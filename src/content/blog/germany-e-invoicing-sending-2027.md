@@ -10,6 +10,8 @@ tags:
   - "Output management"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/germany-e-invoicing-sending-2027-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a check"
 ---
 
 Germany split the change into receiving first and sending later. The sending step arrives in weeks.

@@ -10,6 +10,8 @@ tags:
   - "LLM"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/llm-invoice-data-extraction-ariba-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة تأكيد"
 ---
 
 قرأت تقنية OCR الفواتير لعقود بأخطاء مألوفة، والنماذج اللغوية الكبيرة تقرؤها بطريقة مختلفة.

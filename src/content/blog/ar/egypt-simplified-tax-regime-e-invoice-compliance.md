@@ -11,6 +11,8 @@ tags:
   - "Law 6 of 2025"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/egypt-simplified-tax-regime-e-invoice-compliance-cover.jpg"
+coverAlt: "إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد"
 ---
 
 يقدم النظام الضريبي المبسط في مصر طريقًا أسهل للمشروعات الصغيرة، والشرط هو الالتزام الرقمي.

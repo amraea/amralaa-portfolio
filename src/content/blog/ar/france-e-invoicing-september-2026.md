@@ -10,6 +10,8 @@ tags:
   - "Compliance"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/france-e-invoicing-september-2026-cover.jpg"
+coverAlt: "إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد"
 ---
 
 اختارت فرنسا تطبيقًا متدرجًا: الجميع يستقبل أولًا، والإرسال يأتي على مراحل حسب حجم الشركة.

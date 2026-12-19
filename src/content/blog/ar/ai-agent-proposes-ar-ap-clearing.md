@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ai-agent-proposes-ar-ap-clearing-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة تأكيد"
 ---
 
 مقاصة البنود المفتوحة عمل مرهق، ومقاصة البنود الخطأ تخفي النزاعات وتشوه تقارير الأعمار.

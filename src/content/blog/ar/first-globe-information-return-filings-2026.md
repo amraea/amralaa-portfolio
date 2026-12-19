@@ -10,6 +10,8 @@ tags:
   - "Tax data"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/first-globe-information-return-filings-2026-cover.jpg"
+coverAlt: "قائمة دخل مقسمة إلى فئات"
 ---
 
 Pillar Two قاعدة ضريبية، لكن معظم بياناتها تعيش في الأنظمة المالية.

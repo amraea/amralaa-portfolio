@@ -10,6 +10,8 @@ tags:
   - "IFRS 9"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/fscm-credit-management-external-ratings-ifrs-9-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة تأكيد"
 ---
 
 تقع حدود الائتمان بين المالية والمبيعات، والأتمتة تجعل التوتر واضحًا.

@@ -10,6 +10,8 @@ tags:
   - "Belgium"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/belgium-peppol-e-invoicing-2026-cover.jpg"
+coverAlt: "إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد"
 ---
 
 تسلك الدول طريقين رئيسيين للفاتورة الإلكترونية: شبكة بين الشركات، أو منصة حكومية تعتمد كل فاتورة. واختارت بلجيكا الشبكة.

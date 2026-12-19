@@ -10,6 +10,8 @@ tags:
   - "Tax data"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/pillar-two-side-by-side-us-parented-groups-cover.jpg"
+coverAlt: "An income statement divided into categories"
 ---
 
 The global minimum tax was meant to apply the same rules to everyone. The 2026 side-by-side package changes that picture.

@@ -10,6 +10,8 @@ tags:
   - "Statutory reporting"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/tax-compliance-assistant-legal-changes-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 يتغير القانون الضريبي باستمرار، ويجب أن تعكس التقارير القانونية كل تغيير. وتريد SAP مساعدًا يتابع الاثنين.

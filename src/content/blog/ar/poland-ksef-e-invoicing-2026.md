@@ -10,6 +10,8 @@ tags:
   - "Poland"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/poland-ksef-e-invoicing-2026-cover.jpg"
+coverAlt: "إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد"
 ---
 
 انتقلت بولندا إلى نموذج المقاصة، حيث تمر الفواتير عبر نظام حكومي، وهي مقارنة مفيدة لفرق المالية في مصر.

@@ -10,6 +10,8 @@ tags:
   - "Revenue controls"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-billing-agent-cancels-and-reissues-invoices-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة تأكيد"
 ---
 
 تصحيح الفاتورة يلمس الإيرادات والعملاء والضريبة في وقت واحد، ولدى SAP الآن وكيل لذلك.

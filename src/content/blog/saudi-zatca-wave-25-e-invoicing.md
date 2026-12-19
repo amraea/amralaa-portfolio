@@ -10,6 +10,8 @@ tags:
   - "Saudi Arabia"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/saudi-zatca-wave-25-e-invoicing-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a check"
 ---
 
 Saudi Arabia rolls out e-invoicing integration in waves. Wave 25 reaches much smaller businesses than the early waves.

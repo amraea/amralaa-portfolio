@@ -10,6 +10,8 @@ tags:
   - "Document and Reporting Compliance"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/joule-explains-system-and-e-invoice-errors-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 كثير من طلبات دعم FI تبدأ بمستخدم لا يفهم رسالة خطأ، والذكاء الاصطناعي بدأ يجيب عن هذه الأسئلة.

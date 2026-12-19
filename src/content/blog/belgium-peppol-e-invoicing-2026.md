@@ -10,6 +10,8 @@ tags:
   - "Belgium"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/belgium-peppol-e-invoicing-2026-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a check"
 ---
 
 Countries take two broad routes to e-invoicing: a network between businesses, or a government platform that clears each invoice. Belgium chose the network.

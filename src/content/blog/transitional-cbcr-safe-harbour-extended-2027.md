@@ -10,6 +10,8 @@ tags:
   - "CbCR"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/transitional-cbcr-safe-harbour-extended-2027-cover.jpg"
+coverAlt: "An income statement divided into categories"
 ---
 
 Safe harbours let groups avoid full GloBE calculations if simple tests are met. The transitional one just got another year.

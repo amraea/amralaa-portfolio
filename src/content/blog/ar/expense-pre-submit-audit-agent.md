@@ -10,6 +10,8 @@ tags:
   - "Policy compliance"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/expense-pre-submit-audit-agent-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 تقارير المصروفات هي حيث تلتقي سياسة المالية بكل موظف، والآن يجلس في المنتصف مراجع بالذكاء الاصطناعي.

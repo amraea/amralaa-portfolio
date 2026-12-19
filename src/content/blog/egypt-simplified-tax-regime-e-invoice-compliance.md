@@ -11,6 +11,8 @@ tags:
   - "Law 6 of 2025"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/egypt-simplified-tax-regime-e-invoice-compliance-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a check"
 ---
 
 Egypt's simplified tax regime offers small businesses an easier path. The condition is digital compliance.

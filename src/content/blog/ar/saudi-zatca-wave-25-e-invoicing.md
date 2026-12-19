@@ -10,6 +10,8 @@ tags:
   - "Saudi Arabia"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/saudi-zatca-wave-25-e-invoicing-cover.jpg"
+coverAlt: "إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد"
 ---
 
 تطبق السعودية ربط الفاتورة الإلكترونية على موجات، والموجة 25 تصل إلى شركات أصغر بكثير من الموجات الأولى.

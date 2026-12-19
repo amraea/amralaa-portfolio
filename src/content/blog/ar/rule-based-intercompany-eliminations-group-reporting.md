@@ -10,6 +10,8 @@ tags:
   - "Automation"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/rule-based-intercompany-eliminations-group-reporting-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 استبعادات المعاملات بين الشركات من أكثر خطوات التجميع يدوية، وSAP تؤتمتها بالقواعد.

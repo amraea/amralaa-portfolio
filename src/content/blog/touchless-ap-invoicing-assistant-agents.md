@@ -10,6 +10,8 @@ tags:
   - "AP controls"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/touchless-ap-invoicing-assistant-agents-cover.jpg"
+coverAlt: "An invoice beside conversation bubbles and a check mark"
 ---
 
 Accounts payable is the finance process most often promised "touchless." SAP's 2026 agents push further toward it.

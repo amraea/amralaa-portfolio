@@ -10,6 +10,8 @@ tags:
   - "LLM"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/llm-invoice-data-extraction-ariba-cover.jpg"
+coverAlt: "An invoice beside conversation bubbles and a check mark"
 ---
 
 OCR has read invoices for decades, with familiar errors. Large language models read them differently.

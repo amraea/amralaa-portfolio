@@ -10,6 +10,8 @@ tags:
   - "Statutory reporting"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/tax-compliance-assistant-legal-changes-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Tax law changes constantly, and statutory reports must reflect every change. SAP wants an assistant to watch both.

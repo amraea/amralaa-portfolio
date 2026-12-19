@@ -10,6 +10,8 @@ tags:
   - "EU VAT"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/vida-eu-e-invoicing-framework-2030-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a check"
 ---
 
 Groups operating across Europe face a patchwork of national mandates today and a promised common framework tomorrow.

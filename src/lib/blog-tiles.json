@@ -598,5 +598,115 @@
     "jpeg": "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover.jpg",
     "full": "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover-1200.webp",
     "small": "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover.webp"
+  },
+  "/images/blog/edition-03/rule-based-intercompany-eliminations-group-reporting-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/rule-based-intercompany-eliminations-group-reporting-cover.jpg",
+    "full": "/images/blog/edition-03/rule-based-intercompany-eliminations-group-reporting-cover-1200.webp",
+    "small": "/images/blog/edition-03/rule-based-intercompany-eliminations-group-reporting-cover.webp"
+  },
+  "/images/blog/edition-03/sap-billing-agent-cancels-and-reissues-invoices-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-billing-agent-cancels-and-reissues-invoices-cover.jpg",
+    "full": "/images/blog/edition-03/sap-billing-agent-cancels-and-reissues-invoices-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-billing-agent-cancels-and-reissues-invoices-cover.webp"
+  },
+  "/images/blog/edition-03/ai-agent-proposes-ar-ap-clearing-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-agent-proposes-ar-ap-clearing-cover.jpg",
+    "full": "/images/blog/edition-03/ai-agent-proposes-ar-ap-clearing-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-agent-proposes-ar-ap-clearing-cover.webp"
+  },
+  "/images/blog/edition-03/fiori-vs-sap-gui-for-finance-users-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/fiori-vs-sap-gui-for-finance-users-cover.jpg",
+    "full": "/images/blog/edition-03/fiori-vs-sap-gui-for-finance-users-cover-1200.webp",
+    "small": "/images/blog/edition-03/fiori-vs-sap-gui-for-finance-users-cover.webp"
+  },
+  "/images/blog/edition-03/pillar-two-side-by-side-us-parented-groups-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/pillar-two-side-by-side-us-parented-groups-cover.jpg",
+    "full": "/images/blog/edition-03/pillar-two-side-by-side-us-parented-groups-cover-1200.webp",
+    "small": "/images/blog/edition-03/pillar-two-side-by-side-us-parented-groups-cover.webp"
+  },
+  "/images/blog/edition-03/first-globe-information-return-filings-2026-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/first-globe-information-return-filings-2026-cover.jpg",
+    "full": "/images/blog/edition-03/first-globe-information-return-filings-2026-cover-1200.webp",
+    "small": "/images/blog/edition-03/first-globe-information-return-filings-2026-cover.webp"
+  },
+  "/images/blog/edition-03/transitional-cbcr-safe-harbour-extended-2027-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/transitional-cbcr-safe-harbour-extended-2027-cover.jpg",
+    "full": "/images/blog/edition-03/transitional-cbcr-safe-harbour-extended-2027-cover-1200.webp",
+    "small": "/images/blog/edition-03/transitional-cbcr-safe-harbour-extended-2027-cover.webp"
+  },
+  "/images/blog/edition-03/belgium-peppol-e-invoicing-2026-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/belgium-peppol-e-invoicing-2026-cover.jpg",
+    "full": "/images/blog/edition-03/belgium-peppol-e-invoicing-2026-cover-1200.webp",
+    "small": "/images/blog/edition-03/belgium-peppol-e-invoicing-2026-cover.webp"
+  },
+  "/images/blog/edition-03/poland-ksef-e-invoicing-2026-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/poland-ksef-e-invoicing-2026-cover.jpg",
+    "full": "/images/blog/edition-03/poland-ksef-e-invoicing-2026-cover-1200.webp",
+    "small": "/images/blog/edition-03/poland-ksef-e-invoicing-2026-cover.webp"
+  },
+  "/images/blog/edition-03/france-e-invoicing-september-2026-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/france-e-invoicing-september-2026-cover.jpg",
+    "full": "/images/blog/edition-03/france-e-invoicing-september-2026-cover-1200.webp",
+    "small": "/images/blog/edition-03/france-e-invoicing-september-2026-cover.webp"
+  },
+  "/images/blog/edition-03/germany-e-invoicing-sending-2027-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/germany-e-invoicing-sending-2027-cover.jpg",
+    "full": "/images/blog/edition-03/germany-e-invoicing-sending-2027-cover-1200.webp",
+    "small": "/images/blog/edition-03/germany-e-invoicing-sending-2027-cover.webp"
+  },
+  "/images/blog/edition-03/vida-eu-e-invoicing-framework-2030-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/vida-eu-e-invoicing-framework-2030-cover.jpg",
+    "full": "/images/blog/edition-03/vida-eu-e-invoicing-framework-2030-cover-1200.webp",
+    "small": "/images/blog/edition-03/vida-eu-e-invoicing-framework-2030-cover.webp"
+  },
+  "/images/blog/edition-03/saudi-zatca-wave-25-e-invoicing-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/saudi-zatca-wave-25-e-invoicing-cover.jpg",
+    "full": "/images/blog/edition-03/saudi-zatca-wave-25-e-invoicing-cover-1200.webp",
+    "small": "/images/blog/edition-03/saudi-zatca-wave-25-e-invoicing-cover.webp"
+  },
+  "/images/blog/edition-03/egypt-simplified-tax-regime-e-invoice-compliance-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/egypt-simplified-tax-regime-e-invoice-compliance-cover.jpg",
+    "full": "/images/blog/edition-03/egypt-simplified-tax-regime-e-invoice-compliance-cover-1200.webp",
+    "small": "/images/blog/edition-03/egypt-simplified-tax-regime-e-invoice-compliance-cover.webp"
+  },
+  "/images/blog/edition-03/business-partner-cvi-mandatory-s4hana-conversion-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/business-partner-cvi-mandatory-s4hana-conversion-cover.jpg",
+    "full": "/images/blog/edition-03/business-partner-cvi-mandatory-s4hana-conversion-cover-1200.webp",
+    "small": "/images/blog/edition-03/business-partner-cvi-mandatory-s4hana-conversion-cover.webp"
+  },
+  "/images/blog/edition-03/fscm-credit-management-external-ratings-ifrs-9-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/fscm-credit-management-external-ratings-ifrs-9-cover.jpg",
+    "full": "/images/blog/edition-03/fscm-credit-management-external-ratings-ifrs-9-cover-1200.webp",
+    "small": "/images/blog/edition-03/fscm-credit-management-external-ratings-ifrs-9-cover.webp"
+  },
+  "/images/blog/edition-03/touchless-ap-invoicing-assistant-agents-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/touchless-ap-invoicing-assistant-agents-cover.jpg",
+    "full": "/images/blog/edition-03/touchless-ap-invoicing-assistant-agents-cover-1200.webp",
+    "small": "/images/blog/edition-03/touchless-ap-invoicing-assistant-agents-cover.webp"
+  },
+  "/images/blog/edition-03/ai-posting-bills-of-exchange-from-pdf-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-posting-bills-of-exchange-from-pdf-cover.jpg",
+    "full": "/images/blog/edition-03/ai-posting-bills-of-exchange-from-pdf-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-posting-bills-of-exchange-from-pdf-cover.webp"
+  },
+  "/images/blog/edition-03/llm-invoice-data-extraction-ariba-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/llm-invoice-data-extraction-ariba-cover.jpg",
+    "full": "/images/blog/edition-03/llm-invoice-data-extraction-ariba-cover-1200.webp",
+    "small": "/images/blog/edition-03/llm-invoice-data-extraction-ariba-cover.webp"
+  },
+  "/images/blog/edition-03/expense-pre-submit-audit-agent-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/expense-pre-submit-audit-agent-cover.jpg",
+    "full": "/images/blog/edition-03/expense-pre-submit-audit-agent-cover-1200.webp",
+    "small": "/images/blog/edition-03/expense-pre-submit-audit-agent-cover.webp"
+  },
+  "/images/blog/edition-03/joule-explains-system-and-e-invoice-errors-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/joule-explains-system-and-e-invoice-errors-cover.jpg",
+    "full": "/images/blog/edition-03/joule-explains-system-and-e-invoice-errors-cover-1200.webp",
+    "small": "/images/blog/edition-03/joule-explains-system-and-e-invoice-errors-cover.webp"
+  },
+  "/images/blog/edition-03/tax-compliance-assistant-legal-changes-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/tax-compliance-assistant-legal-changes-cover.jpg",
+    "full": "/images/blog/edition-03/tax-compliance-assistant-legal-changes-cover-1200.webp",
+    "small": "/images/blog/edition-03/tax-compliance-assistant-legal-changes-cover.webp"
   }
 }

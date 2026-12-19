@@ -10,6 +10,8 @@ tags:
   - "Accounts receivable"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ai-posting-bills-of-exchange-from-pdf-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة تأكيد"
 ---
 
 ما زالت الكمبيالات (bills of exchange) شائعة في مصر والخليج، وترحيلها عمل يدوي تريد SAP أتمتته الآن.

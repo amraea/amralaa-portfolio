@@ -10,6 +10,8 @@ tags:
   - "SAP Business AI"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-agent-proposes-ar-ap-clearing-cover.jpg"
+coverAlt: "An invoice beside conversation bubbles and a check mark"
 ---
 
 Clearing open items is tedious. Clearing the wrong items hides disputes and distorts aging.

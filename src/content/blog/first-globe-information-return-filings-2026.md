@@ -10,6 +10,8 @@ tags:
   - "Tax data"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/first-globe-information-return-filings-2026-cover.jpg"
+coverAlt: "An income statement divided into categories"
 ---
 
 Pillar Two is a tax rule, but most of its data lives in finance systems.

@@ -10,6 +10,8 @@ tags:
   - "AP controls"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/touchless-ap-invoicing-assistant-agents-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة تأكيد"
 ---
 
 حسابات الموردين هي العملية المالية التي يُوعد بها أكثر من غيرها بأن تكون "بلا تدخل يدوي"، ووكلاء SAP في 2026 يدفعون أكثر في هذا الاتجاه.

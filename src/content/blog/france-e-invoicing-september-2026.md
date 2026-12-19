@@ -10,6 +10,8 @@ tags:
   - "Compliance"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/france-e-invoicing-september-2026-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a check"
 ---
 
 France chose a staggered rollout: everyone receives first, and sending comes in steps by company size.

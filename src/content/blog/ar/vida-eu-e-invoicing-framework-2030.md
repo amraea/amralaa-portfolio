@@ -10,6 +10,8 @@ tags:
   - "EU VAT"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/vida-eu-e-invoicing-framework-2030-cover.jpg"
+coverAlt: "إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد"
 ---
 
 تواجه المجموعات العاملة في أوروبا اليوم خليطًا من الإلزامات الوطنية، وإطارًا مشتركًا موعودًا غدًا.

@@ -10,6 +10,8 @@ tags:
   - "Revenue controls"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-billing-agent-cancels-and-reissues-invoices-cover.jpg"
+coverAlt: "An invoice beside conversation bubbles and a check mark"
 ---
 
 Correcting an invoice touches revenue, receivables and tax at once. SAP now has an agent for it.

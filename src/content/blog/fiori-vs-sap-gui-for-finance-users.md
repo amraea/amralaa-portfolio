@@ -10,6 +10,8 @@ tags:
   - "User experience"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/fiori-vs-sap-gui-for-finance-users-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 Many accountants still open FB50 and FBL3N every morning. SAP's user experience direction points elsewhere.

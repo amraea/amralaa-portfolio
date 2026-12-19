@@ -10,6 +10,8 @@ tags:
   - "Tax data"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/pillar-two-side-by-side-us-parented-groups-cover.jpg"
+coverAlt: "قائمة دخل مقسمة إلى فئات"
 ---
 
 كان الحد الأدنى العالمي للضريبة يهدف إلى تطبيق نفس القواعد على الجميع، وحزمة 2026 تغير هذه الصورة.

@@ -10,6 +10,8 @@ tags:
   - "Policy compliance"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/expense-pre-submit-audit-agent-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Expense reports are where finance policy meets every employee. An AI reviewer now sits in the middle.

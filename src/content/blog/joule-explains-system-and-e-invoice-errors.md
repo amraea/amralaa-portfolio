@@ -10,6 +10,8 @@ tags:
   - "Document and Reporting Compliance"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/joule-explains-system-and-e-invoice-errors-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Many FI support tickets start with a user who does not understand an error message. AI is starting to answer those questions.

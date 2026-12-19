@@ -10,6 +10,8 @@ tags:
   - "Poland"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/poland-ksef-e-invoicing-2026-cover.jpg"
+coverAlt: "A receipt with a code pattern sending a signal to a check"
 ---
 
 Poland moved to a clearance model, where invoices pass through a government system. It is a useful comparison for Egyptian finance teams.

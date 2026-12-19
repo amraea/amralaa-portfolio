@@ -10,6 +10,8 @@ tags:
   - "IFRS 9"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/fscm-credit-management-external-ratings-ifrs-9-cover.jpg"
+coverAlt: "An invoice beside conversation bubbles and a check mark"
 ---
 
 Credit limits sit between finance and sales. Automation makes the tension visible.

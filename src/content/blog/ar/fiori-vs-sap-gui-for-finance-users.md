@@ -10,6 +10,8 @@ tags:
   - "User experience"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/fiori-vs-sap-gui-for-finance-users-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 ما زال كثير من المحاسبين يفتحون FB50 وFBL3N كل صباح، واتجاه SAP في تجربة المستخدم يشير إلى مكان آخر.

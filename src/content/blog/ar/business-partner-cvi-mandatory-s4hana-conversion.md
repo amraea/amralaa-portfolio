@@ -10,6 +10,8 @@ tags:
   - "Master data"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/business-partner-cvi-mandatory-s4hana-conversion-cover.jpg"
+coverAlt: "فاتورة بجانب فقاعتي محادثة وعلامة تأكيد"
 ---
 
 كل تحويل من ECC إلى S/4HANA يمر بتكامل العملاء والموردين (CVI)، وكثير من المشروعات تكتشف جودة بياناتها هناك.
