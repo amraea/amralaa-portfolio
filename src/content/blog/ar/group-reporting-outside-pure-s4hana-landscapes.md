@@ -1,7 +1,7 @@
 ---
 title: "هل SAP Group Reporting جيد بما يكفي خارج بيئات S/4HANA الخالصة؟"
 description: "تقول BARC إن Group Reporting قوي في بيئات S/4HANA المتجانسة لكنه أضعف في غيرها، مع رضا عملاء أقل بكثير من أدوات التجميع الأخرى. اختبار للملاءمة."
-date: 2026-12-19
+date: 2026-10-21
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "SAP buys Reltio: will master data management move into Business Data Cloud?"
 description: "SAP is set to acquire Reltio and make it a core part of Business Data Cloud as the context layer for Joule. What it means for customer, vendor and BP data."
-date: 2026-12-19
+date: 2026-10-17
 category: Data & Analytics
 tags:
   - "SAP debates 2026"

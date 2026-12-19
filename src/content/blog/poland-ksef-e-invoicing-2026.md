@@ -1,7 +1,7 @@
 ---
 title: "Poland's KSeF: real-time clearance improves VAT control, but at what cost to billing?"
 description: "Poland's KSeF started for large taxpayers in February 2026 and for most others in April 2026. What a clearance rejection does to billing and AR in SAP."
-date: 2026-12-19
+date: 2026-10-30
 category: Commercial Accounting
 tags:
   - "SAP debates 2026"

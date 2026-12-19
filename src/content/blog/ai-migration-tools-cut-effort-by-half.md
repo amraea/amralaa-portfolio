@@ -1,7 +1,7 @@
 ---
 title: "Can AI migration tools really cut S/4HANA migration effort by half?"
 description: "SAP says its AI tools could reduce ERP migration effort by about half. Bain reports the claim and adds caveats. What finance should expect."
-date: 2026-12-19
+date: 2026-10-19
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "SAP تستحوذ على Reltio: هل تنتقل إدارة البيانات الرئيسية إلى Business Data Cloud؟"
 description: "تستعد SAP للاستحواذ على Reltio وجعلها جزءًا أساسيًا من Business Data Cloud وطبقة السياق لـ Joule. ماذا يعني ذلك لبيانات العملاء والموردين وBP؟"
-date: 2026-12-19
+date: 2026-10-17
 category: Data & Analytics
 tags:
   - "SAP debates 2026"

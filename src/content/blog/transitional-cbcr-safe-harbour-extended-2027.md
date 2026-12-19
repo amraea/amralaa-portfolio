@@ -1,7 +1,7 @@
 ---
 title: "Transitional CbCR safe harbour extended through 2027 at 17%: build the Pillar Two data model now or wait?"
 description: "The OECD extended the transitional CbCR safe harbour by one year to the end of 2027, with a 17% rate for 2026 and 2027. More time, or more years of temporary spreadsheets?"
-date: 2026-12-19
+date: 2026-11-23
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

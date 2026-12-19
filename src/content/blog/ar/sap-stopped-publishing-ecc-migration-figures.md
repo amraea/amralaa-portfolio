@@ -1,7 +1,7 @@
 ---
 title: "SAP توقفت عن نشر أرقام الهجرة من ECC وفق تقارير: هل يهم ذلك؟"
 description: "يفهم The Register أن SAP لم تعد تنشر عدد عملاء ECC الذين انتقلوا. ماذا يخسر العملاء عندما تختفي الأرقام؟"
-date: 2026-12-19
+date: 2026-12-16
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

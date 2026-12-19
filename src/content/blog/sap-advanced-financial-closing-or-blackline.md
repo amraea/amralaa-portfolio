@@ -1,7 +1,7 @@
 ---
 title: "SAP Advanced Financial Closing or BlackLine: do you need two close tools?"
 description: "BlackLine says \"where the capabilities of SAP end, the capabilities of BlackLine begin.\" Others ask why pay for two close tools. Which close steps need a third-party tool?"
-date: 2026-12-19
+date: 2026-10-29
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

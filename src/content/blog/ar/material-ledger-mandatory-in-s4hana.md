@@ -1,7 +1,7 @@
 ---
 title: "Material Ledger إلزامي في S/4HANA: عبء أم فائدة؟"
 description: "يؤكد SAP PRESS أن Material Ledger إلزامي في S/4HANA، مع انتقال تقييم المخزون إليه وإلى المالية. ماذا يتغير لمحاسبي التكاليف؟"
-date: 2026-12-19
+date: 2026-10-18
 category: Cost & Industrial Accounting
 tags:
   - "SAP debates 2026"

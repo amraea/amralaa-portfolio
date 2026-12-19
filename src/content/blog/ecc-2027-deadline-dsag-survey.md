@@ -1,7 +1,7 @@
 ---
 title: "Half of German-speaking ECC users will miss 2027: is the deadline real?"
 description: "A DSAG survey says only 37% of ECC users plan to switch by the end of 2027. What that means for finance teams still on ECC."
-date: 2026-12-19
+date: 2026-10-19
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

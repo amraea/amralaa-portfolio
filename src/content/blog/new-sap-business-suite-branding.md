@@ -1,7 +1,7 @@
 ---
 title: "The \"new\" SAP Business Suite: why the name is not landing"
 description: "SAP relaunched the Business Suite name for its cloud applications. DSAG members say it barely shapes their plans."
-date: 2026-12-19
+date: 2026-11-14
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

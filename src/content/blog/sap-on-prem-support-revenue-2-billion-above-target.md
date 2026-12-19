@@ -1,7 +1,7 @@
 ---
 title: "SAP's on-prem support revenue came in €2 billion above target: good news or bad?"
 description: "SAP earned €10.5 billion from on-premise support in 2025 against an €8.5 billion goal. Why that number says customers are moving slower than planned."
-date: 2026-12-19
+date: 2026-12-08
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

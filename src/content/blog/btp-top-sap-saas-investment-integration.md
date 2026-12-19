@@ -1,7 +1,7 @@
 ---
 title: "BTP becomes the top SaaS investment for SAP users, led by integration"
 description: "39% of DSAG members plan high or medium investment in SAP BTP, and 45% in BTP integration. Is BTP the foundation of clean core or another cost centre?"
-date: 2026-12-19
+date: 2026-11-08
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "SAP restricts hiring and travel to fund AI: what changes for customers?"
 description: "SAP limited hiring to selected profiles, mainly core AI roles, and suspended internal travel not related to AI. SAP says customer-facing work is fully supported."
-date: 2026-12-19
+date: 2026-12-11
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

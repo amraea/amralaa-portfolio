@@ -1,7 +1,7 @@
 ---
 title: "هل يرى المعتمِد فعلًا ما يطلب وكيل الذكاء الاصطناعي اعتماده؟"
 description: "تقول Forrester إن التصميم الحالي لـ Joule Studio وJoule Work قد يجعل من الصعب على من يعتمد إجراء الوكيل أن يعرف على ماذا يوافق."
-date: 2026-12-19
+date: 2026-10-14
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "CO-PA القائم على التكاليف لن يحصل على تطوير جديد: هل حان وقت الانتقال إلى Margin Analysis؟"
 description: "تذكر SAP Learning أن CO-PA القائم على التكاليف \"بلا تطوير مستقبلي\"، بينما تحل Margin Analysis محل CO-PA القائم على الحسابات. قرار أساسي للمراقبين الماليين في S/4HANA."
-date: 2026-12-19
+date: 2026-10-16
 category: SAP CO
 tags:
   - "SAP debates 2026"

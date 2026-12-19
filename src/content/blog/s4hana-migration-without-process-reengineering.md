@@ -1,7 +1,7 @@
 ---
 title: "49% do little or no process re-engineering when moving to S/4HANA"
 description: "Half of companies move to S/4HANA with their old processes. Is that a sensible technical upgrade or a wasted transformation?"
-date: 2026-12-19
+date: 2026-11-27
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

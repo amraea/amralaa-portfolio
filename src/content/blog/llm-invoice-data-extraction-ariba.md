@@ -1,7 +1,7 @@
 ---
 title: "LLM-based invoice extraction in Ariba: better than OCR, but harder to predict?"
 description: "SAP's content extraction service now uses large language models to read invoices in Ariba. What to measure in a pilot of OCR vs LLM extraction."
-date: 2026-12-19
+date: 2026-12-04
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "An AI billing agent that cancels and reissues invoices: what controls must surround it?"
 description: "SAP's Billing Adjustment Agent applies corrections by cancelling and reissuing invoices. Faster billing fixes, or revenue and tax risk?"
-date: 2026-12-19
+date: 2026-10-23
 category: S/4HANA Finance
 tags:
   - "SAP debates 2026"

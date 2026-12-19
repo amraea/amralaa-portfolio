@@ -1,7 +1,7 @@
 ---
 title: "AI agents can break segregation of duties across systems"
 description: "PwC shows how agents approved separately in SAP, Salesforce, Oracle and Workday can together create a control gap no single system sees."
-date: 2026-12-19
+date: 2026-10-04
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

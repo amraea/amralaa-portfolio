@@ -1,7 +1,7 @@
 ---
 title: "AI posting of incoming bills of exchange from PDFs and images: can you trust the extracted amounts?"
 description: "SAP's new feature extracts bill of exchange details from uploaded PDFs or images, flags missing data, matches open items and proposes postings. Very relevant in Egypt and the Gulf."
-date: 2026-12-19
+date: 2026-10-12
 category: SAP FI
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "SAP Business Suite \"الجديدة\": لماذا لا يلقى الاسم قبولًا؟"
 description: "أعادت SAP إطلاق اسم Business Suite لتطبيقاتها السحابية، لكن أعضاء DSAG يقولون إنه بالكاد يؤثر في خططهم."
-date: 2026-12-19
+date: 2026-11-14
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

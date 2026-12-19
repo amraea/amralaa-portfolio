@@ -1,7 +1,7 @@
 ---
 title: "Egypt's simplified tax regime requires full e-invoice and e-receipt compliance: carrot or stick?"
 description: "The head of Egypt's Tax Authority says businesses must be enrolled in both the e-invoice and e-receipt systems to benefit from the simplified regime under Law 6 of 2025."
-date: 2026-12-19
+date: 2026-10-09
 category: Egyptian Accounting Standards
 tags:
   - "SAP debates 2026"

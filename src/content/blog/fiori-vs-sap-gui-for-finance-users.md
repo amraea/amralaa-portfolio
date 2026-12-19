@@ -1,7 +1,7 @@
 ---
 title: "Fiori vs SAP GUI for finance users: should accountants be forced off FB50 and FBL3N?"
 description: "A vendor whitepaper cited by SAPinsider says 40% of critical workflows still rely on classic SAP GUI transactions or third-party apps. SAP's direction is Fiori. Who is right?"
-date: 2026-12-19
+date: 2026-11-10
 category: SAP FI
 tags:
   - "SAP debates 2026"

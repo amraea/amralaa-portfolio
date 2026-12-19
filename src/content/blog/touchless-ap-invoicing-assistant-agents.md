@@ -1,7 +1,7 @@
 ---
 title: "Touchless AP with SAP's Invoicing and AP assistants: \"touchless is not controlless\""
 description: "SAP's Invoicing Orchestration Agent automates AP from invoice extraction to payment scheduling, and the AP Assistant proposes clearings. Huge time saving vs the risk of wrong or duplicate payments."
-date: 2026-12-19
+date: 2026-11-22
 category: SAP FI
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "An AI agent that proposes AR and AP clearing: time saver or risk to aging reports?"
 description: "SAP's Receivables and Payables Clearing Agent generates balanced clearing proposals for open items. Which clearing rules would you let an agent apply?"
-date: 2026-12-19
+date: 2026-10-03
 category: SAP FI
 tags:
   - "SAP debates 2026"

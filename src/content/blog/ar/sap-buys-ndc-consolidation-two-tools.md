@@ -1,7 +1,7 @@
 ---
 title: "SAP تشتري منتج التجميع من NDC: أداتان للتجميع من SAP الآن؟"
 description: "استحوذت SAP على تقنية التجميع من NDC وقدمتها كبديل لـ Group Reporting. وترى BARC طلبًا حقيقيًا لكنها تحذر من أن الاختيار أصبح أصعب."
-date: 2026-12-19
+date: 2026-11-15
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

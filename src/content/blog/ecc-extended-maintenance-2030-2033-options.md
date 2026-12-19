@@ -1,7 +1,7 @@
 ---
 title: "ECC extended maintenance to 2030 at a 2% premium: lifeline or lever?"
 description: "SAP offers ECC support to 2030 for a 2% premium and to 2033 only with a migration plan. Is it help for slow movers or a push toward the cloud contract?"
-date: 2026-12-19
+date: 2026-10-27
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

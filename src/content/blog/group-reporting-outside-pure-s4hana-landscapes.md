@@ -1,7 +1,7 @@
 ---
 title: "Is SAP Group Reporting good enough outside pure S/4HANA landscapes?"
 description: "BARC says Group Reporting is strong in homogeneous S/4HANA landscapes but a weaker fit elsewhere, with satisfaction well below other consolidation tools. A fit test."
-date: 2026-12-19
+date: 2026-10-21
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

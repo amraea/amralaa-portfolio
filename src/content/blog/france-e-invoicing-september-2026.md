@@ -1,7 +1,7 @@
 ---
 title: "France: all businesses must receive e-invoices from September 2026. One date or a staggered mess?"
 description: "From 1 September 2026 all French businesses must receive e-invoices, large and mid-size firms must also send, and smaller firms send from September 2027. Lessons for any country starting a mandate."
-date: 2026-12-19
+date: 2026-10-15
 category: Commercial Accounting
 tags:
   - "SAP debates 2026"

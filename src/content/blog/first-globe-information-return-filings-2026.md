@@ -1,7 +1,7 @@
 ---
 title: "The first GloBE Information Return filings: a tax problem or an ERP data problem?"
 description: "The first GIR deadline was 30 June 2026 in most jurisdictions. EY lists failed data validations, safe harbour misses and identifier errors. Where does the problem really start?"
-date: 2026-12-19
+date: 2026-10-13
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

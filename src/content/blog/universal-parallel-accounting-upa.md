@@ -1,7 +1,7 @@
 ---
 title: "Universal Parallel Accounting (UPA): the future of finance design or a project in itself?"
 description: "EY describes UPA as a new SAP framework that lets several accounting views run in parallel with finance and controlling aligned. Why it is a hot and debated topic."
-date: 2026-12-19
+date: 2026-11-07
 category: S/4HANA Finance
 tags:
   - "SAP debates 2026"

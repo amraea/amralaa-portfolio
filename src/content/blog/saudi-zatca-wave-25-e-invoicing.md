@@ -1,7 +1,7 @@
 ---
 title: "Saudi ZATCA wave 25: integration by 1 February 2027 above SAR 187,500"
 description: "ZATCA's 25th wave brings taxpayers with VAT revenue above SAR 187,500 into Phase Two integration. Can small businesses afford ERP-grade integration?"
-date: 2026-12-19
+date: 2026-11-06
 category: Commercial Accounting
 tags:
   - "SAP debates 2026"

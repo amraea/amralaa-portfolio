@@ -1,7 +1,7 @@
 ---
 title: "SAP reportedly stopped publishing ECC migration figures: does it matter?"
 description: "The Register understands SAP no longer publishes how many ECC customers have moved. What customers lose when the numbers disappear."
-date: 2026-12-19
+date: 2026-12-16
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

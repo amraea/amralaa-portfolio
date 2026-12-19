@@ -1,7 +1,7 @@
 ---
 title: "BTP يصبح أعلى استثمار سحابي لدى مستخدمي SAP، والتكامل في المقدمة"
 description: "39% من أعضاء DSAG يخططون لاستثمار مرتفع أو متوسط في SAP BTP، و45% في التكامل على BTP. هل BTP أساس النواة النظيفة أم مركز تكلفة جديد؟"
-date: 2026-12-19
+date: 2026-11-08
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

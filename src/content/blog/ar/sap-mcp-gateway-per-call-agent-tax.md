@@ -1,7 +1,7 @@
 ---
 title: "بوابة MCP برسوم لكل استدعاء: \"ضريبة وكلاء\" على بيانات SAP؟"
 description: "تتيح بوابة MCP في Integration Suite للوكلاء الخارجيين الوصول إلى بيانات SAP بتكلفة لكل استدعاء، ويصفها Techzine بأنها ضريبة على الوكلاء. ملخص النقاش."
-date: 2026-12-19
+date: 2026-12-15
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

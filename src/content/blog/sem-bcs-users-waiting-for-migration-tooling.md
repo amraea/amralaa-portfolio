@@ -1,7 +1,7 @@
 ---
 title: "SEM-BCS users still waiting for full migration tooling: move now or wait?"
 description: "BARC says SAP is still developing tooling to move complex BW consolidation structures to its new data platform. What SEM-BCS and BCS/4HANA users should do meanwhile."
-date: 2026-12-19
+date: 2026-11-19
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

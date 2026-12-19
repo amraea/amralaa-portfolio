@@ -1,7 +1,7 @@
 ---
 title: "Business Partner (CVI) إلزامي في كل تحويلات S/4HANA: خطوة تقنية أم مشروع تنظيف بيانات؟"
 description: "يؤكد SAPinsider أن CVI إلزامي في كل تحويلات S/4HANA. سجل رئيسي واحد للعملاء والموردين، أم خطوة تكشف سنوات من البيانات السيئة؟"
-date: 2026-12-19
+date: 2026-10-27
 category: SAP FI
 tags:
   - "SAP debates 2026"

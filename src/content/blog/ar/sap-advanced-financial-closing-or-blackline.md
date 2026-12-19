@@ -1,7 +1,7 @@
 ---
 title: "SAP Advanced Financial Closing أم BlackLine: هل تحتاج أداتين للإقفال؟"
 description: "تقول BlackLine: \"حيث تنتهي قدرات SAP تبدأ قدرات BlackLine\". ويسأل آخرون لماذا ندفع مقابل أداتين للإقفال. أي خطوات الإقفال تحتاج أداة خارجية؟"
-date: 2026-12-19
+date: 2026-10-29
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

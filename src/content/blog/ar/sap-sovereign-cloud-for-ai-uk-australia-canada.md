@@ -1,7 +1,7 @@
 ---
 title: "السحابة السيادية للذكاء الاصطناعي تبدأ في بريطانيا وأستراليا وكندا: من ينتظر؟"
 description: "ستوسع SAP سحابتها السيادية بـ AI Core وJoule وDatasphere بدءًا من بريطانيا وأستراليا وكندا، وطلبت DSAG خطة واضحة للدول الناطقة بالألمانية."
-date: 2026-12-19
+date: 2026-12-17
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

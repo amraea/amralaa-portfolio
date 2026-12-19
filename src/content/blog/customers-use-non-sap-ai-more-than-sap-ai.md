@@ -1,7 +1,7 @@
 ---
 title: "SAP customers use non-SAP AI far more than SAP AI"
 description: "Among DSAG members with AI in production, 77% use non-SAP solutions and 3% use SAP. Is SAP late, or is it normal to mix tools?"
-date: 2026-12-19
+date: 2026-11-17
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "AI productivity on ERP programs is under half of what analysts projected"
 description: "UpperEdge observes AI tooling gains running at less than half of the 40 to 50% effort reduction analysts projected for ERP programs. Hype or early days?"
-date: 2026-12-19
+date: 2026-10-26
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

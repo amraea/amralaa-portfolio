@@ -1,7 +1,7 @@
 ---
 title: "منصة lakehouse من SAP مع Dremio وApache Iceberg: هل تحتاجها فرق المالية؟"
 description: "توسع SAP منصة Business Data Cloud مع Dremio وIceberg وPolaris، والإتاحة العامة مخططة للربع الأول من 2027. من يستفيد، ومن لديه منصة بيانات بالفعل؟"
-date: 2026-12-19
+date: 2026-10-25
 category: Data & Analytics
 tags:
   - "SAP debates 2026"

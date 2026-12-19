@@ -1,7 +1,7 @@
 ---
 title: "Partners cost more than licences in S/4HANA migrations: 37% vs 28% of budget"
 description: "ASUG research says partners and integrators take 37% of the migration budget and licensing 28%. Is the money going to the right place?"
-date: 2026-12-19
+date: 2026-12-09
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

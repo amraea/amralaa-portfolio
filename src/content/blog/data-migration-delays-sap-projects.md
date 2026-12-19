@@ -1,7 +1,7 @@
 ---
 title: "Data migration delays most SAP projects: 57% say so"
 description: "A survey by data migration firm Xmateria says 57% of SAP customers and experts see data migration regularly delaying projects. Is data the real critical path?"
-date: 2026-12-19
+date: 2026-10-07
 category: Data & Analytics
 tags:
   - "SAP debates 2026"

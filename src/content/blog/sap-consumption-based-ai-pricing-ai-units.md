@@ -1,7 +1,7 @@
 ---
 title: "Paying for AI by consumption: fair pricing or an unpredictable bill?"
 description: "SAP's CEO said SAP will charge for AI by consumption. Customers already struggle to forecast spending. Both sides of the pricing debate."
-date: 2026-12-19
+date: 2026-12-10
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

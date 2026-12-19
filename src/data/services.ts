@@ -7,12 +7,12 @@ export const services: Service[] = [
     en: {
       title: 'SAP FI and S/4HANA Finance consulting',
       text: 'Hands-on help from someone who supports SAP Finance every day.',
-      points: ['Review of FI configuration and closing steps', 'Support during go-live and the first closes', 'Fixing recurring posting and reconciliation issues'],
+      points: ['Review of FI configuration and closing steps', 'Migration readiness: business partners, chart of accounts mapping and opening balances', 'Support during go-live and the first closes', 'Fixing recurring posting and reconciliation issues'],
     },
     ar: {
       title: 'استشارات SAP FI و S/4HANA Finance',
       text: 'مساعدة عملية من حد بيدعم SAP Finance كل يوم.',
-      points: ['مراجعة إعدادات FI وخطوات الإقفال', 'دعم وقت التشغيل الفعلي وأول إقفالات', 'حل مشاكل الترحيل والمطابقة المتكررة'],
+      points: ['مراجعة إعدادات FI وخطوات الإقفال', 'تجهيز نقل البيانات: الشركاء وربط دليل الحسابات والأرصدة الافتتاحية', 'دعم وقت التشغيل الفعلي وأول إقفالات', 'حل مشاكل الترحيل والمطابقة المتكررة'],
     },
   },
   {

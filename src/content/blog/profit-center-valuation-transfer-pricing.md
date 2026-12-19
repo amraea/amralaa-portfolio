@@ -1,7 +1,7 @@
 ---
 title: "Profit center valuation for transfer pricing: useful view or extra complexity?"
 description: "Profit center valuation supports reporting with transfer prices between divisions. SAP PRESS warns it needs extra configuration and should be activated only if needed."
-date: 2026-12-19
+date: 2026-11-08
 category: SAP CO
 tags:
   - "SAP debates 2026"

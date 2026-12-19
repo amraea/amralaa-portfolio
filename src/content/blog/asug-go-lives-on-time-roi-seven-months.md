@@ -1,7 +1,7 @@
 ---
 title: "ASUG: 61% of S/4HANA go-lives on time and ROI in under seven months"
 description: "ASUG research reports better on-time go-lives and fast ROI for S/4HANA projects. How does that fit with other studies showing delays?"
-date: 2026-12-19
+date: 2026-10-02
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

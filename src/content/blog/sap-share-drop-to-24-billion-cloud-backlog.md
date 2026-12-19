@@ -1,7 +1,7 @@
 ---
 title: "From a 22% share drop in January to a €24.1 billion cloud backlog in October"
 description: "SAP's 2026 started with its steepest share fall since 2020 and reached a €24.1 billion current cloud backlog by Q3. Which number should customers watch?"
-date: 2026-12-19
+date: 2026-12-14
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

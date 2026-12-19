@@ -1,7 +1,7 @@
 ---
 title: "Snowflake وDatabricks داخل SAP Business Data Cloud: انفتاح أم طبقة جديدة تُدفع تكلفتها؟"
 description: "عقدت SAP شراكات مع Databricks وSnowflake داخل Business Data Cloud ورحب المحللون بذلك. ماذا يغير هذا في بيانات المالية وتقاريرها؟"
-date: 2026-12-19
+date: 2026-11-01
 category: Data & Analytics
 tags:
   - "SAP debates 2026"

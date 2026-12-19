@@ -1,7 +1,7 @@
 ---
 title: "Central Finance as the AI foundation \"without replacing ERP\": shortcut or detour?"
 description: "SAP markets Central Finance as a way to adopt its latest AI innovations without disrupting existing ERP investments. A smart step, or another layer to run?"
-date: 2026-12-19
+date: 2026-10-06
 category: S/4HANA Finance
 tags:
   - "SAP debates 2026"

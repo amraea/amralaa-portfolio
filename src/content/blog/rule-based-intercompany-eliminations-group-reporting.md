@@ -1,7 +1,7 @@
 ---
 title: "Rule-based intercompany eliminations in Group Reporting: automation without losing the audit story?"
 description: "SAP added an auto-posting rules engine to Group Reporting that can generate eliminations automatically. Consolidation accountants ask how to explain what the rules did."
-date: 2026-12-19
+date: 2026-11-11
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

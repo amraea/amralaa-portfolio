@@ -1,7 +1,7 @@
 ---
 title: "Brownfield takes about 15.8 months, greenfield about 20.2: is faster better?"
 description: "ASUG research puts brownfield migrations at 15.8 months on average and greenfield at 20.2. What the extra months buy, and what they cost."
-date: 2026-12-19
+date: 2026-10-11
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

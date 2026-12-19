@@ -1,7 +1,7 @@
 ---
 title: "SAP vs Salesforce and ServiceNow on open agent access"
 description: "Salesforce and ServiceNow opened their platforms to any AI agent through APIs and MCP. SAP chose a governed route. Which approach serves customers better?"
-date: 2026-12-19
+date: 2026-12-18
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

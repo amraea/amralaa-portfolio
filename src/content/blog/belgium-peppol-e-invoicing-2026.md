@@ -1,7 +1,7 @@
 ---
 title: "Belgium's Peppol e-invoicing for all VAT-registered businesses: network model vs clearance model"
 description: "Since January 2026 all VAT-registered businesses in Belgium exchange structured e-invoices via Peppol. Is the network model easier for SAP users than government clearance platforms?"
-date: 2026-12-19
+date: 2026-10-05
 category: Commercial Accounting
 tags:
   - "SAP debates 2026"

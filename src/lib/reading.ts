@@ -14,7 +14,7 @@ const countWords = (text: string) => stripMarkdown(text).split(/\s+/).filter((wo
 
 /** Reading time for Markdown text: about 220 words a minute in English and 180 in Arabic. */
 export const readingMinutes = (body = '', lang: 'en' | 'ar' = 'en') =>
-  Math.max(1, Math.round(countWords(body) / WORDS_PER_MINUTE[lang]));
+  Math.max(1, Math.ceil(countWords(body) / WORDS_PER_MINUTE[lang]));
 
 type Entry = { body?: string; filePath?: string; data: { lang?: 'en' | 'ar' } };
 const cache = new Map<string, number>();

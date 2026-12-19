@@ -1,7 +1,7 @@
 ---
 title: "17 وكيلًا تم إصدارهم مقابل 200 مخطط: هل تتأخر خطة SAP للذكاء الاصطناعي؟"
 description: "استشهدت UBS وBloomberg برقم 17 وكيلًا مقابل خطة 200، ويرى ERP Today أن الرقم قد يعد المساعدات لا الوكلاء. ماذا تقول الأرقام فعلًا؟"
-date: 2026-12-19
+date: 2026-12-07
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

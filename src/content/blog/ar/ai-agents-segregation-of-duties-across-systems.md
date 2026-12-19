@@ -1,7 +1,7 @@
 ---
 title: "وكلاء الذكاء الاصطناعي قد يكسرون الفصل بين المهام عبر الأنظمة"
 description: "توضح PwC كيف يمكن لوكلاء معتمدين بشكل منفصل في SAP وSalesforce وOracle وWorkday أن يصنعوا معًا فجوة رقابية لا يراها أي نظام وحده."
-date: 2026-12-19
+date: 2026-10-04
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

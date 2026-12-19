@@ -1,7 +1,7 @@
 ---
 title: "ViDA: one EU e-invoicing framework by 2030. Build per country now or design for ViDA?"
 description: "The EU's VAT in the Digital Age initiative is pushing member states toward a common framework by 2030, while national mandates arrive first. How should groups plan?"
-date: 2026-12-19
+date: 2026-11-12
 category: Commercial Accounting
 tags:
   - "SAP debates 2026"

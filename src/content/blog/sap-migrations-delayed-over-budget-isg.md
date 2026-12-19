@@ -1,7 +1,7 @@
 ---
 title: "Nearly 60% of SAP migrations are delayed and over budget: who is to blame?"
 description: "ISG research says most SAP migrations run late and over budget. Is the problem the technology, the partners or the customer?"
-date: 2026-12-19
+date: 2026-12-05
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

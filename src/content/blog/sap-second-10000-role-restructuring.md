@@ -1,7 +1,7 @@
 ---
 title: "A second 10,000-role restructuring at SAP in two years? What customers should ask"
 description: "SAP is reportedly weighing cuts of at least 10,000 positions, after restructuring about 10,000 roles in 2024. SAP says no decisions have been made."
-date: 2026-12-19
+date: 2026-12-13
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

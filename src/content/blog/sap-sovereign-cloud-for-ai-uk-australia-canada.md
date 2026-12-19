@@ -1,7 +1,7 @@
 ---
 title: "Sovereign cloud for AI starts in the UK, Australia and Canada: who waits?"
 description: "SAP will extend its Sovereign Cloud with AI Core, Joule and Datasphere, starting in the UK, Australia and Canada. DSAG asked for a clear plan for German-speaking countries."
-date: 2026-12-19
+date: 2026-12-17
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

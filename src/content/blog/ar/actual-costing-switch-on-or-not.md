@@ -1,7 +1,7 @@
 ---
 title: "التكاليف الفعلية في S/4HANA: تفعّلها أم لا؟"
 description: "التكاليف الفعلية (actual costing) اختيارية في Material Ledger. فهي تعيد تقييم المخزون والاستهلاك بالأسعار الفعلية لكنها تضيف معالجة في نهاية الفترة. متى تستحق؟"
-date: 2026-12-19
+date: 2026-10-08
 category: Cost & Industrial Accounting
 tags:
   - "SAP debates 2026"

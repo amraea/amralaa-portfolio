@@ -1,7 +1,7 @@
 ---
 title: "Forrester: SAP is trying to become the gatekeeper of enterprise AI"
 description: "Forrester analysts argue SAP's API policy makes SAP the control point for third-party agents and data extraction, and advise CIOs to push back."
-date: 2026-12-19
+date: 2026-12-13
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

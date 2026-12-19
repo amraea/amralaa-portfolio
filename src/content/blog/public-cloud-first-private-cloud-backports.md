@@ -1,7 +1,7 @@
 ---
 title: "Public cloud gets innovation first, private cloud and on-premise get backports"
 description: "Rimini Street argues S/4HANA 2602 shows SAP innovation moving to public cloud first, with selected backports for others. A competitor's view, and the counter-argument."
-date: 2026-12-19
+date: 2026-11-18
 category: ERP & SAP
 tags:
   - "SAP debates 2026"
