@@ -208,5 +208,265 @@
     "jpeg": "/images/blog/edition-03/sap-project-billing-price-verification-agent-cover.jpg",
     "full": "/images/blog/edition-03/sap-project-billing-price-verification-agent-cover-1200.webp",
     "small": "/images/blog/edition-03/sap-project-billing-price-verification-agent-cover.webp"
+  },
+  "/images/blog/edition-03/ecc-2027-deadline-dsag-survey-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ecc-2027-deadline-dsag-survey-cover.jpg",
+    "full": "/images/blog/edition-03/ecc-2027-deadline-dsag-survey-cover-1200.webp",
+    "small": "/images/blog/edition-03/ecc-2027-deadline-dsag-survey-cover.webp"
+  },
+  "/images/blog/edition-03/ecc-extended-maintenance-2030-2033-options-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ecc-extended-maintenance-2030-2033-options-cover.jpg",
+    "full": "/images/blog/edition-03/ecc-extended-maintenance-2030-2033-options-cover-1200.webp",
+    "small": "/images/blog/edition-03/ecc-extended-maintenance-2030-2033-options-cover.webp"
+  },
+  "/images/blog/edition-03/gartner-10000-sap-customers-on-ecc-2030-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/gartner-10000-sap-customers-on-ecc-2030-cover.jpg",
+    "full": "/images/blog/edition-03/gartner-10000-sap-customers-on-ecc-2030-cover-1200.webp",
+    "small": "/images/blog/edition-03/gartner-10000-sap-customers-on-ecc-2030-cover.webp"
+  },
+  "/images/blog/edition-03/sap-migrations-delayed-over-budget-isg-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-migrations-delayed-over-budget-isg-cover.jpg",
+    "full": "/images/blog/edition-03/sap-migrations-delayed-over-budget-isg-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-migrations-delayed-over-budget-isg-cover.webp"
+  },
+  "/images/blog/edition-03/s4hana-migration-without-process-reengineering-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/s4hana-migration-without-process-reengineering-cover.jpg",
+    "full": "/images/blog/edition-03/s4hana-migration-without-process-reengineering-cover-1200.webp",
+    "small": "/images/blog/edition-03/s4hana-migration-without-process-reengineering-cover.webp"
+  },
+  "/images/blog/edition-03/sap-on-prem-support-revenue-2-billion-above-target-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-on-prem-support-revenue-2-billion-above-target-cover.jpg",
+    "full": "/images/blog/edition-03/sap-on-prem-support-revenue-2-billion-above-target-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-on-prem-support-revenue-2-billion-above-target-cover.webp"
+  },
+  "/images/blog/edition-03/sap-stopped-publishing-ecc-migration-figures-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-stopped-publishing-ecc-migration-figures-cover.jpg",
+    "full": "/images/blog/edition-03/sap-stopped-publishing-ecc-migration-figures-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-stopped-publishing-ecc-migration-figures-cover.webp"
+  },
+  "/images/blog/edition-03/new-sap-business-suite-branding-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/new-sap-business-suite-branding-cover.jpg",
+    "full": "/images/blog/edition-03/new-sap-business-suite-branding-cover-1200.webp",
+    "small": "/images/blog/edition-03/new-sap-business-suite-branding-cover.webp"
+  },
+  "/images/blog/edition-03/sap-innovation-reserved-for-cloud-contracts-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-innovation-reserved-for-cloud-contracts-cover.jpg",
+    "full": "/images/blog/edition-03/sap-innovation-reserved-for-cloud-contracts-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-innovation-reserved-for-cloud-contracts-cover.webp"
+  },
+  "/images/blog/edition-03/leave-no-customer-behind-sap-promise-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/leave-no-customer-behind-sap-promise-cover.jpg",
+    "full": "/images/blog/edition-03/leave-no-customer-behind-sap-promise-cover-1200.webp",
+    "small": "/images/blog/edition-03/leave-no-customer-behind-sap-promise-cover.webp"
+  },
+  "/images/blog/edition-03/sap-no-renewal-discounts-cloud-slowdown-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-no-renewal-discounts-cloud-slowdown-cover.jpg",
+    "full": "/images/blog/edition-03/sap-no-renewal-discounts-cloud-slowdown-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-no-renewal-discounts-cloud-slowdown-cover.webp"
+  },
+  "/images/blog/edition-03/sap-share-drop-to-24-billion-cloud-backlog-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-share-drop-to-24-billion-cloud-backlog-cover.jpg",
+    "full": "/images/blog/edition-03/sap-share-drop-to-24-billion-cloud-backlog-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-share-drop-to-24-billion-cloud-backlog-cover.webp"
+  },
+  "/images/blog/edition-03/sap-licence-contract-design-investment-decisions-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-licence-contract-design-investment-decisions-cover.jpg",
+    "full": "/images/blog/edition-03/sap-licence-contract-design-investment-decisions-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-licence-contract-design-investment-decisions-cover.webp"
+  },
+  "/images/blog/edition-03/public-cloud-use-dach-only-5-percent-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/public-cloud-use-dach-only-5-percent-cover.jpg",
+    "full": "/images/blog/edition-03/public-cloud-use-dach-only-5-percent-cover-1200.webp",
+    "small": "/images/blog/edition-03/public-cloud-use-dach-only-5-percent-cover.webp"
+  },
+  "/images/blog/edition-03/clean-core-vs-customisation-late-movers-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/clean-core-vs-customisation-late-movers-cover.jpg",
+    "full": "/images/blog/edition-03/clean-core-vs-customisation-late-movers-cover-1200.webp",
+    "small": "/images/blog/edition-03/clean-core-vs-customisation-late-movers-cover.webp"
+  },
+  "/images/blog/edition-03/is-sap-joule-worth-the-money-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/is-sap-joule-worth-the-money-cover.jpg",
+    "full": "/images/blog/edition-03/is-sap-joule-worth-the-money-cover-1200.webp",
+    "small": "/images/blog/edition-03/is-sap-joule-worth-the-money-cover.webp"
+  },
+  "/images/blog/edition-03/customers-use-non-sap-ai-more-than-sap-ai-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/customers-use-non-sap-ai-more-than-sap-ai-cover.jpg",
+    "full": "/images/blog/edition-03/customers-use-non-sap-ai-more-than-sap-ai-cover-1200.webp",
+    "small": "/images/blog/edition-03/customers-use-non-sap-ai-more-than-sap-ai-cover.webp"
+  },
+  "/images/blog/edition-03/autonomous-enterprise-vision-vs-daily-value-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/autonomous-enterprise-vision-vs-daily-value-cover.jpg",
+    "full": "/images/blog/edition-03/autonomous-enterprise-vision-vs-daily-value-cover-1200.webp",
+    "small": "/images/blog/edition-03/autonomous-enterprise-vision-vs-daily-value-cover.webp"
+  },
+  "/images/blog/edition-03/sap-consumption-based-ai-pricing-ai-units-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-consumption-based-ai-pricing-ai-units-cover.jpg",
+    "full": "/images/blog/edition-03/sap-consumption-based-ai-pricing-ai-units-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-consumption-based-ai-pricing-ai-units-cover.webp"
+  },
+  "/images/blog/edition-03/ai-agents-shrink-sap-user-licences-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-agents-shrink-sap-user-licences-cover.jpg",
+    "full": "/images/blog/edition-03/ai-agents-shrink-sap-user-licences-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-agents-shrink-sap-user-licences-cover.webp"
+  },
+  "/images/blog/edition-03/sap-forward-deployed-engineers-services-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-forward-deployed-engineers-services-cover.jpg",
+    "full": "/images/blog/edition-03/sap-forward-deployed-engineers-services-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-forward-deployed-engineers-services-cover.webp"
+  },
+  "/images/blog/edition-03/sap-api-policy-third-party-ai-agents-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-api-policy-third-party-ai-agents-cover.jpg",
+    "full": "/images/blog/edition-03/sap-api-policy-third-party-ai-agents-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-api-policy-third-party-ai-agents-cover.webp"
+  },
+  "/images/blog/edition-03/sap-gatekeeper-of-enterprise-ai-forrester-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-gatekeeper-of-enterprise-ai-forrester-cover.jpg",
+    "full": "/images/blog/edition-03/sap-gatekeeper-of-enterprise-ai-forrester-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-gatekeeper-of-enterprise-ai-forrester-cover.webp"
+  },
+  "/images/blog/edition-03/joule-studio-runtime-free-until-december-2026-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/joule-studio-runtime-free-until-december-2026-cover.jpg",
+    "full": "/images/blog/edition-03/joule-studio-runtime-free-until-december-2026-cover-1200.webp",
+    "small": "/images/blog/edition-03/joule-studio-runtime-free-until-december-2026-cover.webp"
+  },
+  "/images/blog/edition-03/human-in-the-loop-not-enough-ai-accuracy-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/human-in-the-loop-not-enough-ai-accuracy-cover.jpg",
+    "full": "/images/blog/edition-03/human-in-the-loop-not-enough-ai-accuracy-cover-1200.webp",
+    "small": "/images/blog/edition-03/human-in-the-loop-not-enough-ai-accuracy-cover.webp"
+  },
+  "/images/blog/edition-03/approvers-cannot-see-what-ai-agents-ask-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/approvers-cannot-see-what-ai-agents-ask-cover.jpg",
+    "full": "/images/blog/edition-03/approvers-cannot-see-what-ai-agents-ask-cover-1200.webp",
+    "small": "/images/blog/edition-03/approvers-cannot-see-what-ai-agents-ask-cover.webp"
+  },
+  "/images/blog/edition-03/ai-migration-tools-cut-effort-by-half-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-migration-tools-cut-effort-by-half-cover.jpg",
+    "full": "/images/blog/edition-03/ai-migration-tools-cut-effort-by-half-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-migration-tools-cut-effort-by-half-cover.webp"
+  },
+  "/images/blog/edition-03/erp-system-of-record-to-system-of-context-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/erp-system-of-record-to-system-of-context-cover.jpg",
+    "full": "/images/blog/edition-03/erp-system-of-record-to-system-of-context-cover-1200.webp",
+    "small": "/images/blog/edition-03/erp-system-of-record-to-system-of-context-cover.webp"
+  },
+  "/images/blog/edition-03/ai-agents-segregation-of-duties-across-systems-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-agents-segregation-of-duties-across-systems-cover.jpg",
+    "full": "/images/blog/edition-03/ai-agents-segregation-of-duties-across-systems-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-agents-segregation-of-duties-across-systems-cover.webp"
+  },
+  "/images/blog/edition-03/who-owns-a-control-performed-by-ai-agent-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/who-owns-a-control-performed-by-ai-agent-cover.jpg",
+    "full": "/images/blog/edition-03/who-owns-a-control-performed-by-ai-agent-cover-1200.webp",
+    "small": "/images/blog/edition-03/who-owns-a-control-performed-by-ai-agent-cover.webp"
+  },
+  "/images/blog/edition-03/snowflake-databricks-in-sap-business-data-cloud-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/snowflake-databricks-in-sap-business-data-cloud-cover.jpg",
+    "full": "/images/blog/edition-03/snowflake-databricks-in-sap-business-data-cloud-cover-1200.webp",
+    "small": "/images/blog/edition-03/snowflake-databricks-in-sap-business-data-cloud-cover.webp"
+  },
+  "/images/blog/edition-03/sap-lakehouse-dremio-apache-iceberg-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-lakehouse-dremio-apache-iceberg-cover.jpg",
+    "full": "/images/blog/edition-03/sap-lakehouse-dremio-apache-iceberg-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-lakehouse-dremio-apache-iceberg-cover.webp"
+  },
+  "/images/blog/edition-03/sap-acquires-reltio-master-data-business-data-cloud-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-acquires-reltio-master-data-business-data-cloud-cover.jpg",
+    "full": "/images/blog/edition-03/sap-acquires-reltio-master-data-business-data-cloud-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-acquires-reltio-master-data-business-data-cloud-cover.webp"
+  },
+  "/images/blog/edition-03/sap-enterprise-ai-gateway-premium-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-enterprise-ai-gateway-premium-cover.jpg",
+    "full": "/images/blog/edition-03/sap-enterprise-ai-gateway-premium-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-enterprise-ai-gateway-premium-cover.webp"
+  },
+  "/images/blog/edition-03/sap-mcp-gateway-per-call-agent-tax-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-mcp-gateway-per-call-agent-tax-cover.jpg",
+    "full": "/images/blog/edition-03/sap-mcp-gateway-per-call-agent-tax-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-mcp-gateway-per-call-agent-tax-cover.webp"
+  },
+  "/images/blog/edition-03/sap-vs-salesforce-servicenow-open-agent-access-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-vs-salesforce-servicenow-open-agent-access-cover.jpg",
+    "full": "/images/blog/edition-03/sap-vs-salesforce-servicenow-open-agent-access-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-vs-salesforce-servicenow-open-agent-access-cover.webp"
+  },
+  "/images/blog/edition-03/joule-in-production-3-percent-dsag-survey-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/joule-in-production-3-percent-dsag-survey-cover.jpg",
+    "full": "/images/blog/edition-03/joule-in-production-3-percent-dsag-survey-cover-1200.webp",
+    "small": "/images/blog/edition-03/joule-in-production-3-percent-dsag-survey-cover.webp"
+  },
+  "/images/blog/edition-03/sap-sovereign-cloud-for-ai-uk-australia-canada-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-sovereign-cloud-for-ai-uk-australia-canada-cover.jpg",
+    "full": "/images/blog/edition-03/sap-sovereign-cloud-for-ai-uk-australia-canada-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-sovereign-cloud-for-ai-uk-australia-canada-cover.webp"
+  },
+  "/images/blog/edition-03/no-reliable-consumption-data-for-ai-agents-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/no-reliable-consumption-data-for-ai-agents-cover.jpg",
+    "full": "/images/blog/edition-03/no-reliable-consumption-data-for-ai-agents-cover-1200.webp",
+    "small": "/images/blog/edition-03/no-reliable-consumption-data-for-ai-agents-cover.webp"
+  },
+  "/images/blog/edition-03/does-the-word-autonomous-hurt-ai-adoption-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/does-the-word-autonomous-hurt-ai-adoption-cover.jpg",
+    "full": "/images/blog/edition-03/does-the-word-autonomous-hurt-ai-adoption-cover-1200.webp",
+    "small": "/images/blog/edition-03/does-the-word-autonomous-hurt-ai-adoption-cover.webp"
+  },
+  "/images/blog/edition-03/sap-17-agents-released-vs-200-planned-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-17-agents-released-vs-200-planned-cover.jpg",
+    "full": "/images/blog/edition-03/sap-17-agents-released-vs-200-planned-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-17-agents-released-vs-200-planned-cover.webp"
+  },
+  "/images/blog/edition-03/public-cloud-first-private-cloud-backports-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/public-cloud-first-private-cloud-backports-cover.jpg",
+    "full": "/images/blog/edition-03/public-cloud-first-private-cloud-backports-cover-1200.webp",
+    "small": "/images/blog/edition-03/public-cloud-first-private-cloud-backports-cover.webp"
+  },
+  "/images/blog/edition-03/btp-top-sap-saas-investment-integration-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/btp-top-sap-saas-investment-integration-cover.jpg",
+    "full": "/images/blog/edition-03/btp-top-sap-saas-investment-integration-cover-1200.webp",
+    "small": "/images/blog/edition-03/btp-top-sap-saas-investment-integration-cover.webp"
+  },
+  "/images/blog/edition-03/sap-restricts-hiring-and-travel-to-fund-ai-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-restricts-hiring-and-travel-to-fund-ai-cover.jpg",
+    "full": "/images/blog/edition-03/sap-restricts-hiring-and-travel-to-fund-ai-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-restricts-hiring-and-travel-to-fund-ai-cover.webp"
+  },
+  "/images/blog/edition-03/sap-second-10000-role-restructuring-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-second-10000-role-restructuring-cover.jpg",
+    "full": "/images/blog/edition-03/sap-second-10000-role-restructuring-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-second-10000-role-restructuring-cover.webp"
+  },
+  "/images/blog/edition-03/selling-hours-is-a-challenged-business-model-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/selling-hours-is-a-challenged-business-model-cover.jpg",
+    "full": "/images/blog/edition-03/selling-hours-is-a-challenged-business-model-cover-1200.webp",
+    "small": "/images/blog/edition-03/selling-hours-is-a-challenged-business-model-cover.webp"
+  },
+  "/images/blog/edition-03/system-integrators-move-to-fixed-price-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/system-integrators-move-to-fixed-price-cover.jpg",
+    "full": "/images/blog/edition-03/system-integrators-move-to-fixed-price-cover-1200.webp",
+    "small": "/images/blog/edition-03/system-integrators-move-to-fixed-price-cover.webp"
+  },
+  "/images/blog/edition-03/ai-productivity-on-erp-programs-below-projections-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-productivity-on-erp-programs-below-projections-cover.jpg",
+    "full": "/images/blog/edition-03/ai-productivity-on-erp-programs-below-projections-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-productivity-on-erp-programs-below-projections-cover.webp"
+  },
+  "/images/blog/edition-03/sap-migration-assistants-signavio-tricentis-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-migration-assistants-signavio-tricentis-cover.jpg",
+    "full": "/images/blog/edition-03/sap-migration-assistants-signavio-tricentis-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-migration-assistants-signavio-tricentis-cover.webp"
+  },
+  "/images/blog/edition-03/data-migration-delays-sap-projects-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/data-migration-delays-sap-projects-cover.jpg",
+    "full": "/images/blog/edition-03/data-migration-delays-sap-projects-cover-1200.webp",
+    "small": "/images/blog/edition-03/data-migration-delays-sap-projects-cover.webp"
+  },
+  "/images/blog/edition-03/s4hana-deployed-vs-transition-completed-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/s4hana-deployed-vs-transition-completed-cover.jpg",
+    "full": "/images/blog/edition-03/s4hana-deployed-vs-transition-completed-cover-1200.webp",
+    "small": "/images/blog/edition-03/s4hana-deployed-vs-transition-completed-cover.webp"
+  },
+  "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover.jpg",
+    "full": "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover-1200.webp",
+    "small": "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover.webp"
   }
 }
