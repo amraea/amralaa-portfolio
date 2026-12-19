@@ -468,5 +468,135 @@
     "jpeg": "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover.jpg",
     "full": "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover-1200.webp",
     "small": "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover.webp"
+  },
+  "/images/blog/edition-03/sap-partners-cost-more-than-licences-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-partners-cost-more-than-licences-cover.jpg",
+    "full": "/images/blog/edition-03/sap-partners-cost-more-than-licences-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-partners-cost-more-than-licences-cover.webp"
+  },
+  "/images/blog/edition-03/sap-certification-practical-performance-based-exams-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-certification-practical-performance-based-exams-cover.jpg",
+    "full": "/images/blog/edition-03/sap-certification-practical-performance-based-exams-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-certification-practical-performance-based-exams-cover.webp"
+  },
+  "/images/blog/edition-03/brownfield-vs-greenfield-duration-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/brownfield-vs-greenfield-duration-cover.jpg",
+    "full": "/images/blog/edition-03/brownfield-vs-greenfield-duration-cover-1200.webp",
+    "small": "/images/blog/edition-03/brownfield-vs-greenfield-duration-cover.webp"
+  },
+  "/images/blog/edition-03/costing-based-co-pa-no-future-enhancements-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/costing-based-co-pa-no-future-enhancements-cover.jpg",
+    "full": "/images/blog/edition-03/costing-based-co-pa-no-future-enhancements-cover-1200.webp",
+    "small": "/images/blog/edition-03/costing-based-co-pa-no-future-enhancements-cover.webp"
+  },
+  "/images/blog/edition-03/no-internal-orders-in-s4hana-cloud-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/no-internal-orders-in-s4hana-cloud-cover.jpg",
+    "full": "/images/blog/edition-03/no-internal-orders-in-s4hana-cloud-cover-1200.webp",
+    "small": "/images/blog/edition-03/no-internal-orders-in-s4hana-cloud-cover.webp"
+  },
+  "/images/blog/edition-03/margin-analysis-catching-up-with-costing-based-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/margin-analysis-catching-up-with-costing-based-cover.jpg",
+    "full": "/images/blog/edition-03/margin-analysis-catching-up-with-costing-based-cover-1200.webp",
+    "small": "/images/blog/edition-03/margin-analysis-catching-up-with-costing-based-cover.webp"
+  },
+  "/images/blog/edition-03/cost-elements-became-gl-accounts-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/cost-elements-became-gl-accounts-cover.jpg",
+    "full": "/images/blog/edition-03/cost-elements-became-gl-accounts-cover-1200.webp",
+    "small": "/images/blog/edition-03/cost-elements-became-gl-accounts-cover.webp"
+  },
+  "/images/blog/edition-03/material-ledger-mandatory-in-s4hana-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/material-ledger-mandatory-in-s4hana-cover.jpg",
+    "full": "/images/blog/edition-03/material-ledger-mandatory-in-s4hana-cover-1200.webp",
+    "small": "/images/blog/edition-03/material-ledger-mandatory-in-s4hana-cover.webp"
+  },
+  "/images/blog/edition-03/actual-costing-switch-on-or-not-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/actual-costing-switch-on-or-not-cover.jpg",
+    "full": "/images/blog/edition-03/actual-costing-switch-on-or-not-cover-1200.webp",
+    "small": "/images/blog/edition-03/actual-costing-switch-on-or-not-cover.webp"
+  },
+  "/images/blog/edition-03/profit-center-valuation-transfer-pricing-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/profit-center-valuation-transfer-pricing-cover.jpg",
+    "full": "/images/blog/edition-03/profit-center-valuation-transfer-pricing-cover-1200.webp",
+    "small": "/images/blog/edition-03/profit-center-valuation-transfer-pricing-cover.webp"
+  },
+  "/images/blog/edition-03/one-document-splitting-procedure-per-client-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/one-document-splitting-procedure-per-client-cover.jpg",
+    "full": "/images/blog/edition-03/one-document-splitting-procedure-per-client-cover-1200.webp",
+    "small": "/images/blog/edition-03/one-document-splitting-procedure-per-client-cover.webp"
+  },
+  "/images/blog/edition-03/default-account-assignment-document-splitting-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/default-account-assignment-document-splitting-cover.jpg",
+    "full": "/images/blog/edition-03/default-account-assignment-document-splitting-cover-1200.webp",
+    "small": "/images/blog/edition-03/default-account-assignment-document-splitting-cover.webp"
+  },
+  "/images/blog/edition-03/zero-balancing-clearing-lines-document-splitting-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/zero-balancing-clearing-lines-document-splitting-cover.jpg",
+    "full": "/images/blog/edition-03/zero-balancing-clearing-lines-document-splitting-cover-1200.webp",
+    "small": "/images/blog/edition-03/zero-balancing-clearing-lines-document-splitting-cover.webp"
+  },
+  "/images/blog/edition-03/books-per-profit-center-vs-local-statutory-sets-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/books-per-profit-center-vs-local-statutory-sets-cover.jpg",
+    "full": "/images/blog/edition-03/books-per-profit-center-vs-local-statutory-sets-cover-1200.webp",
+    "small": "/images/blog/edition-03/books-per-profit-center-vs-local-statutory-sets-cover.webp"
+  },
+  "/images/blog/edition-03/universal-parallel-accounting-upa-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/universal-parallel-accounting-upa-cover.jpg",
+    "full": "/images/blog/edition-03/universal-parallel-accounting-upa-cover-1200.webp",
+    "small": "/images/blog/edition-03/universal-parallel-accounting-upa-cover.webp"
+  },
+  "/images/blog/edition-03/central-finance-ai-foundation-without-replacing-erp-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/central-finance-ai-foundation-without-replacing-erp-cover.jpg",
+    "full": "/images/blog/edition-03/central-finance-ai-foundation-without-replacing-erp-cover-1200.webp",
+    "small": "/images/blog/edition-03/central-finance-ai-foundation-without-replacing-erp-cover.webp"
+  },
+  "/images/blog/edition-03/soft-close-fast-numbers-lower-accuracy-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/soft-close-fast-numbers-lower-accuracy-cover.jpg",
+    "full": "/images/blog/edition-03/soft-close-fast-numbers-lower-accuracy-cover-1200.webp",
+    "small": "/images/blog/edition-03/soft-close-fast-numbers-lower-accuracy-cover.webp"
+  },
+  "/images/blog/edition-03/group-view-on-accounting-gva-acdoca-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/group-view-on-accounting-gva-acdoca-cover.jpg",
+    "full": "/images/blog/edition-03/group-view-on-accounting-gva-acdoca-cover-1200.webp",
+    "small": "/images/blog/edition-03/group-view-on-accounting-gva-acdoca-cover.webp"
+  },
+  "/images/blog/edition-03/sap-finance-teams-close-more-than-eight-days-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-finance-teams-close-more-than-eight-days-cover.jpg",
+    "full": "/images/blog/edition-03/sap-finance-teams-close-more-than-eight-days-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-finance-teams-close-more-than-eight-days-cover.webp"
+  },
+  "/images/blog/edition-03/only-17-percent-fully-integrated-finance-systems-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/only-17-percent-fully-integrated-finance-systems-cover.jpg",
+    "full": "/images/blog/edition-03/only-17-percent-fully-integrated-finance-systems-cover-1200.webp",
+    "small": "/images/blog/edition-03/only-17-percent-fully-integrated-finance-systems-cover.webp"
+  },
+  "/images/blog/edition-03/ai-in-finance-agentic-close-still-in-evaluation-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/ai-in-finance-agentic-close-still-in-evaluation-cover.jpg",
+    "full": "/images/blog/edition-03/ai-in-finance-agentic-close-still-in-evaluation-cover-1200.webp",
+    "small": "/images/blog/edition-03/ai-in-finance-agentic-close-still-in-evaluation-cover.webp"
+  },
+  "/images/blog/edition-03/sap-advanced-financial-closing-or-blackline-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-advanced-financial-closing-or-blackline-cover.jpg",
+    "full": "/images/blog/edition-03/sap-advanced-financial-closing-or-blackline-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-advanced-financial-closing-or-blackline-cover.webp"
+  },
+  "/images/blog/edition-03/bpc-10-1-netweaver-end-of-maintenance-2027-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/bpc-10-1-netweaver-end-of-maintenance-2027-cover.jpg",
+    "full": "/images/blog/edition-03/bpc-10-1-netweaver-end-of-maintenance-2027-cover-1200.webp",
+    "small": "/images/blog/edition-03/bpc-10-1-netweaver-end-of-maintenance-2027-cover.webp"
+  },
+  "/images/blog/edition-03/sap-buys-ndc-consolidation-two-tools-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sap-buys-ndc-consolidation-two-tools-cover.jpg",
+    "full": "/images/blog/edition-03/sap-buys-ndc-consolidation-two-tools-cover-1200.webp",
+    "small": "/images/blog/edition-03/sap-buys-ndc-consolidation-two-tools-cover.webp"
+  },
+  "/images/blog/edition-03/group-reporting-outside-pure-s4hana-landscapes-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/group-reporting-outside-pure-s4hana-landscapes-cover.jpg",
+    "full": "/images/blog/edition-03/group-reporting-outside-pure-s4hana-landscapes-cover-1200.webp",
+    "small": "/images/blog/edition-03/group-reporting-outside-pure-s4hana-landscapes-cover.webp"
+  },
+  "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover.jpg": {
+    "jpeg": "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover.jpg",
+    "full": "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover-1200.webp",
+    "small": "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover.webp"
   }
 }
