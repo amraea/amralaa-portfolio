@@ -10,6 +10,8 @@ tags:
   - "KPMG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/who-owns-a-control-performed-by-ai-agent-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Every key control has an owner who signs for it. When an agent performs the control, the signature question gets harder.

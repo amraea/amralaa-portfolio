@@ -10,6 +10,8 @@ tags:
   - "AI agents"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/erp-system-of-record-to-system-of-context-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 For finance, ERP has always been the book of record. SAP now describes it as something more.

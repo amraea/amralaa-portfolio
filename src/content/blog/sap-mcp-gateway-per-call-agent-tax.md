@@ -10,6 +10,8 @@ tags:
   - "AI pricing"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-mcp-gateway-per-call-agent-tax-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 MCP is becoming the standard way for AI agents to call business systems. How SAP prices that access is now a hot topic.

@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-migration-assistants-signavio-tricentis-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 تبني SAP مساعدات بالذكاء الاصطناعي لمساعدة العملاء على الهجرة، والنقاش حول ما يجب أن يشتريه العملاء لاستخدامها.

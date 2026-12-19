@@ -10,6 +10,8 @@ tags:
   - "PwC"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-agents-segregation-of-duties-across-systems-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Segregation of duties is checked system by system. Agents work across systems.

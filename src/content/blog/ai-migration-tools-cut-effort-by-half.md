@@ -10,6 +10,8 @@ tags:
   - "Bain"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-migration-tools-cut-effort-by-half-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Every migration budget would like a 50% discount. SAP says AI can deliver it.

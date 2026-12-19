@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/no-reliable-consumption-data-for-ai-agents-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 تبني فرق المالية الميزانيات من التاريخ، ولا يوجد تقريبًا تاريخ بعد لوكلاء الذكاء الاصطناعي.

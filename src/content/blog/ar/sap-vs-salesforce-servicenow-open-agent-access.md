@@ -11,6 +11,8 @@ tags:
   - "ServiceNow"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-vs-salesforce-servicenow-open-agent-access-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 ثلاثة موردين كبار لبرامج الأعمال اتخذوا ثلاثة قرارات مختلفة بشأن الوكلاء الخارجيين في 2026.

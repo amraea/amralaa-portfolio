@@ -10,6 +10,8 @@ tags:
   - "Project contracts"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/system-integrators-move-to-fixed-price-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 Fixed price sounds like protection for the customer. Analysts say it can also protect the integrator's margin.

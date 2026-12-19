@@ -10,6 +10,8 @@ tags:
   - "Project contracts"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/system-integrators-move-to-fixed-price-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 السعر الثابت يبدو حماية للعميل، لكن المحللين يقولون إنه قد يحمي أيضًا هامش شركة التطبيق.

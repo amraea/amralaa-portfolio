@@ -10,6 +10,8 @@ tags:
   - "Innovation"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/public-cloud-first-private-cloud-backports-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 أرقام الإصدارات تبدو تقنية، لكنها تكشف أين يضع المورّد جهد التطوير.

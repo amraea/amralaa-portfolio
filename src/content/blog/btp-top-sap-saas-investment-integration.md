@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/btp-top-sap-saas-investment-integration-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Business Technology Platform used to be a side topic. In 2026 it tops users' SaaS plans.

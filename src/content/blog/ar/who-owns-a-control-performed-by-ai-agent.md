@@ -10,6 +10,8 @@ tags:
   - "KPMG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/who-owns-a-control-performed-by-ai-agent-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 كل ضابط رقابي رئيسي له مالك يوقّع عليه، وعندما يؤدي وكيل الضابط يصبح سؤال التوقيع أصعب.

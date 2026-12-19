@@ -10,6 +10,8 @@ tags:
   - "AI pricing"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-enterprise-ai-gateway-premium-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Every company using several AI models needs a way to control them. SAP wants to sell that control layer.

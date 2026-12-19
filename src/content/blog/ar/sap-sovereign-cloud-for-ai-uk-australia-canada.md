@@ -10,6 +10,8 @@ tags:
   - "Data residency"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-sovereign-cloud-for-ai-uk-australia-canada-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 بالنسبة للقطاع الحكومي والبنوك والبنية التحتية الحرجة، مكان تشغيل الذكاء الاصطناعي مهم بقدر ما يفعله.

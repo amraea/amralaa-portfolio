@@ -10,6 +10,8 @@ tags:
   - "Transformation"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/s4hana-deployed-vs-transition-completed-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 A go-live date is a milestone, not the end. A 2026 benchmark puts a number on the gap.

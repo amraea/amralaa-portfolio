@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/no-reliable-consumption-data-for-ai-agents-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 Finance teams build budgets from history. For AI agents, there is almost no history yet.

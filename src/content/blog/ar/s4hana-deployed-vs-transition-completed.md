@@ -10,6 +10,8 @@ tags:
   - "Transformation"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/s4hana-deployed-vs-transition-completed-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 موعد التشغيل علامة طريق وليس النهاية، ومقياس مرجعي من 2026 يضع رقمًا لهذه الفجوة.

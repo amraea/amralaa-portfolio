@@ -10,6 +10,8 @@ tags:
   - "Business Data Cloud"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-acquires-reltio-master-data-business-data-cloud-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 تعيش المالية كل يوم مع نتائج البيانات الرئيسية السيئة: موردون مكررون، وبيانات بنكية خاطئة، وأرقام ضريبية غير صحيحة. وتراهن SAP على أن الذكاء الاصطناعي يحتاج سجلًا ذهبيًا أفضل.

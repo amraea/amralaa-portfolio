@@ -10,6 +10,8 @@ tags:
   - "SAP business"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-17-agents-released-vs-200-planned-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 وعود خطط المنتجات سهلة القياس، وفي 2026 تحول رقم واحد إلى قصة في السوق.

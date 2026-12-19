@@ -10,6 +10,8 @@ tags:
   - "Innovation"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/public-cloud-first-private-cloud-backports-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Release numbering looks technical, but it reveals where a vendor puts its development effort.

@@ -10,6 +10,8 @@ tags:
   - "Bain"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ai-migration-tools-cut-effort-by-half-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 كل ميزانية هجرة تتمنى خصمًا بنسبة 50%، وSAP تقول إن الذكاء الاصطناعي يستطيع تحقيقه.

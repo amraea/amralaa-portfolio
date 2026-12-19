@@ -11,6 +11,8 @@ tags:
   - "ServiceNow"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-vs-salesforce-servicenow-open-agent-access-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Three large business software vendors made three choices about outside AI agents in 2026.

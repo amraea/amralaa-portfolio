@@ -10,6 +10,8 @@ tags:
   - "SAP business"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-17-agents-released-vs-200-planned-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Roadmap promises are easy to count against. In 2026, one count became a market story.

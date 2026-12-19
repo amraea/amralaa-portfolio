@@ -10,6 +10,8 @@ tags:
   - "PwC"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ai-agents-segregation-of-duties-across-systems-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 الفصل بين المهام يُفحص نظامًا بنظام، أما الوكلاء فيعملون عبر الأنظمة.

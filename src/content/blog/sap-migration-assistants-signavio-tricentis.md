@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-migration-assistants-signavio-tricentis-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 SAP is building AI assistants to help customers migrate. The debate is about what customers must buy to use them.

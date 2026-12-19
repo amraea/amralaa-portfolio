@@ -10,6 +10,8 @@ tags:
   - "Data residency"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-sovereign-cloud-for-ai-uk-australia-canada-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 For public sector, banks and critical infrastructure, where AI runs matters as much as what it does.

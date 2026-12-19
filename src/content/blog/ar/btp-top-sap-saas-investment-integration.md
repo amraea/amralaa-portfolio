@@ -10,6 +10,8 @@ tags:
   - "DSAG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/btp-top-sap-saas-investment-integration-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 كانت Business Technology Platform موضوعًا جانبيًا، وفي 2026 تتصدر خطط المستخدمين السحابية.

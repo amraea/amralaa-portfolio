@@ -10,6 +10,8 @@ tags:
   - "AI"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/selling-hours-is-a-challenged-business-model-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 تُسعّر مشروعات SAP دائمًا بأيام عمل الاستشاريين، والمدير المالي لـ SAP يقول إن الذكاء الاصطناعي يغير ذلك.

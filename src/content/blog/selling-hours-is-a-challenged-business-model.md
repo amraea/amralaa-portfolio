@@ -10,6 +10,8 @@ tags:
   - "AI"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/selling-hours-is-a-challenged-business-model-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 SAP projects have always been priced in consultant days. SAP's CFO says AI is changing that.

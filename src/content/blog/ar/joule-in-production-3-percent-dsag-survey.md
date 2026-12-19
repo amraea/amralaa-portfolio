@@ -10,6 +10,8 @@ tags:
   - "AI adoption"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/joule-in-production-3-percent-dsag-survey-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 أرقام التبني هي ساحة كل نقاش عن الذكاء الاصطناعي، وهنا يختلف الطرفان على الرقم نفسه.

@@ -10,6 +10,8 @@ tags:
   - "AI pricing"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-enterprise-ai-gateway-premium-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 كل شركة تستخدم عدة نماذج ذكاء اصطناعي تحتاج وسيلة للتحكم فيها، وSAP تريد بيع طبقة التحكم هذه.

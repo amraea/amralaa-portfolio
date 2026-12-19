@@ -10,6 +10,8 @@ tags:
   - "Vendor risk"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-restricts-hiring-and-travel-to-fund-ai-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 When a vendor moves money to AI, customers ask what gets less attention.

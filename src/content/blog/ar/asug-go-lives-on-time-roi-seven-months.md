@@ -10,6 +10,8 @@ tags:
   - "ROI"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 لم تكن كل دراسات 2026 قصصًا عن التأخير، وأرقام ASUG كانت أكثر إيجابية.

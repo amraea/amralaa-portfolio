@@ -10,6 +10,8 @@ tags:
   - "AI agents"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/erp-system-of-record-to-system-of-context-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 بالنسبة للمالية كان ERP دائمًا دفتر السجلات الرسمي، وSAP تصفه الآن بأنه أكثر من ذلك.

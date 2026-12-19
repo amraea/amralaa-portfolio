@@ -10,6 +10,8 @@ tags:
   - "ROI"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/asug-go-lives-on-time-roi-seven-months-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 Not every 2026 study told a story of delays. ASUG's numbers were more positive.

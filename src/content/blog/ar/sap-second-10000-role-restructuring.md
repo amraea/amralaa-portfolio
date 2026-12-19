@@ -10,6 +10,8 @@ tags:
   - "Restructuring"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-second-10000-role-restructuring-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 تخفيض الموظفين لدى المورّد ليس خبرًا في الموارد البشرية فقط، فقد يؤثر في الدعم والمنتجات التي يعتمد عليها العملاء.

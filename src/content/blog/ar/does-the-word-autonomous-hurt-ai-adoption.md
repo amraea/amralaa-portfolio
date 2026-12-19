@@ -10,6 +10,8 @@ tags:
   - "Change management"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/does-the-word-autonomous-hurt-ai-adoption-cover.jpg"
+coverAlt: "قائمة مهام تحيط بها نقاط لمساعدين"
 ---
 
 الكلمات تحدد كيف يتفاعل فريق المالية مع التغيير، و"ذاتية" كلمة قوية.

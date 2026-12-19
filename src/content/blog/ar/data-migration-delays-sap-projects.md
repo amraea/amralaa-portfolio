@@ -10,6 +10,8 @@ tags:
   - "Data quality"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/data-migration-delays-sap-projects-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 اسأل أي مسؤول مالي بعد التشغيل عن أكثر ما سبب الضغط، وغالبًا تكون الإجابة واحدة: البيانات.

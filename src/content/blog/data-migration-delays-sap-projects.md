@@ -10,6 +10,8 @@ tags:
   - "Data quality"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/data-migration-delays-sap-projects-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 Ask any finance lead after a go-live what caused the most stress, and the answer is often the same: the data.

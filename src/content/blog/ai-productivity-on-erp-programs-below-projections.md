@@ -10,6 +10,8 @@ tags:
   - "SAP partners"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-productivity-on-erp-programs-below-projections-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 Many ERP budgets in 2026 assumed AI would cut effort sharply. One advisory firm says the reality is smaller.

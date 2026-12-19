@@ -10,6 +10,8 @@ tags:
   - "Databricks"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/snowflake-databricks-in-sap-business-data-cloud-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 For years SAP data and the rest of company data lived apart. SAP is now building bridges to the most popular data platforms.

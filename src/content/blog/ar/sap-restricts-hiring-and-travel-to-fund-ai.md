@@ -10,6 +10,8 @@ tags:
   - "Vendor risk"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-restricts-hiring-and-travel-to-fund-ai-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 عندما ينقل المورّد أمواله إلى الذكاء الاصطناعي، يسأل العملاء ما الذي سيحصل على اهتمام أقل.

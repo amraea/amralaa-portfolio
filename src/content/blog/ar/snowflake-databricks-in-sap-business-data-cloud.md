@@ -10,6 +10,8 @@ tags:
   - "Databricks"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/snowflake-databricks-in-sap-business-data-cloud-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 لسنوات عاشت بيانات SAP منفصلة عن بقية بيانات الشركة، والآن تبني SAP جسورًا مع أشهر منصات البيانات.

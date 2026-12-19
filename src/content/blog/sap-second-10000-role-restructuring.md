@@ -10,6 +10,8 @@ tags:
   - "Restructuring"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-second-10000-role-restructuring-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 A vendor's staff cuts are not only an HR story. They can affect the support and products customers depend on.

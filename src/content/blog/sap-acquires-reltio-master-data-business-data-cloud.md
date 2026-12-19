@@ -10,6 +10,8 @@ tags:
   - "Business Data Cloud"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-acquires-reltio-master-data-business-data-cloud-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 Finance lives with the results of bad master data every day: duplicate vendors, wrong bank details, wrong tax numbers. SAP is betting that AI needs a better golden record.

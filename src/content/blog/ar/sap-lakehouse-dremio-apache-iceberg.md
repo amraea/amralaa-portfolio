@@ -10,6 +10,8 @@ tags:
   - "SAP TechEd 2026"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-lakehouse-dremio-apache-iceberg-cover.jpg"
+coverAlt: "ثلاثة أقواس مترابطة تكوّن دورة"
 ---
 
 كلمة "lakehouse" من لغة مهندسي البيانات، لكن القرار وراءها يؤثر في طريقة بناء تقارير المالية.

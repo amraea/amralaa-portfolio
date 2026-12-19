@@ -10,6 +10,8 @@ tags:
   - "Change management"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/does-the-word-autonomous-hurt-ai-adoption-cover.jpg"
+coverAlt: "A checklist circled by assistant nodes"
 ---
 
 Words shape how a finance team reacts to change. "Autonomous" is a strong word.

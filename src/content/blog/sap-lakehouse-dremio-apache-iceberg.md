@@ -10,6 +10,8 @@ tags:
   - "SAP TechEd 2026"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-lakehouse-dremio-apache-iceberg-cover.jpg"
+coverAlt: "Three linked arcs forming a cycle"
 ---
 
 "Lakehouse" is a data engineering word, but the decision behind it affects how finance reports are built.
