@@ -10,6 +10,8 @@ tags:
   - "Controlling"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/costing-based-co-pa-no-future-enhancements-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars"
 ---
 
 Many controllers built their profitability reporting on costing-based CO-PA. In S/4HANA, its future is limited.

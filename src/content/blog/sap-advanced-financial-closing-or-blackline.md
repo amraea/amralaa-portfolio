@@ -10,6 +10,8 @@ tags:
   - "Close tools"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-advanced-financial-closing-or-blackline-cover.jpg"
+coverAlt: "A closing checklist circled by assistant nodes"
 ---
 
 SAP has its own close orchestration tool. BlackLine positions itself as the layer that covers what SAP does not.

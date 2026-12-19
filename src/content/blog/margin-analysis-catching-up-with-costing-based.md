@@ -10,6 +10,8 @@ tags:
   - "Universal Journal"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/margin-analysis-catching-up-with-costing-based-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars"
 ---
 
 Old SAP hands remember account-based CO-PA as the weaker option. In S/4HANA the account-based approach is the main one.

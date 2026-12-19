@@ -10,6 +10,8 @@ tags:
   - "Material Ledger"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/profit-center-valuation-transfer-pricing-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars"
 ---
 
 Group, legal and profit center valuation are three views of the same inventory. Most companies need the first two. The third is a debate.

@@ -10,6 +10,8 @@ tags:
   - "S/4HANA Finance"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/universal-parallel-accounting-upa-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 المحاسبة الموازية ليست جديدة في SAP، وUniversal Parallel Accounting يعد بمدها لتشمل المالية والتكاليف معًا.

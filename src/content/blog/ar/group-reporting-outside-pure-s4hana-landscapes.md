@@ -10,6 +10,8 @@ tags:
   - "BARC"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/group-reporting-outside-pure-s4hana-landscapes-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 بُني Group Reporting بإحكام حول S/4HANA، ومعظم المجموعات ليست S/4HANA بنسبة 100%.

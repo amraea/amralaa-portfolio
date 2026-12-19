@@ -10,6 +10,8 @@ tags:
   - "Fast close"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-finance-teams-close-more-than-eight-days-cover.jpg"
+coverAlt: "قائمة إقفال تحيط بها نقاط لمساعدين"
 ---
 
 تبيع SAP مالية فورية، ومعظم عملائها ما زالوا يقفلون دفاترهم في أكثر من أسبوع.

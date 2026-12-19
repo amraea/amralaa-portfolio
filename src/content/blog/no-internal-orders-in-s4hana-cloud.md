@@ -10,6 +10,8 @@ tags:
   - "Controlling"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/no-internal-orders-in-s4hana-cloud-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars"
 ---
 
 Internal orders are one of the most used CO objects in ECC. In the cloud edition, SAP Learning says they are not available.

@@ -10,6 +10,8 @@ tags:
   - "Segment reporting"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/zero-balancing-clearing-lines-document-splitting-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 يرحّل محاسب مستندًا من سطرين فيرى أربعة سطور في عرض الدفتر، والسبب هو موازنة الصفر (zero balancing).

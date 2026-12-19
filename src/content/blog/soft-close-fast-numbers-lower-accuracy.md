@@ -10,6 +10,8 @@ tags:
   - "Management reporting"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/soft-close-fast-numbers-lower-accuracy-cover.jpg"
+coverAlt: "A closing checklist circled by assistant nodes"
 ---
 
 Management wants numbers early. Accountants want them right. A soft close tries to give both.

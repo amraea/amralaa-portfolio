@@ -10,6 +10,8 @@ tags:
   - "SAP partners"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-partners-cost-more-than-licences-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 When people talk about the cost of SAP, they usually mean licences. In migration budgets, services are the bigger line.

@@ -10,6 +10,8 @@ tags:
   - "SAPinsider"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/ai-in-finance-agentic-close-still-in-evaluation-cover.jpg"
+coverAlt: "A closing checklist circled by assistant nodes"
 ---
 
 AI is already in many finance departments. It just is not running the close.

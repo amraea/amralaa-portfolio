@@ -10,6 +10,8 @@ tags:
   - "Fast close"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-finance-teams-close-more-than-eight-days-cover.jpg"
+coverAlt: "A closing checklist circled by assistant nodes"
 ---
 
 SAP sells real-time finance. Most SAP customers still close their books in more than a week.

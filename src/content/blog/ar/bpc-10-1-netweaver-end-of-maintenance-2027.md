@@ -10,6 +10,8 @@ tags:
   - "Group Reporting"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/bpc-10-1-netweaver-end-of-maintenance-2027-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 آلاف فرق المالية تدير الموازنات والتجميع على BPC، وساعة صيانته تدق.

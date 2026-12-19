@@ -10,6 +10,8 @@ tags:
   - "Segment reporting"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/zero-balancing-clearing-lines-document-splitting-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 An accountant posts a two-line document and sees four lines in the ledger view. The reason is zero balancing.

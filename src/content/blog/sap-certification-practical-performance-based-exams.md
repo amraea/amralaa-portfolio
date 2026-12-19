@@ -10,6 +10,8 @@ tags:
   - "Careers"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-certification-practical-performance-based-exams-cover.jpg"
+coverAlt: "An ERP core with connected modules"
 ---
 
 For years, SAP certification meant memorising answers to multiple-choice questions. SAP is changing that.

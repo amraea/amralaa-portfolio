@@ -10,6 +10,8 @@ tags:
   - "SAP partners"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-partners-cost-more-than-licences-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 عندما يتحدث الناس عن تكلفة SAP يقصدون غالبًا التراخيص، لكن في ميزانيات الهجرة تكون الخدمات هي البند الأكبر.

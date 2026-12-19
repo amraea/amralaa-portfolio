@@ -10,6 +10,8 @@ tags:
   - "Consolidation"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 SEM-BCS is one of SAP's oldest consolidation tools, and many large groups still rely on it.

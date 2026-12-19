@@ -10,6 +10,8 @@ tags:
   - "Universal Journal"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/group-view-on-accounting-gva-acdoca-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 عادة ينتظر محاسبو المجموعة أن تطلق الكيانات المحلية بياناتها، وGVA تعد بنظرة قبل ذلك.

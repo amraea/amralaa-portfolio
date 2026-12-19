@@ -10,6 +10,8 @@ tags:
   - "ASUG"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/brownfield-vs-greenfield-duration-cover.jpg"
+coverAlt: "A clean core cube with extensions kept outside it"
 ---
 
 The brownfield vs greenfield debate is old. 2026 data adds numbers to it.

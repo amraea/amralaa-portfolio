@@ -10,6 +10,8 @@ tags:
   - "Finance transformation"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/central-finance-ai-foundation-without-replacing-erp-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Not every company can replace all its ERPs at once. Central Finance offers a middle path, and SAP now links it to AI.

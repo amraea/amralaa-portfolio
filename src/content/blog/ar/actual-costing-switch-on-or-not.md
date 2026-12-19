@@ -10,6 +10,8 @@ tags:
   - "Inventory valuation"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/actual-costing-switch-on-or-not-cover.jpg"
+coverAlt: "ترس بجانب أعمدة التكلفة المخططة والفعلية"
 ---
 
 التكلفة المعيارية بسيطة، والتكلفة الفعلية أقرب للواقع. وفي S/4HANA يدور القرار حول وظيفة التكاليف الفعلية الاختيارية في Material Ledger.

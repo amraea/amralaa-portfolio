@@ -10,6 +10,8 @@ tags:
   - "SAPinsider"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/ai-in-finance-agentic-close-still-in-evaluation-cover.jpg"
+coverAlt: "قائمة إقفال تحيط بها نقاط لمساعدين"
 ---
 
 الذكاء الاصطناعي موجود بالفعل في كثير من إدارات المالية، لكنه لا يدير الإقفال.

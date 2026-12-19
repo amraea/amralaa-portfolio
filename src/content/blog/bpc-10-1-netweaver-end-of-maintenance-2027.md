@@ -10,6 +10,8 @@ tags:
   - "Group Reporting"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/bpc-10-1-netweaver-end-of-maintenance-2027-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Thousands of finance teams run budgets and consolidation on BPC. Its maintenance clock is running.

@@ -10,6 +10,8 @@ tags:
   - "Controlling"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/costing-based-co-pa-no-future-enhancements-cover.jpg"
+coverAlt: "ترس بجانب أعمدة التكلفة المخططة والفعلية"
 ---
 
 بنى كثير من المراقبين الماليين تقارير الربحية على CO-PA القائم على التكاليف، ومستقبله في S/4HANA محدود.

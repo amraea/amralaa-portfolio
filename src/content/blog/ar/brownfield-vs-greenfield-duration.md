@@ -10,6 +10,8 @@ tags:
   - "ASUG"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/brownfield-vs-greenfield-duration-cover.jpg"
+coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
 ---
 
 نقاش brownfield مقابل greenfield قديم، وبيانات 2026 تضيف إليه أرقامًا.

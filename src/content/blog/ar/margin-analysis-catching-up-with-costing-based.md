@@ -10,6 +10,8 @@ tags:
   - "Universal Journal"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/margin-analysis-catching-up-with-costing-based-cover.jpg"
+coverAlt: "ترس بجانب أعمدة التكلفة المخططة والفعلية"
 ---
 
 يتذكر قدامى مستخدمي SAP أن CO-PA القائم على الحسابات كان الخيار الأضعف، وفي S/4HANA أصبح الأسلوب القائم على الحسابات هو الأساسي.

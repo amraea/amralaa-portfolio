@@ -10,6 +10,8 @@ tags:
   - "Finance systems"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/only-17-percent-fully-integrated-finance-systems-cover.jpg"
+coverAlt: "A closing checklist circled by assistant nodes"
 ---
 
 Moving to S/4HANA was supposed to bring finance onto one platform. The data says integration is still the exception.

@@ -10,6 +10,8 @@ tags:
   - "Statutory reporting"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/books-per-profit-center-vs-local-statutory-sets-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Multinationals have long kept local statutory accounts beside group books. S/4HANA offers another way.

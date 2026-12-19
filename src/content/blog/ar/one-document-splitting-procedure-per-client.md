@@ -10,6 +10,8 @@ tags:
   - "Configuration"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/one-document-splitting-procedure-per-client-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 يُعد تقسيم المستندات (document splitting) مرة واحدة لكل client، وفي مجموعة بشركات تابعة مختلفة جدًا يجب أن يناسبها جميعًا هذا التصميم الواحد.

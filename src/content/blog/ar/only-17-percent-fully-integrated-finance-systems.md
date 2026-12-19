@@ -10,6 +10,8 @@ tags:
   - "Finance systems"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/only-17-percent-fully-integrated-finance-systems-cover.jpg"
+coverAlt: "قائمة إقفال تحيط بها نقاط لمساعدين"
 ---
 
 كان يُفترض أن ينقل S/4HANA المالية إلى منصة واحدة، والبيانات تقول إن التكامل ما زال استثناءً.

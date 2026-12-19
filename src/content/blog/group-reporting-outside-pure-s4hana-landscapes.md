@@ -10,6 +10,8 @@ tags:
   - "BARC"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/group-reporting-outside-pure-s4hana-landscapes-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Group Reporting is tightly built around S/4HANA. Most groups are not 100% S/4HANA.

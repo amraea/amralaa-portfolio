@@ -10,6 +10,8 @@ tags:
   - "Statutory reporting"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/books-per-profit-center-vs-local-statutory-sets-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 احتفظت الشركات متعددة الجنسيات طويلًا بحسابات قانونية محلية بجانب دفاتر المجموعة، وS/4HANA يقدم طريقة أخرى.

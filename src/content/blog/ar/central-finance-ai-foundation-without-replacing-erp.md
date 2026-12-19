@@ -10,6 +10,8 @@ tags:
   - "Finance transformation"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/central-finance-ai-foundation-without-replacing-erp-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 ليست كل شركة قادرة على استبدال كل أنظمة ERP لديها مرة واحدة، وCentral Finance يقدم طريقًا وسطًا تربطه SAP الآن بالذكاء الاصطناعي.

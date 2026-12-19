@@ -10,6 +10,8 @@ tags:
   - "BARC"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/sap-buys-ndc-consolidation-two-tools-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 For years SAP's consolidation answer was Group Reporting. In November 2026 it added a second product.

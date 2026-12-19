@@ -10,6 +10,8 @@ tags:
   - "Material Ledger"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/profit-center-valuation-transfer-pricing-cover.jpg"
+coverAlt: "ترس بجانب أعمدة التكلفة المخططة والفعلية"
 ---
 
 تقييم المجموعة والتقييم القانوني وتقييم مراكز الربح ثلاث رؤى لنفس المخزون. ومعظم الشركات تحتاج الأوليين، أما الثالثة فمحل نقاش.

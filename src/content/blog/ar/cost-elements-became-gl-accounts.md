@@ -10,6 +10,8 @@ tags:
   - "FI-CO integration"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/cost-elements-became-gl-accounts-cover.jpg"
+coverAlt: "ترس بجانب أعمدة التكلفة المخططة والفعلية"
 ---
 
 في ECC كانت FI تملك حسابات الأستاذ العام وCO تملك عناصر التكلفة. ودمجهما S/4HANA ودمج معهما مسؤوليات فريقين.

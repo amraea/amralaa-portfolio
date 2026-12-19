@@ -10,6 +10,8 @@ tags:
   - "S/4HANA"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/material-ledger-mandatory-in-s4hana-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars"
 ---
 
 In ECC, many companies never activated the Material Ledger. In S/4HANA they no longer have the choice.

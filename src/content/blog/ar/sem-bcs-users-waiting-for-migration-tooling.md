@@ -10,6 +10,8 @@ tags:
   - "Consolidation"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sem-bcs-users-waiting-for-migration-tooling-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 SEM-BCS من أقدم أدوات التجميع لدى SAP، وما زالت مجموعات كبيرة كثيرة تعتمد عليه.

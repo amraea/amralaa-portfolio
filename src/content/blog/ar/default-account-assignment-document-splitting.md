@@ -10,6 +10,8 @@ tags:
   - "Configuration"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/default-account-assignment-document-splitting-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 كل تصميم لتقسيم المستندات فيه بديل للسطور التي لا يمكن تقسيمها، وطريقة استخدامك لهذا البديل تكشف الكثير عن جودة بياناتك.

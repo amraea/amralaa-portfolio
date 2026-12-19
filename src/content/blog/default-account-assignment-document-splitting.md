@@ -10,6 +10,8 @@ tags:
   - "Configuration"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/default-account-assignment-document-splitting-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Every splitting design has a fallback for lines that cannot be split. How you use that fallback says a lot about your data quality.

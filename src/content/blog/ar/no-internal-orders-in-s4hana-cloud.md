@@ -10,6 +10,8 @@ tags:
   - "Controlling"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/no-internal-orders-in-s4hana-cloud-cover.jpg"
+coverAlt: "ترس بجانب أعمدة التكلفة المخططة والفعلية"
 ---
 
 الأوامر الداخلية من أكثر عناصر CO استخدامًا في ECC، وفي النسخة السحابية تقول SAP Learning إنها غير متاحة.

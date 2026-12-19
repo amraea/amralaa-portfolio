@@ -10,6 +10,8 @@ tags:
   - "FI-CO integration"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/cost-elements-became-gl-accounts-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars"
 ---
 
 In ECC, FI owned G/L accounts and CO owned cost elements. S/4HANA merged them, and with them two teams' responsibilities.

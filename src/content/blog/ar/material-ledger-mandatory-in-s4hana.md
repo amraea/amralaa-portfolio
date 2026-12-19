@@ -10,6 +10,8 @@ tags:
   - "S/4HANA"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/material-ledger-mandatory-in-s4hana-cover.jpg"
+coverAlt: "ترس بجانب أعمدة التكلفة المخططة والفعلية"
 ---
 
 في ECC لم تفعّل شركات كثيرة Material Ledger أبدًا، وفي S/4HANA لم يعد لديها خيار.

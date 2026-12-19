@@ -10,6 +10,8 @@ tags:
   - "Universal Journal"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/group-view-on-accounting-gva-acdoca-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Group accountants usually wait for local entities to release their data. GVA promises a look before that.

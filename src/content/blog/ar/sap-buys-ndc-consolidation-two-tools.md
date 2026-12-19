@@ -10,6 +10,8 @@ tags:
   - "BARC"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-buys-ndc-consolidation-two-tools-cover.jpg"
+coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
 لسنوات كانت إجابة SAP للتجميع هي Group Reporting، وفي نوفمبر 2026 أضافت منتجًا ثانيًا.

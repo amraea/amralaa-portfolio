@@ -10,6 +10,8 @@ tags:
   - "Inventory valuation"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/actual-costing-switch-on-or-not-cover.jpg"
+coverAlt: "A gear beside plan and actual cost bars"
 ---
 
 Standard cost is simple. Actual cost is closer to reality. In S/4HANA, the choice is about the Material Ledger's optional actual costing.

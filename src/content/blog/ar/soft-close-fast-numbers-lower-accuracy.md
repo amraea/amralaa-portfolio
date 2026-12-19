@@ -10,6 +10,8 @@ tags:
   - "Management reporting"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/soft-close-fast-numbers-lower-accuracy-cover.jpg"
+coverAlt: "قائمة إقفال تحيط بها نقاط لمساعدين"
 ---
 
 الإدارة تريد الأرقام مبكرًا، والمحاسبون يريدونها صحيحة، والإقفال المرن يحاول تحقيق الاثنين.

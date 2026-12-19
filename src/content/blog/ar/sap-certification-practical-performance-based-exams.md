@@ -10,6 +10,8 @@ tags:
   - "Careers"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-certification-practical-performance-based-exams-cover.jpg"
+coverAlt: "نواة نظام ERP متصلة بوحداته"
 ---
 
 لسنوات كانت شهادة SAP تعني حفظ إجابات أسئلة اختيار من متعدد، وSAP تغير ذلك الآن.

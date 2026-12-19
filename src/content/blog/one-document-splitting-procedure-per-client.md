@@ -10,6 +10,8 @@ tags:
   - "Configuration"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/one-document-splitting-procedure-per-client-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Document splitting is set once per client. For a group with very different subsidiaries, that single design has to fit all of them.

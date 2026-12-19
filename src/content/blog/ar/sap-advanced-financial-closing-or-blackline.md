@@ -10,6 +10,8 @@ tags:
   - "Close tools"
 lang: ar
 draft: false
+cover: "/images/blog/edition-03/sap-advanced-financial-closing-or-blackline-cover.jpg"
+coverAlt: "قائمة إقفال تحيط بها نقاط لمساعدين"
 ---
 
 لدى SAP أداتها الخاصة لتنظيم الإقفال، وتقدم BlackLine نفسها على أنها الطبقة التي تغطي ما لا تغطيه SAP.

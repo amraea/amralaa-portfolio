@@ -10,6 +10,8 @@ tags:
   - "S/4HANA Finance"
 lang: en
 draft: false
+cover: "/images/blog/edition-03/universal-parallel-accounting-upa-cover.jpg"
+coverAlt: "Entity reports flowing into one report"
 ---
 
 Parallel accounting is not new in SAP. Universal Parallel Accounting promises to extend it across finance and controlling.
