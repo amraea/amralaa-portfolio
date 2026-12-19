@@ -1,7 +1,7 @@
 ---
 title: "هل لحقت Margin Analysis أخيرًا بـ CO-PA القائم على التكاليف؟"
 description: "في SAP ERP كان CO-PA القائم على الحسابات يفتقد كثيرًا من وظائف النوع القائم على التكاليف. ويقول SAP PRESS إن Margin Analysis تحتاج إعدادًا أقل وستحصل على وظائف أكثر. هل هذا كافٍ؟"
-date: 2026-12-19
+date: 2026-10-24
 category: SAP CO
 tags:
   - "SAP debates 2026"

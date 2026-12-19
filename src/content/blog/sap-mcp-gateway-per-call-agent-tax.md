@@ -1,7 +1,7 @@
 ---
 title: "The MCP Gateway with per-call charges: an \"agent tax\" on SAP data?"
 description: "SAP's Integration Suite MCP Gateway gives external agents access to SAP data with a cost per call. Techzine calls it an agent tax. The debate in brief."
-date: 2026-12-19
+date: 2026-12-15
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

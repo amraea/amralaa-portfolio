@@ -1,7 +1,7 @@
 ---
 title: "تشغيل Joule Studio مجاني حتى ديسمبر 2026: هل تبني الآن أم تنتظر الأسعار؟"
 description: "تشغيل الوكلاء المخصصين على Joule Studio مجاني لعملاء مختارين حتى ديسمبر 2026، وما يحدث بعد العرض غير معلن بعد."
-date: 2026-12-19
+date: 2026-12-02
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

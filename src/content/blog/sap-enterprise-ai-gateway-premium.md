@@ -1,7 +1,7 @@
 ---
 title: "SAP's Enterprise AI Gateway as a premium product: governance or another fee?"
 description: "SAP plans to release the Enterprise AI Gateway in Q1 2027 as a premium offering on its Business AI Platform. No pricing has been published."
-date: 2026-12-19
+date: 2026-12-12
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

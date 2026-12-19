@@ -1,7 +1,7 @@
 ---
 title: "The \"Autonomous Enterprise\": the gap between SAP's vision and daily value"
 description: "DSAG says SAP's agent-driven Autonomous Enterprise points the right way, but the gap between vision, available technology and practical use is widening."
-date: 2026-12-19
+date: 2026-11-02
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

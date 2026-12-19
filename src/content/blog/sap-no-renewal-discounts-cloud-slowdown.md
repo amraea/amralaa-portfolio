@@ -1,7 +1,7 @@
 ---
 title: "No renewal discounts despite slower cloud growth: what it means for your next SAP contract"
 description: "SAP's CEO said he does not want to discount the renewal base, even as cloud backlog growth slows. What customers can negotiate instead."
-date: 2026-12-19
+date: 2026-12-06
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

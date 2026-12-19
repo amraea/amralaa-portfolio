@@ -1,7 +1,7 @@
 ---
 title: "Group View on Accounting: أرقام المجموعة مباشرة من ACDOCA؟"
 description: "تتيح GVA في S/4HANA Group Reporting وصولًا على مستوى المجموعة إلى أحدث البيانات المحاسبية من ACDOCA. رؤية أسرع للمجموعة، أم رؤية تخلط مسؤولية الكيان المحلي والمجموعة؟"
-date: 2026-12-19
+date: 2026-10-28
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

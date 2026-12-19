@@ -1,7 +1,7 @@
 ---
 title: "\"Selling hours is a challenged business model\": what AI means for SAP consulting"
 description: "SAP's CFO said selling more hours in knowledge work will increasingly be challenged by AI, as SAP's own services revenue fell 5%. What this means for consultants and customers."
-date: 2026-12-19
+date: 2026-12-17
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

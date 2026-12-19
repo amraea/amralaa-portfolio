@@ -1,7 +1,7 @@
 ---
 title: "SAP's 2023 promise to \"leave no customer behind\": kept or broken?"
 description: "DSAG reminded SAP of Christian Klein's 2023 promise not to leave any customer behind. How on-premise customers judge it in 2026."
-date: 2026-12-19
+date: 2026-11-09
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

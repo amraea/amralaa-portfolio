@@ -1,7 +1,7 @@
 ---
 title: "Full books per profit center or segment instead of local statutory sets?"
 description: "SAP PRESS says the Universal Journal enables document splitting by profit center or segment to keep a full set of books on that basis. Can it replace separate local accounts?"
-date: 2026-12-19
+date: 2026-10-20
 category: SAP FI
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "One document splitting procedure for all company codes in a client: a real constraint?"
 description: "SAP Learning confirms that all company codes of a client use the same document splitting procedure. What that means for groups with different needs per country."
-date: 2026-12-19
+date: 2026-11-19
 category: SAP FI
 tags:
   - "SAP debates 2026"

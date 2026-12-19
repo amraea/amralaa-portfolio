@@ -1,7 +1,7 @@
 ---
 title: "Joule Studio runtime is free until December 2026: build now or wait for prices?"
 description: "Running custom agents on Joule Studio is free for select customers through December 2026. What happens after the promotion is not public yet."
-date: 2026-12-19
+date: 2026-12-02
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

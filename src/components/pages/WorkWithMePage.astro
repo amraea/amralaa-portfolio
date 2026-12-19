@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import PageHero from '../PageHero.astro';
+import { services } from '../../data/services';
+import { getCollection } from 'astro:content';
+import { localePath, type Lang } from '../../i18n';
+import '../../styles/content.css';
+import '../../styles/growth.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const isAr = lang === 'ar';
+const [profile] = await getCollection('profile');
+const linkedin = profile?.data.linkedin;
+const c = isAr ? {
+  title: 'اعمل معايا', lead: 'استشارات وتدريب وتحليلات مالية. اكتبلي عن اللي محتاجه وهرد عليك.',
+  home: 'الرئيسية', formTitle: 'ابعتلي رسالة', name: 'الاسم', email: 'البريد الإلكتروني', company: 'الشركة (اختياري)', service: 'نوع الشغل',
+  other: 'حاجة تانية', message: 'اكتب اللي محتاجه', send: 'ابعت',
+  consent: 'أوافق على حفظ بياناتي ورسالتي عشان أتلقى رد.', privacy: 'سياسة الخصوصية',
+  ok: 'وصلتني رسالتك، شكرًا. هرد عليك على البريد اللي كتبته.', bad: 'اكمل الاسم والبريد ورسالة من 10 حروف على الأقل، ووافق على حفظ البيانات.',
+  fail: 'الرسالة موصلتش. جرّب تاني بعد شوية أو كلمني على لينكدإن.', off: 'الفورم مش متاح على النسخة دي من الموقع.',
+  or: 'أو تواصل معايا على', linkedin: 'لينكدإن',
+} : {
+  title: 'Work with me', lead: 'Consulting, training and finance analytics. Tell me what you need and I will get back to you.',
+  home: 'Home', formTitle: 'Send me a message', name: 'Name', email: 'Email', company: 'Company (optional)', service: 'Type of work',
+  other: 'Something else', message: 'What do you need?', send: 'Send',
+  consent: 'I agree that my details and message are saved so I can get a reply.', privacy: 'Privacy policy',
+  ok: 'Thanks, your message arrived. I will reply to the email you entered.', bad: 'Fill in your name, email and a message of at least 10 characters, and tick the consent box.',
+  fail: 'Your message did not go through. Please try again later or reach me on LinkedIn.', off: 'The form is not available on this copy of the site.',
+  or: 'Or reach me on', linkedin: 'LinkedIn',
+};
+---
+<BaseLayout title={`${c.title} | ${isAr ? 'عمرو علاء' : 'Amr Alaa'}`} description={c.lead} lang={lang} alternates={{ en: '/work-with-me/', ar: '/ar/work-with-me/' }}>
+  <div id="top" class="site-shell">
+    <SiteHeader lang={lang} current="work" altHref={isAr ? '/work-with-me/' : '/ar/work-with-me/'} />
+    <main data-pagefind-body>
+      <PageHero title={c.title} lead={c.lead} crumbs={[{ href: localePath(lang, '/'), label: c.home }, { label: c.title }]} />
+      <div class="content-page page-width growth-page">
+        <ul class="services-grid">
+          {services.map((service) => (
+            <li class="service-card">
+              <h2>{service[lang].title}</h2>
+              <p>{service[lang].text}</p>
+              <ul>{service[lang].points.map((point) => <li>{point}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+
+        <section class="growth-box contact-form" id="contact" data-contact data-lang={lang}
+          data-msg-ok={c.ok} data-msg-bad={c.bad} data-msg-fail={c.fail} data-msg-off={c.off}>
+          <h2 class="growth-box__title">{c.formTitle}</h2>
+          <form class="growth-form" novalidate>
+            <div class="growth-form__grid">
+              <label class="field">{c.name}<input name="name" type="text" required maxlength="120" autocomplete="name" /></label>
+              <label class="field">{c.email}<input name="email" type="email" required maxlength="254" autocomplete="email" dir="ltr" /></label>
+              <label class="field">{c.company}<input name="company" type="text" maxlength="160" autocomplete="organization" /></label>
+              <label class="field">{c.service}
+                <select name="service">
+                  {services.map((service) => <option value={service.id}>{service[lang].title}</option>)}
+                  <option value="other">{c.other}</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">{c.message}<textarea name="message" required minlength="10" maxlength="4000"></textarea></label>
+            <input class="growth-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="growth-consent"><input type="checkbox" name="consent" required /> <span>{c.consent}</span> <a href={localePath(lang, '/privacy/')}>{c.privacy}</a></label>
+            <div><button type="submit" class="growth-btn">{c.send}</button></div>
+            <p class="growth-form__status" role="status" aria-live="polite"></p>
+          </form>
+          {linkedin && <p class="growth-note">{c.or} <a href={linkedin} rel="me noopener" target="_blank">{c.linkedin}</a></p>}
+        </section>
+      </div>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { supabase } from '../../lib/comments-client';
+  const box = document.querySelector<HTMLElement>('[data-contact]')!;
+  const form = box.querySelector('form')!;
+  const status = form.querySelector<HTMLElement>('.growth-form__status')!;
+  const say = (key: string, ok = false) => { status.textContent = box.dataset[key] ?? ''; status.classList.toggle('is-ok', ok); };
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    if (String(data.get('website') ?? '')) return;
+    const value = (key: string) => String(data.get(key) ?? '').trim();
+    if (!value('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value('email')) || value('message').length < 10 || !data.get('consent')) { say('msgBad'); return; }
+    const sb = supabase();
+    if (!sb) { say('msgOff'); return; }
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    const { error } = await sb.rpc('contact_submit', {
+      p_name: value('name'), p_email: value('email'), p_company: value('company'), p_service: value('service'), p_message: value('message'), p_lang: box.dataset.lang,
+    });
+    button.disabled = false;
+    if (error) { say('msgFail'); return; }
+    form.reset();
+    say('msgOk', true);
+  });
+</script>

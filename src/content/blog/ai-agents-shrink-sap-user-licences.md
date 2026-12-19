@@ -1,7 +1,7 @@
 ---
 title: "AI agents shrink the user count that SAP licences are built on"
 description: "If agents do work that people used to do, per-user licences stop making sense. Who wins when the licence model changes?"
-date: 2026-12-19
+date: 2026-10-01
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

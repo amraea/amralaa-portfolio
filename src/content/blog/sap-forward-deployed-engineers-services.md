@@ -1,7 +1,7 @@
 ---
 title: "Forward deployed engineers: is SAP moving into its partners' services business?"
 description: "SAP announced forward deployed engineering teams that build AI applications directly with clients. Help for customers or competition for partners?"
-date: 2026-12-19
+date: 2026-11-28
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "SAP مقابل Salesforce وServiceNow في فتح الوصول للوكلاء"
 description: "فتحت Salesforce وServiceNow منصاتهما لأي وكيل ذكاء اصطناعي عبر الواجهات وMCP، واختارت SAP مسارًا محكومًا. أي النهجين يخدم العملاء أكثر؟"
-date: 2026-12-19
+date: 2026-12-18
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

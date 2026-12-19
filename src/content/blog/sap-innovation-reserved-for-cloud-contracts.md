@@ -1,7 +1,7 @@
 ---
 title: "Is SAP keeping its best innovation, including AI, for cloud contracts?"
 description: "DSAG demands that key innovations, including AI, not be reserved for cloud customers. SAP's answer so far is a first step through RISE."
-date: 2026-12-19
+date: 2026-11-30
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

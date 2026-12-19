@@ -1,0 +1,71 @@
+---
+import type { Lang } from '../../i18n';
+import { localePath } from '../../i18n';
+import '../../styles/growth.css';
+
+interface Props { lang: Lang; source: string; compact?: boolean }
+const { lang, source, compact = false } = Astro.props;
+const isAr = lang === 'ar';
+const c = isAr ? {
+  kicker: 'النشرة الأسبوعية',
+  title: 'أهم 3 مقالات في SAP FICO كل أسبوع',
+  lead: 'رسالة واحدة في الأسبوع فيها أهم 3 مقالات من الموقع. بدون إعلانات، وتقدر تلغي في أي وقت.',
+  email: 'بريدك الإلكتروني', button: 'اشترك',
+  consent: 'أوافق على استلام النشرة الأسبوعية على هذا البريد، وأعرف إني أقدر ألغي الاشتراك من الرابط اللي في كل رسالة.',
+  privacy: 'سياسة الخصوصية',
+  ok: 'تم تسجيلك. أول رسالة هتوصلك لما تبدأ النشرة.',
+  bad: 'اكتب بريد صحيح ووافق على الشرط.', fail: 'حصلت مشكلة، جرّب تاني بعد شوية.', off: 'الاشتراك مش متاح على النسخة دي من الموقع.',
+} : {
+  kicker: 'Weekly newsletter',
+  title: 'The 3 best SAP FICO articles, every week',
+  lead: 'One email a week with the top 3 articles from this site. No ads, and you can unsubscribe at any time.',
+  email: 'Your email', button: 'Subscribe',
+  consent: 'I agree to receive the weekly newsletter at this address. I can unsubscribe with the link in every email.',
+  privacy: 'Privacy policy',
+  ok: 'You are on the list. The first email arrives when the newsletter starts.',
+  bad: 'Enter a valid email and tick the consent box.', fail: 'Something went wrong. Please try again later.', off: 'Sign-up is not available on this copy of the site.',
+};
+---
+<section class:list={['growth-box', 'newsletter', { 'growth-box--compact': compact }]} data-newsletter data-lang={lang} data-source={source}
+  data-msg-ok={c.ok} data-msg-bad={c.bad} data-msg-fail={c.fail} data-msg-off={c.off}>
+  <p class="growth-box__kicker">{c.kicker}</p>
+  <h2 class="growth-box__title">{c.title}</h2>
+  <p class="growth-box__lead">{c.lead}</p>
+  <form class="growth-form" novalidate>
+    <label class="visually-hidden" for={`nl-${source}`}>{c.email}</label>
+    <div class="growth-form__row">
+      <input id={`nl-${source}`} name="email" type="email" required autocomplete="email" placeholder={c.email} dir="ltr" />
+      <button type="submit" class="growth-btn">{c.button}</button>
+    </div>
+    <input class="growth-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <label class="growth-consent"><input type="checkbox" name="consent" required /> <span data-consent-text>{c.consent}</span> <a href={localePath(lang, '/privacy/')}>{c.privacy}</a></label>
+    <p class="growth-form__status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script>
+  import { supabase } from '../../lib/comments-client';
+
+  document.querySelectorAll<HTMLElement>('[data-newsletter]').forEach((box) => {
+    const form = box.querySelector('form')!;
+    const status = form.querySelector<HTMLElement>('.growth-form__status')!;
+    const say = (key: string, ok = false) => { status.textContent = box.dataset[key] ?? ''; status.classList.toggle('is-ok', ok); };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      if (String(data.get('website') ?? '')) return; // bots fill the hidden field
+      const email = String(data.get('email') ?? '').trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !data.get('consent')) { say('msgBad'); return; }
+      const sb = supabase();
+      if (!sb) { say('msgOff'); return; }
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      const consent = form.querySelector('[data-consent-text]')?.textContent ?? '';
+      const { error } = await sb.rpc('newsletter_subscribe', { p_email: email, p_lang: box.dataset.lang, p_source: box.dataset.source, p_consent: consent });
+      button.disabled = false;
+      if (error) { say('msgFail'); return; }
+      form.reset();
+      say('msgOk', true);
+    });
+  });
+</script>

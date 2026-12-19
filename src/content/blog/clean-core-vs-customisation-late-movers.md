@@ -1,7 +1,7 @@
 ---
 title: "Clean core or keep the customisation? The dilemma for late S/4HANA movers"
 description: "Late movers are \"damned if they do and damned if they don't\": too much custom code blocks upgrades, but a clean core means re-engineering processes people have used for years."
-date: 2026-12-19
+date: 2026-11-13
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

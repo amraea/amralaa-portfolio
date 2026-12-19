@@ -1,7 +1,7 @@
 ---
 title: "Forrester: SAP تحاول أن تصبح حارس بوابة الذكاء الاصطناعي في المؤسسات"
 description: "يرى محللو Forrester أن سياسة واجهات SAP تجعلها نقطة التحكم في الوكلاء الخارجيين واستخراج البيانات، وينصحون مديري التقنية بالاعتراض."
-date: 2026-12-19
+date: 2026-12-13
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "Group View on Accounting: group numbers straight from ACDOCA?"
 description: "GVA in S/4HANA Group Reporting gives group-level access to the most recent accounting data from ACDOCA. Faster group insight, or a view that blurs local and group responsibility?"
-date: 2026-12-19
+date: 2026-10-28
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

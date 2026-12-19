@@ -1,7 +1,7 @@
 ---
 title: "An agent that audits expenses before submission: fewer rejections or employees feeling policed?"
 description: "SAP's Expense Pre-Submit Audit Agent reviews expenses during creation and flags compliance problems, with a non-blocking design. SAP estimates 10% fewer sent-back reports."
-date: 2026-12-19
+date: 2026-11-26
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

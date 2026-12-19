@@ -1,7 +1,7 @@
 ---
 title: "FSCM credit management with external ratings: who should own credit limits?"
 description: "Linking SAP credit management to external rating providers allows instant scoring and limit setting, and supports IFRS 9 analytics. Sales teams fear blocked orders."
-date: 2026-12-19
+date: 2026-11-15
 category: SAP FI
 tags:
   - "SAP debates 2026"

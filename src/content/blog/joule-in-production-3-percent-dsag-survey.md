@@ -1,7 +1,7 @@
 ---
 title: "Only 3% use Joule in production, says a DSAG survey. SAP disputes it."
 description: "A DSAG figure suggests very few SAP customers use Joule in production, while 77% of AI-active firms use Microsoft Copilot. SAP says the survey is too small."
-date: 2026-12-19
+date: 2026-12-01
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

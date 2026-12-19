@@ -1,7 +1,7 @@
 ---
 title: "Enterprise AI Gateway من SAP كمنتج مميز: حوكمة أم رسوم إضافية؟"
 description: "تخطط SAP لإطلاق Enterprise AI Gateway في الربع الأول من 2027 كعرض مميز على منصتها Business AI Platform، ولم تُنشر أسعار بعد."
-date: 2026-12-19
+date: 2026-12-12
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "Zero balancing adds clearing lines users do not expect"
 description: "SAP Learning confirms that zero balance formation creates two further clearing lines. Users see extra lines; controllers get balanced profit centers. Who should win?"
-date: 2026-12-19
+date: 2026-11-25
 category: SAP FI
 tags:
   - "SAP debates 2026"

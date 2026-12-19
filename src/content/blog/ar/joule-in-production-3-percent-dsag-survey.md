@@ -1,7 +1,7 @@
 ---
 title: "3% فقط يستخدمون Joule في التشغيل الفعلي وفق استطلاع DSAG، وSAP تعترض"
 description: "يشير رقم من DSAG إلى أن قلة من عملاء SAP يستخدمون Joule في التشغيل الفعلي، بينما يستخدم 77% من الشركات النشطة في الذكاء الاصطناعي Microsoft Copilot. وSAP تقول إن العينة صغيرة."
-date: 2026-12-19
+date: 2026-12-01
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

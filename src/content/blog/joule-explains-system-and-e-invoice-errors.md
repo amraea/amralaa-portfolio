@@ -1,7 +1,7 @@
 ---
 title: "If Joule explains the error, what does the FI consultant do?"
 description: "SAP's AI now explains system errors and e-invoice errors in plain language. Users can fix more themselves. Is first-level support changing?"
-date: 2026-12-19
+date: 2026-10-15
 category: S/4HANA Finance
 tags:
   - "SAP debates 2026"

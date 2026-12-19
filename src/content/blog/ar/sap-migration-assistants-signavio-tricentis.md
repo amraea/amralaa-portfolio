@@ -1,7 +1,7 @@
 ---
 title: "هل يجب أن تشترط مساعدات الهجرة من SAP وجود Signavio أو Tricentis؟"
 description: "تطالب DSAG بأن تُقدم مساعدات الهجرة والتحديث من SAP بتكلفة معقولة ودون شروط إلزامية مثل Signavio أو Tricentis."
-date: 2026-12-19
+date: 2026-12-03
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

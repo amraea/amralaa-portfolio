@@ -1,7 +1,7 @@
 ---
 title: "وكيل يراجع المصروفات قبل تقديمها: رفض أقل أم موظفون يشعرون بالمراقبة؟"
 description: "يراجع Expense Pre-Submit Audit Agent من SAP المصروفات أثناء إنشائها ويشير لمشكلات الالتزام، بتصميم لا يمنع المستخدم. وتقدّر SAP انخفاض التقارير المعادة 10%."
-date: 2026-12-19
+date: 2026-11-26
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

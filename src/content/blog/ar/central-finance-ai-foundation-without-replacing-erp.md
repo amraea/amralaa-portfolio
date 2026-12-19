@@ -1,7 +1,7 @@
 ---
 title: "Central Finance أساسًا للذكاء الاصطناعي \"دون استبدال ERP\": طريق مختصر أم التفاف؟"
 description: "تسوّق SAP نظام Central Finance كطريقة لتبني أحدث ابتكاراتها في الذكاء الاصطناعي دون تعطيل استثمارات ERP الحالية. خطوة ذكية أم طبقة أخرى يجب تشغيلها؟"
-date: 2026-12-19
+date: 2026-10-06
 category: S/4HANA Finance
 tags:
   - "SAP debates 2026"

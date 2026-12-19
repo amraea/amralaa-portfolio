@@ -1,7 +1,7 @@
 ---
 title: "Business Partner (CVI) is mandatory for all S/4HANA conversions: technical step or data clean-up project?"
 description: "SAPinsider confirms CVI is mandatory for all S/4HANA conversions. One master record for customers and vendors, or a step that exposes years of bad data?"
-date: 2026-12-19
+date: 2026-10-27
 category: SAP FI
 tags:
   - "SAP debates 2026"

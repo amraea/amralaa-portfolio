@@ -1,7 +1,7 @@
 ---
 title: "Only 17% report fully integrated finance systems, even after S/4HANA"
 description: "54% of SAP finance teams moved core finance to S/4HANA, but only 17% report fully integrated finance systems. Did the migration miss the point?"
-date: 2026-12-19
+date: 2026-10-22
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

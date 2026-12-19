@@ -1,7 +1,7 @@
 ---
 title: "Cost elements became G/L accounts in S/4HANA: simplification or loss of control?"
 description: "In S/4HANA Finance, cost elements are integrated into G/L accounts with a type for primary or secondary costs. Who should own them now: FI or CO?"
-date: 2026-12-19
+date: 2026-10-07
 category: SAP CO
 tags:
   - "SAP debates 2026"

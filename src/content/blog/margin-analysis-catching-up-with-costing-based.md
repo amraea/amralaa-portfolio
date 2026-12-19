@@ -1,7 +1,7 @@
 ---
 title: "Is margin analysis finally catching up with costing-based CO-PA?"
 description: "In SAP ERP, account-based CO-PA lacked a lot of costing-based functionality. SAP PRESS says margin analysis needs less configuration and will get more functions. Is it enough?"
-date: 2026-12-19
+date: 2026-10-24
 category: SAP CO
 tags:
   - "SAP debates 2026"

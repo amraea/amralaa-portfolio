@@ -1,7 +1,7 @@
 ---
 title: "Should SAP's migration assistants require Signavio or Tricentis?"
 description: "DSAG asks that SAP's Migration and Modernization Assistants be offered cost-effectively and without mandatory prerequisites such as Signavio or Tricentis."
-date: 2026-12-19
+date: 2026-12-03
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "The Material Ledger is mandatory in S/4HANA: burden or benefit?"
 description: "SAP PRESS confirms the Material Ledger is obligatory in S/4HANA, with inventory valuation moving to the Material Ledger and finance. What changes for cost accountants."
-date: 2026-12-19
+date: 2026-10-18
 category: Cost & Industrial Accounting
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "SAP's lakehouse with Dremio and Apache Iceberg: do finance teams need it?"
 description: "SAP is expanding Business Data Cloud with Dremio, Iceberg and Polaris, with general availability planned for Q1 2027. Who benefits, and who already has a data platform?"
-date: 2026-12-19
+date: 2026-10-25
 category: Data & Analytics
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "Actual costing in S/4HANA: switch it on or not?"
 description: "Actual costing is optional in the Material Ledger. It revalues inventory and consumption at actual prices, but adds period-end processing. When is it worth it?"
-date: 2026-12-19
+date: 2026-10-08
 category: Cost & Industrial Accounting
 tags:
   - "SAP debates 2026"

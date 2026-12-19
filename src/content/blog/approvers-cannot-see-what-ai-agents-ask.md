@@ -1,7 +1,7 @@
 ---
 title: "Do approvers really see what an AI agent is asking them to approve?"
 description: "Forrester says the current design of Joule Studio and Joule Work can make it hard for the person approving an agent to tell what they are signing off on."
-date: 2026-12-19
+date: 2026-10-14
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

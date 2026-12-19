@@ -1,7 +1,7 @@
 ---
 title: "55% have deployed S/4HANA, but only 34% finished the transition"
 description: "SAPinsider research shows a gap between going live on S/4HANA and completing the transformation. When is a migration really done?"
-date: 2026-12-19
+date: 2026-11-24
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

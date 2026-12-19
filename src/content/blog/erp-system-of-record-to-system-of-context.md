@@ -1,7 +1,7 @@
 ---
 title: "ERP from \"system of record\" to \"system of context\": real shift or new slogan?"
 description: "SAP says ERP is evolving into a system of context where agents work on governed data. Bain asks whether it is a new beginning or a continuation."
-date: 2026-12-19
+date: 2026-11-23
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

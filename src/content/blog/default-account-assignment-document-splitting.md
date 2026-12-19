@@ -1,7 +1,7 @@
 ---
 title: "Default account assignment in document splitting can hide wrong rules"
 description: "A constant fills in missing splitting characteristics, but SAP Learning warns it can hide posting errors. Safety net or a way to bury problems?"
-date: 2026-12-19
+date: 2026-11-04
 category: SAP FI
 tags:
   - "SAP debates 2026"

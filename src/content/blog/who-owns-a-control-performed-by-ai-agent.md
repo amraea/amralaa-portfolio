@@ -1,7 +1,7 @@
 ---
 title: "Who owns a control that an AI agent performs?"
 description: "KPMG's view of SOX toward 2030 puts AI agents inside internal control and asks what meaningful human oversight means. The ownership question is still open."
-date: 2026-12-19
+date: 2026-11-16
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

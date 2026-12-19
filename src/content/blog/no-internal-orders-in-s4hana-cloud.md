@@ -1,7 +1,7 @@
 ---
 title: "No internal orders in the S/4HANA cloud edition: what replaces them?"
 description: "SAP Learning lists \"no internal orders\" for the cloud deployment. Controllers who track events, campaigns and small projects on internal orders must rethink."
-date: 2026-12-19
+date: 2026-10-31
 category: SAP CO
 tags:
   - "SAP debates 2026"

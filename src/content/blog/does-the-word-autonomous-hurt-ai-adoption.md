@@ -1,7 +1,7 @@
 ---
 title: "Does the word \"autonomous\" hurt AI adoption in SAP customers?"
 description: "ERP Today suggests the \"Autonomous Enterprise\" label may feed fears of fewer jobs and less human control. Is it a naming problem or a real concern?"
-date: 2026-12-19
+date: 2026-11-20
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

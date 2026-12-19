@@ -1,7 +1,7 @@
 ---
 title: "Only 5% of DSAG members choose S/4HANA Public Cloud: why so few?"
 description: "SAP's public cloud edition gets innovation first, yet only 5% of German-speaking users pick it. Is it the wrong fit for large companies or just early?"
-date: 2026-12-19
+date: 2026-11-21
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

@@ -1,7 +1,7 @@
 ---
 title: "A Tax Compliance Assistant that tracks legal changes: AI help or professional tax judgement?"
 description: "SAP's Tax Compliance Assistant, in Early Adopter Care, includes agents that find relevant legal changes and review statutory reports for anomalies. Where should the line sit?"
-date: 2026-12-19
+date: 2026-10-31
 category: S/4HANA Finance
 tags:
   - "SAP debates 2026"

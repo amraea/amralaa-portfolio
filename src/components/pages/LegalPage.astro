@@ -10,7 +10,7 @@ const { lang, kind } = Astro.props;
 const isAr = lang === 'ar';
 const email = profile.email;
 const updated = kind === 'privacy'
-  ? (isAr ? 'آخر تحديث: 17 ديسمبر 2026' : 'Last updated: 17 December 2026')
+  ? (isAr ? 'آخر تحديث: 19 ديسمبر 2026' : 'Last updated: 19 December 2026')
   : (isAr ? 'آخر تحديث: 13 ديسمبر 2026' : 'Last updated: 13 December 2026');
 const paths = { privacy: { en: '/privacy/', ar: '/ar/privacy/' }, terms: { en: '/terms/', ar: '/ar/terms/' } };
 const other = kind === 'privacy' ? 'terms' : 'privacy';
@@ -23,6 +23,12 @@ const privacyEn: Section[] = [
     'With your agreement only, the site uses Google Analytics 4 to count visits and see which pages and topics are read most, so we can write more of what helps. Until you press Accept on the measurement message, no analytics script is loaded and no analytics cookie is set.',
     'If you accept, Google Analytics sets its own cookies (named _ga) and receives the page you visit, the site you came from (for example a LinkedIn post), the page language, your device and browser type and an approximate location. Google signals and ad personalisation are switched off, and we do not send your name, email or exam results to Google Analytics.',
     'You can change your choice at any time from "Measurement settings" at the bottom of every page. If you withdraw, measurement stops and the _ga cookies are removed from your browser. Your choice is remembered in your browser\'s local storage.',
+  ] },
+  { h: 'Newsletter, free downloads and the contact form', id: 'forms', p: [
+    'If you subscribe to the weekly newsletter, we keep your email, the page you subscribed from, the consent text you agreed to and the time. Each newsletter email has an unsubscribe link, and unsubscribing stops all newsletter emails.',
+    'If you request a free download, we keep your email, the file you asked for and the time, so we can see which files are useful. We send nothing to that email unless you also tick the newsletter box.',
+    'If you send a message from the Work with me page, we keep your name, email, company (if given), the type of work and your message, only to reply to you.',
+    'These records are stored with Supabase and are visible only to the site owner.',
   ] },
   { h: 'What we keep when you sign in', p: ['You can sign in with Google or with a link sent to your email. When you do, the site keeps:'], li: [
     'Your email address, and your name and profile picture if you sign in with Google.',
@@ -41,7 +47,7 @@ const privacyEn: Section[] = [
     'The data is stored with Supabase, which hosts the database and sign-in for this site. Google is used only when you choose to sign in with Google, and for visitor measurement only if you accept it. The site files are hosted by HostGator. We do not sell or share your data with anyone else.',
   ] },
   { h: 'In your browser', p: ['The site keeps your sign-in session and some progress (such as an open practice session) in your browser\'s local storage. Clearing your browser data signs you out and removes it.'] },
-  { h: 'How long we keep it and your choices', p: [`We keep your data while your account exists. You can ask for a copy of your data, a correction, or for your account and data to be deleted by writing to ${email}. We will answer within 30 days.`] },
+  { h: 'How long we keep it and your choices', p: [`We keep your data while your account exists, and newsletter, download and contact records until you ask us to delete them. You can ask for a copy of your data, a correction, or for your account and data to be deleted by writing to ${email}. We will answer within 30 days.`] },
   { h: 'Changes', p: ['If this policy changes, the new version will be posted on this page with a new date.'] },
 ];
 const privacyAr: Section[] = [
@@ -51,6 +57,12 @@ const privacyAr: Section[] = [
     'بموافقتك فقط، يستخدم الموقع Google Analytics 4 لعدّ الزيارات ومعرفة الصفحات والموضوعات الأكثر قراءة، حتى نكتب المزيد مما يفيد. قبل أن تضغط "أوافق" في رسالة القياس لا يُحمَّل أي كود تحليلات ولا تُحفظ أي ملفات تعريف ارتباط خاصة بالتحليلات.',
     'إذا وافقت، يحفظ Google Analytics ملفات تعريف ارتباط خاصة به (اسمها _ga) ويستقبل الصفحة التي تزورها، والموقع الذي جئت منه (مثل منشور على لينكدإن)، ولغة الصفحة، ونوع جهازك ومتصفحك، وموقعًا جغرافيًا تقريبيًا. ميزة Google signals وتخصيص الإعلانات متوقفتان، ولا نرسل اسمك أو بريدك أو نتائج امتحاناتك إلى Google Analytics.',
     'يمكنك تغيير اختيارك في أي وقت من رابط "إعدادات القياس" أسفل كل صفحة. إذا سحبت موافقتك يتوقف القياس وتُحذف ملفات _ga من متصفحك. يُحفظ اختيارك في التخزين المحلي لمتصفحك.',
+  ] },
+  { h: 'النشرة والملفات المجانية ونموذج التواصل', id: 'forms', p: [
+    'إذا اشتركت في النشرة الأسبوعية نحفظ بريدك، والصفحة التي اشتركت منها، ونص الموافقة الذي وافقت عليه، ووقت الاشتراك. كل رسالة من النشرة فيها رابط لإلغاء الاشتراك، والإلغاء يوقف كل رسائل النشرة.',
+    'إذا طلبت ملفًا مجانيًا نحفظ بريدك والملف الذي طلبته والوقت، لنعرف أي الملفات مفيدة. لا نرسل شيئًا إلى هذا البريد إلا إذا اخترت النشرة أيضًا.',
+    'إذا أرسلت رسالة من صفحة "اعمل معايا" نحفظ اسمك وبريدك وشركتك (إن كتبتها) ونوع العمل ورسالتك، فقط للرد عليك.',
+    'تُحفظ هذه البيانات لدى Supabase ولا يراها إلا صاحب الموقع.',
   ] },
   { h: 'ما نحفظه عند تسجيل الدخول', p: ['يمكنك الدخول بحساب Google أو برابط يصلك على بريدك الإلكتروني. عندها يحفظ الموقع:'], li: [
     'بريدك الإلكتروني، واسمك وصورتك إذا دخلت بحساب Google.',
@@ -69,7 +81,7 @@ const privacyAr: Section[] = [
     'تُحفظ البيانات لدى Supabase، وهي الخدمة التي تستضيف قاعدة البيانات وتسجيل الدخول لهذا الموقع. يُستخدم Google فقط إذا اخترت الدخول به، ولقياس الزيارات فقط إذا وافقت عليه. ملفات الموقع مستضافة لدى HostGator. لا نبيع بياناتك ولا نشاركها مع أي جهة أخرى.',
   ] },
   { h: 'في متصفحك', p: ['يحفظ الموقع جلسة دخولك وبعض التقدم (مثل جلسة تدريب مفتوحة) في التخزين المحلي لمتصفحك. مسح بيانات المتصفح يسجّل خروجك ويحذفها.'] },
-  { h: 'مدة الحفظ وحقوقك', p: [`نحتفظ ببياناتك ما دام حسابك موجودًا. يمكنك طلب نسخة من بياناتك أو تصحيحها أو حذف حسابك وبياناتك بمراسلتنا على ${email}، وسنرد خلال 30 يومًا.`] },
+  { h: 'مدة الحفظ وحقوقك', p: [`نحتفظ ببياناتك ما دام حسابك موجودًا، وبسجلات النشرة والتحميل والتواصل حتى تطلب حذفها. يمكنك طلب نسخة من بياناتك أو تصحيحها أو حذف حسابك وبياناتك بمراسلتنا على ${email}، وسنرد خلال 30 يومًا.`] },
   { h: 'التعديلات', p: ['إذا تغيرت هذه السياسة ننشر النسخة الجديدة في هذه الصفحة بتاريخ جديد.'] },
 ];
 const termsEn: Section[] = [

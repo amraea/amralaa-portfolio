@@ -1,7 +1,7 @@
 ---
 title: "17 agents released vs 200 planned: is SAP's AI roadmap behind?"
 description: "UBS and Bloomberg cited 17 agents released against a plan of 200. ERP Today argues the figure may count assistants, not agents. What the numbers really say."
-date: 2026-12-19
+date: 2026-12-07
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

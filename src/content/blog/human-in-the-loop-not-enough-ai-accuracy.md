@@ -1,7 +1,7 @@
 ---
 title: "\"Human in the loop\" is not a real answer to AI accuracy"
 description: "Forrester analysts say a person reviewing AI output cannot scale or guarantee correctness. What finance should use instead."
-date: 2026-12-19
+date: 2026-11-27
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

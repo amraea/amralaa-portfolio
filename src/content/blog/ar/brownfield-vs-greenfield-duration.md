@@ -1,7 +1,7 @@
 ---
 title: "brownfield يستغرق نحو 15.8 شهرًا وgreenfield نحو 20.2 شهرًا: هل الأسرع أفضل؟"
 description: "يضع بحث ASUG متوسط مدة الهجرة بأسلوب brownfield عند 15.8 شهرًا وgreenfield عند 20.2 شهرًا. ماذا تشتري الأشهر الإضافية، وما تكلفتها؟"
-date: 2026-12-19
+date: 2026-10-11
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

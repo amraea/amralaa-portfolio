@@ -1,7 +1,7 @@
 ---
 title: "69% use AI in finance, but the agentic close is still in evaluation"
 description: "Most SAP finance teams use AI for forecasting and anomaly detection, but few trust agents to run the close. Where should AI earn trust first?"
-date: 2026-12-19
+date: 2026-10-11
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

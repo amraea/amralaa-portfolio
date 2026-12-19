@@ -1,7 +1,7 @@
 ---
 title: "وكيل ذكاء اصطناعي يقترح مقاصة العملاء والموردين: توفير للوقت أم خطر على تقارير الأعمار؟"
 description: "ينشئ Receivables and Payables Clearing Agent من SAP مقترحات مقاصة متوازنة للبنود المفتوحة. أي قواعد مقاصة ستسمح لوكيل بتطبيقها؟"
-date: 2026-12-19
+date: 2026-10-03
 category: SAP FI
 tags:
   - "SAP debates 2026"

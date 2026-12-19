@@ -1,7 +1,7 @@
 ---
 title: "Costing-based CO-PA gets no future enhancements: time to switch to margin analysis?"
 description: "SAP Learning lists \"no future enhancements\" for costing-based CO-PA, while margin analysis replaces account-based CO-PA. A key decision for controllers in S/4HANA."
-date: 2026-12-19
+date: 2026-10-16
 category: SAP CO
 tags:
   - "SAP debates 2026"

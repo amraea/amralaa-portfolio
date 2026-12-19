@@ -1,7 +1,7 @@
 ---
 title: "Gartner: over 10,000 SAP customers will still run on ECC in 2030"
 description: "If thousands of large companies stay on ECC past 2030, is staying a risk or a normal choice? Both sides of the argument."
-date: 2026-12-19
+date: 2026-11-03
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

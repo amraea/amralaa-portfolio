@@ -1,7 +1,7 @@
 ---
 title: "Soft close: fast numbers with lower accuracy. Is it worth it?"
 description: "SAP PRESS notes that a soft close lets finance issue statements quickly but leads to lower accuracy, fit for management but not external reporting. Where is the line?"
-date: 2026-12-19
+date: 2026-11-11
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

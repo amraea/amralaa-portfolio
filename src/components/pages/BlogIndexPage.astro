@@ -4,13 +4,14 @@ import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import PageHero from '../PageHero.astro';
 import { formatDate, isoDate } from '../../lib/publishing';
-import { categorySlug, readingMinutes } from '../../lib/reading';
+import { categorySlug, entryMinutes } from '../../lib/reading';
 import { categoryAr, loadPosts, postHref } from '../../lib/posts';
 import { categoryDescription, categoryPath } from '../../lib/categories';
 import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import { localePath, t, type Lang } from '../../i18n';
 import '../../styles/content.css';
 import tilePaths from '../../lib/blog-tiles.json';
+import NewsletterSignup from '../growth/NewsletterSignup.astro';
 
 const tiles: Readonly<Record<string, { small: string; full: string; jpeg: string }>> = tilePaths;
 
@@ -121,7 +122,7 @@ const collection = {
                   <p class="post-meta">
                     <a class="post-meta__topic" href={categoryPath(post.data.category, lang)}><strong>{categoryName(post.data.category)}</strong></a>
                     <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date, lang)}</time>
-                    <span>{text.minRead(readingMinutes(post.body))}</span>
+                    <span>{text.minRead(entryMinutes(post))}</span>
                     {isAr && post.data.lang === 'en' && <span class="lang-badge">{c.english}</span>}
                     {post.data.draft && <span class="draft-badge">{c.draft}</span>}
                   </p>
@@ -142,6 +143,9 @@ const collection = {
           </div>
           <a class="button button--blue" href={localePath(lang, '/learn/')}>{c.ctaButton} <span aria-hidden="true">{c.arrow}</span></a>
         </aside>
+
+        <NewsletterSignup lang={lang} source={`blog:${Astro.url.pathname}`} />
+        <p class="growth-note">{isAr ? 'عايز ملف عملي؟' : 'Want something practical?'} <a href={localePath(lang, '/downloads/')}>{isAr ? 'حمّل قائمة مراجعة الإقفال وقالب تقويم الإقفال مجانًا' : 'Download the free month-end close checklist and close calendar template'}</a></p>
       </div>
     </main>
     <SiteFooter lang={lang} />

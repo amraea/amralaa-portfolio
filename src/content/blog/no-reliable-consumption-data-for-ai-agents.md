@@ -1,7 +1,7 @@
 ---
 title: "How do you budget for AI agents without reliable consumption data?"
 description: "DSAG says customers need reliable figures on the real consumption of assistants, agents and agentic process chains to plan costs. Those figures are still scarce."
-date: 2026-12-19
+date: 2026-12-05
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

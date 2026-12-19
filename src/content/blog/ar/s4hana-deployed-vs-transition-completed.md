@@ -1,7 +1,7 @@
 ---
 title: "55% نشروا S/4HANA، لكن 34% فقط أنهوا الانتقال"
 description: "يُظهر بحث SAPinsider فجوة بين التشغيل على S/4HANA وإكمال التحول. متى تنتهي الهجرة فعلًا؟"
-date: 2026-12-19
+date: 2026-11-24
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

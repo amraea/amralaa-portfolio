@@ -1,7 +1,7 @@
 ---
 title: "صيانة BPC 10.1 for NetWeaver تنتهي 31 ديسمبر 2027: ما التالي للتخطيط والتجميع؟"
 description: "على مستخدمي BPC الاختيار بين مسار SAP (Analytics Cloud للتخطيط وGroup Reporting للتجميع) ومنصة EPM واحدة كما يقول المنافسون. دليل للقرار."
-date: 2026-12-19
+date: 2026-10-03
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

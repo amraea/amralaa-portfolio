@@ -1,7 +1,7 @@
 ---
 title: "Is Joule worth the money? The value debate around SAP's AI assistant"
 description: "Bloomberg reported that some early Joule users were disappointed and that investors and partners doubt SAP's AI products. How to judge value in finance."
-date: 2026-12-19
+date: 2026-11-29
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

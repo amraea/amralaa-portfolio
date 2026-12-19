@@ -1,7 +1,7 @@
 ---
 title: "SAP's April 2026 API policy and third-party AI agents: protection or lock-in?"
 description: "SAP's API policy restricts use of APIs by autonomous AI systems and for large-scale extraction, except through SAP-endorsed routes. Why consultants objected."
-date: 2026-12-19
+date: 2026-12-09
 category: Digital Transformation
 tags:
   - "SAP debates 2026"

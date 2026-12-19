@@ -8,12 +8,16 @@ import Comments from '../Comments.astro';
 import LessonVisual from '../LessonVisual.astro';
 import { blogVisual } from '../../data/lesson-visuals';
 import { formatDate, isoDate } from '../../lib/publishing';
-import { readingMinutes } from '../../lib/reading';
+import { entryMinutes } from '../../lib/reading';
 import { alternatePostPath, categoryAr, postHref, type Post } from '../../lib/posts';
 import { localePath, t, type Lang } from '../../i18n';
 import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import { categoryPath } from '../../lib/categories';
 import { relatedLessons } from '../../lib/related';
+import { seriesNav } from '../../lib/series';
+import { practiceTopic } from '../../lib/practice-links';
+import NewsletterSignup from '../growth/NewsletterSignup.astro';
+import '../../styles/growth.css';
 import '../../styles/content.css';
 import tilePaths from '../../lib/blog-tiles.json';
 
@@ -24,7 +28,7 @@ const text = t(lang);
 const { data } = post;
 const tile = data.cover ? (tilePaths as Readonly<Record<string, { small: string; full: string; jpeg: string }>>)[data.cover] : undefined;
 const { Content } = await render(post);
-const minutes = readingMinutes(post.body);
+const minutes = entryMinutes(post);
 const path = postHref(post);
 const diagram = blogVisual(path.split('/').filter(Boolean).at(-1) ?? '', lang);
 const coverUrl = tile?.jpeg ?? data.cover;
@@ -52,6 +56,9 @@ const seoTitle = isAr && path === '/ar/blog/greenfield-brownfield-selective/'
   ? `الانتقال إلى SAP S/4HANA: Greenfield أم Brownfield أم Selective؟ | ${c.author}`
   : `${data.title} | ${c.author}`;
 const lessonsForPost = await relatedLessons(post, lang);
+const series = await seriesNav(post, lang);
+const practice = practiceTopic(post);
+const practiceHref = practice ? `${localePath(lang, '/practice/')}?topicRef=${practice.ref}` : undefined;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -105,7 +112,12 @@ const structuredData = {
           <img class="article__cover" src={coverUrl} alt={data.coverAlt ?? ''} width="1200" height="630" loading="eager" fetchpriority="high" />
         </picture>}
         <div class="prose">{diagram&&<LessonVisual visual={diagram} />}<Content /></div>
-        {data.tags.length > 0 && <ul class="tag-list" aria-label={c.tags}>{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+        {data.tags.length > 0 && (
+          <nav class="tag-row" aria-label={c.tags}>
+            <span class="tag-row__label">{c.tags}</span>
+            <ul class="tag-list">{data.tags.map((tag) => <li><a href={`${localePath(lang, '/search/')}?q=${encodeURIComponent(tag)}`}>#{tag}</a></li>)}</ul>
+          </nav>
+        )}
 
         {lessonsForPost.length > 0 && (
           <section class="related-links related-links--lessons" aria-labelledby="post-lessons-title">
@@ -122,6 +134,23 @@ const structuredData = {
           </section>
         )}
 
+        {series && (
+          <nav class="series-nav" aria-label={isAr ? `سلسلة ${category}` : `${category} series`}>
+            <p class="series-nav__head">{isAr ? <>المقال <strong>{series.position}</strong> من <strong>{series.total}</strong> في سلسلة <strong>{category}</strong></> : <>Article <strong>{series.position}</strong> of <strong>{series.total}</strong> in the <strong>{category}</strong> series</>}</p>
+            <div class="series-nav__links">
+              {series.prev && <a class="series-nav__prev" href={series.prev.href} rel="prev" lang={series.prev.lang}><small>{isAr ? '→ السابق' : '← Previous'}</small>{series.prev.title}</a>}
+              {series.next && <a class="series-nav__next" href={series.next.href} rel="next" lang={series.next.lang}><small>{isAr ? 'التالي ←' : 'Next →'}</small>{series.next.title}</a>}
+            </div>
+          </nav>
+        )}
+
+        {practice && practiceHref && (
+          <aside class="practice-cta">
+            <p><strong>{isAr ? 'اختبر نفسك في الموضوع ده' : 'Test yourself on this topic'}</strong>{isAr ? `أسئلة تدريب من بنك الأسئلة: ${practice.ar}` : `Practice questions from the question bank: ${practice.en}`}</p>
+            <a class="growth-btn" href={practiceHref}>{isAr ? 'ابدأ التدريب' : 'Start practising'}</a>
+          </aside>
+        )}
+
         <ShareButtons url={shareUrl} title={data.title} label={c.shareEnd} />
 
         <aside class="author-box">
@@ -133,6 +162,8 @@ const structuredData = {
           </div>
         </aside>
 
+        <NewsletterSignup lang={lang} source={`article:${path}`} />
+
         <Comments page={path} lang={lang} />
       </article>
 
@@ -142,7 +173,7 @@ const structuredData = {
           <ul class="post-grid post-grid--three">
             {related.map((item) => (
               <li class="post-card" lang={item.data.lang} dir={item.data.lang === 'ar' ? 'rtl' : 'ltr'}>
-                <p class="post-meta"><strong>{isAr ? categoryAr[item.data.category] ?? item.data.category : item.data.category}</strong><span>{text.minRead(readingMinutes(item.body))}</span></p>
+                <p class="post-meta"><strong>{isAr ? categoryAr[item.data.category] ?? item.data.category : item.data.category}</strong><span>{text.minRead(entryMinutes(item))}</span></p>
                 <h3><a href={postHref(item)}>{item.data.title}</a></h3>
                 <p>{item.data.description}</p>
               </li>

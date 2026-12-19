@@ -1,7 +1,7 @@
 ---
 title: "Pillar Two \"side-by-side\" package exempts US-parented groups: fair simplification or uneven field?"
 description: "The OECD side-by-side safe harbour lets US-parented groups elect zero top-up tax under the IIR and UTPR. Non-US groups do not get the same relief. What changes for group finance data."
-date: 2026-12-19
+date: 2026-11-04
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

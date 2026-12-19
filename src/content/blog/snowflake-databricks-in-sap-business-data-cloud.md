@@ -1,7 +1,7 @@
 ---
 title: "Snowflake and Databricks inside SAP Business Data Cloud: openness or a new layer to pay for?"
 description: "SAP partnered with Databricks and Snowflake inside Business Data Cloud. Analysts welcomed it. What it changes for finance data and reporting."
-date: 2026-12-19
+date: 2026-11-01
 category: Data & Analytics
 tags:
   - "SAP debates 2026"

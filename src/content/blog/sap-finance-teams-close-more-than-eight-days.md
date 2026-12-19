@@ -1,7 +1,7 @@
 ---
 title: "42% of SAP finance teams still take more than eight days to close"
 description: "SAPinsider research shows 42% of SAP-using finance teams need more than eight days to close, and only 5% close in one to three days. Is the system or the process to blame?"
-date: 2026-12-19
+date: 2026-11-05
 category: Finance & Controlling
 tags:
   - "SAP debates 2026"

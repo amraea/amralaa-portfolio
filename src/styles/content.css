@@ -25,6 +25,12 @@
 .breadcrumb li + li::before { content: "/"; margin-inline-end: 6px; color: var(--muted-light); }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 32px 0 0; padding: 0; list-style: none; }
 .tag-list li { padding: 3px 10px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; background: var(--white); }
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 32px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.tag-row__label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.tag-row .tag-list { margin: 0; }
+.tag-row .tag-list li { padding: 0; border: 0; background: none; }
+.tag-row .tag-list a { display: inline-block; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--blue-deep); font-size: 12px; text-decoration: none; background: var(--white); }
+.tag-row .tag-list a:hover, .tag-row .tag-list a:focus-visible { border-color: var(--blue); color: var(--white); background: var(--blue); }
 
 .prose { color: var(--ink); font-size: 17px; line-height: 1.75; }
 .prose h2 { margin: 2em 0 .6em; font-size: 26px; line-height: 1.25; }
@@ -212,7 +218,7 @@
 
 /* Share buttons on articles */
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 20px; }
-.article .prose + .tag-list + .share, .article .prose + .share { margin-top: 36px; padding: 18px 20px; border: 1px solid var(--line); background: var(--white); }
+.article .prose + .tag-row + .share, .article .prose + .share { margin-top: 36px; padding: 18px 20px; border: 1px solid var(--line); background: var(--white); }
 .share__label { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .share__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .share__button { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line); color: var(--ink-soft); background: var(--white); cursor: pointer; transition: border-color .18s ease, color .18s ease, background-color .18s ease; }
@@ -291,7 +297,7 @@
 
 .share__button { border-radius: 50%; }
 .share__button:hover, .share__button:focus-visible { border-color: var(--teal-deep); background: var(--teal-deep); }
-.article .prose + .tag-list + .share, .article .prose + .share { border-radius: var(--radius); }
+.article .prose + .tag-row + .share, .article .prose + .share { border-radius: var(--radius); }
 .tag-list li { border-radius: 999px; }
 
 /* ===== Right-to-left ===== */

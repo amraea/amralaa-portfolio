@@ -1,7 +1,7 @@
 ---
 title: "SAP certification moves to practical, performance-based exams: better test or higher barrier?"
 description: "SAP says it has moved beyond multiple-choice tests to exams that measure applied skills. What it means for students and consultants preparing for certification."
-date: 2026-12-19
+date: 2026-10-10
 category: Career & Learning
 tags:
   - "SAP debates 2026"

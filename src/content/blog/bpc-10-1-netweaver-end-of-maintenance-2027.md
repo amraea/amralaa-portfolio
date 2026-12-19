@@ -1,7 +1,7 @@
 ---
 title: "BPC 10.1 for NetWeaver maintenance ends 31 December 2027: what next for planning and consolidation?"
 description: "BPC users must choose between SAP's path (Analytics Cloud for planning, Group Reporting for consolidation) and a single EPM platform, as competitors argue. A decision guide."
-date: 2026-12-19
+date: 2026-10-03
 category: Financial Reporting
 tags:
   - "SAP debates 2026"

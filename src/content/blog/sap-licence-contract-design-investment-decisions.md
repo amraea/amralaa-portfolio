@@ -1,7 +1,7 @@
 ---
 title: "70% say SAP licence and contract design shapes their investment decisions"
 description: "The DSAG Investment Report 2026 lists licence and contract design among the top challenges for SAP investments. Is licensing now a bigger decision than technology?"
-date: 2026-12-19
+date: 2026-12-01
 category: ERP & SAP
 tags:
   - "SAP debates 2026"

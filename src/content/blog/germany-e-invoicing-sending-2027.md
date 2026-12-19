@@ -1,7 +1,7 @@
 ---
 title: "Germany: sending e-invoices mandatory from January 2027 above €800,000 turnover. Ready or not?"
 description: "German businesses have had to receive e-invoices since 2025. Sending becomes mandatory from January 2027 for turnover above €800,000 and for all businesses from 2028."
-date: 2026-12-19
+date: 2026-10-23
 category: Commercial Accounting
 tags:
   - "SAP debates 2026"

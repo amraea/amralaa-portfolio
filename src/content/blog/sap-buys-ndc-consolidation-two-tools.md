@@ -1,7 +1,7 @@
 ---
 title: "SAP buys NDC's consolidation product: two SAP consolidation tools now?"
 description: "SAP acquired NDC's consolidation technology, positioned as an alternative to Group Reporting. BARC sees real demand but warns choosing gets harder."
-date: 2026-12-19
+date: 2026-11-15
 category: Financial Reporting
 tags:
   - "SAP debates 2026"
