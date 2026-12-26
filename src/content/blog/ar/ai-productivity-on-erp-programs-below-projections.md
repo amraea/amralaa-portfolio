@@ -11,7 +11,7 @@ tags:
 lang: ar
 draft: false
 cover: "/images/blog/edition-03/ai-productivity-on-erp-programs-below-projections-cover.jpg"
-coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
+coverAlt: "مكعب Clean core مع إضافات خارجها"
 ---
 
 كثير من ميزانيات ERP في 2026 افترضت أن الذكاء الاصطناعي سيخفض الجهد بشدة، وشركة استشارية تقول إن الواقع أصغر.

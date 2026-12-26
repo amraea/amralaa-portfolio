@@ -186,7 +186,7 @@ const TOPICS = [
   ['ifrs-18-what-changes-in-the-income-statement', 'ifrs-pl', 'An income statement divided into categories with subtotal blocks', 'قائمة دخل مقسمة إلى فئات مع مربعات للمجاميع الفرعية'],
   ['production-order-variances-in-sap', 'variance', 'A gear beside plan and actual cost bars with the gap marked', 'ترس بجانب أعمدة التكلفة المخططة والفعلية مع إبراز الفرق'],
   ['egypt-e-invoice-and-e-receipt-for-trading-companies', 'e-invoice', 'A receipt with a code pattern sending a signal to a confirmed check', 'إيصال عليه نمط رمزي يرسل إشارة إلى علامة تأكيد'],
-  ['clean-core-for-finance-teams', 'clean-core', 'A clean core cube with extensions kept outside it', 'مكعب نواة نظيفة مع إضافات خارجها'],
+  ['clean-core-for-finance-teams', 'clean-core', 'A clean core cube with extensions kept outside it', 'مكعب Clean core مع إضافات خارجها'],
   ['ifrs-s1-and-s2-sustainability-reporting-for-finance', 'sustainability', 'A report with a rising chart beside a leaf', 'تقرير برسم بياني صاعد بجانب ورقة نبات'],
   ['working-capital-dso-dio-dpo-cash-conversion-cycle', 'working-capital', 'Three linked arcs forming the cash conversion cycle', 'ثلاثة أقواس مترابطة تكوّن دورة التحويل النقدي']
 ];

@@ -11,7 +11,7 @@ tags:
 lang: ar
 draft: false
 cover: "/images/blog/edition-03/s4hana-migration-without-process-reengineering-cover.jpg"
-coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
+coverAlt: "مكعب Clean core مع إضافات خارجها"
 ---
 
 يُقدَّم S/4HANA كفرصة لإعادة تصميم طريقة عمل المالية، لكن كثيرًا من الشركات تختار عدم استغلال هذه الفرصة.

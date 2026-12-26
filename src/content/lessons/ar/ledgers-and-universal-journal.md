@@ -1,8 +1,8 @@
 ---
 title: "الـ Ledgers والـ Universal Journal"
-description: "كيف يدمج ACDOCA البنود الفعلية لـFI وCO، وما الفرق بين دفاتر الأستاذ الرئيسية وغير الرئيسية ودفاتر الامتداد."
+description: "كيف يدمج ACDOCA البنود الفعلية لـFI وCO، وما الفرق بين الـ Leading ledgers والـ Non-leading ledgers والـ Extension ledgers."
 course: sap-fi-foundations
-module: إعدادات دفتر الأستاذ العام
+module: إعدادات الـ General Ledger
 moduleOrder: 3
 order: 1
 duration: 20 min
@@ -16,20 +16,20 @@ draft: false
 
 ## لماذا يهم
 
-يدمج ACDOCA بنود FI وCO الفعلية مع بيانات فعلية ذات صلة من محاسبة الأصول وتحليل الهامش ودفتر المواد. ولا يعني ذلك وجود صف واحد لكل معاملة، فعرض الإدخال والبنود الخاصة بكل دفتر يخدمان أغراضًا مختلفة.
+يدمج ACDOCA بنود FI وCO الفعلية مع بيانات فعلية ذات صلة من الـ Asset Accounting والـ Margin Analysis والـ Material Ledger. ولا يعني ذلك وجود صف واحد لكل معاملة، فالـ Entry view والبنود الخاصة بكل دفتر يخدمان أغراضًا مختلفة.
 
 ## الأفكار الأساسية
 
-- **ACDOCA.** قد يحمل البند الفعلي مبالغ بالعملات وتعيينات الحساب. وقد تنتج المعاملة عدة بنود، منها بنود لدفاتر مختلفة. يحتفظ `BKPF` برأس المستند، ويظل `BSEG` مستخدمًا لبنود عرض الإدخال عند انطباقه.
-- **الـ Ledger الرئيسي (0L).** الـ Ledger الذي يحمل الدفاتر وفق المبدأ المحاسبي للمجموعة، وغالبًا IFRS. وكل Company code يرتبط به تلقائيًا.
-- **دفاتر الأستاذ القياسية غير الرئيسية.** تدعم المحاسبة المتوازية. تصل القيود المشتركة عادة إلى الدفاتر القياسية المعيّنة، ويمكن حصر القيد الخاص بمبدأ محاسبي محدد باستخدام مجموعة الدفاتر.
-- **دفاتر الامتداد (Extension ledgers).** تخزّن قيود تسويتها الخاصة فوق دفتر أساس. يتضمن تقرير دفتر الامتداد بيانات الدفتر الأساسي وقيود الامتداد نفسه. تنطبق خطوات إعداد GUI وIMG أدناه على بيئة التدريب المناسبة في الإصدار المحلي أو Cloud Private Edition.
-- **العملات لكل Ledger.** كل تركيبة من Ledger وCompany code تحدد عملاتها، مثل عملة الـ Company code وعملة المجموعة.
+- **ACDOCA.** قد يحمل البند الفعلي مبالغ بالعملات وتعيينات الحساب. وقد تنتج المعاملة عدة بنود، منها بنود لدفاتر مختلفة. يحتفظ `BKPF` بالـ Document header، ويظل `BSEG` مستخدمًا لبنود الـ Entry view عند انطباقه.
+- **الـ Leading ledger (0L).** الـ Ledger الذي يحمل الدفاتر وفق المبدأ المحاسبي للمجموعة، وغالبًا IFRS. وكل Company code يرتبط به تلقائيًا.
+- **الـ Ledgers القياسية غير الرئيسية.** تدعم المحاسبة المتوازية. تصل القيود المشتركة عادة إلى الدفاتر القياسية المعيّنة، ويمكن حصر القيد الخاص بمبدأ محاسبي محدد باستخدام الـ Ledger group.
+- **الـ Extension ledgers.** تخزّن قيود تسويتها الخاصة فوق دفتر أساس. يتضمن تقرير الـ Extension ledger بيانات الـ Underlying ledger وقيود الامتداد نفسه. تنطبق خطوات إعداد GUI وIMG أدناه على بيئة التدريب المناسبة في الـ On-premise أو Cloud Private Edition.
+- **العملات لكل Ledger.** كل تركيبة من Ledger وCompany code تحدد عملاتها، مثل عملة الـ Company code والـ Group currency.
 
 ## في النظام
 
 
-![خطوات الدرس وأكواد المعاملات: الـ Ledgers والـ Universal Journal](/images/blog/ar-lesson-ledgers-and-universal-journal-figure.webp)
+![خطوات الدرس والـ T-codes: الـ Ledgers والـ Universal Journal](/images/blog/ar-lesson-ledgers-and-universal-journal-figure.webp)
 | الخطوة | المكان | ماذا تفعل |
 | --- | --- | --- |
 | راجع الـ Ledgers | FINSC_LEDGER | تأكد أن 0L هو الرئيسي وأضف غيره عند الحاجة |
@@ -45,10 +45,10 @@ draft: false
 
 ## تدريب
 
-افتح إعدادات الـ Ledger للـ Company code الخاص بك، واكتب الـ Ledger الرئيسي والعملات والـ Fiscal year variant الذي يستخدمه.
+افتح إعدادات الـ Ledger للـ Company code الخاص بك، واكتب الـ Leading ledger والعملات والـ Fiscal year variant الذي يستخدمه.
 
 ## قراءة مرتبطة ومراجع رسمية
 
-- [دفتر اليومية الموحّد مع مثال فاتورة مورد](/ar/blog/universal-journal-acdoca/)
-- [SAP Help: الأسئلة الشائعة عن دفتر اليومية الموحّد](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3eb1567cf97543c08087efb0936964e6/8b8e5695c4dc4749a706f9fa2f6bda92.html)
-- [SAP Learning: إعدادات الأستاذ العام والدفاتر](https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/checking-the-basic-settings-in-general-ledger-g-l-accounting)
+- [الـ Universal Journal مع مثال فاتورة مورد](/ar/blog/universal-journal-acdoca/)
+- [SAP Help: الأسئلة الشائعة عن الـ Universal Journal](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3eb1567cf97543c08087efb0936964e6/8b8e5695c4dc4749a706f9fa2f6bda92.html)
+- [SAP Learning: إعدادات الـ General Ledger والدفاتر](https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/checking-the-basic-settings-in-general-ledger-g-l-accounting)

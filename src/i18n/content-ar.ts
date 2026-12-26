@@ -4,19 +4,19 @@
  */
 
 export const profileAr = {
-  shortBio: 'متخصص مالي ينتقل من العمليات المالية إلى تطبيق إجراءات الأعمال على SAP والأتمتة والبيانات. يشمل عمله الحالي دعم SAP FI/CO والخزينة وإدارة العقارات في الهيئة المصرية العامة للبترول، مع مشروع Power BI وخبرة عملية جماعية في SAP BTP والذكاء الاصطناعي التطبيقي من خلال برنامج MDEP.',
+  shortBio: 'متخصص مالي ينتقل من العمليات المالية إلى تطبيق إجراءات الأعمال على SAP والأتمتة والبيانات. يشمل عمله الحالي دعم SAP FI/CO والخزينة والـ Real Estate Management في الهيئة المصرية العامة للبترول، مع مشروع Power BI وخبرة عملية جماعية في SAP BTP والذكاء الاصطناعي التطبيقي من خلال برنامج MDEP.',
   location: 'الجيزة، مصر',
 };
 
 export const experienceAr: Record<string, { company?: string; role?: string; summary?: string; responsibilities?: string[] }> = {
   egpc: {
     company: 'الهيئة المصرية العامة للبترول (EGPC)',
-    role: 'دعم SAP FI/CO والخزينة وإدارة العقارات',
-    summary: 'دعم وحدات FI وCO والخزينة وإدارة العقارات، بما في ذلك أنشطة التطبيق والتشغيل الفعلي (Go-Live).',
+    role: 'دعم SAP FI/CO والخزينة والـ Real Estate Management',
+    summary: 'دعم وحدات FI وCO والخزينة والـ Real Estate Management، بما في ذلك أنشطة التطبيق والتشغيل الفعلي (Go-Live).',
     responsibilities: [
       'توضيح المتطلبات مع فرق الأعمال والتنسيق مع شريك التنفيذ.',
       'مواءمة حلول SAP مع احتياجات المالية والأعمال.',
-      'توحيد دليل الحسابات والبيانات الرئيسية.',
+      'توحيد الـ Chart of accounts والـ Master data.',
       'المشاركة في اختبارات SIT وUAT وتحليل المشكلات والتحقق من الأعمال.',
       'دعم أنشطة التطبيق والتشغيل الفعلي.',
     ],
@@ -39,15 +39,15 @@ export const projectsAr: Record<string, { title?: string; developmentContext?: s
     metricUnit: 'شركة',
   },
   'master-data-automation-initiative': {
-    title: 'مبادرة أتمتة البيانات الرئيسية',
-    shortDescription: 'مبادرة على مستوى عدة شركات لتوحيد طلبات البيانات الرئيسية التي كانت تُقدَّم سابقًا لكل شركة على حدة.',
+    title: 'مبادرة أتمتة الـ Master data',
+    shortDescription: 'مبادرة على مستوى عدة شركات لتوحيد طلبات الـ Master data التي كانت تُقدَّم سابقًا لكل شركة على حدة.',
     myRole: 'ساهم في فكرة الأعمال الأصلية، وتوضيح متطلبات الأعمال، وتصميم الإجراءات، واختبارات قبول المستخدم (UAT)، وتطوير الحل.',
     metricUnit: 'شركات',
   },
   'ai-maintenance-planner': {
     title: 'مخطط الصيانة بالذكاء الاصطناعي',
     developmentContext: 'طوّره فريق BRICKS ضمن الدفعة السابعة من برنامج SAP MDEP-CE.',
-    shortDescription: 'نموذج تجريبي من فريق BRICKS في الهاكاثون يستكشف جاهزية أوامر الصيانة والعوائق والمخاطر والخطوات التالية المقترحة من خلال واجهة محادثة بـ Joule Agent.',
+    shortDescription: 'نموذج تجريبي من فريق BRICKS في الهاكاثون يستكشف جاهزية الـ Maintenance orders والعوائق والمخاطر والخطوات التالية المقترحة من خلال واجهة محادثة بـ Joule Agent.',
     myRole: 'شارك كعضو في فريق BRICKS، ولم يتم تحديد توزيع المهام الفردية.',
     impact: 'فاز فريق BRICKS بهاكاثون برنامج MDEP-CE. هذا نموذج تجريبي من هاكاثون، وليس نظامًا في بيئة التشغيل الفعلي.',
   },
@@ -66,10 +66,10 @@ export const skillsAr: Record<string, string> = {
   'hana-cloud': 'SAP HANA Cloud',
   'implementation-go-live': 'التطبيق والتشغيل الفعلي',
   'joule-ai-agents': 'Joule Studio ووكلاء الذكاء الاصطناعي',
-  'master-data-harmonization': 'توحيد دليل الحسابات والبيانات الرئيسية',
+  'master-data-harmonization': 'توحيد الـ Chart of accounts والـ Master data',
   'power-bi': 'Power BI',
   'process-improvement-automation': 'تحليل فرص تحسين الإجراءات وأتمتتها',
-  'real-estate-management': 'إدارة العقارات (RE)',
+  'real-estate-management': 'Real Estate Management (RE)',
   'requirements-clarification': 'توضيح المتطلبات',
   'sap-btp': 'SAP BTP',
   'sap-cap': 'SAP CAP',
@@ -120,11 +120,11 @@ export const educationAr: Record<string, { institution?: string; qualification?:
 export const courseAr: Record<string, { title: string; description: string }> = {
   'sap-fi-foundations': {
     title: 'أساسيات SAP FI',
-    description: 'ابدأ من هنا. ما هو SAP FI، وكيف تُعرَّف الشركة على النظام، وإعدادات دفتر الأستاذ العام وراء كل قيد، وحسابات الأستاذ العام، وأول قيود يومية لك.',
+    description: 'ابدأ من هنا. ما هو SAP FI، وكيف تُعرَّف الشركة على النظام، وإعدادات الـ General Ledger وراء كل قيد، والـ G/L accounts، وأول قيود يومية لك.',
   },
   'sap-fi-subledgers-and-closing': {
-    title: 'الدفاتر الفرعية والإقفال في SAP FI',
-    description: 'الخطوة التالية بعد الأساسيات. شركاء الأعمال، والحسابات الدائنة والمدينة، والبنوك والأصول الثابتة، وتقسيم المستندات، والإقفال الشهري والسنوي.',
+    title: 'الـ Subledgers والإقفال في SAP FI',
+    description: 'الخطوة التالية بعد الأساسيات. الـ Business partners، والحسابات الدائنة والمدينة، والبنوك والأصول الثابتة، والـ Document splitting، والإقفال الشهري والسنوي.',
   },
   'sap-joule-ai': {
     title: 'SAP Joule ووكلاء الذكاء الاصطناعي في المالية',
@@ -132,6 +132,6 @@ export const courseAr: Record<string, { title: string; description: string }> = 
   },
   'sap-co-controlling': {
     title: 'المحاسبة الإدارية SAP CO',
-    description: 'المحاسبة الإدارية في SAP S/4HANA. عناصر التكلفة ومراكز التكلفة، وأنواع الأنشطة والتخطيط، والأوامر الداخلية، والتوزيعات، ومراكز الربح، وتكاليف المنتج، وأوامر الإنتاج، وتحليل الهامش، وإقفال CO الشهري.',
+    description: 'المحاسبة الإدارية في SAP S/4HANA. الـ Cost elements والـ Cost centers، والـ Activity types والتخطيط، والـ Internal orders، والتوزيعات، والـ Profit centers، وتكاليف المنتج، والـ Production orders، والـ Margin Analysis، وإقفال CO الشهري.',
   },
 };

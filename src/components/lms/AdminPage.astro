@@ -221,9 +221,9 @@ const site = ar ? {
       const importRow = el('div', { class: 'lms-row' });
       importRow.append(file, button(L.importBtn, () => runImport(), 'lms-btn lms-btn--light'), button(L.template, () => downloadCsv('question-bank-template.csv', [
         csvTemplateHeader,
-        ['GL postings', 'mcq', 'Which transaction posts a G/L document?', 'ما المعاملة التي ترحل مستند دفتر أستاذ؟', 'FB50 || FB50', 'FS00 || FS00', 'OB52 || OB52', '', '', '', 'A', 'FB50 is G/L account document entry.', 'FB50 هي إدخال مستند حساب أستاذ.', 'Foundation', 'FB50 enters a G/L document.', 'FS00 maintains the G/L account master.', 'OB52 opens and closes posting periods.', '', '', ''],
-        ['GL postings', 'multi', 'Which two items are master data?', 'أي عنصرين من البيانات الرئيسية؟', 'G/L account || حساب الأستاذ', 'Journal entry || قيد يومية', 'Business partner || شريك العمل', 'Posting date || تاريخ الترحيل', '', '', 'A,C', '', '', 'Intermediate', '', '', '', '', '', ''],
-        ['GL postings', 'tf', 'A posting period must be open to post a document.', 'يجب أن تكون فترة الترحيل مفتوحة لترحيل مستند.', '', '', '', '', '', '', 'TRUE', '', '', 'Foundation', '', '', '', '', '', ''],
+        ['GL postings', 'mcq', 'Which transaction posts a G/L document?', 'ما المعاملة التي ترحل G/L document؟', 'FB50 || FB50', 'FS00 || FS00', 'OB52 || OB52', '', '', '', 'A', 'FB50 is G/L account document entry.', 'FB50 هي إدخال مستند G/L account.', 'Foundation', 'FB50 enters a G/L document.', 'FS00 maintains the G/L account master.', 'OB52 opens and closes posting periods.', '', '', ''],
+        ['GL postings', 'multi', 'Which two items are master data?', 'أي عنصرين من الـ Master data؟', 'G/L account || الـ G/L account', 'Journal entry || قيد يومية', 'Business partner || الـ Business partner', 'Posting date || الـ Posting date', '', '', 'A,C', '', '', 'Intermediate', '', '', '', '', '', ''],
+        ['GL postings', 'tf', 'A posting period must be open to post a document.', 'يجب أن تكون الـ Posting period مفتوحة لترحيل مستند.', '', '', '', '', '', '', 'TRUE', '', '', 'Foundation', '', '', '', '', '', ''],
       ])));
       importCard.append(importRow, importStatus);
 
@@ -475,7 +475,7 @@ const site = ar ? {
       const file = el('input', { type: 'file', accept: '.csv,text/csv' }) as HTMLInputElement;
       const importRow = el('div', { class: 'lms-row' });
       importRow.append(file, button(L.importBtn, () => runImport(), 'lms-btn lms-btn--light'),
-        button(L.template, () => downloadCsv('interview-template.csv', [[...ivCsvHeader], ['IV-L1-999', 1, 'gl', 'technical', 'What is a G/L account?', 'ما هو حساب الأستاذ العام؟', '', '', '', '', '', '', '', 999, 'yes']]), 'lms-link'),
+        button(L.template, () => downloadCsv('interview-template.csv', [[...ivCsvHeader], ['IV-L1-999', 1, 'gl', 'technical', 'What is a G/L account?', 'ما هو الـ G/L account؟', '', '', '', '', '', '', '', 999, 'yes']]), 'lms-link'),
         button(L.exportCsv, () => downloadCsv(`${A.exportName}-${new Date().toISOString().slice(0, 10)}.csv`, [[...ivCsvHeader], ...all.map(ivRowToCsv)]), 'lms-link'));
       async function runImport() {
         const chosen = file.files?.[0];

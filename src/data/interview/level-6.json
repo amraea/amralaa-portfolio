@@ -10,7 +10,7 @@
   },
   "a": {
    "en": "Start from the demand: which modules, how many projects or support tickets, onshore and offshore needs. Hire a mix of senior architects, consultants and juniors, with clear role descriptions and a skills matrix (GL, AP, AR, AA, CO, costing, S/4HANA migration, integration). Set standards for design documents, testing and knowledge sharing, run regular coaching and certification plans, and measure delivery quality, utilization and client feedback. Keep a succession plan so no single person holds critical knowledge.",
-   "ar": "ابدأ من الطلب: أي الموديولات، وكم مشروعًا أو طلب دعم، واحتياجات العمل داخليًا وعن بعد. وعيّن مزيجًا من مصممي الحلول والاستشاريين والمبتدئين، بأوصاف أدوار واضحة ومصفوفة مهارات (الأستاذ العام والموردين والعملاء والأصول وCO والتكاليف ونقل S/4HANA والتكامل). وضع معايير لوثائق التصميم والاختبار ومشاركة المعرفة، وطبّق خطط توجيه وشهادات منتظمة، وقِس جودة التسليم ونسبة الاستغلال ورضا العملاء. واحتفظ بخطة إحلال حتى لا تتركز المعرفة الحرجة في شخص واحد."
+   "ar": "ابدأ من الطلب: أي الموديولات، وكم مشروعًا أو طلب دعم، واحتياجات العمل داخليًا وعن بعد. وعيّن مزيجًا من مصممي الحلول والاستشاريين والمبتدئين، بأوصاف أدوار واضحة ومصفوفة مهارات (الـ General Ledger والموردين والعملاء والأصول وCO والتكاليف ونقل S/4HANA والتكامل). وضع معايير لوثائق التصميم والاختبار ومشاركة المعرفة، وطبّق خطط توجيه وشهادات منتظمة، وقِس جودة التسليم ونسبة الاستغلال ورضا العملاء. واحتفظ بخطة إحلال حتى لا تتركز المعرفة الحرجة في شخص واحد."
   },
   "wants": {
    "en": "Demand-driven structure, standards, development and measurement.",
@@ -275,7 +275,7 @@
   },
   "a": {
    "en": "Key controls are configured or automated in the system: segregation of duties, approval workflows, tolerance limits, posting period control, validations, three-way match in invoice verification, payment approvals, and change management for configuration. Auditors will test these and request reports and logs (change documents, user access, payment runs). The manager should map controls to risks, keep evidence ready, and include auditors early in design decisions that affect controls.",
-   "ar": "الضوابط الرئيسية تُعد أو تُؤتمت في النظام: الفصل بين المهام، وسير عمل الموافقات، وحدود السماح، والتحكم في فترات الترحيل، والـ Validations، والمطابقة الثلاثية في التحقق من الفواتير، وموافقات الدفع، وإدارة التغيير للإعدادات. والمراجعون يختبرونها ويطلبون التقارير والسجلات (سجلات التغيير وصلاحيات المستخدمين وتشغيلات الدفع). وعلى المدير ربط الضوابط بالمخاطر، وتجهيز الأدلة، وإشراك المراجعين مبكرًا في قرارات التصميم التي تؤثر على الضوابط."
+   "ar": "الضوابط الرئيسية تُعد أو تُؤتمت في النظام: الفصل بين المهام، وسير عمل الموافقات، وحدود السماح، والتحكم في الـ Posting periods، والـ Validations، والمطابقة الثلاثية في التحقق من الفواتير، وموافقات الدفع، وإدارة التغيير للإعدادات. والمراجعون يختبرونها ويطلبون التقارير والسجلات (سجلات التغيير وصلاحيات المستخدمين وتشغيلات الدفع). وعلى المدير ربط الضوابط بالمخاطر، وتجهيز الأدلة، وإشراك المراجعين مبكرًا في قرارات التصميم التي تؤثر على الضوابط."
   },
   "wants": {
    "en": "Automated controls, audit evidence and early auditor involvement.",
@@ -385,7 +385,7 @@
   },
   "a": {
    "en": "I start from the finance pain points and targets, such as close days, cost per invoice or DSO, not from the tools. Step one is foundations: clean master data, standard processes, roles and an AI governance model with an agent inventory. Step two uses what is included: Joule Base and embedded AI features, to build trust. Step three pilots one or two delivered agents with clear measures, for example accruals or disputes, confirming status and AI Unit cost first. Step four scales what works and considers custom agents only where value is proven. Each step has owners, a budget and a review with the audit committee or internal audit.",
-   "ar": "أبدأ من نقاط الألم والأهداف المالية، مثل أيام الإقفال وتكلفة الفاتورة ومدة التحصيل، لا من الأدوات. الخطوة الأولى الأساسيات: بيانات رئيسية نظيفة وإجراءات قياسية وRoles ونموذج حوكمة للذكاء الاصطناعي مع سجل للـ Agents. والثانية استخدام المشمول: Joule Base والميزات المدمجة لبناء الثقة. والثالثة تجربة Agent أو اثنين من المسلّمين بمقاييس واضحة، مثل الاستحقاقات أو النزاعات، بعد التأكد من الحالة وتكلفة الـ AI Units. والرابعة تعميم ما ينجح، والنظر في Agents مخصصة فقط حيث تثبت القيمة. ولكل خطوة ملاك وميزانية ومراجعة مع لجنة المراجعة أو المراجعة الداخلية."
+   "ar": "أبدأ من نقاط الألم والأهداف المالية، مثل أيام الإقفال وتكلفة الفاتورة ومدة التحصيل، لا من الأدوات. الخطوة الأولى الأساسيات: Master data نظيفة وإجراءات قياسية وRoles ونموذج حوكمة للذكاء الاصطناعي مع سجل للـ Agents. والثانية استخدام المشمول: Joule Base والميزات المدمجة لبناء الثقة. والثالثة تجربة Agent أو اثنين من المسلّمين بمقاييس واضحة، مثل الاستحقاقات أو النزاعات، بعد التأكد من الحالة وتكلفة الـ AI Units. والرابعة تعميم ما ينجح، والنظر في Agents مخصصة فقط حيث تثبت القيمة. ولكل خطوة ملاك وميزانية ومراجعة مع لجنة المراجعة أو المراجعة الداخلية."
   },
   "wants": {
    "en": "Business outcomes first, staged adoption, governance and measurement.",
@@ -408,7 +408,7 @@
   },
   "a": {
    "en": "I listen first and collect concrete examples: which report, which number, what they expected. Usually the causes are a mix of design, data and understanding: allocations nobody explained, wrong cost center assignments, or plan data that is out of date. I fix quick data issues, explain allocation logic in a short session with each manager, and agree a small set of reports with clear definitions and owners. Then I set a monthly review so issues are raised early. Trust comes back when managers see their own questions answered on time.",
-   "ar": "أستمع أولًا وأجمع أمثلة محددة: أي تقرير وأي رقم وماذا توقعوا. وغالبًا تكون الأسباب مزيجًا من التصميم والبيانات والفهم: توزيعات لم يشرحها أحد، أو تعيين خاطئ لمراكز التكلفة، أو بيانات خطة قديمة. أصلح مشكلات البيانات السريعة، وأشرح منطق التوزيع في جلسة قصيرة مع كل مدير، ونتفق على مجموعة صغيرة من التقارير بتعريفات واضحة وملاك. ثم أضع مراجعة شهرية لتظهر المشكلات مبكرًا. وتعود الثقة حين يرى المديرون أسئلتهم تُجاب في وقتها."
+   "ar": "أستمع أولًا وأجمع أمثلة محددة: أي تقرير وأي رقم وماذا توقعوا. وغالبًا تكون الأسباب مزيجًا من التصميم والبيانات والفهم: توزيعات لم يشرحها أحد، أو تعيين خاطئ للـ Cost centers، أو بيانات خطة قديمة. أصلح مشكلات البيانات السريعة، وأشرح منطق التوزيع في جلسة قصيرة مع كل مدير، ونتفق على مجموعة صغيرة من التقارير بتعريفات واضحة وملاك. ثم أضع مراجعة شهرية لتظهر المشكلات مبكرًا. وتعود الثقة حين يرى المديرون أسئلتهم تُجاب في وقتها."
   },
   "wants": {
    "en": "Listening, root causes, communication and a lasting routine.",
@@ -419,5 +419,204 @@
    "ar": "الدفاع عن النظام دون النظر في أمثلتهم."
   },
   "lesson": "co-month-end-and-reports"
+ },
+ {
+  "ref": "IV-L6-020",
+  "level": 6,
+  "topic": "gl",
+  "kind": "behavioral",
+  "q": {
+   "en": "Group finance wants IFRS as the leading ledger and local finance wants local GAAP. As FICO manager, how do you lead the decision?",
+   "ar": "إدارة المالية في المجموعة تريد الـ IFRS في الـ Leading ledger، والمالية المحلية تريد المعايير المحلية. كيف تقود القرار كمدير FICO؟"
+  },
+  "a": {
+   "en": "I would turn it into a structured decision, not a contest of opinions.\n\nFirst, facts: the leading ledger is the default for Controlling, most management reports and the leading depreciation area in Asset Accounting, while the non-leading ledger needs extra valuation runs and adjustments. Second, usage: which statements are produced most often and by whom, local statutory and tax filings or group reporting and management accounts? Third, effort and risk: the number of adjustments each way, tax audit expectations, and the group template already used in other countries.\n\nThen I bring both sides a short options paper with impacts on daily work, risks and a recommendation, and agree who decides, usually the group CFO with local finance consulted. Whatever is chosen, I make sure the other side is fully served by a non-leading ledger and clear reconciliation reports, and I record the decision and its reasons for auditors and future teams.",
+   "ar": "أحوّل الموضوع لقرار منظم وليس منافسة آراء.\n\nأولًا الحقائق: الـ Leading ledger هو الافتراضي لـ Controlling ولمعظم تقارير الإدارة وللـ Leading depreciation area في الـ Asset Accounting، بينما الـ Non-leading ledger يحتاج تشغيلات تقييم وتسويات إضافية. ثانيًا الاستخدام: أي القوائم تُعد أكثر ومن يعدها، القوائم القانونية والإقرارات الضريبية المحلية أم تقارير المجموعة والتقارير الإدارية؟ ثالثًا الجهد والمخاطر: عدد التسويات في كل اتجاه، وتوقعات المراجعة الضريبية، والـ Template المستخدم بالفعل في دول أخرى.\n\nثم أعرض على الطرفين ورقة خيارات قصيرة فيها الأثر على العمل اليومي والمخاطر وتوصية، ونتفق على من يقرر، وغالبًا يكون المدير المالي للمجموعة مع استشارة المالية المحلية. وأيًا كان القرار، أتأكد أن الطرف الآخر مخدوم بالكامل عن طريق Non-leading ledger وتقارير مطابقة واضحة، وأوثّق القرار وأسبابه للمراجعين وللفرق القادمة."
+  },
+  "wants": {
+   "en": "A fact-based process, clear decision ownership, and care for the side that does not win.",
+   "ar": "عملية قائمة على الحقائق، وتحديد واضح لصاحب القرار، والاهتمام بالطرف الذي لم يُختر رأيه."
+  },
+  "mistake": {
+   "en": "Picking a side based on who is more senior without analysing the impact.",
+   "ar": "الانحياز لطرف حسب الأقدمية بدون تحليل الأثر."
+  }
+ },
+ {
+  "ref": "IV-L6-021",
+  "level": 6,
+  "topic": "ar",
+  "kind": "scenario",
+  "q": {
+   "en": "As FICO manager, the CFO asks you to reduce DSO by ten days within a year. How would you approach it with SAP?",
+   "ar": "بصفتك مدير FICO، طلب منك المدير المالي خفض الـ DSO عشرة أيام خلال سنة. كيف تتعامل مع ذلك باستخدام SAP؟"
+  },
+  "a": {
+   "en": "First I measure: DSO and overdue analysis by customer, company code and reason, using apps such as Days Sales Outstanding, Overdue Receivables and Aging Analysis, so we know whether the problem is slow invoicing, disputes, weak follow-up or long terms.\n\nThen actions by cause:\n1. Invoicing delays: monitor goods issued but not billed and fix billing blocks.\n2. Disputes: Dispute Management with owners in sales and logistics and a target cycle time.\n3. Follow-up: Collections Management with prioritized worklists and promises to pay, plus dunning tuned per risk class.\n4. Credit: limits and blocks for customers who keep paying late.\n5. Terms: review payment terms with sales and stop granting exceptions without approval.\n6. Cash application: faster matching so payments are not left on account.\n\nI report monthly progress to the CFO and agree targets with sales, because DSO is not only a finance number.",
+   "ar": "أبدأ بالقياس: تحليل الـ DSO والمتأخرات حسب العميل والـ Company code والسبب، باستخدام تطبيقات مثل Days Sales Outstanding و Overdue Receivables و Aging Analysis، حتى نعرف هل المشكلة في تأخر إصدار الفواتير أو النزاعات أو ضعف المتابعة أو طول مدة السداد.\n\nثم الإجراءات حسب السبب:\n1. تأخر الفواتير: متابعة البضاعة المسلّمة غير المفوترة ومعالجة الـ Billing blocks.\n2. النزاعات: الـ Dispute Management بمسؤولين في المبيعات واللوجستيات ومدة مستهدفة للحل.\n3. المتابعة: الـ Collections Management بقوائم عمل مرتبة بالأولوية والـ Promises to pay، مع ضبط الـ Dunning حسب الـ Risk class.\n4. الـ Credit: حدود وإيقاف للعملاء المتأخرين باستمرار.\n5. الشروط: مراجعة الـ Payment terms مع المبيعات ووقف الاستثناءات بدون اعتماد.\n6. تطبيق التحصيل: مطابقة أسرع حتى لا تبقى المدفوعات On account.\n\nوأرفع تقرير تقدم شهري للمدير المالي وأتفق على الأهداف مع المبيعات، لأن الـ DSO ليس رقمًا ماليًا فقط."
+  },
+  "wants": {
+   "en": "Diagnosis before action, levers linked to causes, use of S/4HANA tools, and shared ownership with sales.",
+   "ar": "التشخيص قبل الإجراء، وربط الحلول بالأسباب، واستخدام أدوات S/4HANA، والمسؤولية المشتركة مع المبيعات."
+  },
+  "mistake": {
+   "en": "Proposing only more aggressive dunning letters without finding where the delay comes from.",
+   "ar": "اقتراح خطابات Dunning أشد فقط دون معرفة مصدر التأخير."
+  }
+ },
+ {
+  "ref": "IV-L6-022",
+  "level": 6,
+  "topic": "ap",
+  "kind": "behavioral",
+  "q": {
+   "en": "A senior business manager asks you to pay a supplier today outside the payment run, skipping the usual approvals because of urgency. What do you do?",
+   "ar": "مدير كبير في الإدارة يطلب منك دفع مستحقات مورد اليوم خارج الـ Payment run، مع تجاوز الاعتمادات المعتادة بسبب الاستعجال. ماذا تفعل؟"
+  },
+  "a": {
+   "en": "I take the urgency seriously but do not bypass the controls, because urgent requests are a common pattern in payment fraud.\n\nFirst I understand the reason and check the facts: is the invoice posted and approved, is there a goods receipt, and were the supplier's bank details changed recently? If a bank detail changed, I confirm it with the supplier through a known contact, not the one in the request.\n\nThen I use the fast but controlled route: an off-cycle payment run or an urgent manual payment with the normal approvers, who I contact directly to approve quickly. If someone with authority insists on skipping approvals, I ask for it in writing and escalate to the CFO.\n\nAfterwards I review why the payment became urgent, for example late invoice approval, and fix the process.",
+   "ar": "أتعامل مع الاستعجال بجدية لكن لا أتجاوز الضوابط، لأن الطلبات العاجلة نمط شائع في احتيال المدفوعات.\n\nأولًا أفهم السبب وأتحقق من الحقائق: هل الفاتورة مرحلة ومعتمدة، وهل يوجد Goods receipt، وهل تغيرت بيانات بنك المورد مؤخرًا؟ إذا تغيرت أتأكد من المورد عبر جهة اتصال معروفة لدينا وليس المذكورة في الطلب.\n\nثم أستخدم الطريق السريع المضبوط: Payment run خارج الدورة أو دفع يدوي عاجل مع نفس المعتمدين، وأتواصل معهم مباشرة ليعتمدوا بسرعة. وإذا أصر صاحب صلاحية على تجاوز الاعتمادات أطلب ذلك كتابيًا وأصعد الأمر للمدير المالي.\n\nبعدها أراجع لماذا أصبح الدفع عاجلًا، مثل تأخر اعتماد الفاتورة، وأعالج العملية."
+  },
+  "wants": {
+   "en": "Balance between helping the business and protecting controls, awareness of payment fraud, and a fix to the root process.",
+   "ar": "التوازن بين مساعدة الإدارة وحماية الضوابط، والوعي باحتيال المدفوعات، ومعالجة العملية من جذورها."
+  },
+  "mistake": {
+   "en": "Either refusing flatly without offering a fast controlled route, or paying immediately because the request came from a senior person.",
+   "ar": "إما الرفض التام دون تقديم طريق سريع مضبوط، أو الدفع فورًا لأن الطلب جاء من شخص كبير."
+  }
+ },
+ {
+  "ref": "IV-L6-023",
+  "level": 6,
+  "topic": "migration",
+  "kind": "behavioral",
+  "q": {
+   "en": "As FICO manager, how would you run a fixed asset data cleansing and physical verification program before an S/4HANA go-live?",
+   "ar": "كمدير FICO، كيف تدير برنامج تنظيف بيانات الأصول الثابتة والجرد الفعلي قبل الـ Go-live على S/4HANA؟"
+  },
+  "a": {
+   "en": "I set it up as a workstream owned by finance, not IT. First the rules: which assets are in scope, the capitalization threshold, the target Asset class structure and the cut-off date. Then I split the work by site: operations count the assets against an extract of the register with tag numbers and locations, while finance handles the values.\n\nResults fall into four groups: found and correct; found with wrong data (location, class, useful life); not found, which become retirement or scrapping candidates approved by management before migration; and found but not in the register, which are reviewed for capitalization or expense. Corrections are made in the legacy system before the final load, so the migrated register is clean and the auditors accept the opening balances.\n\nI track progress weekly on a simple dashboard, require sign-off from each site manager, and keep the evidence for the audit.",
+   "ar": "أنظمه كمسار عمل تملكه الإدارة المالية وليس تقنية المعلومات. أولًا القواعد: الأصول الداخلة في النطاق، وحد الرسملة، وهيكل الـ Asset classes المستهدف، وتاريخ القطع. ثم أقسم العمل حسب الموقع: فرق التشغيل تجرد الأصول مقابل مستخرج من السجل يحتوي على أرقام الملصقات والمواقع، والإدارة المالية تتولى القيم.\n\nتنقسم النتائج إلى أربع مجموعات: موجود وبياناته صحيحة، وموجود وبياناته خاطئة (الموقع أو الـ Asset class أو العمر الإنتاجي)، وغير موجود فيصبح مرشحًا للاستبعاد أو التكهين بموافقة الإدارة قبل النقل، وموجود وغير مسجل فيُراجع للرسملة أو للمصروف. وتتم التصحيحات في النظام القديم قبل التحميل النهائي، حتى يكون السجل المنقول نظيفًا ويقبل المراجعون الأرصدة الافتتاحية.\n\nأتابع التقدم أسبوعيًا من خلال لوحة متابعة بسيطة، وأشترط اعتماد مدير كل موقع، وأحتفظ بالأدلة لأغراض المراجعة."
+  },
+  "wants": {
+   "en": "Ownership, clear rules, a structured way to handle each outcome, and audit-ready evidence.",
+   "ar": "تحديد المسؤولية، وقواعد واضحة، وطريقة منظمة للتعامل مع كل نتيجة، وأدلة جاهزة للمراجعة."
+  },
+  "mistake": {
+   "en": "Treating it as an IT data load task and migrating the register as it is, planning to clean it after go-live.",
+   "ar": "اعتباره مهمة تحميل بيانات تقنية ونقل السجل كما هو، مع التخطيط لتنظيفه بعد الـ Go-live."
+  }
+ },
+ {
+  "ref": "IV-L6-024",
+  "level": 6,
+  "topic": "tax",
+  "kind": "behavioral",
+  "q": {
+   "en": "As a FICO manager, how do you make sure bank reconciliations and tax filings stay under control across many company codes?",
+   "ar": "كمدير FICO، كيف تضمن أن تسويات البنوك والإقرارات الضريبية تحت السيطرة عبر عدد كبير من الـ Company codes؟"
+  },
+  "a": {
+   "en": "I set a close calendar with an owner per company code: bank statements imported daily, clearing accounts reviewed weekly, and a signed reconciliation by working day 3 with aging of open items. Items older than 30 days are escalated.\n\nFor tax, every filing needs a reconciliation between the advance return and the tax G/L balances, a reviewer who is not the preparer, and a log of adjustments with reasons.\n\nI monitor with a dashboard: unprocessed statement items, open clearing items by age, and tax return status per company code. Roles keep segregation of duties, for example bank master changes under dual control, and I review exceptions monthly with the controllers. When an issue repeats, I fix the root cause, usually a posting rule, search string or tax code determination, instead of accepting manual workarounds.",
+   "ar": "أضع تقويم إقفال مع مسؤول لكل Company code: تحميل كشوف البنوك يوميًا، ومراجعة حسابات الـ Clearing أسبوعيًا، وتسوية موقّعة بحلول يوم العمل الثالث مع أعمار الـ Open items. والبنود الأقدم من 30 يومًا يتم تصعيدها.\n\nوبالنسبة للضرائب، كل إقرار يحتاج إلى مطابقة بين الـ Advance return وأرصدة حسابات الضريبة في الـ G/L، ومراجع غير الشخص الذي أعدّ الإقرار، وسجل للتسويات مع أسبابها.\n\nوأتابع من خلال Dashboard: بنود الكشوف غير المعالجة، وبنود الـ Clearing المفتوحة حسب العمر، وحالة الإقرار لكل Company code. والأدوار تحافظ على فصل المهام، مثل خضوع تغييرات بيانات البنوك للـ Dual control، وأراجع الاستثناءات شهريًا مع المراقبين الماليين. وعندما تتكرر مشكلة أعالج السبب الجذري، وغالبًا يكون Posting rule أو Search string أو تحديد الـ Tax code، بدلًا من قبول حلول يدوية مؤقتة."
+  },
+  "wants": {
+   "en": "Clear ownership, deadlines and KPIs, independent review, segregation of duties, and fixing root causes at scale.",
+   "ar": "مسؤوليات ومواعيد ومؤشرات واضحة، ومراجعة مستقلة، وفصل للمهام، وعلاج للأسباب الجذرية على نطاق واسع."
+  },
+  "mistake": {
+   "en": "Answering only with personal effort, such as checking everything myself, with no system of owners and controls.",
+   "ar": "الإجابة بالمجهود الشخصي فقط، مثل أنني أراجع كل شيء بنفسي، بدون نظام مسؤوليات وضوابط."
+  }
+ },
+ {
+  "ref": "IV-L6-025",
+  "level": 6,
+  "topic": "co",
+  "kind": "behavioral",
+  "q": {
+   "en": "You are redesigning overhead allocations, and two department heads will see their results get worse. How do you lead this change?",
+   "ar": "تقوم بإعادة تصميم توزيع الـ Overhead، وسيرى اثنان من رؤساء الأقسام نتائجهم تسوء. كيف تقود هذا التغيير؟"
+  },
+  "a": {
+   "en": "I start with the principle, not the numbers: agree with the CFO which costs should follow which drivers and why, for example IT by users and facilities by square meters, and get that signed off before anyone sees results.\n\nThen I run the new cycles in a copy or as a simulation for the last three months and share the before and after per department, privately, with each head first. I explain the driver data behind their figure and give them a short window to challenge the drivers, not the outcome. Valid corrections go in; complaints that only dislike the result go back to the agreed principle.\n\nI plan a transition, such as running both views for a quarter and adjusting targets, so no one is judged on a rule change they could not influence. Finally I document the cycles and driver owners so the logic stays transparent.",
+   "ar": "أبدأ بالمبدأ وليس بالأرقام: أتفق مع المدير المالي على أي التكاليف تتبع أي محركات ولماذا، مثل الـ IT حسب عدد المستخدمين والمرافق حسب المتر المربع، وأحصل على الاعتماد قبل أن يرى أحد النتائج.\n\nبعدها أشغّل الدورات الجديدة في نسخة أو كمحاكاة لآخر ثلاثة أشهر، وأعرض المقارنة قبل وبعد لكل قسم، بشكل خاص مع كل رئيس قسم أولًا. أشرح بيانات المحركات وراء رقمه وأعطيه فترة قصيرة للاعتراض على المحركات وليس على النتيجة. التصحيحات الصحيحة تُطبق، والاعتراضات التي ترفض النتيجة فقط تُرد إلى المبدأ المعتمد.\n\nوأخطط لفترة انتقالية، مثل عرض الطريقتين لمدة ربع سنة وتعديل الأهداف، حتى لا يُحاسب أحد على تغيير قاعدة لم يكن له تأثير فيه. وأخيرًا أوثق الدورات ومسؤولي بيانات المحركات حتى يبقى المنطق واضحًا."
+  },
+  "wants": {
+   "en": "Agreeing principles before results, transparent simulation, fair handling of objections, and a transition plan.",
+   "ar": "الاتفاق على المبادئ قبل النتائج، ومحاكاة شفافة، وتعامل عادل مع الاعتراضات، وخطة انتقالية."
+  },
+  "mistake": {
+   "en": "Going live with the new allocation and letting managers discover the impact in the monthly report.",
+   "ar": "تشغيل التوزيع الجديد مباشرة وترك المديرين يكتشفون الأثر في التقرير الشهري."
+  },
+  "lesson": "co-allocations"
+ },
+ {
+  "ref": "IV-L6-026",
+  "level": 6,
+  "topic": "costing",
+  "kind": "behavioral",
+  "q": {
+   "en": "How do you run the annual standard cost update so that finance, production and sales accept the new standards?",
+   "ar": "كيف تدير التحديث السنوي للـ Standard cost بحيث تقبل المالية والإنتاج والمبيعات الـ Standards الجديدة؟"
+  },
+  "a": {
+   "en": "I run it as a small project with a calendar agreed in September or October. It has cut-off dates for cost center and activity price planning, for planned purchase prices, and for BOM and routing reviews with production.\n\nThen comes a trial costing run in a separate costing version, an analysis against the current standards, and a review meeting per plant where every change above an agreed threshold is explained as price, quantity or activity rate.\n\nI share a short pack with sales and management showing the effect on product margins and the inventory revaluation expected at release, so nobody is surprised in January. Disagreements are settled with data: if a plant manager disputes routing times, we compare them with the confirmations of the last six months.\n\nAfter the release on 1 January, I hold a short lessons-learned review and update the checklist for next year.",
+   "ar": "أديره كمشروع صغير بجدول زمني يُتفق عليه في سبتمبر أو أكتوبر. وفيه مواعيد نهائية لتخطيط الـ Cost centers والـ Activity prices، ولأسعار الشراء المخططة، ولمراجعة الـ BOM والـ Routing مع الإنتاج.\n\nبعد ذلك Costing run تجريبي في Costing version منفصلة، ثم تحليل مقابل الـ Standards الحالية، واجتماع مراجعة لكل مصنع يُشرح فيه كل تغيير أكبر من الحد المتفق عليه على أنه سعر أو كمية أو Activity rate.\n\nوأشارك المبيعات والإدارة ملخصًا قصيرًا يوضح الأثر على هوامش المنتجات وإعادة تقييم المخزون المتوقعة عند الـ Release، حتى لا يتفاجأ أحد في يناير. والخلافات تُحسم بالبيانات: فإذا اعترض مدير مصنع على أزمنة الـ Routing نقارنها بالـ Confirmations في آخر ستة أشهر.\n\nوبعد الـ Release في 1 يناير أعقد مراجعة قصيرة للدروس المستفادة وأحدّث قائمة الفحص للسنة التالية."
+  },
+  "wants": {
+   "en": "Planning, stakeholder communication and data-based resolution of disputes, not only the system steps.",
+   "ar": "التخطيط والتواصل مع الأطراف المعنية وحسم الخلافات بالبيانات، وليس خطوات النظام فقط."
+  },
+  "mistake": {
+   "en": "Treating it as a one-day system job with no review by plants and no warning to sales about margin changes.",
+   "ar": "التعامل معه كمهمة نظام ليوم واحد بدون مراجعة من المصانع وبدون تنبيه المبيعات لتغير الهوامش."
+  }
+ },
+ {
+  "ref": "IV-L6-027",
+  "level": 6,
+  "topic": "migration",
+  "kind": "scenario",
+  "q": {
+   "en": "The CFO wants to keep ten years of finance history in the new S/4HANA system. How do you respond and decide?",
+   "ar": "المدير المالي يريد الاحتفاظ بتاريخ مالي لعشر سنوات في نظام S/4HANA الجديد. كيف ترد وكيف تتخذ القرار؟"
+  },
+  "a": {
+   "en": "I start with the reason: legal retention for tax audits, trend analysis, or comfort. Each has a different answer.\n\nOptions: a brownfield conversion keeps all history, but downtime, sizing and the work to fix inconsistencies in old years grow with volume. A new implementation usually loads open items and balances, sometimes with one or two years of history through a selective data transition time slice. The legacy system can then move to a read-only archive or retention solution that auditors can query. Historical analysis can live in a data warehouse. Archiving before a conversion reduces volume and cost.\n\nI present the options with cost, risk and access time, for example two years in S/4HANA and ten years retrievable from the archive within a day. The decision is signed by the CFO with tax, internal audit and IT, after local legal retention rules are confirmed.",
+   "ar": "أبدأ بالسبب: هل هو الاحتفاظ القانوني لأغراض الفحص الضريبي، أم تحليل الاتجاهات، أم مجرد الاطمئنان؟ فلكل سبب إجابة مختلفة.\n\nالخيارات: الـ Brownfield conversion يحتفظ بكل التاريخ، لكن وقت التوقف والـ Sizing وجهد إصلاح عدم الاتساق في السنوات القديمة تزيد مع حجم البيانات. والـ New implementation يحمّل عادة الـ Open items والأرصدة، وأحيانًا سنة أو سنتين من التاريخ من خلال Time slice في الـ Selective data transition. ويمكن بعد ذلك نقل النظام القديم إلى أرشيف للقراءة فقط أو حل للاحتفاظ بالبيانات يستطيع المراجعون الاستعلام منه. والتحليل التاريخي يمكن أن يكون في Data warehouse. والأرشفة قبل الـ Conversion تقلل الحجم والتكلفة.\n\nأعرض الخيارات مع التكلفة والمخاطر ووقت الوصول، مثل سنتين في S/4HANA وعشر سنوات يمكن استرجاعها من الأرشيف خلال يوم. ويعتمد القرار المدير المالي مع الضرائب والمراجعة الداخلية والـ IT، بعد التأكد من قواعد الاحتفاظ القانونية المحلية."
+  },
+  "wants": {
+   "en": "Asking for the business and legal driver first, then a costed option set and a shared decision.",
+   "ar": "السؤال أولًا عن الدافع العملي والقانوني، ثم عرض خيارات بتكلفتها، وقرار مشترك."
+  },
+  "mistake": {
+   "en": "Agreeing immediately and loading ten years of documents without weighing downtime, sizing and cost.",
+   "ar": "الموافقة فورًا وتحميل مستندات عشر سنوات بدون موازنة وقت التوقف والـ Sizing والتكلفة."
+  }
+ },
+ {
+  "ref": "IV-L6-028",
+  "level": 6,
+  "topic": "project",
+  "kind": "technical",
+  "q": {
+   "en": "As FICO manager, how do you run design governance so key finance decisions are made once and stay made?",
+   "ar": "بصفتك مدير FICO، كيف تدير حوكمة التصميم بحيث تُتخذ قرارات المالية الأساسية مرة واحدة وتبقى ثابتة؟"
+  },
+  "a": {
+   "en": "I set up a design authority with clear members: the finance process owners, the solution architect, an integration lead and, for decisions with control impact, internal audit. It meets on a fixed rhythm and has the right to approve or reject design decisions and deviations from standard.\n\nEvery key design decision is written in a decision log: the question, the options considered, the chosen option, the reason, the impact on other streams, who decided and the date. Examples are the chart of accounts structure, document splitting characteristics, ledger and currency design, and the profit center model.\n\nA decision can only be reopened through the same forum with new information and a change impact. Workstreams must check the log before building, and the log feeds the functional specs, test scripts and training. This keeps late debates from restarting, makes audits easier, and gives the support team the reasoning behind the design after go-live.",
+   "ar": "أنشئ Design authority بأعضاء واضحين: الـ Finance process owners، والـ Solution architect، وقائد الـ Integration، والمراجعة الداخلية في القرارات التي لها أثر رقابي. ويجتمع بإيقاع ثابت وله حق اعتماد أو رفض قرارات التصميم والانحرافات عن الـ Standard.\n\nكل قرار تصميم أساسي يُكتب في Decision log: السؤال، والخيارات المدروسة، والخيار المختار، والسبب، والأثر على مسارات العمل الأخرى، ومن اتخذ القرار والتاريخ. ومن الأمثلة هيكل الـ Chart of accounts، وخصائص الـ Document splitting، وتصميم الـ Ledgers والعملات، ونموذج الـ Profit centers.\n\nولا يُعاد فتح القرار إلا من خلال نفس المنتدى مع معلومات جديدة وتحليل لأثر التغيير. ويجب على فرق العمل مراجعة الـ Log قبل البناء، ويغذي الـ Log الـ Functional specs والـ Test scripts والتدريب. وهذا يمنع إعادة النقاشات المتأخرة، ويسهّل المراجعة، ويعطي فريق الدعم منطق التصميم بعد الـ Go-live."
+  },
+  "wants": {
+   "en": "A real governance body with decision rights, a structured decision log, and a controlled way to reopen decisions.",
+   "ar": "جهة حوكمة حقيقية لها صلاحية القرار، وDecision log منظم، وطريقة منضبطة لإعادة فتح القرارات."
+  },
+  "mistake": {
+   "en": "Relying on meeting minutes and email threads, so the same design question is argued again in every phase.",
+   "ar": "الاعتماد على محاضر الاجتماعات وسلاسل البريد، فيُعاد نقاش نفس سؤال التصميم في كل مرحلة."
+  }
  }
 ]

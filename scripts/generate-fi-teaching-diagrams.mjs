@@ -17,13 +17,13 @@ const designs={
  'organization':(a)=>[head(a,'Organization: the books and operating units','الهيكل: الدفاتر والوحدات التشغيلية'),320,
    p('M260 122V153')+p('M101 185H168',line,true,true)+p('M419 185H352',line,true,true)+p('M260 214V255')+
    b(a,170,78,180,44,['Company NIS'],['Company: NIS'],blue)+
-   b(a,169,153,182,61,['Company code NIS1','Legal books'],['كود الشركة NIS1','الدفاتر القانونية'],teal)+
-   b(a,14,151,86,67,['NICA','Chart'],['NICA','دليل حسابات'],paper)+b(a,420,151,86,67,['CO','Area'],['نطاق CO'],paper)+
+   b(a,169,153,182,61,['Company code NIS1','Legal books'],['الـ Company code NIS1','الدفاتر القانونية'],teal)+
+   b(a,14,151,86,67,['NICA','Chart'],['NICA','Chart of accounts'],paper)+b(a,420,151,86,67,['CO','Area'],['نطاق CO'],paper)+
    b(a,173,255,174,45,['Plant NP01'],['المصنع NP01'],paper)+tt(a,260,238,'Plant assignment','ربط المصنع',{size:14})],
  'posting-period':(a)=>[head(a,'One date, two different checks','تاريخ واحد وفحصين مختلفين'),368,
    p('M260 115V142')+p('M260 190V215')+p('M200 265H106V302')+p('M320 265H420V302')+
-   b(a,158,77,204,38,['Posting date: 31 March'],['تاريخ الترحيل: ٣١ مارس'],blue)+b(a,152,142,216,48,['Calendar FYV: period 3'],['سنة تقويمية: الفترة ٣'],teal)+
-   diamond(260,249,240,68,a?['الفترة ٣ مفتوحة','لنوع الحساب؟']:['Period 3 open for','this account type?'])+
+   b(a,158,77,204,38,['Posting date: 31 March'],['الـ Posting date: ٣١ مارس'],blue)+b(a,152,142,216,48,['Calendar FYV: period 3'],['سنة تقويمية: الفترة ٣'],teal)+
+   diamond(260,249,240,68,a?['الفترة ٣ مفتوحة','للـ Account type؟']:['Period 3 open for','this account type?'])+
    tt(a,111,286,'No','لأ',{size:13})+tt(a,405,283,'Yes','أيوه',{size:13})+
    b(a,36,302,140,44,['Stop and check'],['وقّف وراجع'],rose)+b(a,347,302,146,44,['Other FI/CO gates'],['باقي ضوابط FI/CO'],teal)],
  'field-controls':(a)=>[head(a,'How a posting field becomes usable','إزاي حقل الترحيل يبقى متاح'),338,
@@ -42,8 +42,8 @@ const designs={
 // Decorated tabular cards share typography without forcing every diagram into a flowchart.
 const journal=(x,y,w,rows,fill)=>rect(x,y,w,162,fill)+rows.map((r,i)=>txt(x+w/2,y+25+i*31,r,{size:i===3?14:16,weight:i===3?400:600})).join('')+
  `<path d="M${x+10} ${y+108}H${x+w-10}" stroke="${line}" stroke-dasharray="4 3"/>`;
-designs['split-amounts']=(a)=>[head(a,'Document splitting: follow the 1,000','تقسيم المستند: تتبّع مبلغ ١٬٠٠٠'),345,
- b(a,18,82,145,40,['Entry view'],['عرض الإدخال'],blue)+b(a,196,82,145,40,['G/L: PC-A'],['عرض G/L: PC-A'],teal)+b(a,361,82,145,40,['G/L: PC-B'],['عرض G/L: PC-B'],warn)+
+designs['split-amounts']=(a)=>[head(a,'Document splitting: follow the 1,000','الـ Document splitting: تتبّع مبلغ ١٬٠٠٠'),345,
+ b(a,18,82,145,40,['Entry view'],['Entry view'],blue)+b(a,196,82,145,40,['G/L: PC-A'],['عرض G/L: PC-A'],teal)+b(a,361,82,145,40,['G/L: PC-B'],['عرض G/L: PC-B'],warn)+
  journal(18,134,145,a?['مصروف A: 700','مصروف B: 300','مورد دائن: 1,000','صافي القيد = 0']:['Dr exp. A 700','Dr exp. B 300','Cr supplier 1,000','Net 0'],paper)+
  journal(196,134,145,a?['مصروف مدين 700','مورد دائن 700','','صافي A = 0']:['Dr expense 700','Cr supplier 700','','A net 0'],teal)+
  journal(361,134,145,a?['مصروف مدين 300','مورد دائن 300','','صافي B = 0']:['Dr expense 300','Cr supplier 300','','B net 0'],warn)+
@@ -92,7 +92,7 @@ designs['review-proof']=(a)=>[head(a,'Three amounts prove the supplier payout','
  b(a,25,188,210,54,['Supplier paid: 11,880'],['نقدية المورد: 11,880'],teal)+
  b(a,285,188,210,54,['WHT payable: 220'],['WHT مستحق: 220'],warn)+
  tt(a,260,261,'11,880 + 220 = 12,100',{size:15})];
-designs['depreciation-gap']=(a)=>[head(a,'Planned and posted depreciation','الإهلاك المخطط والمرحل'),331,
+designs['depreciation-gap']=(a)=>[head(a,'Planned and posted depreciation','الـ Planned depreciation والمرحل'),331,
  tt(a,260,86,'Illustrative cumulative EGP','إجمالي تراكمي بالجنيه في مثال',{size:14})+
  p('M67 254V104M67 254H472',line,false)+p('M67 104H472M67 179H472',line,false,true)+
  txt(58,112,'12,000',{size:13,anchor:'end'})+txt(58,183,'6,000',{size:13,anchor:'end'})+txt(58,257,'0',{size:13,anchor:'end'})+
@@ -122,13 +122,13 @@ designs['posting-events']=(a)=>[head(a,'Where FI entries begin','إمتى قيد
  tt(a,260,374,'Illustrative standard flows; actual postings depend on design.','مسارات توضيحية؛ القيود الفعلية حسب التصميم.',{size:14})];
 designs['gl-two-segments']=(a)=>[head(a,'Same account ID, different company settings','نفس الحساب بإعدادات مختلفة لكل شركة'),318,
  p('M260 134V170H131V206M260 170H392V206')+
- b(a,143,78,234,56,['Operating chart: account identity','Number, type and text'],['دليل الحسابات: هوية الحساب','الرقم والنوع والوصف'],blue)+
+ b(a,143,78,234,56,['Operating chart: account identity','Number, type and text'],['الـ Chart of accounts: هوية الحساب','الرقم والنوع والوصف'],blue)+
  b(a,27,206,209,64,['Company A extension','Field group, currency'],['امتداد الشركة A','الحقول والعملة'],teal)+
  b(a,286,206,208,64,['Company B extension','Verify controls separately'],['امتداد الشركة B','راجع ضوابطها لوحدها'],warn)+
  tt(a,260,295,'Account visible in chart does not prove company-code readiness.','ظهور الحساب في الدليل مش إثبات جاهزيته للشركة.',{size:14})];
 designs['asset-config']=(a)=>[head(a,'Asset design: valuation and accounts meet','الأصول: التقييم والحسابات يتقابلوا'),370,
  p('M130 133V174')+p('M390 133V174')+p('M130 231V250H260V280M390 231V250H260')+
- b(a,25,80,210,53,['Chart of depreciation'],['دليل الإهلاك'],blue)+b(a,285,80,210,53,['Asset class'],['فئة الأصل'],blue)+
+ b(a,25,80,210,53,['Chart of depreciation'],['Chart of depreciation'],blue)+b(a,285,80,210,53,['Asset class'],['Asset class'],blue)+
  b(a,25,174,210,57,['Areas and principles','Valuation and ledger'],['مناطق ومبادئ','تقييم وليدجر'],teal)+
  b(a,285,174,210,57,['Defaults and G/L key','Useful life / accounts'],['افتراضات ومفتاح G/L','عمر إنتاجي / حسابات'],warn)+
  b(a,104,280,312,52,['Asset master: verify terms, then simulate'],['بيانات الأصل: راجع الشروط ثم حاكي'],paper)+
@@ -136,7 +136,7 @@ designs['asset-config']=(a)=>[head(a,'Asset design: valuation and accounts meet'
 designs['close-dependencies']=(a)=>[head(a,'Closing: reconcile before sign-off','الإقفال: طابق قبل الاعتماد'),399,
  p('M260 126V149H130V180M260 149H390V180')+p('M130 237V257H260V280M390 237V257H260')+p('M260 333V348')+
  b(a,135,80,250,46,['Cutoff + books + owners'],['تاريخ القطع والدفاتر والمسؤولين'],blue)+
- b(a,20,180,220,57,['Subledger and bank','AP / AR / bank / GRIR'],['مطابقة الأستاذ المساعد والبنك','AP / AR / Bank / GRIR'],teal)+
+ b(a,20,180,220,57,['Subledger and bank','AP / AR / bank / GRIR'],['مطابقة الـ Subledger والبنك','AP / AR / Bank / GRIR'],teal)+
  b(a,280,180,220,57,['Adjustments and valuation','FX / accruals / assets'],['التعديلات والتقييم','عملة / استحقاق / أصول'],warn)+
  b(a,117,280,286,52,['Reconcile adjusted trial balance','Then approve statements'],['طابق الميزان بعد التعديل','ثم اعتمد القوائم'],blue)+
  b(a,152,349,216,32,['Authorized carryforward'],['ترحيل أرصدة مصرح بيه'],paper)];

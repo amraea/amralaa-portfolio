@@ -1,6 +1,6 @@
 ---
-title: دليل الحسابات
-description: دليل الحسابات التشغيلي ودليل المجموعة ودليل الدولة، وما الذي يوجد على مستوى الدليل مقابل مستوى الـ Company code، وكيف تربط دليلًا بـ Company code.
+title: Chart of accounts
+description: الـ Operating chart of accounts والـ Group chart of accounts والـ Country chart of accounts، وما الذي يوجد على مستوى الدليل مقابل مستوى الـ Company code، وكيف تربط دليلًا بـ Company code.
 course: sap-fi-foundations
 module: الهيكل التنظيمي
 moduleOrder: 2
@@ -11,30 +11,30 @@ tcodes:
   - OB62
 lang: ar
 cover: "/images/blog/ar-lesson-chart-of-accounts-cover.jpg"
-coverAlt: "غلاف درس: دليل الحسابات"
+coverAlt: "غلاف درس: الـ Chart of accounts"
 draft: false
 ---
 
 ## لماذا يهم
 
-دليل الحسابات (Chart of accounts) هو قائمة حسابات الأستاذ العام التي يستطيع الـ Company code الترحيل عليها. وعندما تشترك عدة شركات في دليل واحد، تتطابق تقاريرها من غير حاجة إلى ربط (Mapping).
+الـ Chart of accounts هو قائمة الـ G/L accounts التي يستطيع الـ Company code الترحيل عليها. وعندما تشترك عدة شركات في دليل واحد، تتطابق تقاريرها من غير حاجة إلى ربط (Mapping).
 
 ## الأفكار الأساسية
 
-- **دليل الحسابات التشغيلي (Operating).** الدليل المستخدم في القيود اليومية. وكل Company code مرتبط بدليل واحد بالضبط.
-- **دليل حسابات المجموعة (Group).** دليل ثانٍ اختياري يُستخدم في التجميع. ويمكن لكل حساب تشغيلي أن يشير إلى حساب في دليل المجموعة.
-- **دليل حسابات الدولة (Country).** دليل اختياري للتقارير القانونية المحلية عندما تختلف عن الدليل التشغيلي.
-- **مستويان لحساب الأستاذ العام.** جزء دليل الحسابات (الرقم والاسم ونوع الحساب) مشترك بين كل الـ Company codes التي تستخدم الدليل. وجزء الـ Company code (العملة، وإدارة البنود المفتوحة، والـ Field status group، ونوع المطابقة) يُضبط لكل Company code.
+- **الـ Operating chart of accounts (Operating).** الدليل المستخدم في القيود اليومية. وكل Company code مرتبط بدليل واحد بالضبط.
+- **الـ Group chart of accounts (Group).** دليل ثانٍ اختياري يُستخدم في التجميع. ويمكن لكل حساب تشغيلي أن يشير إلى حساب في الـ Group chart of accounts.
+- **الـ Country chart of accounts (Country).** دليل اختياري للتقارير القانونية المحلية عندما تختلف عن الـ Operating chart of accounts.
+- **مستويان للـ G/L account.** جزء الـ Chart of accounts (الرقم والاسم والـ Account type) مشترك بين كل الـ Company codes التي تستخدم الدليل. وجزء الـ Company code (العملة، وإدارة الـ Open items، والـ Field status group، ونوع المطابقة) يُضبط لكل Company code.
 - **طول أرقام الحسابات.** يُضبط مرة واحدة في OB13. وتغييره لاحقًا مؤلم، فاتفق عليه مع الأعمال أولًا.
 
 ## في النظام
 
 
-![خطوات الدرس وأكواد المعاملات: دليل الحسابات](/images/blog/ar-lesson-chart-of-accounts-figure.webp)
+![خطوات الدرس والـ T-codes: الـ Chart of accounts](/images/blog/ar-lesson-chart-of-accounts-figure.webp)
 | الخطوة | المعاملة | ماذا تفعل |
 | --- | --- | --- |
 | عرّف الدليل | OB13 | المفتاح والوصف واللغة وطول رقم الحساب |
-| اربطه بالـ Company code | OB62 | الدليل التشغيلي، ودليل المجموعة أو الدولة إذا استُخدما |
+| اربطه بالـ Company code | OB62 | الـ Operating chart of accounts، والـ Group chart of accounts أو الدولة إذا استُخدما |
 
 ## أخطاء شائعة
 
@@ -43,4 +43,4 @@ draft: false
 
 ## تدريب
 
-أنشئ دليل حسابات للـ Company code الخاص بالتدريب، واربطه في OB62. ثم تأكد أنه يظهر في OBY6.
+أنشئ Chart of accounts للـ Company code الخاص بالتدريب، واربطه في OB62. ثم تأكد أنه يظهر في OBY6.

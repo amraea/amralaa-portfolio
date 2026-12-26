@@ -11,7 +11,7 @@ tags:
 lang: ar
 draft: false
 cover: "/images/blog/edition-03/sap-mcp-gateway-per-call-agent-tax-cover.jpg"
-coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
+coverAlt: "مكعب Clean core مع إضافات خارجها"
 ---
 
 يصبح MCP الطريقة القياسية لاستدعاء وكلاء الذكاء الاصطناعي لأنظمة الأعمال، وطريقة تسعير SAP لهذا الوصول صارت موضوعًا ساخنًا.

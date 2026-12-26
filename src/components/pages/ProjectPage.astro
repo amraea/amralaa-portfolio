@@ -37,7 +37,7 @@ const previousId = projectSequence[currentIndex - 1];
 const nextId = projectSequence[currentIndex + 1];
 const linkTitles: Record<string, { en: string; ar: string }> = {
   'sap-support-analytics-power-bi': { en: 'SAP Support Analytics', ar: 'تحليلات دعم SAP' },
-  'master-data-automation-initiative': { en: 'Master Data Automation Initiative', ar: 'مبادرة أتمتة البيانات الرئيسية' },
+  'master-data-automation-initiative': { en: 'Master Data Automation Initiative', ar: 'مبادرة أتمتة الـ Master data' },
   'ai-maintenance-planner': { en: 'AI Maintenance Planner', ar: 'مخطط الصيانة بالذكاء الاصطناعي' },
 };
 const linkFor = (id?: string) => (id ? { href: localePath(lang, `/projects/${id}/`), title: linkTitles[id][lang] } : null);
