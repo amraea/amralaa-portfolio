@@ -1,5 +1,5 @@
 ---
-title: "الـ Ledgers الرئيسية وغير الرئيسية والإضافية (Extension)"
+title: "الـ Leading ledgers والـ Non-leading ledgers والـ Extension ledgers"
 description: "كيف يتعامل S/4HANA مع المحاسبة المتوازية بين IFRS والمعايير المحلية، وكيف تختار نوع الـ Ledger المناسب."
 date: 2026-12-12
 category: S/4HANA Finance
@@ -16,15 +16,15 @@ draft: false
 
 كثير من الشركات تحتاج إلى مجموعتين من الدفاتر: واحدة وفق قواعد المجموعة مثل IFRS، وأخرى وفق القواعد المحلية لأغراض الضرائب أو التقارير القانونية. ويتعامل S/4HANA مع ذلك من خلال الـ Ledgers.
 
-## الـ Ledger الرئيسي (Leading ledger)
+## الـ Leading ledger
 
-الـ Ledger رقم 0L هو الـ Ledger الرئيسي. كل Company code مرتبط به، وهو عادةً يتبع المبدأ المحاسبي للمجموعة. ومنه تقرأ محاسبة التكاليف (Controlling).
+الـ Ledger رقم 0L هو الـ Leading ledger. كل Company code مرتبط به، وهو عادةً يتبع المبدأ المحاسبي للمجموعة. ومنه يقرأ الـ Controlling.
 
-![خريطة موضوعات المقال: الـ Ledgers الرئيسية وغير الرئيسية والإضافية (Extension)](/images/blog/ar-leading-and-non-leading-ledgers-figure.webp)
+![خريطة موضوعات المقال: الـ Leading ledgers والـ Non-leading ledgers والـ Extension ledgers](/images/blog/ar-leading-and-non-leading-ledgers-figure.webp)
 
 ## الـ Ledgers غير الرئيسية (Non-leading ledgers)
 
-الـ Ledger غير الرئيسي من النوع القياسي (Standard) هو مجموعة دفاتر ثانية كاملة. القيود المتطابقة في المبدأين تُرحَّل إلى الـ Ledgers الاثنين. أما القيود المختلفة فتُرحَّل فقط إلى الـ Ledger الذي يتبع مبدأها، من خلال الترحيل على مجموعة Ledgers (Ledger group).
+الـ Ledger غير الرئيسي من النوع القياسي (Standard) هو Ledger group ثانية كاملة. القيود المتطابقة في المبدأين تُرحَّل إلى الـ Ledgers الاثنين. أما القيود المختلفة فتُرحَّل فقط إلى الـ Ledger الذي يتبع مبدأها، من خلال الترحيل على مجموعة Ledgers (Ledger group).
 
 ومن الفروق المعتادة قواعد الإهلاك والمخصصات وبعض توقيتات الاعتراف بالإيراد.
 
@@ -36,7 +36,7 @@ draft: false
 
 - فروق كثيرة على حسابات كثيرة: Ledger غير رئيسي من النوع القياسي.
 - بعض التسويات فوق الدفاتر الرئيسية: Extension ledger.
-- فروق في الأصول الثابتة فقط: قد يكفي ربط مناطق الإهلاك (Depreciation areas) بالـ Ledger الصحيح.
+- فروق في الأصول الثابتة فقط: قد يكفي ربط الـ Depreciation areas بالـ Ledger الصحيح.
 
 ## الخلاصة
 

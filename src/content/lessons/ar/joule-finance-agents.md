@@ -27,7 +27,7 @@ draft: false
 | الـ Assistant (Q3 2026) | الـ Agents التي ذكرتها SAP | المجال المحاسبي |
 | --- | --- | --- |
 | Financial Closing | Journal Entry، Accounting Accruals، Receivables and Payables Clearing، Analytical Business Insights، Asset Accounting Anomaly Detection، Financial Consistency Analysis، Financial Closing Orchestration | الإقفال الشهري والسنوي |
-| Accounts Receivable | Collection Account Preparation، Dispute Resolution، Dunning Insights، Collections Email Outreach، Dispute Creation، Receivable Account Analysis، Accounts Receivable Orchestration | التحصيل والنزاعات والمطالبات |
+| Accounts Receivable | Collection Account Preparation، Dispute Resolution، Dunning Insights، Collections Email Outreach، Dispute Creation، Receivable Account Analysis، Accounts Receivable Orchestration | التحصيل والنزاعات والـ Dunning |
 | Accounts Payable | Accounts Payable Orchestration، Payment Inquiry Handling، Receivables and Payables Clearing | فواتير ومدفوعات الموردين |
 | Cash and Treasury | Cash Positioning، Bank Relationship، Cash and Treasury Orchestration | السيولة والبنوك |
 | Financial Consolidation | Data Submission، Consolidation Orchestration | تقارير المجموعة |
@@ -37,7 +37,7 @@ draft: false
 ## أخطاء شائعة
 
 - افتراض أن الـ Agent يحل محل سياسة الاستحقاقات. الـ Agent يعمل داخل قواعدك وحساباتك وخطوات الاعتماد.
-- نسيان البيانات الرئيسية. Agent المقاصة أو النزاعات جيد بقدر جودة بيانات العملاء والموردين والمراجع.
+- نسيان الـ Master data. Agent المقاصة أو النزاعات جيد بقدر جودة بيانات العملاء والموردين والمراجع.
 - الخلط بين الـ Assistant والـ Agent عند ذكر الحالة. ذكرت SAP الحالة على مستوى الـ Assistant في أكتوبر 2026.
 
 ## تطبيق

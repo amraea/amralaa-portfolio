@@ -78,7 +78,7 @@ const topicNames: Record<IvLang, Record<IvTopic, string>> = {
     reporting: 'Reporting and consolidation', project: 'Projects and methodology', soft: 'Soft skills and leadership', ai: 'AI and Joule',
   },
   ar: {
-    basics: 'أساسيات المحاسبة وSAP', org: 'الهيكل التنظيمي', gl: 'الأستاذ العام (GL)', ap: 'الموردون (AP)', ar: 'العملاء (AR)',
+    basics: 'أساسيات المحاسبة وSAP', org: 'الهيكل التنظيمي', gl: 'General Ledger (GL)', ap: 'الموردون (AP)', ar: 'العملاء (AR)',
     aa: 'الأصول الثابتة (AA)', bank: 'البنوك والنقدية', tax: 'الضرائب', co: 'محاسبة التكاليف (CO)', costing: 'تكلفة المنتج وCO-PA',
     integration: 'التكامل مع MM وSD وPP', s4: 'S/4HANA Finance', migration: 'نقل البيانات', close: 'الإقفال الشهري والسنوي',
     reporting: 'التقارير والتجميع', project: 'المشاريع والمنهجية', soft: 'المهارات الشخصية والقيادة', ai: 'الذكاء الاصطناعي وJoule',

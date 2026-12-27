@@ -17,21 +17,21 @@ draft: false
 
 ## المرحلة 1: افهم الهيكل
 
-الـ Company code، ودليل الحسابات (Chart of accounts)، والـ Fiscal year variant، وفترات الترحيل، والعملات. إذا كنت تستطيع أن تشرح لماذا يحتاج كل قيد إلى كل واحد من هذه العناصر، فأنت جاهز للمرحلة التالية.
+الـ Company code، والـ Chart of accounts، والـ Fiscal year variant، والـ Posting periods، والعملات. إذا كنت تستطيع أن تشرح لماذا يحتاج كل قيد إلى كل واحد من هذه العناصر، فأنت جاهز للمرحلة التالية.
 
 ![خريطة موضوعات المقال: من محاسب إلى استشاري SAP FI: خارطة طريق عملية](/images/blog/ar-accountant-to-sap-fi-consultant-figure.webp)
 
-## المرحلة 2: دفتر الأستاذ العام
+## المرحلة 2: الـ General Ledger
 
-الـ Ledgers، وأنواع المستندات (Document types)، ومفاتيح الترحيل (Posting keys)، والـ Field status، ومجموعات التسامح (Tolerance groups)، وحسابات الأستاذ العام. بعد ذلك رحّل المستندات واحفظها مؤقتًا (Park) واعكسها وسوّها حتى تصبح روتينًا معتادًا.
+الـ Ledgers، والـ Document types، والـ Posting keys، والـ Field status، والـ Tolerance groups، والـ G/L accounts. بعد ذلك رحّل المستندات واعمل لها Park واعكسها وسوّها حتى تصبح روتينًا معتادًا.
 
-## المرحلة 3: الدفاتر الفرعية
+## المرحلة 3: الـ Subledgers
 
-شركاء الأعمال (Business partners)، والحسابات الدائنة مع الـ Payment run، والحسابات المدينة مع الـ Dunning، ومحاسبة البنوك، ومحاسبة الأصول. من هنا تأتي معظم تذاكر الدعم اليومية.
+الـ Business partners، والحسابات الدائنة مع الـ Payment run، والحسابات المدينة مع الـ Dunning، ومحاسبة البنوك، والـ Asset Accounting. من هنا تأتي معظم تذاكر الدعم اليومية.
 
 ## المرحلة 4: التكامل والإقفال
 
-كيف ترحّل المشتريات (MM) والمبيعات (SD) إلى FI، وتقسيم المستندات (Document splitting)، وتقييم العملات الأجنبية، والإقفال الشهري والسنوي.
+كيف ترحّل المشتريات (MM) والمبيعات (SD) إلى FI، والـ Document splitting، والـ Foreign currency valuation، والإقفال الشهري والسنوي.
 
 ## عادات تساعدك
 

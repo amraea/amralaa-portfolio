@@ -11,7 +11,7 @@ tags:
 lang: ar
 draft: false
 cover: "/images/blog/edition-03/sap-api-policy-third-party-ai-agents-cover.jpg"
-coverAlt: "مكعب نواة نظيفة مع إضافات خارجها"
+coverAlt: "مكعب Clean core مع إضافات خارجها"
 ---
 
 كل مشروع أتمتة مالية يعتمد على إدخال البيانات إلى SAP وإخراجها منه، وتحديث سياسة في أبريل 2026 غيّر القواعد للذكاء الاصطناعي.

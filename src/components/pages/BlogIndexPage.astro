@@ -25,12 +25,12 @@ const categories = [...new Set(allPosts.map(({ data }) => data.category))].sort(
 const categoryName = (name: string) => (isAr ? categoryAr[name] ?? name : name);
 const c = isAr ? {
   title: 'المدونة | عمرو علاء الدين أحمد',
-  description: 'مقالات عملية عن SAP FI وS/4HANA المالية والإقفال الشهري والبيانات الرئيسية وبناء مسار مهني في مالية SAP.',
+  description: 'مقالات عملية عن SAP FI وS/4HANA المالية والإقفال الشهري والـ Master data وبناء مسار مهني في مالية SAP.',
   eyebrow: 'المدونة', heading: 'ملاحظات عملية عن مالية SAP',
   lead: 'مقالات بلغة بسيطة عن أكثر مواضيع SAP FI وS/4HANA المالية التي يسأل عنها الناس، مكتوبة للمحاسبين والمستخدمين الرئيسيين والاستشاريين الجدد.',
   articles: 'مقال', topics: 'موضوعات', empty: 'أول المقالات في الطريق.', filter: 'تصفية المقالات حسب الموضوع', all: 'كل الموضوعات',
   latest: 'الأحدث', draft: 'مسودة', read: 'اقرأ المقال', arrow: '←', english: 'بالإنجليزية',
-  ctaEyebrow: 'تعلّم SAP FI', ctaTitle: 'تريد الصورة كاملة وبالترتيب؟', ctaBody: 'كورس SAP FI المجاني يأخذك من الكود الخاص بالشركة حتى الإقفال السنوي، درسًا قصيرًا بعد الآخر.', ctaButton: 'افتح فهرس الكورس',
+  ctaEyebrow: 'تعلّم SAP FI', ctaTitle: 'تريد الصورة كاملة وبالترتيب؟', ctaBody: 'كورس SAP FI المجاني يأخذك من الـ Company code حتى الإقفال السنوي، درسًا قصيرًا بعد الآخر.', ctaButton: 'افتح فهرس الكورس',
 } : {
   title: 'Blog | Amr AlaaEldin Ahmed',
   description: 'Practical articles on SAP FI, S/4HANA Finance, month-end close, master data and building a career in SAP finance.',

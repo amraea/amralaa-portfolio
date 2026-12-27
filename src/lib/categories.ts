@@ -5,11 +5,11 @@ import type { Lang } from '../i18n';
 export const categoryInfo: Record<string, { en: string; ar: string }> = {
   'SAP FI': {
     en: 'SAP Financial Accounting in practice: general ledger, payables, receivables, assets, banks and closing.',
-    ar: 'المحاسبة المالية في SAP عمليًا: دفتر الأستاذ العام والموردون والعملاء والأصول والبنوك والإقفال.',
+    ar: 'المحاسبة المالية في SAP عمليًا: الـ General Ledger والموردون والعملاء والأصول والبنوك والإقفال.',
   },
   'SAP CO': {
     en: 'SAP Controlling: cost centers, internal orders, product costing, profitability and how CO meets FI.',
-    ar: 'المحاسبة الإدارية في SAP: مراكز التكلفة والأوامر الداخلية وتكاليف المنتجات والربحية وعلاقة CO بـ FI.',
+    ar: 'المحاسبة الإدارية في SAP: الـ Cost centers والـ Internal orders وتكاليف المنتجات والربحية وعلاقة CO بـ FI.',
   },
   'S/4HANA Finance': {
     en: 'What changed in S/4HANA Finance: the Universal Journal, new assets, business partner, Fiori and AI assistants.',

@@ -20,7 +20,7 @@ const steps = [
   {
     key: 'fi',
     title: isAr ? 'كورس SAP FI في 20 يومًا' : 'SAP FI course in 20 days',
-    body: isAr ? 'الأساس: الهيكل التنظيمي والأستاذ العام والموردون والعملاء والبنوك والأصول والإقفال، مع ورشة تطبيق كل يوم.' : 'The foundation: enterprise structure, general ledger, payables, receivables, bank, assets and close, with a hands-on workshop every day.',
+    body: isAr ? 'الأساس: الهيكل التنظيمي والـ General Ledger والموردون والعملاء والبنوك والأصول والإقفال، مع ورشة تطبيق كل يوم.' : 'The foundation: enterprise structure, general ledger, payables, receivables, bank, assets and close, with a hands-on workshop every day.',
     level: levels.beginner,
     length: isAr ? `${fiDays.length} يومًا · ${hours(fi.all)}` : `${fiDays.length} days · ${hours(fi.all)}`,
     href: localePath(lang, '/learn/fi-study-path/'),
@@ -38,7 +38,7 @@ const steps = [
   ...(co ? [{
     key: 'co',
     title: co.course.data.title,
-    body: isAr ? 'بعد FI: مراكز التكلفة والأوامر الداخلية وتكاليف المنتجات والربحية.' : 'After FI: cost centers, internal orders, product costing and profitability.',
+    body: isAr ? 'بعد FI: الـ Cost centers والـ Internal orders وتكاليف المنتجات والربحية.' : 'After FI: cost centers, internal orders, product costing and profitability.',
     level: levels[co.course.data.level],
     length: text.minutes(totalMinutes(co.lessons)),
     href: courseHref(lang, co.course.id),
