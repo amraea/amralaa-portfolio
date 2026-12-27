@@ -36,7 +36,7 @@ draft: false
 | حاكِ | FB50 > Simulate | راجع الحسابات والمبالغ |
 | رحّل واعرض | FB03 | افتح الـ Document number الذي حصلت عليه |
 
-في FB03 استخدم الـ General Ledger view (General ledger view) لترى القيد حسب الـ Ledger، والـ Entry view لتراه كما أدخله المستخدم.
+في FB03 استخدم الـ General Ledger view لترى القيد حسب الـ Ledger، والـ Entry view لتراه كما أدخله المستخدم.
 
 ## أخطاء شائعة
 

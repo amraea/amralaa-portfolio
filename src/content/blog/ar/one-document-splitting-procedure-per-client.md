@@ -14,7 +14,7 @@ cover: "/images/blog/edition-03/one-document-splitting-procedure-per-client-cove
 coverAlt: "تقارير كيانات تتجمع في تقرير واحد"
 ---
 
-يُعد الـ Document splitting (document splitting) مرة واحدة لكل client، وفي مجموعة بشركات تابعة مختلفة جدًا يجب أن يناسبها جميعًا هذا التصميم الواحد.
+يُعد الـ Document splitting مرة واحدة لكل client، وفي مجموعة بشركات تابعة مختلفة جدًا يجب أن يناسبها جميعًا هذا التصميم الواحد.
 
 ## ماذا حدث
 
