@@ -351,7 +351,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a chart of depreciation, and what is a depreciation area?",
-   "ar": "ما هو الـ Chart of depreciation (Chart of Depreciation)، وما هي الـ Depreciation area (Depreciation Area)؟"
+   "ar": "ما هو الـ Chart of depreciation، وما هي الـ Depreciation area؟"
   },
   "a": {
    "en": "The chart of depreciation is a country-specific list of depreciation areas, assigned to the company code. Each depreciation area values the asset for one purpose: area 01 for the main book (for example IFRS), others for local GAAP, tax or group reporting. Each area can have its own useful life and method, and in S/4HANA each posting area is linked to a ledger or accounting principle.",
@@ -625,7 +625,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a cost element, and what changed in S/4HANA?",
-   "ar": "ما هو الـ Cost element (Cost Element)، وما الذي تغير في S/4HANA؟"
+   "ar": "ما هو الـ Cost element، وما الذي تغير في S/4HANA؟"
   },
   "a": {
    "en": "A cost element classifies costs in CO. Primary cost elements correspond to P&L accounts such as salaries or rent; secondary cost elements exist only in CO for internal allocations, such as assessments or activity allocations. In S/4HANA cost elements are G/L accounts: you create them in FS00 with the G/L account type \"Primary costs or revenue\" or \"Secondary costs\" and a cost element category, and KA01 is no longer used.",

@@ -390,7 +390,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a financial statement version?",
-   "ar": "ما هي الـ Financial statement version (Financial Statement Version)؟"
+   "ar": "ما هي الـ Financial statement version؟"
   },
   "a": {
    "en": "A financial statement version is a hierarchy of nodes that groups G/L accounts into balance sheet and P&L lines, with rules for accounts that change side depending on the balance (debit or credit indicator, for example bank accounts in overdraft). It is used by the balance sheet and P&L reports and can be maintained per country or for group reporting. In S/4HANA it can be maintained as a global hierarchy in Fiori.",

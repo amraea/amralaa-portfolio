@@ -121,7 +121,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a transaction code (T-code), and what is a Fiori app?",
-   "ar": "ما هو الـ T-code (T-code)، وما هو تطبيق Fiori؟"
+   "ar": "ما هو الـ T-code، وما هو تطبيق Fiori؟"
   },
   "a": {
    "en": "A T-code is a short code that opens a screen in SAP GUI, for example FB50 to enter a G/L journal entry or FBL3N to display G/L line items. Fiori is the newer web-based user interface: role-based tiles and apps that run in a browser, such as \"Post General Journal Entries\" or \"Manage Journal Entries\". In S/4HANA most daily finance work can be done in Fiori, while many configuration tasks still use SAP GUI and the IMG (SPRO).",
@@ -327,7 +327,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a fiscal year variant?",
-   "ar": "ما هو الـ Fiscal year variant (Fiscal Year Variant)؟"
+   "ar": "ما هو الـ Fiscal year variant؟"
   },
   "a": {
    "en": "The fiscal year variant defines how many posting periods a fiscal year has, plus special periods, and how calendar dates map to periods. K4 is the common variant for a calendar year with 12 periods and 4 special periods. A company with a July to June year uses a variant that shifts the periods. It is assigned to the company code, and special periods 13 to 16 are used for year-end adjustments.",
@@ -396,7 +396,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a document type? Give examples.",
-   "ar": "ما هو الـ Document type (Document Type)؟ اذكر أمثلة."
+   "ar": "ما هو الـ Document type؟ اذكر أمثلة."
   },
   "a": {
    "en": "The document type classifies a posting and controls which number range it uses and which account types can be posted with it. Examples: SA for G/L account documents, KR for vendor invoices, KZ for vendor payments, DR for customer invoices, DZ for customer payments, AA for asset postings and WE for goods receipts. It helps users and auditors know at a glance what a document is.",
@@ -419,7 +419,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a posting key, and what does it control?",
-   "ar": "ما هو الـ Posting key (Posting Key)، وما الذي يتحكم فيه؟"
+   "ar": "ما هو الـ Posting key، وما الذي يتحكم فيه؟"
   },
   "a": {
    "en": "A posting key is a two-digit code on each line item that tells SAP whether the line is a debit or a credit, which account type it posts to (G/L, customer, vendor, asset, material) and which fields appear. Common keys are 40 (G/L debit) and 50 (G/L credit), 01 and 11 for customer invoice and credit memo, 31 and 21 for vendor invoice and credit memo. In Fiori and the Enjoy transactions like FB50, the system picks the key for you.",
@@ -787,7 +787,7 @@
   "kind": "technical",
   "q": {
    "en": "What is a cost center?",
-   "ar": "ما هو الـ Cost center (Cost Center)؟"
+   "ar": "ما هو الـ Cost center؟"
   },
   "a": {
    "en": "A cost center is a unit of the organization where costs are incurred and someone is responsible for them, such as Finance, HR, IT or a production department. Expenses are posted to cost centers so managers can compare actual costs with plan and see who spends what. Cost centers are grouped in the standard hierarchy of the controlling area.",
@@ -831,7 +831,7 @@
   "kind": "technical",
   "q": {
    "en": "What is an internal order?",
-   "ar": "ما هو الـ Internal order (Internal Order)؟"
+   "ar": "ما هو الـ Internal order؟"
   },
   "a": {
    "en": "An internal order collects costs for a specific short-term job or event, such as a marketing campaign, a trade fair, a repair or an investment project. Costs are posted to the order, monitored against its budget, and at the end settled to their final receiver, such as a cost center, an asset or a G/L account.",

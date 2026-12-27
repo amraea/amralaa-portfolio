@@ -13,7 +13,7 @@ coverAlt: "دورة الأصل من الاقتناء والاستهلاك إلى
 draft: false
 ---
 
-الـ Asset Accounting في S/4HANA اسمها الـ New Asset Accounting (New asset accounting)، وهي إلزامية. وهذه أول التغييرات التي تلاحظها فرق المالية.
+الـ Asset Accounting في S/4HANA اسمها الـ New Asset Accounting، وهي إلزامية. وهذه أول التغييرات التي تلاحظها فرق المالية.
 
 ## ترحيل فوري لكل منطقة
 
