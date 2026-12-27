@@ -18,7 +18,7 @@
 .growth-btn--light:hover, .growth-btn--light:focus-visible { color: var(--white); background: var(--navy); }
 .growth-consent { display: flex; gap: 8px; align-items: flex-start; color: var(--ink-soft); font-size: 13.5px; line-height: 1.5; }
 .growth-consent input { margin-top: 3px; flex: none; }
-.growth-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.growth-hp { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; pointer-events: none; }
 .growth-form__status { min-height: 1.2em; margin: 0; color: #b42318; font-size: 14px; }
 .growth-form__status.is-ok { color: var(--teal-deep); font-weight: 600; }
 .growth-note { margin: 24px 0 0; color: var(--muted); font-size: 14px; }
@@ -64,7 +64,7 @@
 .service-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
 .service-card h2 { margin: 0 0 8px; font-size: 20px; }
 .service-card p { margin: 0 0 12px; color: var(--ink-soft); }
-.service-card ul { margin: 0; padding-inline-start: 18px; color: var(--ink-soft); }
+.service-card ul { margin: 0; padding-inline-start: 18px; color: var(--ink-soft); list-style: disc; }
 .contact-form .growth-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .contact-form label.field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
 @media (max-width: 620px) { .contact-form .growth-form__grid { grid-template-columns: 1fr; } }
