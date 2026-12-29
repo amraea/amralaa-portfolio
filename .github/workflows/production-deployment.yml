@@ -131,21 +131,25 @@ jobs:
             --ssl-reqd --ftp-pasv --list-only \
             --user "$PROD_FTP_USER:$PROD_FTP_PASSWORD" \
             "$ftp_root/" > backup/root-listing.txt
-          saved=0
-          while IFS= read -r -d '' file; do
-            relative_path="${file#dist/}"
+          # Four downloads at a time, so a full backup fits well inside GitHub's 6-hour job limit.
+          backup_one() {
+            relative_path="${1#dist/}"
             mkdir -p "backup/$(dirname "$relative_path")"
             # A file that does not exist yet on the server is skipped.
             if curl --fail --silent --connect-timeout 15 --max-time 120 \
+              --retry 2 --retry-delay 3 \
               --ssl-reqd --ftp-pasv \
               --user "$PROD_FTP_USER:$PROD_FTP_PASSWORD" \
               --output "backup/$relative_path" \
               "$ftp_root/$relative_path"; then
-              saved=$((saved + 1))
+              echo saved
             else
               rm -f "backup/$relative_path"
             fi
-          done < <(find dist -type f -print0)
+          }
+          export -f backup_one
+          export ftp_root
+          saved=$(find dist -type f -print0 | xargs -0 -n 1 -P 4 bash -c 'backup_one "$1"' _ | grep -c saved || true)
           printf 'Backed up %s existing files that this run will replace.\n' "$saved"
 
       - name: Keep the backup as a workflow artifact
@@ -166,18 +170,25 @@ jobs:
         run: |
           set -euo pipefail
           ftp_root="ftp://$PROD_FTP_HOST:$PROD_FTP_PORT"
-          uploaded_count=0
-          while IFS= read -r -d '' file; do
-            relative_path="${file#dist/}"
+          # Four uploads at a time, so the deploy fits well inside GitHub's 6-hour job limit.
+          upload_one() {
+            relative_path="${1#dist/}"
             # STOR replaces matching files only. No delete, rename or permission change.
             curl --fail --silent --show-error --connect-timeout 15 --max-time 120 \
+              --retry 2 --retry-delay 3 \
               --ssl-reqd --ftp-pasv --ftp-create-dirs \
               --user "$PROD_FTP_USER:$PROD_FTP_PASSWORD" \
-              --upload-file "$file" \
-              "$ftp_root/$relative_path"
-            uploaded_count=$((uploaded_count + 1))
+              --upload-file "$1" \
+              "$ftp_root/$relative_path" || { echo "Upload failed: $relative_path" >&2; return 1; }
+            echo uploaded
+          }
+          export -f upload_one
+          export ftp_root
           # Assets first, pages last, so a page never points at a stylesheet or script that is not uploaded yet.
-          done < <(find dist -type f ! -name '*.html' -print0; find dist -type f -name '*.html' -print0)
+          # If any upload fails, xargs exits non-zero and the step stops with an error.
+          assets=$(find dist -type f ! -name '*.html' -print0 | xargs -0 -n 1 -P 4 bash -c 'upload_one "$1"' _ | grep -c uploaded)
+          pages=$(find dist -type f -name '*.html' -print0 | xargs -0 -n 1 -P 4 bash -c 'upload_one "$1"' _ | grep -c uploaded)
+          uploaded_count=$((assets + pages))
           (( uploaded_count > 0 ))
           printf 'Production deployment uploaded %s files.\n' "$uploaded_count"
 
