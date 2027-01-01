@@ -1,11 +1,13 @@
 {
+  "resume": "/assets/cv.pdf",
   "name": "Amr AlaaEldin Ahmed",
   "professionalHeadline": "Finance | SAP FI/CO | Business Process & Implementation | Automation | Data | BTP & Applied AI",
   "shortBio": "Finance professional moving from financial operations into SAP business process implementation, automation, and data. Current work spans SAP FI/CO, Treasury, and Real Estate Management support at EGPC, with Power BI project work and collaborative hands-on exposure to SAP BTP and applied AI through MDEP.",
+  "location": "Giza, Egypt",
   "email": "acc.a.alaa@gmail.com",
-  "phone": "+201229088830",
+  "phone": "+201026660575",
   "linkedin": "https://www.linkedin.com/in/amralaa88/",
-  "resume": "/assets/cv.pdf",
+  "portrait": "/images/portrait.webp",
   "impactMetrics": [
     {
       "label": "SAP support activities",
@@ -17,7 +19,5 @@
       "value": "3",
       "context": "Participated in implementation and go-live"
     }
-  ],
-  "location": "Giza, Egypt",
-  "portrait": "/images/portrait.webp"
+  ]
 }
