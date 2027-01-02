@@ -97,6 +97,8 @@ export const kindName = (lang: IvLang, kind: string) => kindNames[lang][kind as 
 const strings = {
   en: {
     title: 'SAP FICO interview questions',
+    seoTitle: 'SAP FICO Interview Questions and Answers',
+    seoDescription: (n: number) => `${n} SAP FICO interview questions with model answers, from fresh graduate to FICO manager. Each one shows what the interviewer listens for and a common mistake.`,
     intro: 'Questions you can expect in a FICO interview, from your first job to a FICO manager role. Each one has a model answer, what the interviewer listens for, and a common mistake.',
     level: 'Level', allLevels: 'All levels', topic: 'Topic', allTopics: 'All topics', kind: 'Type', allKinds: 'All types',
     show: 'Show', showAll: 'All questions', showNew: 'Not marked yet', showKnown: 'I know these', showReview: 'To review',
@@ -113,6 +115,8 @@ const strings = {
   },
   ar: {
     title: 'أسئلة المقابلات الوظيفية في SAP FICO',
+    seoTitle: 'أسئلة وإجابات مقابلات SAP FICO',
+    seoDescription: (n: number) => `${n} سؤالًا من أسئلة مقابلات SAP FICO بإجابات نموذجية، من حديث التخرج حتى مدير FICO. لكل سؤال ما يريد المحاور سماعه وخطأ شائع.`,
     intro: 'أسئلة متوقعة في مقابلة عمل FICO، من أول وظيفة حتى منصب مدير FICO. لكل سؤال إجابة نموذجية، وما يريد المحاور سماعه، وخطأ شائع.',
     level: 'المستوى', allLevels: 'كل المستويات', topic: 'الموضوع', allTopics: 'كل الموضوعات', kind: 'النوع', allKinds: 'كل الأنواع',
     show: 'عرض', showAll: 'كل الأسئلة', showNew: 'لم تُحدَّد بعد', showKnown: 'أعرفها', showReview: 'للمراجعة',

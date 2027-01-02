@@ -5,6 +5,7 @@ import SiteFooter from '../SiteFooter.astro';
 import { interviewRows } from '../../data/interview';
 import { loadCourses, lessonHref, slugOf } from '../../lib/courses';
 import { cardHtml, ivKinds, ivLevels, ivText, ivTopics, kindName, levelName, levelNote, topicName, type IvLang, type IvLessons } from '../../lib/interview';
+import { breadcrumbSchema, jsonLd } from '../../lib/seo-structured';
 import '../../styles/lms.css';
 import '../../styles/interview.css';
 
@@ -20,8 +21,14 @@ for (const { course, lessons: list } of await loadCourses(lang)) {
 const usedTopics = ivTopics.filter((topic) => interviewRows.some((row) => row.topic === topic));
 const total = interviewRows.length;
 const accountHref = lang === 'ar' ? '/ar/account/' : '/account/';
+const brand = lang === 'ar' ? 'عمرو علاء' : 'Amr Alaa';
+const crumbs = [
+  { name: lang === 'ar' ? 'الرئيسية' : 'Home', path: lang === 'ar' ? '/ar/' : '/' },
+  { name: T.title, path: lang === 'ar' ? alternates.ar : alternates.en },
+];
 ---
-<BaseLayout title={`${T.title} | Amr Alaa`} description={T.intro} lang={lang} alternates={alternates}>
+<BaseLayout title={`${T.seoTitle} (${total}) | ${brand}`} description={T.seoDescription(total)} lang={lang} alternates={alternates}>
+  <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema(Astro.site, crumbs))} />
   <div class="site-shell">
     <SiteHeader lang={lang} current="interview" altHref={lang === 'ar' ? alternates.en : alternates.ar} />
     <main class="page-width lms iv" data-iv data-lang={lang} data-total={total}>
